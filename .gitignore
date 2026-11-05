@@ -1,0 +1,17 @@
+# Credentials and local runtime files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+__pycache__/
+*.py[cod]
+node_modules/
+.audit-tools/
+.audit-runs/
+/cache/
+/out/
+/broadcast/
+compiler.solc
+privy-s2-funding.lock

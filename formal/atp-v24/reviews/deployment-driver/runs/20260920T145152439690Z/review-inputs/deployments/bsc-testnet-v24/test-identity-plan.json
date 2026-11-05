@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0",
+  "chainId": 97,
+  "status": "PUBLIC_TEST_IDENTITIES_SELECTED_NOT_DEPLOYED",
+  "publicAddressSource": "C:/Users/proje/Desktop/smokewallet.txt",
+  "rootBuyer": "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+  "rootSeller": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "authorityWalletOwner": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "admin": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "governance": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "pauser": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "issuer": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "emergency": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "companyTreasury": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "ecosystemTreasury": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "disputeFeeTreasury": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "sinInitialHolder": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "sinInitialSupplySmallestUnits": "1000000000000000000000000",
+  "broadcaster": "0x181900C2a330207f8F2b1659D08bb589a474A17F",
+  "broadcasterSource": "Previously user-authorized legacy test-wallet copy, SMOKE_AI_DELEGATE identity",
+  "authorityPlan": {
+    "implementation": "support/BscTestnetAuthorityWallet.sol",
+    "instances": 3,
+    "procedureRoles": ["sineraApprovalAuthority", "sineraExecutionAuthority", "caseAuthority"],
+    "awardMembersUseThoseSameThreeContractAddresses": true,
+    "threshold": 2,
+    "addresses": null,
+    "effectiveIndependentControllers": 1
+  },
+  "scope": "Temporary BSC testnet only; implements the user's instruction to use one wallet to control the three arbiters and the fee wallet while retaining three distinct onchain member addresses.",
+  "limitations": [
+    "This file contains only public addresses and test defaults; it contains no keys, seed phrases or RPC credentials.",
+    "This arrangement does not represent three independent arbitrators.",
+    "The initial SIN supply is a test default of one million SIN; no production issuance is selected.",
+    "Concrete helper addresses, runtime identity, current balances and simulation/broadcast/readback evidence remain outstanding."
+  ]
+}

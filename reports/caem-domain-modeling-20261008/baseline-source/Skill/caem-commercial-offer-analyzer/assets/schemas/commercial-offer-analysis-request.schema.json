@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CommercialOfferAnalysisRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "counterpartyRef",
+    "offerArtifactRefs",
+    "comparisonObjectives",
+    "materialTermRequirements",
+    "allowedDerivations"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counterpartyRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "offerArtifactRefs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "sourcingPackageRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "negotiationPackageRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "baselineOfferRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "comparisonObjectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "materialTermRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "normalizationContext": {
+      "type": "object"
+    },
+    "marketContextRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "fxContextRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "allowedDerivations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ARITHMETIC_CHECK",
+          "UNIT_NORMALIZATION",
+          "CURRENCY_NORMALIZATION",
+          "DATE_NORMALIZATION",
+          "TCO_SCENARIO"
+        ]
+      },
+      "uniqueItems": true
+    }
+  }
+}

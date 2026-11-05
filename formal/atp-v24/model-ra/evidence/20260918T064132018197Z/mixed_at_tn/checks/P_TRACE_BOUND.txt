@@ -1,0 +1,1 @@
+-- specification AG ((trace_sequence <= 6 & (phase = NO_CASE -> trace_sequence = 0)) & (phase != NO_CASE -> trace_sequence >= 1))  is true

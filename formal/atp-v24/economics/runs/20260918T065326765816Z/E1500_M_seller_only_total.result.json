@@ -1,0 +1,15 @@
+{
+  "id": "E1500_M_seller_only_total",
+  "description": "Counterexample if dispute fee is calculated only on Seller gross",
+  "expected": "sat",
+  "result": "sat",
+  "seconds": 0.016,
+  "timeoutMs": 15000,
+  "querySha256": "bbb1b4df75bafe938f6635f2450f5fb7d2773a762c65016bb649e1ffba8ee489",
+  "statistics": "(:added-eqs             8\n :arith-eq-adapter      2\n :arith-lower           5\n :arith-make-feasible   3\n :arith-max-columns     19\n :arith-max-rows        8\n :arith-patches         1\n :arith-patches-success 1\n :arith-upper           8\n :binary-propagations   1\n :decisions             1\n :final-checks          1\n :max-memory            18.30\n :memory                17.33\n :mk-bool-var           16\n :mk-clause             8\n :mk-clause-binary      2\n :num-allocs            20381307\n :num-checks            1\n :propagations          5\n :rlimit-count          15837\n :time                  0.01)",
+  "witness": {
+    "seller_gross": "13",
+    "escrow_value": "20"
+  },
+  "expectationMet": true
+}

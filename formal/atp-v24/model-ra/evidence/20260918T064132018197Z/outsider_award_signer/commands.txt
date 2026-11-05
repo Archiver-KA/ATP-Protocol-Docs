@@ -1,0 +1,63 @@
+read_model -i /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/input.smv
+go
+check_fsm
+check_ctlspec -P P_OPEN_AUTH_TIME -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_OPEN_AUTH_TIME.txt
+check_ctlspec -P P_CORE_CASE_PAIR -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_CORE_CASE_PAIR.txt
+check_ctlspec -P P_CONSUMED_IS_TERMINAL -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_CONSUMED_IS_TERMINAL.txt
+check_ctlspec -P P_FINALITY_AT_MOST_ONCE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_FINALITY_AT_MOST_ONCE.txt
+check_ctlspec -P P_TERMINAL_IMMUTABLE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_TERMINAL_IMMUTABLE.txt
+check_ctlspec -P P_FINAL_ACCOUNTING -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_FINAL_ACCOUNTING.txt
+check_ctlspec -P P_LIVE_HAS_NO_ECONOMICS -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_LIVE_HAS_NO_ECONOMICS.txt
+check_ctlspec -P P_MIXED_TIMESTAMP_CUTOFF -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_MIXED_TIMESTAMP_CUTOFF.txt
+check_ctlspec -P P_AWARD_TIMESTAMP_CUTOFF -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_AWARD_TIMESTAMP_CUTOFF.txt
+check_ctlspec -P P_AWARD_EXACT_QUORUM -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_AWARD_EXACT_QUORUM.txt
+check_ctlspec -P P_CONSENSUS_EXACT_PAIR -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_CONSENSUS_EXACT_PAIR.txt
+check_ctlspec -P P_CONSENSUS_BOTH_SIGNATURES -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_CONSENSUS_BOTH_SIGNATURES.txt
+check_ctlspec -P P_EXACT_CALLERS -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_EXACT_CALLERS.txt
+check_ctlspec -P P_EXPIRY_STRICT -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_EXPIRY_STRICT.txt
+check_ctlspec -P P_PACKAGE_REQUIRED -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_PACKAGE_REQUIRED.txt
+check_ctlspec -P P_TIMEOUT_NO_DISPUTE_PAYOUT -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_TIMEOUT_NO_DISPUTE_PAYOUT.txt
+check_ctlspec -P P_REVERT_STORAGE_STUTTER -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_REVERT_STORAGE_STUTTER.txt
+check_ctlspec -P P_PROCEDURE_NO_ECONOMICS -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_PROCEDURE_NO_ECONOMICS.txt
+check_ctlspec -P P_FEE_ROUTE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_FEE_ROUTE.txt
+check_ctlspec -P P_SOURCE_ROUTE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_SOURCE_ROUTE.txt
+check_ctlspec -P P_TRACE_BOUND -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_TRACE_BOUND.txt
+check_ctlspec -P P_ATTEST_REQUIRES_FILING -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_ATTEST_REQUIRES_FILING.txt
+check_ctlspec -P P_BS_REMAINS_AVAILABLE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_BS_REMAINS_AVAILABLE.txt
+check_ctlspec -P P_AWARD_AVAILABLE_FROM_TF -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_AWARD_AVAILABLE_FROM_TF.txt
+check_ctlspec -P P_ADVANCE_AVAILABLE_FROM_TN -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_ADVANCE_AVAILABLE_FROM_TN.txt
+check_ctlspec -P P_AWARD_AUTO_ADVANCE_TRACE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_AWARD_AUTO_ADVANCE_TRACE.txt
+check_ctlspec -P P_RETRY_AFTER_SETTLEMENT_FAILURE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_RETRY_AFTER_SETTLEMENT_FAILURE.txt
+check_ctlspec -P P_DISABLED_HAS_NO_CASE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/P_DISABLED_HAS_NO_CASE.txt
+check_ctlspec -P W_OPEN_BUYER -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_OPEN_BUYER.txt
+check_ctlspec -P W_OPEN_SELLER -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_OPEN_SELLER.txt
+check_ctlspec -P W_DISABLED_TIMEOUT -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_DISABLED_TIMEOUT.txt
+check_ctlspec -P W_BS_NEGOTIATION -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_BS_NEGOTIATION.txt
+check_ctlspec -P W_BS_ARBITRATION -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_BS_ARBITRATION.txt
+check_ctlspec -P W_MIX_BUYER_TN_MINUS -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_MIX_BUYER_TN_MINUS.txt
+check_ctlspec -P W_MIX_SELLER_TN_MINUS -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_MIX_SELLER_TN_MINUS.txt
+check_ctlspec -P W_MIX_REJECTED_TN_STALE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_MIX_REJECTED_TN_STALE.txt
+check_ctlspec -P W_MIX_REJECTED_TN_PLUS -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_MIX_REJECTED_TN_PLUS.txt
+check_ctlspec -P W_AWARD_REJECTED_TF_MINUS -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_AWARD_REJECTED_TF_MINUS.txt
+check_ctlspec -P W_AWARD_TF_STALE_NO_FILING -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_AWARD_TF_STALE_NO_FILING.txt
+check_ctlspec -P W_AWARD_TF_ARBITRATION -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_AWARD_TF_ARBITRATION.txt
+check_ctlspec -P W_AWARD_TF_PLUS_RELAYER -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_AWARD_TF_PLUS_RELAYER.txt
+check_ctlspec -P W_QUORUM_12 -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_QUORUM_12.txt
+check_ctlspec -P W_QUORUM_13 -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_QUORUM_13.txt
+check_ctlspec -P W_QUORUM_23 -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_QUORUM_23.txt
+check_ctlspec -P W_BS_BEATS_OFFCHAIN_AWARD -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_BS_BEATS_OFFCHAIN_AWARD.txt
+check_ctlspec -P W_AWARD_WINS_THEN_BS_REJECTED -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_AWARD_WINS_THEN_BS_REJECTED.txt
+check_ctlspec -P W_BS_WINS_THEN_AWARD_REJECTED -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_BS_WINS_THEN_AWARD_REJECTED.txt
+check_ctlspec -P W_ADVANCE_TN -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_ADVANCE_TN.txt
+check_ctlspec -P W_FILING_AND_ATTESTATION -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_FILING_AND_ATTESTATION.txt
+check_ctlspec -P W_AWARD_RELEASE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_AWARD_RELEASE.txt
+check_ctlspec -P W_AWARD_REFUND -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_AWARD_REFUND.txt
+check_ctlspec -P W_AWARD_SPLIT -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_AWARD_SPLIT.txt
+check_ctlspec -P W_DIRECT_CONSUME_REJECTED -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_DIRECT_CONSUME_REJECTED.txt
+check_ctlspec -P W_EXPIRY_EXACT_REJECTED -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_EXPIRY_EXACT_REJECTED.txt
+check_ctlspec -P W_EXPIRY_PAST_REJECTED -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_EXPIRY_PAST_REJECTED.txt
+check_ctlspec -P W_SETTLEMENT_FAILURE -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_SETTLEMENT_FAILURE.txt
+check_ctlspec -P W_FINAL_STAGE_CAN_STALL -o /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/outsider_award_signer/checks/W_FINAL_STAGE_CAN_STALL.txt
+show_property
+print_reachable_states
+quit

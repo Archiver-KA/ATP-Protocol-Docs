@@ -1,0 +1,11 @@
+{
+  "reviewedAtUtc": "2026-09-20T14:30:33.496217+00:00",
+  "evidencePath": "formal/atp-v24/source-proof-vault-replay/runs/20260920T141826865768Z",
+  "verifierSha256": "1e56a963a3cf0744f7e060a100294cd62b79b0f9c9106fa2766b6a56cf2decaa",
+  "compilerInvocations": 0,
+  "testInvocations": 0,
+  "solverInvocations": 0,
+  "networkOperations": 0,
+  "status": "FAILED_OR_INCOMPLETE_EVIDENCE_REVIEW",
+  "error": "ValueError('Build-info compiler differs')"
+}

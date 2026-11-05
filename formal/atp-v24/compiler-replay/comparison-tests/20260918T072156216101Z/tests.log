@@ -1,0 +1,19 @@
+test_absent_immutable_references_match_only_absent (__main__.StrictComparison.test_absent_immutable_references_match_only_absent) ... ok
+test_absent_immutable_references_not_equated_with_empty_map (__main__.StrictComparison.test_absent_immutable_references_not_equated_with_empty_map) ... ok
+test_cbor_only_byte_change_is_not_normalized (__main__.StrictComparison.test_cbor_only_byte_change_is_not_normalized) ... ok
+test_creation_byte_change_is_not_normalized (__main__.StrictComparison.test_creation_byte_change_is_not_normalized) ... ok
+test_exact_fixture_and_transport_prefix_match (__main__.StrictComparison.test_exact_fixture_and_transport_prefix_match) ... ok
+test_immutable_reference_offset_change_fails (__main__.StrictComparison.test_immutable_reference_offset_change_fails) ... ok
+test_library_link_reference_difference_fails (__main__.StrictComparison.test_library_link_reference_difference_fails) ... ok
+test_metadata_whitespace_change_fails_exact_string_comparison (__main__.StrictComparison.test_metadata_whitespace_change_fails_exact_string_comparison) ... ok
+test_missing_empty_abi_outputs_is_a_difference (__main__.StrictComparison.test_missing_empty_abi_outputs_is_a_difference) ... ok
+test_odd_length_and_non_hex_rejected (__main__.StrictComparison.test_odd_length_and_non_hex_rejected) ... ok
+test_selector_difference_fails (__main__.StrictComparison.test_selector_difference_fails) ... ok
+test_source_map_difference_fails (__main__.StrictComparison.test_source_map_difference_fails) ... ok
+test_tuple_component_change_fails (__main__.StrictComparison.test_tuple_component_change_fails) ... ok
+test_unresolved_placeholder_rejected (__main__.StrictComparison.test_unresolved_placeholder_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.011s
+
+OK

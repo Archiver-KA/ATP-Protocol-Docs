@@ -1,0 +1,25 @@
+{
+  "provider": "PublicNode",
+  "publicEndpoint": "https://bsc-testnet-rpc.publicnode.com",
+  "userAgent": "ATP-Testnet-Readonly-Verification/1.0",
+  "checks": [
+    {
+      "method": "eth_chainId",
+      "value": "0x61",
+      "errorCode": null
+    },
+    {
+      "method": "eth_getCode",
+      "value": "0x",
+      "errorCode": null
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "value": {
+        "number": "0x7e09b6f",
+        "hash": "0xb8cbadeb711323b8f03c5dea355e5e2cbef66cd6bd665b9094c6d8f649234a0e"
+      },
+      "errorCode": null
+    }
+  ]
+}

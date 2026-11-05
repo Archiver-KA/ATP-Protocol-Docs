@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B2BEngagementRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "engagementPurpose",
+    "counterpartyRefs",
+    "sourceRefs",
+    "authorityEffect"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engagementPurpose": {
+      "enum": [
+        "INITIAL_OUTREACH",
+        "RFI_DRAFT",
+        "RFQ_CLARIFICATION",
+        "OFFER_FOLLOW_UP",
+        "NEGOTIATION_FOLLOW_UP",
+        "DOCUMENT_REQUEST",
+        "MEETING_PREPARATION",
+        "LOGISTICS_CLARIFICATION",
+        "RISK_CLARIFICATION",
+        "RELATIONSHIP_FOLLOW_UP",
+        "OTHER"
+      ]
+    },
+    "counterpartyRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "contextPackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "approvedSenderIdentityRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "approvedClaimRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "prohibitedClaims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requestedArtifactTypes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowedChannels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "EMAIL",
+          "LINKEDIN",
+          "MESSAGING_APP",
+          "PHONE_SCRIPT",
+          "MEETING_AGENDA",
+          "OTHER"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "languagePreference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conversationHistoryRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "cadencePolicy": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

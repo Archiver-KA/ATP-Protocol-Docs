@@ -1,0 +1,34 @@
+{
+  "retainedNames": [
+    "APPDATA",
+    "COMSPEC",
+    "HOMEDRIVE",
+    "HOMEPATH",
+    "LOCALAPPDATA",
+    "NUMBER_OF_PROCESSORS",
+    "PATH",
+    "PROCESSOR_ARCHITECTURE",
+    "PROGRAMDATA",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "nonsecretOverrides": {
+    "FOUNDRY_PROFILE": "default",
+    "FOUNDRY_CONFIG": "C:\\Sinera\\ATP\\foundry.toml",
+    "FOUNDRY_SRC": "C:\\Sinera\\ATP\\formal\\atp-v24\\source-proof-award-replay\\runs\\20260918T083320896153Z\\work\\empty-src",
+    "FOUNDRY_TEST": "formal/atp-v24/source-proof-award-replay",
+    "FOUNDRY_SCRIPT": "C:\\Sinera\\ATP\\formal\\atp-v24\\source-proof-award-replay\\runs\\20260918T083320896153Z\\work\\empty-script",
+    "FOUNDRY_OUT": "C:\\Sinera\\ATP\\formal\\atp-v24\\source-proof-award-replay\\runs\\20260918T083320896153Z\\work\\out",
+    "FOUNDRY_CACHE_PATH": "C:\\Sinera\\ATP\\formal\\atp-v24\\source-proof-award-replay\\runs\\20260918T083320896153Z\\work\\cache",
+    "FOUNDRY_OFFLINE": "true",
+    "FOUNDRY_FFI": "false",
+    "FOUNDRY_SOLC": "C:\\Users\\proje\\AppData\\Roaming\\svm\\0.8.24\\solc-0.8.24",
+    "FOUNDRY_BUILD_INFO": "true",
+    "DO_NOT_TRACK": "1"
+  },
+  "rpcAndSignerEnvironmentRemoved": true,
+  "osNetworkNamespace": false
+}

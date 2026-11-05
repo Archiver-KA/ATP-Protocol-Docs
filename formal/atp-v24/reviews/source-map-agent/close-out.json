@@ -1,0 +1,31 @@
+{
+  "createdAtUtc": "2026-09-18T06:55:03.374272+00:00",
+  "scope": "Read-only close-out of reported evidence fixes; no solver/compiler/protocol checks rerun",
+  "checks": {
+    "canonicalResultHash": true,
+    "runnerAndCapturedSnapshot": true,
+    "baselineAndCapturedSnapshot": true,
+    "sourceBaselineExact": true,
+    "sourceHashesCurrent": true,
+    "queriesEqualIndependentlyReplayedSet": true,
+    "allQueryFilesHashMatch": true,
+    "all40ExpectedOutcomes": true,
+    "dependencyRunnerHash": true,
+    "retrievalHash": true,
+    "publicInputHashes": true,
+    "acquisitionRecordsMatch": true,
+    "graph491NoUnresolvedOrCycles": true,
+    "archivePinAndOriginRecord": true
+  },
+  "files": {
+    "formal/atp-v24/economics/prove_economics.py": "12a7e2d3b0059cc85b58cd1dd2eac27f87e6e4b1f70b1f0a852221bf8f4e27a7",
+    "formal/atp-v24/economics/README.md": "69cbbb36cd0c6a064c62f9d8903ea156f1143ddbc55a3fa9820ccb1d4ccaab00",
+    "formal/atp-v24/economics/canonical.json": "4c361818922e2e98e95fc74a4d83a92a8f08d0a7a11020dc3895dc47378cc2f7",
+    "formal/atp-v24/economics/runs/20260918T065326765816Z/result.json": "6d0364a1987ddc92e6309c580a2819d39f39aa8be701d37eee7aacac8cc50fde",
+    "formal/atp-v24/economics/source-baseline.json": "c5f179f61c93ff3cf3b53d1603c01aeb61c0bb769a234dab9de66e7605826316",
+    "audit/v24-comprehensive-2026-09-18/dependencies/review_dependencies.py": "001bac1d6c6a07903eefd76be470959fa6d40c70f7d4182b1ce730589c510f4b",
+    "audit/v24-comprehensive-2026-09-18/dependencies/REVIEW.md": "c4d0f0384f68279d6e232d9c5b798ac72176034bdb3da84eca6eb35683414ec3",
+    "audit/v24-comprehensive-2026-09-18/dependencies/applicability-evidence.json": "37530c899dc7bf7a6d87019b2aa708d76a8d7d6ed5613483c34b4fcf9315adbf",
+    "audit/v24-comprehensive-2026-09-18/dependencies/retrieval.json": "865c4519eae25e06d6e5c6cf5e8449e1669584d2cd16dcefcbc39b35c01acb34"
+  }
+}

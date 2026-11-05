@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0",
+  "chainId": 97,
+  "deploymentFromBlock": null,
+  "deploymentToBlock": null,
+  "owner": "0x282Be18838D7079C215F49749a9606d77e00888b",
+  "broadcaster": "0x181900C2a330207f8F2b1659D08bb589a474A17F",
+  "wallets": {
+    "sineraApprovalAuthority": null,
+    "sineraExecutionAuthority": null,
+    "caseAuthority": null
+  }
+}

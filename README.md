@@ -1,0 +1,42 @@
+# ATP Protocol Docs
+
+Documentation and retained evidence for the [ATP Protocol implementation](https://github.com/Archiver-KA/ATP-Protocol).
+
+This repository contains a snapshot of the documentation available in the ATP workspace on 5 November 2026. Source files retain their original bytes, versions, dates and evidence cutoffs. Importing a report does not change its release verdict or turn historical evidence into a current specification.
+
+## Reading order
+
+1. [Documentation authority index](docs/ATP_DOCUMENTATION_INDEX.md)
+2. [Normative protocol specification](docs/ATP_PROTOCOL_SPECIFICATION.md)
+3. [Stage machine](docs/ATP_PROTOCOL_STAGE_MACHINE.md)
+4. [Threat model](docs/THREAT_MODEL.md)
+5. [Conformance matrix](docs/CONFORMANCE_MATRIX.md)
+6. [Release and security gates](docs/ATP_RELEASE_SECURITY_GATES.md)
+7. [Wallet, funding and delegation integration](docs/ATP_WALLET_FUNDING_DELEGATION_GUIDE.md)
+
+The authority index determines which document owns protocol requirements and release status. Its hierarchy and all existing blockers remain in force.
+
+## Contents
+
+| Directory | Material |
+| --- | --- |
+| `docs/` | Protocol specifications, integration guides and implementation plans |
+| `audit/` | Audit reports, findings, reproducibility inputs and results |
+| `formal/` | Formal models, proof/replay reports, harnesses and retained evidence |
+| `reports/` | CAEM readiness, domain modeling and related review records |
+| `deployments/` | Dated testnet manifests, verification reports and transaction evidence |
+| `tests/` | Supporting formal harnesses referenced by the evidence |
+| `scripts/offchain/README.md` | Original offchain metadata tooling documentation |
+| `SOURCE_README.md` | Unmodified README from the implementation repository |
+
+Evidence directories include frozen source snapshots, scripts, logs and archives needed to interpret their dated records. They are retained evidence; the current implementation is maintained in the code repository.
+
+## Provenance and verification
+
+[IMPORT_MANIFEST.json](IMPORT_MANIFEST.json) records the implementation commit, every imported path, byte length and SHA-256 digest. The `destination` field is present when an imported file was renamed. Four embedded submodule `.git` pointer files are retained as `.git-reference.txt` so Git can store them as ordinary evidence files. `.gitattributes` disables line-ending normalization so the recorded bytes are preserved in Git.
+
+For each manifest entry, compute SHA-256 over the file at `destination` if present, otherwise `path`, and compare both its byte length and digest. The manifest covers imported source material; this repository README, Git configuration files and the manifest itself are new navigation/provenance files.
+
+The import excludes local environment files, Python bytecode caches, active process locks and downloaded compiler executables. Excluded items are listed by path and digest in the manifest. Installed tools, wallet credentials and the source workspace's `.audit-tools` directory are outside the documentation import scope. Original evidence archives and compiler outputs remain included.
+
+The historical `ATP-pre24` archive referenced by [the local archive index](docs/LOCAL_ARCHIVE_INDEX.md) was unavailable at import time and is not included. Existing links into that archive retain their historical meaning. Relative links into implementation paths such as `src/` and `test/`, and absolute workspace paths in older reports, refer to the implementation workspace; use the linked code repository and the source commit in the manifest for that context.

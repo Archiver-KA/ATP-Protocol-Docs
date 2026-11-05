@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "timeUTC": "2026-09-20T15:29:24.914011+00:00",
+  "status": "SIN_EIP712_MAPPING_CORRECTED_22_CONTROLS_AND_OFFLINE19_PASS",
+  "bindings": {
+    "deployments/bsc-testnet-v24/verify_runtime_linkage.py": "309426aa9abe0273613279f6bbf1369c3b0558a400c3c3097c5c8107ee7d15dd",
+    "deployments/bsc-testnet-v24/test_verify_runtime_linkage.py": "b2ecfb9b3b8fbf727c090abfb768fb62feafff212f636c2a39805629ddf19bb0",
+    "deployments/bsc-testnet-v24/RUNTIME_LINKAGE.md": "8e09de72063b02390bfac7a1c93434b83f9e6eb7f992a2ddc3ce92bcefb7b834",
+    "deployments/bsc-testnet-v24/verify_deployment.py": "f936c19f4646f0f891a69adff1dadb860bbdd0f87ed347f99b65459471123358",
+    "deployments/bsc-testnet-v24/protocol-runtime-artifact-bundle.json": "e5a79a12a9898b075fdb058fe15ddaa8e8400aa5bd5e13c1365aa134ec463060",
+    "deployments/bsc-testnet-v24/public-inputs.json": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+    "deployments/bsc-testnet-v24/deployment-manifest.json": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+    "formal/atp-v24/reviews/runtime-sin-immutables/before-verify_runtime_linkage.py": "7bb8ba6eb5226fc20d1c70fff47b8585708409c2ae256d261a08d740847bac17",
+    "formal/atp-v24/reviews/runtime-sin-immutables/before-test_verify_runtime_linkage.py": "87d5bb914bd215db203fff21dfb671b50c6b1e9172d15c96614b89498f98aa3d",
+    "formal/atp-v24/reviews/runtime-sin-immutables/before-protocol-runtime-check-20260920.json": "765f8b9f94d35cef8009f7d21182da25c9a6d54ab032ab8b1c280934295ea05e",
+    "formal/atp-v24/reviews/runtime-sin-immutables/protocol-offline19.json": "646f9447d301a8f8ad3dad16bc401ddfe1bd0cfb41744e4768f23b4731be3bc4",
+    "src/token/SIN.sol": "d9466cca0854c37f98fea964cded48439760e892a23854993b6fcdbe6f8a0b46",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol": "12f69c18fb614ad021a9bac7b89d91073343e9ba8b870d21b838d9f5ad17235f",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol": "7c0573934f50e5a00941fe282d55a58eaacd92ff33a38fb72349f0fa1dff81ab"
+  },
+  "cause": "SIN inherits ERC20Permit(\"Sinera\") -> EIP712(\"Sinera\", \"1\"); previous verifier mapped inherited EIP712 only for ACM and incorrectly expected no SIN immutables.",
+  "change": "Explicit per-module domain table; all seven inherited values use correct name/version and each module address. Strict source/AST/offset/full runtime and metadata comparisons unchanged.",
+  "tests": {
+    "command": "python -B deployments/bsc-testnet-v24/test_verify_runtime_linkage.py",
+    "count": 22,
+    "passed": 22,
+    "elapsedSeconds": 15.675,
+    "evidenceKind": "Author observation of completed tool process; no archived unittest transcript",
+    "focusedCoverage": [
+      "actual sixteen-module compiled immutable name sets equal expected maps",
+      "SIN and ACM exact constructor domains",
+      "missing each SIN declaration rejects",
+      "changing each SIN immutable cannot equal expected runtime",
+      "complete metadata preserved"
+    ]
+  },
+  "offline": {
+    "status": "OFFLINE_EXPECTED_RUNTIME_PREPARED",
+    "expectedRuntimeCount": 19,
+    "sourceCount": 82,
+    "SIN": {
+      "name": "SIN",
+      "address": "0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "immutables": [
+        {
+          "astId": "40086",
+          "qualifiedName": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol:EIP712._cachedDomainSeparator",
+          "type": "bytes32",
+          "value": "0xf89dae181aa1976d4ca8148315e825cc54e4a1b15605b395238fb18ab0338763",
+          "offsets": [
+            {
+              "start": 2466,
+              "length": 32
+            }
+          ]
+        },
+        {
+          "astId": "40088",
+          "qualifiedName": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol:EIP712._cachedChainId",
+          "type": "uint256",
+          "value": "0x0000000000000000000000000000000000000000000000000000000000000061",
+          "offsets": [
+            {
+              "start": 2670,
+              "length": 32
+            }
+          ]
+        },
+        {
+          "astId": "40090",
+          "qualifiedName": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol:EIP712._cachedThis",
+          "type": "address",
+          "value": "0x000000000000000000000000536e72f1bea36f670378ee0e515222e9a8bf6084",
+          "offsets": [
+            {
+              "start": 2419,
+              "length": 32
+            }
+          ]
+        },
+        {
+          "astId": "40092",
+          "qualifiedName": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol:EIP712._hashedName",
+          "type": "bytes32",
+          "value": "0x98e3ad039e2e204e71899190b80c2b906a095b8f4e62347b2266d90c00e42f75",
+          "offsets": [
+            {
+              "start": 2545,
+              "length": 32
+            }
+          ]
+        },
+        {
+          "astId": "40094",
+          "qualifiedName": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol:EIP712._hashedVersion",
+          "type": "bytes32",
+          "value": "0xc89efdaa54c0f20c7adf612882df0950f5a951637e0307cdcb4c672f298b8bc6",
+          "offsets": [
+            {
+              "start": 2583,
+              "length": 32
+            }
+          ]
+        },
+        {
+          "astId": "40097",
+          "qualifiedName": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol:EIP712._name",
+          "type": "ShortString",
+          "value": "0x53696e6572610000000000000000000000000000000000000000000000000006",
+          "offsets": [
+            {
+              "start": 992,
+              "length": 32
+            }
+          ]
+        },
+        {
+          "astId": "40100",
+          "qualifiedName": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol:EIP712._version",
+          "type": "ShortString",
+          "value": "0x3100000000000000000000000000000000000000000000000000000000000001",
+          "offsets": [
+            {
+              "start": 1034,
+              "length": 32
+            }
+          ]
+        }
+      ],
+      "artifactBinding": {
+        "artifact": "artifacts/protocol-simulation/SIN.json",
+        "artifactSHA256": "9b58f0583f568825fcac389f770a31373e3be0e68e24f138fa3190d010833f7a",
+        "buildInfo": "artifacts/protocol-simulation/build-info.json",
+        "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+      },
+      "runtimeBytes": 3621,
+      "runtimeSHA256": "b47ba56fccd82aaf5207420d089253d0c82294454b76f180e5c3968f533c1643"
+    }
+  },
+  "independentConfirmation": "Agent v24_halmos_setup read SIN/OZ constructors and actual frozen AST: Sinera/version1, chain97, cachedThis=SIN, exactly seven inherited declarations; no source edits.",
+  "limitations": [
+    "Offline preparation only; fresh finalized runtime comparison remains root task.",
+    "No RPC, secrets, signing, broadcast, compiler or EVM run.",
+    "No production/input/artifact change or historical evidence rebinding."
+  ]
+}

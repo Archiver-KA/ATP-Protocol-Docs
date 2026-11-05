@@ -1,0 +1,127 @@
+{
+  "startedAtUTC": "2026-10-08T00:01:52.984122+00:00",
+  "chainId": 97,
+  "accounts": {
+    "buyer": "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+    "seller": "0x282Be18838D7079C215F49749a9606d77e00888b",
+    "delegate": "0x181900C2a330207f8F2b1659D08bb589a474A17F"
+  },
+  "transactions": [],
+  "checks": [
+    {
+      "label": "BSC testnet chain ID",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_USDT reviewed runtime unchanged",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_USDT decimals",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_USDC reviewed runtime unchanged",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_USDC decimals",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_SINERA_APPROVAL_AUTHORITY reviewed runtime unchanged",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_SINERA_APPROVAL_AUTHORITY wallet owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_SINERA_EXECUTION_AUTHORITY reviewed runtime unchanged",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_SINERA_EXECUTION_AUTHORITY wallet owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_CASE_AUTHORITY reviewed runtime unchanged",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "ATP_CASE_AUTHORITY wallet owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "buyer no pending transaction",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "seller no pending transaction",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "delegate no pending transaction",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "preflight": {
+    "externalContracts": {
+      "ATP_USDT": {
+        "address": "0x8800279B4a5528628ef069698169C58B89377809",
+        "runtimeKeccak256": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd"
+      },
+      "ATP_USDC": {
+        "address": "0xbdcA834A71F5BFF1420eb5D1B0491d58a33141E5",
+        "runtimeKeccak256": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd"
+      },
+      "ATP_SINERA_APPROVAL_AUTHORITY": {
+        "address": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+        "runtimeKeccak256": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2"
+      },
+      "ATP_SINERA_EXECUTION_AUTHORITY": {
+        "address": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+        "runtimeKeccak256": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2"
+      },
+      "ATP_CASE_AUTHORITY": {
+        "address": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+        "runtimeKeccak256": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2"
+      }
+    },
+    "accounts": {
+      "buyer": {
+        "address": "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "balanceWei": "476806185645000000",
+        "nonce": 110,
+        "pendingNonce": 110
+      },
+      "seller": {
+        "address": "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "balanceWei": "306451777360000000",
+        "nonce": 911,
+        "pendingNonce": 911
+      },
+      "delegate": {
+        "address": "0x181900C2a330207f8F2b1659D08bb589a474A17F",
+        "balanceWei": "46070569810000000",
+        "nonce": 60,
+        "pendingNonce": 60
+      }
+    },
+    "latestBlock": "0x8136c03"
+  }
+}

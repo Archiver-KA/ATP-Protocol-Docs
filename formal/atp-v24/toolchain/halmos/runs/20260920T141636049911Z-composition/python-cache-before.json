@@ -1,0 +1,15 @@
+{
+  "worker": {
+    "path": "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141636049911Z-composition/worker-pycache-20260920T143030409904Z",
+    "empty": true,
+    "symlink": false,
+    "dontWriteBytecode": true,
+    "pythonUnbuffered": true,
+    "noUserSite": true
+  },
+  "namespace": {
+    "path": "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141636049911Z-composition/work/namespace-pycache-gcebi2fc",
+    "empty": true,
+    "symlink": false
+  }
+}

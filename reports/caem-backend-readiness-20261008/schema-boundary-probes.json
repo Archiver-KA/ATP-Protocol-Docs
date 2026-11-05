@@ -1,0 +1,413 @@
+{
+  "scope": "OFFLINE_SCHEMA_BEHAVIOR_ONLY",
+  "status": "PROBES_MATCH_EXPECTATIONS",
+  "interpretation": "Accepted adversarial examples identify boundaries of analytical schemas, not permission to execute them and not vulnerabilities in ATP. No business/domain runtime was executed.",
+  "validatorSetup": "Draft202012Validator with local Registry; no FormatChecker except explicit control. Same default setup as validate_caem_ir.py.",
+  "availableFormatCheckers": [
+    "date",
+    "email",
+    "idn-email",
+    "idn-hostname",
+    "ipv4",
+    "ipv6",
+    "regex",
+    "time",
+    "uuid"
+  ],
+  "firstRunObservation": "The explicit FormatChecker control also accepted yesterday because this environment has no date-time checker dependency. The first-run evidence is retained; expected outcome is now conditional on actual installed format support. No dependency was installed.",
+  "results": [
+    {
+      "id": "CAEM_EMPTY_MATERIALIZABLE",
+      "schema": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\assets\\schemas\\caem-ir.schema.json",
+      "schemaSHA256": "c11ba5830126f5bd6106d4d82da27db6b1f1a464baf04bded4985711f76d9d9d",
+      "accepted": true,
+      "expectedAccepted": true,
+      "probePassed": true,
+      "formatCheckerEnabled": false,
+      "meaning": "Empty graph and empty intentId are schema-valid; this is not an executable plan.",
+      "instance": {
+        "caemIrVersion": "0.2",
+        "intentId": "",
+        "source": {},
+        "principals": [],
+        "objects": [],
+        "candidateAtoms": [],
+        "relations": [],
+        "ambiguities": [],
+        "assumptions": [],
+        "materializationBlockers": [],
+        "status": "MATERIALIZABLE"
+      },
+      "errors": []
+    },
+    {
+      "id": "CANDIDATE_UNSAFE_MATERIALIZABLE",
+      "schema": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\assets\\schemas\\candidate-atom.schema.json",
+      "schemaSHA256": "cfe063e7a5a48dc5cef0fb4b06fb79737c8ec45f4fc39f0d144b127c7b050d5c",
+      "accepted": true,
+      "expectedAccepted": true,
+      "probePassed": true,
+      "formatCheckerEnabled": false,
+      "meaning": "EXACT values are untyped/unbounded; status is not conditioned on known authority, blocker absence or resolved refs.",
+      "instance": {
+        "id": "A1",
+        "obligorRef": "MISSING_BUYER",
+        "obligeeRef": "MISSING_SELLER",
+        "objectRef": "MISSING_OBJECT",
+        "quantity": {
+          "mode": "EXACT",
+          "value": {
+            "untyped": "quantity"
+          }
+        },
+        "consideration": {
+          "mode": "EXACT",
+          "value": -999
+        },
+        "time": {
+          "deadline": "not-a-date"
+        },
+        "authority": {
+          "status": "UNKNOWN"
+        },
+        "materializationStatus": "MATERIALIZABLE",
+        "blockers": [
+          "UNRESOLVED_AUTHORITY"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "CAEM_DUPLICATE_DANGLING_CYCLIC_REFS",
+      "schema": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\assets\\schemas\\caem-ir.schema.json",
+      "schemaSHA256": "c11ba5830126f5bd6106d4d82da27db6b1f1a464baf04bded4985711f76d9d9d",
+      "accepted": true,
+      "expectedAccepted": true,
+      "probePassed": true,
+      "formatCheckerEnabled": false,
+      "meaning": "Duplicate IDs, dangling refs and self-dependency pass structural validation.",
+      "instance": {
+        "caemIrVersion": "0.2",
+        "intentId": "probe-only",
+        "source": {},
+        "principals": [],
+        "objects": [],
+        "candidateAtoms": [
+          {
+            "id": "A1",
+            "obligorRef": "MISSING_BUYER",
+            "obligeeRef": "MISSING_SELLER",
+            "objectRef": "MISSING_OBJECT",
+            "quantity": {
+              "mode": "EXACT",
+              "value": {
+                "untyped": "quantity"
+              }
+            },
+            "consideration": {
+              "mode": "EXACT",
+              "value": -999
+            },
+            "time": {
+              "deadline": "not-a-date"
+            },
+            "authority": {
+              "status": "UNKNOWN"
+            },
+            "materializationStatus": "MATERIALIZABLE",
+            "blockers": [
+              "UNRESOLVED_AUTHORITY"
+            ]
+          },
+          {
+            "id": "A1",
+            "obligorRef": "MISSING_BUYER",
+            "obligeeRef": "MISSING_SELLER",
+            "objectRef": "MISSING_OBJECT",
+            "quantity": {
+              "mode": "EXACT",
+              "value": {
+                "untyped": "quantity"
+              }
+            },
+            "consideration": {
+              "mode": "EXACT",
+              "value": -999
+            },
+            "time": {
+              "deadline": "not-a-date"
+            },
+            "authority": {
+              "status": "UNKNOWN"
+            },
+            "materializationStatus": "MATERIALIZABLE",
+            "blockers": [
+              "UNRESOLVED_AUTHORITY"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "id": "R1",
+            "type": "REQUIRES",
+            "fromRef": "A1",
+            "toRef": "A1"
+          },
+          {
+            "id": "R1",
+            "type": "MATERIALIZES_AFTER",
+            "fromRef": "A1",
+            "toRef": "DANGLING"
+          }
+        ],
+        "ambiguities": [],
+        "assumptions": [],
+        "materializationBlockers": [],
+        "status": "MATERIALIZABLE"
+      },
+      "errors": []
+    },
+    {
+      "id": "FORM_UNRESOLVED_WORKFLOW_REFS",
+      "schema": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-form-planner\\assets\\schemas\\form-plan-package.schema.json",
+      "schemaSHA256": "a77b1279b1dd3a1a13304cfe08c6d3a45c653608e5f6d3132e6792ba98dcf72e",
+      "accepted": true,
+      "expectedAccepted": true,
+      "probePassed": true,
+      "formatCheckerEnabled": false,
+      "meaning": "Lifecycle membership, policy refs and typed action/handoff payloads are not enforced by this schema.",
+      "instance": {
+        "fieldGroups": [],
+        "optionCatalogs": [],
+        "policies": [],
+        "validationRules": [],
+        "evidenceRequirements": [],
+        "reviewGates": [],
+        "actionIntents": [
+          {}
+        ],
+        "integrationHandoffs": [
+          {}
+        ],
+        "contradictions": [],
+        "unknowns": [],
+        "assumptions": [],
+        "escalations": [],
+        "sourceRefs": [
+          "SOURCE_NOT_RESOLVED"
+        ],
+        "planState": "CANDIDATE",
+        "approvalState": "UNAPPROVED",
+        "commitmentAuthority": "NONE",
+        "pricingAuthority": "NONE",
+        "inventoryAuthority": "NONE",
+        "supplierAwardAuthority": "NONE",
+        "orderAuthority": "NONE",
+        "publicationAuthority": "NONE",
+        "medicalClaimAuthority": "NONE",
+        "paymentAuthority": "NONE",
+        "stateMutationAuthority": "NONE",
+        "authorityEffect": "NONE",
+        "prohibitedEffects": [
+          "NO_ATP_STATE_MUTATION"
+        ],
+        "packageId": "PROBE",
+        "requestId": "PROBE",
+        "domain": "SERVICE_OFFER",
+        "form": {
+          "formId": "F",
+          "title": "Schema-boundary probe",
+          "purpose": "offline validation only",
+          "sourceFormRefs": [
+            "SOURCE_NOT_RESOLVED"
+          ]
+        },
+        "lifecycle": {
+          "initialState": "NOT_IN_STATES",
+          "states": [
+            "DRAFT"
+          ],
+          "transitions": [
+            {
+              "actionId": "ACT",
+              "fromStates": [
+                "NO_SUCH_STATE"
+              ],
+              "toState": "NO_SUCH_DESTINATION",
+              "intent": "candidate-submit",
+              "authorityEffect": "NONE",
+              "policyRefs": [
+                "MISSING_POLICY"
+              ]
+            }
+          ]
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "CANDIDATE_OFFER_EMPTY_TERMS",
+      "schema": "C:\\Sinera\\SINERA-DOC\\caem-commercial-shared\\schemas\\candidate-offer.schema.json",
+      "schemaSHA256": "b33abf915fcc013903084fa3a5173795739c8c3b6a0b4ad71a53f3830c94c0b9",
+      "accepted": true,
+      "expectedAccepted": true,
+      "probePassed": true,
+      "formatCheckerEnabled": false,
+      "meaning": "Candidate shell can omit approvalState and contain empty terms; authorityEffect remains NONE.",
+      "instance": {
+        "recordId": "O",
+        "sourceRefs": [],
+        "unknowns": [],
+        "assumptions": [],
+        "authorityEffect": "NONE",
+        "recordClass": "CANDIDATE",
+        "counterpartyRef": "",
+        "terms": {}
+      },
+      "errors": []
+    },
+    {
+      "id": "SOURCE_DATETIME_NO_FORMAT_CHECKER",
+      "schema": "C:\\Sinera\\SINERA-DOC\\caem-commercial-shared\\schemas\\source-ref.schema.json",
+      "schemaSHA256": "f709b908a12463b662f66c06bb8b3631540eac25f9f9e96dcefca0b1839a7292",
+      "accepted": true,
+      "expectedAccepted": true,
+      "probePassed": true,
+      "formatCheckerEnabled": false,
+      "meaning": "format is not asserted by the default jsonschema validator constructor; runtime must enable it explicitly where required.",
+      "instance": {
+        "sourceRefId": "S",
+        "sourceType": "OTHER",
+        "locator": "offline:probe",
+        "retrievedAt": "yesterday",
+        "controlClass": "UNKNOWN"
+      },
+      "errors": []
+    },
+    {
+      "id": "SOURCE_DATETIME_WITH_AVAILABLE_FORMAT_CHECKER",
+      "schema": "C:\\Sinera\\SINERA-DOC\\caem-commercial-shared\\schemas\\source-ref.schema.json",
+      "schemaSHA256": "f709b908a12463b662f66c06bb8b3631540eac25f9f9e96dcefca0b1839a7292",
+      "accepted": true,
+      "expectedAccepted": true,
+      "probePassed": true,
+      "formatCheckerEnabled": true,
+      "meaning": "FormatChecker enforces only installed formats: date-time support requires its optional dependency; inspect the recorded available formats.",
+      "instance": {
+        "sourceRefId": "S",
+        "sourceType": "OTHER",
+        "locator": "offline:probe",
+        "retrievedAt": "yesterday",
+        "controlClass": "UNKNOWN"
+      },
+      "errors": []
+    },
+    {
+      "id": "RELATION_UNKNOWN_ENUM",
+      "schema": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\assets\\schemas\\relation.schema.json",
+      "schemaSHA256": "a1a360c8eb937912ed712e5cb7d768611c823a59e6315d813df0681db51b158a",
+      "accepted": false,
+      "expectedAccepted": false,
+      "probePassed": true,
+      "formatCheckerEnabled": false,
+      "meaning": "Control: fixed relation vocabulary is enforced.",
+      "instance": {
+        "id": "R",
+        "type": "AUTOMATIC_TRANSFER",
+        "fromRef": "A",
+        "toRef": "B"
+      },
+      "errors": [
+        {
+          "path": "type",
+          "message": "'AUTOMATIC_TRANSFER' is not one of ['REQUIRES', 'RECIPROCAL_WITH', 'SETTLES_WITH', 'MATERIALIZES_AFTER', 'SPLIT_FROM', 'RECOVERY_OF']"
+        }
+      ]
+    },
+    {
+      "id": "FORM_UNKNOWN_TOP_PROPERTY",
+      "schema": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-form-planner\\assets\\schemas\\form-plan-package.schema.json",
+      "schemaSHA256": "a77b1279b1dd3a1a13304cfe08c6d3a45c653608e5f6d3132e6792ba98dcf72e",
+      "accepted": false,
+      "expectedAccepted": false,
+      "probePassed": true,
+      "formatCheckerEnabled": false,
+      "meaning": "Control: closed top-level form package rejects unknown backendCommand field.",
+      "instance": {
+        "fieldGroups": [],
+        "optionCatalogs": [],
+        "policies": [],
+        "validationRules": [],
+        "evidenceRequirements": [],
+        "reviewGates": [],
+        "actionIntents": [
+          {}
+        ],
+        "integrationHandoffs": [
+          {}
+        ],
+        "contradictions": [],
+        "unknowns": [],
+        "assumptions": [],
+        "escalations": [],
+        "sourceRefs": [
+          "SOURCE_NOT_RESOLVED"
+        ],
+        "planState": "CANDIDATE",
+        "approvalState": "UNAPPROVED",
+        "commitmentAuthority": "NONE",
+        "pricingAuthority": "NONE",
+        "inventoryAuthority": "NONE",
+        "supplierAwardAuthority": "NONE",
+        "orderAuthority": "NONE",
+        "publicationAuthority": "NONE",
+        "medicalClaimAuthority": "NONE",
+        "paymentAuthority": "NONE",
+        "stateMutationAuthority": "NONE",
+        "authorityEffect": "NONE",
+        "prohibitedEffects": [
+          "NO_ATP_STATE_MUTATION"
+        ],
+        "packageId": "PROBE",
+        "requestId": "PROBE",
+        "domain": "SERVICE_OFFER",
+        "form": {
+          "formId": "F",
+          "title": "Schema-boundary probe",
+          "purpose": "offline validation only",
+          "sourceFormRefs": [
+            "SOURCE_NOT_RESOLVED"
+          ]
+        },
+        "lifecycle": {
+          "initialState": "NOT_IN_STATES",
+          "states": [
+            "DRAFT"
+          ],
+          "transitions": [
+            {
+              "actionId": "ACT",
+              "fromStates": [
+                "NO_SUCH_STATE"
+              ],
+              "toState": "NO_SUCH_DESTINATION",
+              "intent": "candidate-submit",
+              "authorityEffect": "NONE",
+              "policyRefs": [
+                "MISSING_POLICY"
+              ]
+            }
+          ]
+        },
+        "backendCommand": {}
+      },
+      "errors": [
+        {
+          "path": "",
+          "message": "Additional properties are not allowed ('backendCommand' was unexpected)"
+        }
+      ]
+    }
+  ],
+  "sourceFilesUnchanged": true
+}

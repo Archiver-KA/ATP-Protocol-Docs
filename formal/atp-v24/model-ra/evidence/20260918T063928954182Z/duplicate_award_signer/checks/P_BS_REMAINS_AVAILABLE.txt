@@ -1,0 +1,1 @@
+-- specification AG (core = DISPUTED -> EX (last = COMMITTED_BS & core = FINALIZED))  is true

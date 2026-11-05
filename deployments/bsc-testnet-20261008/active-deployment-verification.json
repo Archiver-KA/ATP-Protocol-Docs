@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "INCOMPLETE_OR_FAILED",
+  "chainId": 97,
+  "checkedAtUTC": "2026-10-08T00:19:02.124760+00:00",
+  "scope": "PINNED_DEPLOYMENT_STATE_AND_COMPLETE_RUNTIME",
+  "creationPauseExpected": false,
+  "checks": [],
+  "toolSHA256": "dfd29df12b20187cb94eab803dd3804477c4a8aa4813d5ad09b42d14649dd8b2",
+  "legacyStateVerifierSHA256": "14a020be864860898246ad9e23997494c15f7bf550be4457551d4ba3b7cfc9d4",
+  "legacyRuntimeVerifierSHA256": "309426aa9abe0273613279f6bbf1369c3b0558a400c3c3097c5c8107ee7d15dd",
+  "legacyRoleVerifierSHA256": "9b3eb27f6c93ed011a76576177e05497948a92411a03822e98f213df8e4a8f99",
+  "limitations": [
+    "Role history covers six fresh ATP AccessControl modules; provider log completeness remains an assumption.",
+    "Runtime includes immutable slots and complete CBOR; compiler correctness is not proven.",
+    "This report does not establish complete creation-input provenance or private key independence."
+  ],
+  "deploymentEvidenceSHA256": "67ddb6f73e9d551776268be1f1ad3e1d29db0c97ae47ff8e27130a5c1dbcd175",
+  "error": "Compiler metadata source hash differs: lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol"
+}

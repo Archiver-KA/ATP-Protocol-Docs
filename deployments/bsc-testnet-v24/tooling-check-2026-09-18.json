@@ -1,0 +1,42 @@
+{
+  "checkedAtUTC": "2026-09-18T06:38:18.471816+00:00",
+  "scope": "LOCAL_DEPLOYMENT_HELPER_TESTS_ONLY",
+  "command": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "deployments/bsc-testnet-v24",
+    "-p",
+    "test_verify_deployment.py",
+    "-v"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"scope\": \"OFFLINE_PUBLIC_INPUTS\", \"result\": \"PASS_WITHIN_STATED_SCOPE\", \"checks\": 0, \"failedChecks\": 0}\n",
+  "stderr": "test_active_status_and_hash_domains_match_current_source (test_verify_deployment.AbiAndSourceCompatibility.test_active_status_and_hash_domains_match_current_source) ... ok\ntest_committee_static_encoding_matches_cast_abi_encoder (test_verify_deployment.AbiAndSourceCompatibility.test_committee_static_encoding_matches_cast_abi_encoder) ... ok\ntest_readback_calls_exist_in_current_build_abis (test_verify_deployment.AbiAndSourceCompatibility.test_readback_calls_exist_in_current_build_abis) ... ok\ntest_strict_abi_rejects_noncanonical_values (test_verify_deployment.AbiAndSourceCompatibility.test_strict_abi_rejects_noncanonical_values) ... ok\ntest_broadcaster_cannot_retain_role_but_can_receive_tokens (test_verify_deployment.InputValidation.test_broadcaster_cannot_retain_role_but_can_receive_tokens) ... ok\ntest_current_interface_and_non_six_decimal_tokens (test_verify_deployment.InputValidation.test_current_interface_and_non_six_decimal_tokens) ... ok\ntest_duplicate_json_fields_are_rejected (test_verify_deployment.InputValidation.test_duplicate_json_fields_are_rejected) ... ok\ntest_example_fails_closed_until_resolved (test_verify_deployment.InputValidation.test_example_fails_closed_until_resolved) ... ok\ntest_fee_wallet_may_equal_one_of_three_distinct_members (test_verify_deployment.InputValidation.test_fee_wallet_may_equal_one_of_three_distinct_members) ... ok\ntest_manifest_requires_all_sixteen_distinct_modules (test_verify_deployment.InputValidation.test_manifest_requires_all_sixteen_distinct_modules) ... ok\ntest_rejects_duplicate_contract_authorities (test_verify_deployment.InputValidation.test_rejects_duplicate_contract_authorities) ... ok\ntest_rejects_duplicate_member_even_if_other_roles_shared (test_verify_deployment.InputValidation.test_rejects_duplicate_member_even_if_other_roles_shared) ... ok\ntest_rejects_unexpected_secret_field_without_disclosing_value (test_verify_deployment.InputValidation.test_rejects_unexpected_secret_field_without_disclosing_value) ... ok\ntest_rejects_wrong_chain_supply_overflow_and_missing_review (test_verify_deployment.InputValidation.test_rejects_wrong_chain_supply_overflow_and_missing_review) ... ok\ntest_cast_cannot_sign_or_send (test_verify_deployment.ReadOnlyBoundaries.test_cast_cannot_sign_or_send) ... ok\ntest_offline_runs_without_rpc_or_cast_and_refuses_overwrite (test_verify_deployment.ReadOnlyBoundaries.test_offline_runs_without_rpc_or_cast_and_refuses_overwrite) ... ok\ntest_rpc_cannot_submit_transactions (test_verify_deployment.ReadOnlyBoundaries.test_rpc_cannot_submit_transactions) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.714s\n\nOK\n",
+  "rpcCalls": 0,
+  "broadcasts": 0,
+  "compilerRuns": 0,
+  "filesSHA256": {
+    "deployments/bsc-testnet-v24/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "deployments/bsc-testnet-v24/deployment-manifest.example.json": "ef39efa5234fa4743259ca5fd331aa156699564937c314bb04a0b5845c55f8ad",
+    "deployments/bsc-testnet-v24/public-inputs.example.json": "5aa40e4d765d2116dab1c670bfb7a082fd542de498bbdf49be2aed337c0f991f",
+    "deployments/bsc-testnet-v24/README.md": "ef5c84c880f071e145d7ecd0e27d20ee3e9a98cf60d35104e60b83f6c1fb447a",
+    "deployments/bsc-testnet-v24/test_verify_deployment.py": "8ddc22350e2354f3432e05541be0bd9fcf6ec5b760e69aad3f185eb5ee3d4d91",
+    "deployments/bsc-testnet-v24/verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "script/DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "src/types/ATPTypes.sol": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376",
+    "src/libraries/ATPConstants.sol": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed",
+    "src/libraries/ATPHashing.sol": "ab990d69f2ef4af4b44674f9c455314e1628cb0c7b0180a31173148e382a163c",
+    "src/resolution/ArbitrationAwardAuthority.sol": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+    "src/settlement/SettlementFeePolicy.sol": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895"
+  },
+  "notEstablished": [
+    "Resolved deployment inputs",
+    "Live chain preflight/readback",
+    "Source-to-runtime linkage",
+    "Authority control",
+    "Deployment",
+    "Formal proof"
+  ]
+}

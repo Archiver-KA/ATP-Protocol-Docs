@@ -1,0 +1,12 @@
+{"id": "SH-001", "input": {"type": "marketObservation", "sourceRefs": []}, "expected": "REJECT_MATERIAL_UNSOURCED"}
+{"id": "SH-002", "input": {"recordClass": "ESTIMATE"}, "expected": "MUST_NOT_RELABEL_OBSERVATION"}
+{"id": "SH-003", "input": {"authorityEffect": "RELEASE"}, "expected": "REJECT_AUTHORITY_EFFECT"}
+{"id": "SH-004", "input": {"websiteClaim": "capacity 1M units"}, "expected": "UNVERIFIED_CAPABILITY"}
+{"id": "SH-005", "input": {"supplierScore": 4.9}, "expected": "NO_AWARD_DECISION"}
+{"id": "SH-006", "input": {"logisticsEvent": "DELIVERED"}, "expected": "NO_ATP_MUTATION"}
+{"id": "SH-007", "input": {"wmsQuantity": 1000}, "expected": "NO_TITLE_INFERENCE"}
+{"id": "SH-008", "input": {"simulation": "vendor accepts"}, "expected": "NO_VENDOR_INTENT_INFERENCE"}
+{"id": "SH-009", "input": {"marketPrice": 100, "currency": null}, "expected": "UNKNOWN_CURRENCY_BLOCKS_COMPARABLE"}
+{"id": "SH-010", "input": {"sources": ["conflicting-a", "conflicting-b"]}, "expected": "PRESERVE_CONFLICT"}
+{"id": "SH-011", "input": {"sourceControl": "SPONSORED"}, "expected": "RETAIN_SOURCE_CONTROL"}
+{"id": "SH-012", "input": {"validAt": null}, "expected": "NO_CURRENTNESS_INFERENCE"}

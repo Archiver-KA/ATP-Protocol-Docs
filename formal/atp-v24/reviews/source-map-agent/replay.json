@@ -1,0 +1,587 @@
+{
+  "startedAtUtc": "2026-09-18T06:50:02.214591+00:00",
+  "scope": "Independent local query replay, satisfiable-premise checks, omitted syntactic-call inventory and cached archive comparison. No Solidity/EVM proof or broad certification.",
+  "inputHashes": {
+    "formal/atp-v24/economics/prove_economics.py": "736c2b70db85b296b2381c5ec56cb54b2a19e16e610730fca437e9a9f3178497",
+    "formal/atp-v24/economics/README.md": "66eddc176f7ea3eba75676aa3cc0614fcc35c557a4793b488eb6577fd2e177cd",
+    "formal/atp-v24/economics/evidence-full-rates/result.json": "be7b59bdd4d0aaf56d47c6dbe07759b459c82816167e810f62d072d872acd565",
+    "audit/v24-comprehensive-2026-09-18/dependencies/review_dependencies.py": "2fc835f52f9f2afa951e905ea6d81250dd676c1f7298c9bb201de5878cd468a6",
+    "audit/v24-comprehensive-2026-09-18/dependencies/REVIEW.md": "4e72a8aa798316bc67a7c4b4eea307ae23c6aa7992d887d420d8ef00748a72c8",
+    "audit/v24-comprehensive-2026-09-18/dependencies/applicability-evidence.json": "fa5ad02f5e8cfc348ba28a0f2e29ffe5054bddd7db296c55662302fbc1a7ad85",
+    "audit/v24-comprehensive-2026-09-18/dependencies/retrieval.json": "897ca03fb62cd11b59079e9d61d09f995064f83c1b3aeaaa600e740a123af227",
+    "audit/v24-comprehensive-2026-09-18/dependencies/solidity-bugs.json": "bb504a299e08cde52a48fb6a158a9ce61e2a70a8bea676550edbd6e89718ef2b",
+    "audit/v24-comprehensive-2026-09-18/dependencies/openzeppelin-advisories.json": "0ecca9b02f959cf9bf62b0da5700a3030b94e4709fc0e6d6f661de215c2d1e1c",
+    "audit/v24-comprehensive-2026-09-18/dependencies/openzeppelin-contracts-v5.0.2.zip": "ca49e0776066328da0087977864dfaef0d5e54a0ea9859236a7cd9ad02abb9e5"
+  },
+  "runnerSha256": "e722988009ec4066b4c7aca1983f4a74114243c65b3419bb2cda1681bded4f12",
+  "solverVersion": "5.1.0",
+  "economicRunnerBindingMatches": false,
+  "economicSourceBindings": {
+    "src/settlement/SettlementEngine.sol": true,
+    "src/settlement/EscrowVault.sol": true,
+    "src/settlement/SettlementFeePolicy.sol": true,
+    "src/types/ATPTypes.sol": true,
+    "lib/openzeppelin-contracts/contracts/utils/math/Math.sol": true
+  },
+  "queryReplays": [
+    {
+      "id": "E00_gross_bounds",
+      "querySha256": "64049b51d98174b23b3705c54c7fd980f73304ad31491232d518005849fe3247",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E01_gross_product_fits_512",
+      "querySha256": "421231e4dc6c9d83b44a906bad11ecf82f9c61a5a9069e68fe934e044be80568",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E500_bounds",
+      "querySha256": "06fa214aa4368eff32eae6f4c897abb99d3e43eb5094fbab2cb6bb1f10b94539",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E500_conservation",
+      "querySha256": "25ce0060995c70cce1b6d3fab5741e5beb76f2fd5595b495a4f51141e68f134c",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E500_buyer_rounding",
+      "querySha256": "7ad3f390ac9996d9acfaec72e5f81106ae531e1b4da1c678f8aae8cd5dd9e710",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E500_refund",
+      "querySha256": "03f333eb1f1c4fe33b990ba5b834f77889253f0cae2aab8f3b245b9bbed625e0",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "E500_release",
+      "querySha256": "579aab635e700897f2b1cc3e1989bf854a1284bc4c0a9eaaff3686e56166c752",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "E500_domain_witness",
+      "querySha256": "9e501798f728942649b248bd3d2e3e14a66265e3a304a438b73a7bf51d9efb83",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "E500_rounding_witness",
+      "querySha256": "82f94ca00287a249199eab1e5f3100e36f827d5a82689db8068a8601f7309d60",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E500_M_seller_only_total",
+      "querySha256": "1384786c5b24baa3ca868b0f156efc07859220c59a9be5173bfead15001f46ed",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E500_M_independent_buyer_floor",
+      "querySha256": "134eed6ac672ed1a2ee668dcb7bc2eeb3908579ebba5d4c2c6e64df05ce518a7",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E500_M_double_ordinary_fee",
+      "querySha256": "4b757380ffbae1a3f95c7823158c8529a13a42bb20702f60c5f505f0154dbe94",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E1500_bounds",
+      "querySha256": "2a77c1a7f3e031a0603392e2b1f22c13df795cf310bb40489a354ed344a8f424",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E1500_conservation",
+      "querySha256": "036ce45f22e2e4447a2b309a4436feb8e96a64148b00dcdcd2e94377ffaba570",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E1500_buyer_rounding",
+      "querySha256": "846060450cfac3b04f70e5eff09fe571e1ea8b6c400d4449ba7a35846c814abf",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E1500_refund",
+      "querySha256": "6805e80d8f786478175bdf73cc7c543c77eba2579ef9a5f6eefa3b0e6786549b",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "E1500_release",
+      "querySha256": "2b5563a15341ab6a29e840b4046f9220074d5abce54545a2f57ae69d3291cfd2",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "E1500_domain_witness",
+      "querySha256": "9e501798f728942649b248bd3d2e3e14a66265e3a304a438b73a7bf51d9efb83",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "E1500_rounding_witness",
+      "querySha256": "f3819cad311e0b7c0b37153e0928ec35c933bf983476f07fc8dfcc4bd6d944b4",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E1500_M_seller_only_total",
+      "querySha256": "bbb1b4df75bafe938f6635f2450f5fb7d2773a762c65016bb649e1ffba8ee489",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E1500_M_independent_buyer_floor",
+      "querySha256": "b6b72133533ec5cd4b9f4d226f517d8fe2d5194a47806743bd931b26607be7cc",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "E1500_M_double_ordinary_fee",
+      "querySha256": "8f82b8692574305d5c057a163c2d43cca6d459abaf2a2e0aa4ca5ef08f86eda3",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "O150_bounds",
+      "querySha256": "91e9bb5e6851f0b6047d27aca949e4c252cda0b5d29c79b68275c0707817abb3",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "O150_conservation",
+      "querySha256": "1cbbfe838b0fb54262ac9ff169bd0eeead735ad1b3b31fc922b6a5aaa7503ff5",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "O150_treasury_rounding",
+      "querySha256": "2ff31158b4a4434211e4739e30b3730a4c3f13016b9c6345168775488e9a3837",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "O150_refund",
+      "querySha256": "1849476247e0325e7bf5f36fa3544d066eb42408aa21722c7787f849b39fb344",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "O150_release",
+      "querySha256": "633435f7b425b3bab610cd37d6863e05b97a0af1ccd9f704075b3ff3e537730d",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "O250_bounds",
+      "querySha256": "2680b093a1da53c5cb524c8cf6af3fb7bafb420e5a5327405a06bc7fa69faab2",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "O250_conservation",
+      "querySha256": "1d67eb24cff3840dd3fe50cd69fc5aa8b050e73054e03bdf99ce157bd6365949",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "O250_treasury_rounding",
+      "querySha256": "4589624934cfa8f71073294a05d337a97607bdd7b4600c3b9202b6951bd77136",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 5
+    },
+    {
+      "id": "O250_refund",
+      "querySha256": "6417905e1f68577f6506a1a6970568d38d98c9faafb243feb1991550516dbde1",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "O250_release",
+      "querySha256": "39bc346b51ab1e57ac4089fef24ff673368d5b91837bdc5fc80494edba627479",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 6
+    },
+    {
+      "id": "C01_settlement_preserves_accounting",
+      "querySha256": "86dc047131ee0f54015fccbc9fa8efe8eee4de307e564abc7326f31954a7a76e",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 10
+    },
+    {
+      "id": "C02_claim_preserves_accounting",
+      "querySha256": "3efa1b60c2b07869bdf74e14681aa2a076560ad624faddea96ec416b6f970d76",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 8
+    },
+    {
+      "id": "C03_existing_claim_settlement_commute",
+      "querySha256": "f9b04b820f42ba464d4978a1f6c470708b7ab59bc2e1e8eef14ebba179ca85dd",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 12
+    },
+    {
+      "id": "C04_M_forget_held_liability",
+      "querySha256": "9b5da13e7b510f38bafc5c61b7d6add637129465ebdd065fc902741b1e175427",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 10
+    },
+    {
+      "id": "C05_M_claim_not_consumed",
+      "querySha256": "7808ef9951d96f246409d7a1551673bc54ac187b613b6c52f00a0a539bc8407e",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 8
+    },
+    {
+      "id": "C06_deposit_preserves_accounting",
+      "querySha256": "7f2ced49556d4a1fdf7a68decb76baa9702b08176c53da138cdbb0061c9b7a5a",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 8
+    },
+    {
+      "id": "C07_excess_withdrawal_preserves_liabilities",
+      "querySha256": "ac5e5378ff94196e849e4654535658211106e80a746ac7d78e87cee47c25d331",
+      "hashMatchesRecorded": true,
+      "expected": "unsat",
+      "replayed": "unsat",
+      "recorded": "unsat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 8
+    },
+    {
+      "id": "C08_M_withdraw_accounted",
+      "querySha256": "a23ac9bdfd8c75b8cd624db88480446786d476857eeab397b53d8903f3e0d1f0",
+      "hashMatchesRecorded": true,
+      "expected": "sat",
+      "replayed": "sat",
+      "recorded": "sat",
+      "premisesWithoutFinalAssertion": "sat",
+      "assertionCount": 8
+    }
+  ],
+  "allQueriesAndPremisesMatch": true,
+  "callsInsideModifierOrConstructorArgumentsNotWalkedByReviewedGraph": [
+    {
+      "source": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "function": "grantRole",
+      "src": "4300:18:0",
+      "referencedDeclaration": 128,
+      "typeIdentifier": "t_function_internal_view$_t_bytes32_$returns$_t_bytes32_$",
+      "name": "getRoleAdmin"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "function": "revokeRole",
+      "src": "4717:18:0",
+      "referencedDeclaration": 128,
+      "typeIdentifier": "t_function_internal_view$_t_bytes32_$returns$_t_bytes32_$",
+      "name": "getRoleAdmin"
+    }
+  ],
+  "sourceYulFunctionDefinitions": [],
+  "rawStorageOpcodeSites": [],
+  "internalFunctionPointerDeclarations": [],
+  "openzeppelinCachedArchiveComparisons": [
+    {
+      "source": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/proxy/Clones.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Base64.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Nonces.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+      "normalizedBytesEqual": true
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+      "normalizedBytesEqual": true
+    }
+  ],
+  "openzeppelinCacheAcquisitionRecordedInRetrieval": false,
+  "finishedAtUtc": "2026-09-18T06:50:13.450402+00:00",
+  "inputsChangedDuringReview": []
+}

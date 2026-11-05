@@ -1,0 +1,1 @@
+-- specification AG ((core = DISPUTED & clock >= 5) -> EX (last = COMMITTED_AWARD & core = FINALIZED))  is true

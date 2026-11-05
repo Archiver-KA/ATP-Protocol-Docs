@@ -1,0 +1,77 @@
+{
+  "status": "HISTORICAL_CREATIONS_CONFIRMED",
+  "chainId": 97,
+  "observedAtUtc": "2026-09-18T08:03:40.011397+00:00",
+  "block": {
+    "number": "0x7d9d173",
+    "hash": "0x757f87a5f4a97c421126a58c75166de3a92b17f2d611923db9eaf7c11df876b1",
+    "timestamp": "0x6aacf057"
+  },
+  "archivePath": "C:\\ORINA\\ATPProtocol2\\ATP2\\foundry\\broadcast\\DeployTestnetTokenFaucet.s.sol\\97\\run-1780820952665.json",
+  "archiveSha256": "d726aff4af43b81152e3e65e3da3835d7d07c09b94043caf73367449e89c41bc",
+  "runnerSha256": "54e5e4f0ab2f798d182af380732604a0ad43f9bd7df280a19fbe646e614fb773",
+  "tokens": [
+    {
+      "address": "0x8800279b4a5528628ef069698169c58b89377809",
+      "transactionHash": "0x97cc58bfb89878d65849f24961a678e14864ec28692b8351d1bdec505963c764",
+      "from": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "nonce": "0x356",
+      "creationBlock": "0x6ac3bd4",
+      "creationBlockHash": "0xe6ce6523fb41771e71f20c6fb9520c5e5d4f75d73b58fc489572ad4635d60b52",
+      "creationInputMatchesArchive": true,
+      "runtimeUnchangedSinceComparison": true,
+      "archivedConstructorArguments": [
+        "Orina Test USDT",
+        "USDT.t",
+        "6",
+        "0x282Be18838D7079C215F49749a9606d77e00888b"
+      ],
+      "transaction": {
+        "file": "0-transaction.json",
+        "sha256": "a3e0b88513984375b6d0b27ee9f58359800ddcacaf650ae6ca6e147bd890d7b6"
+      },
+      "receipt": {
+        "file": "0-receipt.json",
+        "sha256": "dbd371b70f1f8977d0595e57bb5cf4e10089049053f92334bc9a2fd89b0bcaa5"
+      },
+      "archivedSelectedRecord": {
+        "file": "0-archive-record.json",
+        "sha256": "495c5d78e6c183436462379a5a9c7c96fc4f1aeb40072b07b1cc8c89a58f2f3f"
+      }
+    },
+    {
+      "address": "0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "transactionHash": "0x09ba488dc6d88f353a4f04ebdf51249f395490aac66c525327e075cc1158ad60",
+      "from": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "nonce": "0x357",
+      "creationBlock": "0x6ac3bdd",
+      "creationBlockHash": "0x97dde874ffbe308adfcdf6e71d2b689abbebdc91ad814865be34298bee6d04fa",
+      "creationInputMatchesArchive": true,
+      "runtimeUnchangedSinceComparison": true,
+      "archivedConstructorArguments": [
+        "Orina Test USDC",
+        "USDC.t",
+        "6",
+        "0x282Be18838D7079C215F49749a9606d77e00888b"
+      ],
+      "transaction": {
+        "file": "1-transaction.json",
+        "sha256": "5c29314f179115f8f1a6452c36a79dc49496cb029d6043be81dc3925aa0b0bdb"
+      },
+      "receipt": {
+        "file": "1-receipt.json",
+        "sha256": "d9cba9f010bc3705541d0a90adb252cd76449ec0ad1dc3b6d0344fb8d344bf2a"
+      },
+      "archivedSelectedRecord": {
+        "file": "1-archive-record.json",
+        "sha256": "9fb5c00253a31eae2c0bd120bada4005bf3b8ac5432db2e14c23a118cf16164e"
+      }
+    }
+  ],
+  "limitations": [
+    "Constructor argument labels come from the archive; the full creation input is independently matched on chain.",
+    "Does not resolve the previously retained CBOR metadata mismatch or reproduce legacy compiler output.",
+    "Not complete role history, deployed ATP provenance, token issuer endorsement or production approval.",
+    "RPC completeness/correctness is assumed. No signatures or transactions were sent."
+  ]
+}

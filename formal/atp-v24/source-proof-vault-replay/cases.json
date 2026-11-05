@@ -1,0 +1,479 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "baseSha256": "039ade305a0c7c2ca5e409fc6077853e9013105625c22ee422c33dfa945c3873",
+  "cases": [
+    {
+      "name": "test_DistributionPresence_00001",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_00010",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_00011",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_00100",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_00101",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "1",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_00110",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_00111",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "1",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_01000",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_01001",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_01010",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_01011",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_01100",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "0",
+        "1",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_01101",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "1",
+        "1",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_01110",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "0",
+        "1",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_01111",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "4",
+        "1",
+        "1",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_10000",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_10001",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_10010",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_10011",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_10100",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_10101",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "1",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_10110",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_10111",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "4",
+        "1",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_11000",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "2",
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_11001",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "1",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_11010",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_11011",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "4",
+        "1",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_11100",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "3",
+        "0",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_11101",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "4",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_11110",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "4",
+        "0",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_DistributionPresence_11111",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "5",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_MaxValueSingleton_Buyer",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "type(uint256).max",
+        "type(uint256).max",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_MaxValueSingleton_Seller",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "type(uint256).max",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_MaxValueSingleton_Company",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "type(uint256).max",
+        "0",
+        "type(uint256).max",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "test_MaxValueSingleton_Ecosystem",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "type(uint256).max",
+        "0",
+        "0",
+        "type(uint256).max",
+        "0"
+      ]
+    },
+    {
+      "name": "test_MaxValueSingleton_Dispute",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "type(uint256).max",
+        "0",
+        "0",
+        "0",
+        "type(uint256).max"
+      ]
+    },
+    {
+      "name": "test_MaxValueAllFiveLegs",
+      "predicate": "check_PrincipalAndThreeFeeLegsConserve",
+      "args": [
+        "type(uint256).max",
+        "type(uint256).max - 4",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order0",
+      "predicate": "check_TwoAtomSharedLiabilityIsolation",
+      "args": [
+        "type(uint256).max - 10",
+        "type(uint256).max - 11",
+        "10",
+        "9",
+        "0"
+      ]
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order1",
+      "predicate": "check_TwoAtomSharedLiabilityIsolation",
+      "args": [
+        "type(uint256).max - 10",
+        "type(uint256).max - 11",
+        "10",
+        "9",
+        "1"
+      ]
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order2",
+      "predicate": "check_TwoAtomSharedLiabilityIsolation",
+      "args": [
+        "type(uint256).max - 10",
+        "type(uint256).max - 11",
+        "10",
+        "9",
+        "2"
+      ]
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order3",
+      "predicate": "check_TwoAtomSharedLiabilityIsolation",
+      "args": [
+        "type(uint256).max - 10",
+        "type(uint256).max - 11",
+        "10",
+        "9",
+        "3"
+      ]
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order4",
+      "predicate": "check_TwoAtomSharedLiabilityIsolation",
+      "args": [
+        "type(uint256).max - 10",
+        "type(uint256).max - 11",
+        "10",
+        "9",
+        "4"
+      ]
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order5",
+      "predicate": "check_TwoAtomSharedLiabilityIsolation",
+      "args": [
+        "type(uint256).max - 10",
+        "type(uint256).max - 11",
+        "10",
+        "9",
+        "5"
+      ]
+    }
+  ]
+}

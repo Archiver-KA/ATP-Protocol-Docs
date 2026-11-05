@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarketObservation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recordId",
+    "sourceRefs",
+    "unknowns",
+    "assumptions",
+    "authorityEffect",
+    "recordClass",
+    "marketScope",
+    "metric",
+    "valueType"
+  ],
+  "properties": {
+    "recordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "observedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "validAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Instant or interval label; null if unknown"
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "recordClass": {
+      "enum": [
+        "OBSERVATION",
+        "ESTIMATE",
+        "FORECAST"
+      ]
+    },
+    "marketScope": {
+      "type": "object",
+      "required": [
+        "productScope",
+        "geography"
+      ],
+      "properties": {
+        "productScope": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "segment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "string"
+    },
+    "valueType": {
+      "enum": [
+        "NUMBER",
+        "RANGE",
+        "CATEGORY",
+        "TEXT"
+      ]
+    },
+    "value": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "lowerBound": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "upperBound": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "O150_bounds",
+  "description": "Ordinary fees and principal payouts are bounded",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "91e9bb5e6851f0b6047d27aca949e4c252cda0b5d29c79b68275c0707817abb3",
+  "statistics": "(:added-eqs                   8\n :arith-eq-adapter            2\n :arith-bound-propagations-lp 2\n :arith-conflicts             4\n :arith-lower                 9\n :arith-make-feasible         9\n :arith-max-columns           20\n :arith-max-rows              8\n :arith-upper                 12\n :binary-propagations         4\n :conflicts                   4\n :decisions                   3\n :del-clause                  2\n :max-memory                  18.30\n :memory                      17.31\n :mk-bool-var                 20\n :mk-clause                   3\n :mk-clause-binary            5\n :num-allocs                  26350299\n :num-checks                  1\n :propagations                5\n :rlimit-count                18760\n :time                        0.00)",
+  "expectationMet": true
+}

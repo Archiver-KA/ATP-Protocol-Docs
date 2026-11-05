@@ -1,0 +1,112 @@
+{
+  "status": "OWNER_CONTROL_AND_READ_ONLY_AUTHORITY_CHECKS_PASS",
+  "chainId": 97,
+  "block": {
+    "number": "0x7e096e6",
+    "hash": "0xaab889a6b8d952b395da4c813059d3efc4c5e6a3a23ea80fbe99f2f6fbab8da7",
+    "timestamp": "0x6aaffd62"
+  },
+  "challengeMessage": "{\"authorityWallets\":[\"0xc468f5143458327bb905f316d9c5c739653c41f2\",\"0x9a3ad0067dae41be6cab518af5aaee39cddafe3a\",\"0xfe48a0d450f1acc9c857dbb52d833277f86cbee6\"],\"blockHash\":\"0xaab889a6b8d952b395da4c813059d3efc4c5e6a3a23ea80fbe99f2f6fbab8da7\",\"chainId\":97,\"core\":\"0xffa709eb291b881e1e24495aa1d1db5d51064737\",\"createdAtUtc\":\"2026-09-20T15:36:06.381974+00:00\",\"nonce\":\"b4891fbc4ce40f25f3b7c814169ea49a\",\"owner\":\"0x282be18838d7079c215f49749a9606d77e00888b\",\"purpose\":\"ATP_TESTNET_AUTHORITY_CONTROL_DIAGNOSTIC_ONLY_V1\",\"warning\":\"Not a transaction, intent, settlement, dispute decision or arbitration award.\"}",
+  "messageDigest": "0x4794687b510172065b5174e1c767b48e8cfba43a94542b47079430f6569e9164",
+  "signature": "0x9d1c092c5c08de3f9d310e9f9d7f9ffb1fbbb03fed8ca5b664e4985dda5510ba6cb9eb6f731cc748ed087709de2eafb0b1860377cad1a7fc5a42f32d79446a3b1c",
+  "checks": [
+    {
+      "check": "core remains creation-paused",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_APPROVAL_AUTHORITY.runtime",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_APPROVAL_AUTHORITY.owner",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_APPROVAL_AUTHORITY.signedChallenge",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_APPROVAL_AUTHORITY.emptySignatureRejected",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_APPROVAL_AUTHORITY.ownerExecutionReadOnly",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_EXECUTION_AUTHORITY.runtime",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_EXECUTION_AUTHORITY.owner",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_EXECUTION_AUTHORITY.signedChallenge",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_EXECUTION_AUTHORITY.emptySignatureRejected",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_EXECUTION_AUTHORITY.ownerExecutionReadOnly",
+      "pass": true
+    },
+    {
+      "check": "ATP_CASE_AUTHORITY.runtime",
+      "pass": true
+    },
+    {
+      "check": "ATP_CASE_AUTHORITY.owner",
+      "pass": true
+    },
+    {
+      "check": "ATP_CASE_AUTHORITY.signedChallenge",
+      "pass": true
+    },
+    {
+      "check": "ATP_CASE_AUTHORITY.emptySignatureRejected",
+      "pass": true
+    },
+    {
+      "check": "ATP_CASE_AUTHORITY.ownerExecutionReadOnly",
+      "pass": true
+    },
+    {
+      "check": "two distinct controlled committee wallets",
+      "pass": true
+    },
+    {
+      "check": "duplicate committee seat rejected",
+      "pass": true
+    },
+    {
+      "check": "trailing zero byte rejected",
+      "pass": true
+    },
+    {
+      "check": "canonical finalized block unchanged",
+      "pass": true
+    },
+    {
+      "check": "chain still97",
+      "pass": true
+    }
+  ],
+  "inputsSHA256": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+  "manifestSHA256": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+  "toolSHA256": "0d88a9df20eabbde4d7fa6375449589ffca0d26bae74891bc212baa80fd3062e",
+  "rpcCalls": 24,
+  "sourceBindings": {
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\public-inputs.json": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\deployment-manifest.json": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\check_authority_control.py": "0d88a9df20eabbde4d7fa6375449589ffca0d26bae74891bc212baa80fd3062e",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_deployment.py": "14a020be864860898246ad9e23997494c15f7bf550be4457551d4ba3b7cfc9d4",
+    "C:\\Sinera\\ATP\\script\\DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce"
+  },
+  "transactionsSent": 0,
+  "effectiveControllers": 1,
+  "scope": "One EIP-191 diagnostic signature, read-only eth_call; not an ATP award, live settlement, independent quorum or future key-availability proof."
+}

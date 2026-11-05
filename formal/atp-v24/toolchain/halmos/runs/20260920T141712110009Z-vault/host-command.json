@@ -1,0 +1,43 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--",
+    "env",
+    "-i",
+    "PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "PYTHONNOUSERSITE=1",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONUNBUFFERED=1",
+    "PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/worker-pycache-20260920T141713007166Z",
+    "/home/orina/.local/share/atp-halmos-v24/venv/bin/python",
+    "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/source-proof-worker.py",
+    "--run-dir",
+    "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault",
+    "--prepare-only"
+  ],
+  "cacheCreationCommands": [
+    [
+      "wsl.exe",
+      "-d",
+      "Ubuntu",
+      "--",
+      "mkdir",
+      "--parents",
+      "--mode=700",
+      "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault"
+    ],
+    [
+      "wsl.exe",
+      "-d",
+      "Ubuntu",
+      "--",
+      "mkdir",
+      "--mode=700",
+      "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/worker-pycache-20260920T141713007166Z"
+    ]
+  ],
+  "startedAt": "2026-09-20T14:17:25.869664+00:00"
+}

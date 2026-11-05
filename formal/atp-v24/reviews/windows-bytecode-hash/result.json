@@ -1,0 +1,15 @@
+{
+  "status": "LOCAL_TESTS_PASS",
+  "stateToolSHA256": "14a020be864860898246ad9e23997494c15f7bf550be4457551d4ba3b7cfc9d4",
+  "testSHA256": "9c3f451da22d4507a4c0c42c61237c407611e934d5f46df94f8bcd4f3306476d",
+  "testsPassed": 24,
+  "rootObservations": [
+    "Native Windows cast keccak CLI with >32767 chars raises WinError206.",
+    "Same full runtime on stdin succeeds; short hex, empty hex and text match positional-argument results.",
+    "Optional batched calls preserve exact target, calldata, expected values, ordering and fixed block; no latest-state substitution."
+  ],
+  "notEstablished": [
+    "Live complete state readback (running separately)",
+    "Archive RPC availability"
+  ]
+}

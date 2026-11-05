@@ -1,0 +1,18 @@
+{
+  "id": "C05_M_claim_not_consumed",
+  "description": "Counterexample if paid claim remains outstanding",
+  "expected": "sat",
+  "result": "sat",
+  "seconds": 0.125,
+  "timeoutMs": 15000,
+  "querySha256": "7808ef9951d96f246409d7a1551673bc54ac187b613b6c52f00a0a539bc8407e",
+  "statistics": "(:arith-assert-lower        6\n :arith-assert-upper        1\n :arith-num-rows            3\n :arith-pivots              3\n :arith-row-summations      2\n :arith-tableau-max-columns 7\n :arith-tableau-max-rows    3\n :final-checks              1\n :max-memory                18.41\n :memory                    18.01\n :mk-bool-var               7\n :num-allocs                61343099\n :num-checks                1\n :rlimit-count              27306\n :solve-eqs-elim-vars       1\n :solve-eqs-steps           2\n :time                      0.01)",
+  "witness": {
+    "token_balance": "1",
+    "fee_claims_total": "1",
+    "paid_claim": "1",
+    "accounted_total": "1",
+    "principal_total": "0"
+  },
+  "expectationMet": true
+}

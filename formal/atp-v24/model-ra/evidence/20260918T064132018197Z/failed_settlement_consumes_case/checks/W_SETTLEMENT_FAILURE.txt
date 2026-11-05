@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (last_settlement_failure & core = DISPUTED))  is true

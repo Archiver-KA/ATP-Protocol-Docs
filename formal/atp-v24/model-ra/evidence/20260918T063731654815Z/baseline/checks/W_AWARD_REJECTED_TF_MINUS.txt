@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (last_rejected_action = AWARD_REJECTED & last_clock = 4))  is true

@@ -1,0 +1,15 @@
+{
+  "id": "E500_domain_witness",
+  "description": "Upper uint256 domain is reachable",
+  "expected": "sat",
+  "result": "sat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "9e501798f728942649b248bd3d2e3e14a66265e3a304a438b73a7bf51d9efb83",
+  "statistics": "(:max-memory          18.30\n :memory              17.97\n :num-allocs          4651806\n :rlimit-count        7395\n :solve-eqs-elim-vars 2\n :solve-eqs-steps     2\n :time                0.01)",
+  "witness": {
+    "escrow_value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "seller_gross": "57896044618658097711785492504343953926634992332820282019728792003956564819967"
+  },
+  "expectationMet": true
+}

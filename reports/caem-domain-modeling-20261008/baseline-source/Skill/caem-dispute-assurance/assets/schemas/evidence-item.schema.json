@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinera.example/schemas/caem-dispute-assurance/evidence-item.schema.json",
+  "title": "Evidence Item",
+  "type": "object",
+  "required": [
+    "evidenceId",
+    "caseId",
+    "receivedAt",
+    "sourceType",
+    "provenanceState",
+    "sourceVerificationState"
+  ],
+  "properties": {
+    "evidenceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "atomId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "submittedBy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "receivedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceType": {
+      "enum": [
+        "PARTY",
+        "CARRIER",
+        "WAREHOUSE",
+        "BANK",
+        "INSPECTOR",
+        "REGISTRY",
+        "SYSTEM",
+        "OTHER"
+      ]
+    },
+    "sourceClass": {
+      "enum": [
+        "DESIGNATED_AUTHORITY",
+        "INDEPENDENT_PRIMARY",
+        "TRUSTED_SYSTEM_RECORD",
+        "CONTEMPORANEOUS_PARTY_RECORD",
+        "CHALLENGE_GENERATED",
+        "PARTY_CREATED",
+        "UNVERIFIABLE"
+      ]
+    },
+    "sourceIdentity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "originalFilename": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contentHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provenanceState": {
+      "enum": [
+        "RECEIVED",
+        "PRESERVED",
+        "DERIVED",
+        "WITHDRAWN",
+        "CORRECTED"
+      ]
+    },
+    "sourceVerificationState": {
+      "enum": [
+        "UNVERIFIED",
+        "VERIFIED",
+        "FAILED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "claimsSupported": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claimsContradicted": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "custodyEvents": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

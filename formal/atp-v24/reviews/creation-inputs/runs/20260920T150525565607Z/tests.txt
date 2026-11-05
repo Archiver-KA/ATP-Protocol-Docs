@@ -1,0 +1,22 @@
+test_all_reviewed_argument_orders_and_widths (author_creation_tests.ConstructorControls.test_all_reviewed_argument_orders_and_widths) ... ok
+test_constructor_abi_type_payable_duplicate_and_noncanonical_value_rejected (author_creation_tests.ConstructorControls.test_constructor_abi_type_payable_duplicate_and_noncanonical_value_rejected) ... ok
+test_changed_opcode_metadata_constructor_trailing_and_truncation_rejected (author_creation_tests.RealFrozenHelper.test_changed_opcode_metadata_constructor_trailing_and_truncation_rejected) ... ok
+test_real_three_complete_initcodes_and19_source_bindings (author_creation_tests.RealFrozenHelper.test_real_three_complete_initcodes_and19_source_bindings) ... ok
+test_wrong_artifact_and_build_hash_rejected (author_creation_tests.RealFrozenHelper.test_wrong_artifact_and_build_hash_rejected) ... ok
+test_changed_nonce_address_sender_owner_chain_or_extra_creation_rejected (author_creation_tests.ShapeControls.test_changed_nonce_address_sender_owner_chain_or_extra_creation_rejected) ... ok
+test_protocol15_counts_interspersed_calls_and_internal_formula (author_creation_tests.ShapeControls.test_protocol15_counts_interspersed_calls_and_internal_formula) ... ok
+test_protocol_creation_reorder_and_call_to_uncreated_target_rejected (author_creation_tests.ShapeControls.test_protocol_creation_reorder_and_call_to_uncreated_target_rejected) ... ok
+test_real_keccak_three_public_simulation_addresses (author_creation_tests.ShapeControls.test_real_keccak_three_public_simulation_addresses) ... ok
+test_rlp_zero_127_128_256_boundaries (author_creation_tests.ShapeControls.test_rlp_zero_127_128_256_boundaries) ... ok
+test_three_helpers_and_finalized_helper_report_shape (author_creation_tests.ShapeControls.test_three_helpers_and_finalized_helper_report_shape) ... ok
+test_changed_constructor_width_and_internal_empty_bytecode_rejected (__main__.IndependentControls.test_changed_constructor_width_and_internal_empty_bytecode_rejected) ... ok
+test_creation_ordinal_cannot_replace_transaction_nonce (__main__.IndependentControls.test_creation_ordinal_cannot_replace_transaction_nonce) ... ok
+test_each_protocol_creation_rejects_changed_argument_or_opcode_and_suffix (__main__.IndependentControls.test_each_protocol_creation_rejects_changed_argument_or_opcode_and_suffix) ... ok
+test_full_uint64_rlp_boundary_and_noninteger_nonce (__main__.IndependentControls.test_full_uint64_rlp_boundary_and_noninteger_nonce) ... ok
+test_internal_nonce_zero_is_rejected_by_manifest (__main__.IndependentControls.test_internal_nonce_zero_is_rejected_by_manifest) ... ok
+test_protocol15_complete_flow_and_internal_claim (__main__.IndependentControls.test_protocol15_complete_flow_and_internal_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 14.140s
+
+OK

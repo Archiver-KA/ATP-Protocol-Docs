@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NegotiationPlannerRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId", "counterpartyRef", "sourcingPackageRef", "negotiationPurpose",
+    "objectives", "knownAuthorizedBounds", "walkAwayConstraints", "batnaRefs",
+    "materialTerms", "preferences", "requiredApproaches", "prohibitedApproaches"
+  ],
+  "properties": {
+    "requestId": {"type": "string", "minLength": 1},
+    "counterpartyRef": {"type": "string", "minLength": 1},
+    "sourcingPackageRef": {"type": "string", "minLength": 1},
+    "negotiationPurpose": {"type": "string", "minLength": 1},
+    "currentCommunicationRefs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "objectives": {"type": "array", "items": {"type": "string"}},
+    "knownAuthorizedBounds": {"type": "array", "items": {"type": "object"}},
+    "walkAwayConstraints": {"type": "array", "items": {"type": "object"}},
+    "batnaRefs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "materialTerms": {"type": "array", "items": {"type": "string"}},
+    "preferences": {"type": "array", "items": {"type": "string"}},
+    "relationshipContext": {"type": ["object", "null"]},
+    "marketContextRefs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "requiredApproaches": {"type": "array", "items": {"type": "string"}},
+    "prohibitedApproaches": {"type": "array", "items": {"type": "string"}}
+  }
+}

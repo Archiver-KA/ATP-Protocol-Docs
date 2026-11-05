@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF ((last = COMMITTED_AWARD & last_clock = 6) & last_actor = OTHER))  is true

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "authoredTests": 11,
+  "independentTests": 6,
+  "testsRun": 17,
+  "before": {
+    "deployments\\bsc-testnet-v24\\check_creation_inputs.py": "40376a709c850e24d954a0d4349189e564f40bb08fdc0c51007e1d4b0766405c",
+    "deployments\\bsc-testnet-v24\\test_check_creation_inputs.py": "47a8562e177041631e7735e702245a10fdd2ba5029c2e1e635e72c0abb762a36",
+    "deployments\\bsc-testnet-v24\\CREATION_INPUT_LINKAGE.md": "479527c44b94c4c5f3c24d03809ab21aeb30862532517f7ad50063f85c8c5212",
+    "deployments\\bsc-testnet-v24\\verify_runtime_linkage.py": "7bb8ba6eb5226fc20d1c70fff47b8585708409c2ae256d261a08d740847bac17",
+    "deployments\\bsc-testnet-v24\\verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "deployments\\bsc-testnet-v24\\support\\DeployBscTestnetAuthorityWallets.s.sol": "2f80d5619b5ca080d52a7abe04d62e789d156ad61f84900184dc75ca1e4a4ef7",
+    "script\\DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "src\\token\\SIN.sol": "d9466cca0854c37f98fea964cded48439760e892a23854993b6fcdbe6f8a0b46",
+    "src\\core\\IntentValidator.sol": "9d798ae5903485d6f81f94bcfc8ce1b69425f80a369a763f91f933a763327038",
+    "src\\config\\ProtocolConfigRegistry.sol": "a6af75605a3af28653174bd70ef5e6d19698819e54da148a472349b7da65b4f7",
+    "src\\core\\AtomCore.sol": "93d4254afc2d83a522a7406aceb803aa95c0129058df212d164f110c299801fc",
+    "src\\settlement\\SettlementFeePolicy.sol": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895",
+    "src\\settlement\\EscrowVault.sol": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+    "src\\asset\\AssetRegistry.sol": "7f291feacc73e15506182b82d1b9bc0af64661fa0c3e0f3115ef2322a1355658",
+    "src\\delegation\\DelegationManager.sol": "7e52cbb21707339b19d20d6d69539be0a4cc00a893ff095902e86aa07ac12db2",
+    "src\\resolution\\ArbitrationCaseManager.sol": "63316ee0760a45fae2d8201d2c6d67d7f7e560a17a658626cf9b3c958355a741",
+    "src\\resolution\\ArbitrationAwardAuthority.sol": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+    "src\\settlement\\SettlementEngine.sol": "6a146c591fba991172335951228be0afa6c173abdb169467f92081a57ddc4ba9",
+    "src\\automation\\TimeExecutor.sol": "49501e3fc21f27cd1375651668a4b49a0d033701f27c920b5f7eaa9736611d6b",
+    "src\\receipt\\ATPReceipt.sol": "6b6970e2147bc77fc5ea9011ecffc59612a5202909be0a8f9e0fc43d05a6542e",
+    "src\\metadata\\ATPMetadataRegistry.sol": "428338358fe58cade446958dd422fa01ce06e50c4bf1fe95dcbf9f2c3b9c005e",
+    "src\\delegation\\SessionExecutorFactory.sol": "657a1730217d8ebdef0963411dc36574f6262497718bd0ea73f1e0c9b28eafce",
+    "src\\delegation\\SessionExecutor.sol": "2d1b46506862d5fd56ccd77ff34d11bd2e1ba15f2129cb1df13760b075841d5f",
+    "deployments\\bsc-testnet-v24\\support\\BscTestnetAuthorityWallet.sol": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+    "formal\\atp-v24\\reviews\\creation-inputs\\review_creation.py": "7cac27ffb7523acee2ea3ec88d5aefeb11977fc7f073260c5082f18f1414e74d"
+  },
+  "after": {
+    "deployments\\bsc-testnet-v24\\check_creation_inputs.py": "40376a709c850e24d954a0d4349189e564f40bb08fdc0c51007e1d4b0766405c",
+    "deployments\\bsc-testnet-v24\\test_check_creation_inputs.py": "47a8562e177041631e7735e702245a10fdd2ba5029c2e1e635e72c0abb762a36",
+    "deployments\\bsc-testnet-v24\\CREATION_INPUT_LINKAGE.md": "479527c44b94c4c5f3c24d03809ab21aeb30862532517f7ad50063f85c8c5212",
+    "deployments\\bsc-testnet-v24\\verify_runtime_linkage.py": "7bb8ba6eb5226fc20d1c70fff47b8585708409c2ae256d261a08d740847bac17",
+    "deployments\\bsc-testnet-v24\\verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "deployments\\bsc-testnet-v24\\support\\DeployBscTestnetAuthorityWallets.s.sol": "2f80d5619b5ca080d52a7abe04d62e789d156ad61f84900184dc75ca1e4a4ef7",
+    "script\\DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "src\\token\\SIN.sol": "d9466cca0854c37f98fea964cded48439760e892a23854993b6fcdbe6f8a0b46",
+    "src\\core\\IntentValidator.sol": "9d798ae5903485d6f81f94bcfc8ce1b69425f80a369a763f91f933a763327038",
+    "src\\config\\ProtocolConfigRegistry.sol": "a6af75605a3af28653174bd70ef5e6d19698819e54da148a472349b7da65b4f7",
+    "src\\core\\AtomCore.sol": "93d4254afc2d83a522a7406aceb803aa95c0129058df212d164f110c299801fc",
+    "src\\settlement\\SettlementFeePolicy.sol": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895",
+    "src\\settlement\\EscrowVault.sol": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+    "src\\asset\\AssetRegistry.sol": "7f291feacc73e15506182b82d1b9bc0af64661fa0c3e0f3115ef2322a1355658",
+    "src\\delegation\\DelegationManager.sol": "7e52cbb21707339b19d20d6d69539be0a4cc00a893ff095902e86aa07ac12db2",
+    "src\\resolution\\ArbitrationCaseManager.sol": "63316ee0760a45fae2d8201d2c6d67d7f7e560a17a658626cf9b3c958355a741",
+    "src\\resolution\\ArbitrationAwardAuthority.sol": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+    "src\\settlement\\SettlementEngine.sol": "6a146c591fba991172335951228be0afa6c173abdb169467f92081a57ddc4ba9",
+    "src\\automation\\TimeExecutor.sol": "49501e3fc21f27cd1375651668a4b49a0d033701f27c920b5f7eaa9736611d6b",
+    "src\\receipt\\ATPReceipt.sol": "6b6970e2147bc77fc5ea9011ecffc59612a5202909be0a8f9e0fc43d05a6542e",
+    "src\\metadata\\ATPMetadataRegistry.sol": "428338358fe58cade446958dd422fa01ce06e50c4bf1fe95dcbf9f2c3b9c005e",
+    "src\\delegation\\SessionExecutorFactory.sol": "657a1730217d8ebdef0963411dc36574f6262497718bd0ea73f1e0c9b28eafce",
+    "src\\delegation\\SessionExecutor.sol": "2d1b46506862d5fd56ccd77ff34d11bd2e1ba15f2129cb1df13760b075841d5f",
+    "deployments\\bsc-testnet-v24\\support\\BscTestnetAuthorityWallet.sol": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+    "formal\\atp-v24\\reviews\\creation-inputs\\review_creation.py": "7cac27ffb7523acee2ea3ec88d5aefeb11977fc7f073260c5082f18f1414e74d"
+  },
+  "unchanged": true,
+  "subprocessLimit": "Local cast --version and keccak of public hex only",
+  "subprocessCalls": [
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "--version"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "keccak",
+      "0xd694181900c2a330207f8f2b1659d08bb589a474a17f0c"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "keccak",
+      "0xd694181900c2a330207f8f2b1659d08bb589a474a17f0d"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "keccak",
+      "0xd694181900c2a330207f8f2b1659d08bb589a474a17f0e"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "--version"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "--version"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "keccak",
+      "0xd694181900c2a330207f8f2b1659d08bb589a474a17f0c"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "keccak",
+      "0xd694181900c2a330207f8f2b1659d08bb589a474a17f0d"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "keccak",
+      "0xd694181900c2a330207f8f2b1659d08bb589a474a17f0e"
+    ],
+    [
+      "C:\\Tool\\foundry\\cast.exe",
+      "--version"
+    ]
+  ],
+  "testsSHA256": "e0fd089dc8abd8122791c33a80255a1e076ece310f22a0560c58390b2b761627",
+  "limits": [
+    "Fake protocol artifacts/Keccak test acceptance logic, not compiler or EVM execution.",
+    "Real helper regression reads already existing public simulation/compiler artifacts.",
+    "No independent chain evidence, CALL correctness or internal CREATE trace established."
+  ]
+}

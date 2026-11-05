@@ -1,0 +1,337 @@
+{
+  "activeCompilerInput": {
+    "path": "formal/atp-v24/compiler-replay/derived-standard-json/input.solc-standard-json.json",
+    "sha256": "70330c19d4e90c1ab36395c4b2e279a22179cd281ed3da2687c76a9d99d3a43f"
+  },
+  "capturedFiles": [
+    {
+      "bytes": 23417,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/bindings-after.json",
+      "sha256": "135daf910e5fedb5ee8eaf65f7f286d50231c0dca96286604f846a50e9dbc8ce"
+    },
+    {
+      "bytes": 23417,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/bindings-before.json",
+      "sha256": "135daf910e5fedb5ee8eaf65f7f286d50231c0dca96286604f846a50e9dbc8ce"
+    },
+    {
+      "bytes": 2331,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/candidate.json",
+      "sha256": "beb2c556e881af12599770b3a084d2fd43c4bad1eb4cbf04f987666b9d12fdd4"
+    },
+    {
+      "bytes": 183624,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/comparison.json",
+      "sha256": "6ae505a8b70561fe4bbbb99fe4da96b1d325d189fbd03941d55a551cfe239f1b"
+    },
+    {
+      "bytes": 4338,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/comparison.py.snapshot",
+      "sha256": "0ce050f2c02d91b871d39cbae65dc2d0a3f4f268f830679d44207867be17da63"
+    },
+    {
+      "bytes": 8674554,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/compiler-output.json.raw",
+      "sha256": "cae86e12a52ee7006a715ecb01b21a17e7be117a533ea27c208b8fbcca00d2b4"
+    },
+    {
+      "bytes": 2,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/compiler-version.exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/compiler-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 92,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/compiler-version.stdout",
+      "sha256": "28d286262a366da683788ca4ef59fcb8bc406156d92836b6082b824660314dbf"
+    },
+    {
+      "bytes": 2,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/compiler.exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 15020760,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/compiler.solc",
+      "sha256": "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/compiler.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 442,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/controller-error.txt",
+      "sha256": "1be23469361c7ba63f47c1d033c7fa77eac9f32cec93423f29c991ec6fe65836"
+    },
+    {
+      "bytes": 7619,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/derive_input.py.snapshot",
+      "sha256": "4f7887995c5a1f6d1f848653a31593c28f254e71b9fa6c120c19bf7d195d7d23"
+    },
+    {
+      "bytes": 2426,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/execution.json",
+      "sha256": "dc40204ff58947532de38828e9905a711c9fa3e7c20a66ff698f2966515b9463"
+    },
+    {
+      "bytes": 40070,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/extraction.json",
+      "sha256": "4d3a5dbc8a99f6b216d36844a32207f1daf2a735a9fc739497b0b0f9b9fe6e01"
+    },
+    {
+      "bytes": 464403,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/input.json",
+      "sha256": "70330c19d4e90c1ab36395c4b2e279a22179cd281ed3da2687c76a9d99d3a43f"
+    },
+    {
+      "bytes": 223,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-environment.bin",
+      "sha256": "52c5a758d9bd72c6ad87e11a2c7ef1669db6d748b28b88ccc778ae009b5e35c0"
+    },
+    {
+      "bytes": 21,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-finished-at.txt",
+      "sha256": "223fb595b1465ce048d07057c98fad5116917c3b2b141385c7468bf828231af2"
+    },
+    {
+      "bytes": 33,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-gid-map.txt",
+      "sha256": "6a4f47f26e85c1eb08bdf31d899e731f8df6251083ec6458beb97c827a964c52"
+    },
+    {
+      "bytes": 8,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-inherited-sysfs-interfaces.txt",
+      "sha256": "eda5f1094b0ee8cdbc126e482f6ee01f5561cf800a0cb0a7d7c267c71199a455"
+    },
+    {
+      "bytes": 1323,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-limits.txt",
+      "sha256": "e7b7d503d5de7029ce35a91674eba23433325883839ae8ace345fbcf84497368"
+    },
+    {
+      "bytes": 323,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-network-devices.txt",
+      "sha256": "dcee31fcbec3e6c05cc28dd7f68c6ce4dd33ec6c92104c80ecac9d1aac3f79c0"
+    },
+    {
+      "bytes": 3,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-network-interfaces.txt",
+      "sha256": "c6c7524e2111f22a9f7577211232d89a9e68cf5b9ed4a41ba77957c9771380a5"
+    },
+    {
+      "bytes": 17,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-network-namespace.txt",
+      "sha256": "331fa0725db2b8226353b0e8e8dbd098ea0d66b6f270026f4a1f84e7c1962db0"
+    },
+    {
+      "bytes": 14,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-path.txt",
+      "sha256": "12a8515ff1d8d95dc6f64942ea1a11545949819ca812d1e4bb93e9d7e215822a"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-routes.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2937,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-runner.sh",
+      "sha256": "2094e6a9d223f50facbc25b7161e5d47d758ababeff01660ff6ebcb7063ada15"
+    },
+    {
+      "bytes": 21,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-started-at.txt",
+      "sha256": "6aa64d9b4b7793646e9b91155498f3cd8ca8e1f849965a93d80a317af7535538"
+    },
+    {
+      "bytes": 33,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-uid-map.txt",
+      "sha256": "6a4f47f26e85c1eb08bdf31d899e731f8df6251083ec6458beb97c827a964c52"
+    },
+    {
+      "bytes": 2,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-uid.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 115,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-uname.txt",
+      "sha256": "ca03e5aa244434833d8ccb310f49e83f821c6041a7afdc9f921ca8194b3c9c02"
+    },
+    {
+      "bytes": 4,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-wrapper-pid.txt",
+      "sha256": "dfb87729901f500a0d1743879f963d47fa435dfba518dea1f19f8da04514725d"
+    },
+    {
+      "bytes": 464576,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/original-foundry-envelope.json",
+      "sha256": "f6c312fc1220bb85cb7690b49baf8e3ff51bc910bcc9cfb20058587658ab17ff"
+    },
+    {
+      "bytes": 3264715,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/reference-snapshot.json",
+      "sha256": "e99bea75091c453ebd4dd764ff7d815eb8daa91192d50a09195e123ef6496fe3"
+    },
+    {
+      "bytes": 82090,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/retained-static-production-comparison.json",
+      "sha256": "ad0c542d4abb18079269e07b2e69620e38118c9bfe41bb09a53a43e564f8f335"
+    },
+    {
+      "bytes": 21635,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/runner.py.snapshot",
+      "sha256": "83b28b34de38c968da5a9366a8b4c97b56c2820749d8b7436866331179b645b5"
+    },
+    {
+      "bytes": 11603,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/sources-after.json",
+      "sha256": "d8641d97613810b0f4aed8de8677e7ef7fc115757a2f983c3d3e19b22dfdd751"
+    },
+    {
+      "bytes": 20969,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/sources-before.json",
+      "sha256": "e10cca412598406d3459e9fa929ec919e1417263b29098557b65104533776ca4"
+    },
+    {
+      "bytes": 2,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/timeout.exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/timeout.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/timeout.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/wsl.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/wsl.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "comparisonAllExact": false,
+  "compilationStarted": true,
+  "error": "ValueError('Compiler outputs differ from retained references or include compiler errors')",
+  "execution": {
+    "capturedInputChanges": [],
+    "capturedInputsSha256": {
+      "candidate.json": "beb2c556e881af12599770b3a084d2fd43c4bad1eb4cbf04f987666b9d12fdd4",
+      "comparison.py.snapshot": "0ce050f2c02d91b871d39cbae65dc2d0a3f4f268f830679d44207867be17da63",
+      "compiler.solc": "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f",
+      "derive_input.py.snapshot": "4f7887995c5a1f6d1f848653a31593c28f254e71b9fa6c120c19bf7d195d7d23",
+      "extraction.json": "4d3a5dbc8a99f6b216d36844a32207f1daf2a735a9fc739497b0b0f9b9fe6e01",
+      "input.json": "70330c19d4e90c1ab36395c4b2e279a22179cd281ed3da2687c76a9d99d3a43f",
+      "linux-runner.sh": "2094e6a9d223f50facbc25b7161e5d47d758ababeff01660ff6ebcb7063ada15",
+      "original-foundry-envelope.json": "f6c312fc1220bb85cb7690b49baf8e3ff51bc910bcc9cfb20058587658ab17ff",
+      "reference-snapshot.json": "e99bea75091c453ebd4dd764ff7d815eb8daa91192d50a09195e123ef6496fe3",
+      "runner.py.snapshot": "83b28b34de38c968da5a9366a8b4c97b56c2820749d8b7436866331179b645b5"
+    },
+    "command": [
+      "C:\\Users\\proje\\AppData\\Local\\Microsoft\\WindowsApps\\wsl.exe",
+      "--distribution",
+      "Ubuntu",
+      "--user",
+      "orina",
+      "--exec",
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LC_ALL=C",
+      "LANG=C",
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--net",
+      "/bin/bash",
+      "--noprofile",
+      "--norc",
+      "/mnt/c/Sinera/ATP/formal/atp-v24/compiler-replay/runs/20260918T072209267107Z/linux-runner.sh",
+      "compile",
+      "/mnt/c/Sinera/ATP/formal/atp-v24/compiler-replay/runs/20260918T072209267107Z",
+      "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f",
+      "70330c19d4e90c1ab36395c4b2e279a22179cd281ed3da2687c76a9d99d3a43f",
+      "0.8.24+commit.e11b9ed9",
+      "2621440",
+      "3600",
+      "3600",
+      "10"
+    ],
+    "compilerExitCode": 0,
+    "compilerVersionExitCode": 0,
+    "exitCode": 0,
+    "finishedAtUtc": "2026-09-18T07:23:33.883904+00:00",
+    "linuxEnvironmentCleared": true,
+    "namespace": "new user namespace mapped to calling orina user; new network namespace",
+    "pid": 724,
+    "resourceLimits": {
+      "hardCpuSeconds": 3600,
+      "maxAddressSpaceKiB": 2621440,
+      "timeoutKillGraceSeconds": 10,
+      "wallTimeoutSeconds": 3600
+    },
+    "startedAtUtc": "2026-09-18T07:22:10.221664+00:00",
+    "timeoutWrapperExitCode": 0,
+    "windowsEnvironmentNamesPassed": [
+      "PATH",
+      "SYSTEMROOT",
+      "TEMP",
+      "TMP",
+      "WINDIR"
+    ]
+  },
+  "extraction": {
+    "path": "formal/atp-v24/compiler-replay/derived-standard-json/extraction.json",
+    "sha256": "4d3a5dbc8a99f6b216d36844a32207f1daf2a735a9fc739497b0b0f9b9fe6e01"
+  },
+  "finishedAtUtc": "2026-09-18T07:23:36.416978+00:00",
+  "inputChangesDuringRun": [],
+  "inputKind": "DERIVED_STANDARD_JSON_FROM_FOUNDRY_ENVELOPE",
+  "limitations": [
+    "Per-process RLIMIT_AS caps compiler virtual address space at 2.5 GiB; this is not a WSL-wide cgroup or aggregate-RSS limit.",
+    "Exact bytecode comparison includes the entire CBOR trailer and immutable placeholder bytes; nothing is normalized away.",
+    "Only an optional 0x bytecode transport prefix is decoded. JSON objects compare by keys/values; no missing/empty ABI field reconciliation occurs.",
+    "The scheduler flag is explicit caller intent, not an automatic check that unrelated jobs are stopped.",
+    "Successful replay does not establish constructor arguments, immutable deployment substitution, deployed addresses, onchain bytecode or G7."
+  ],
+  "mode": "compile",
+  "pythonVersion": "3.12.10",
+  "schema": "atp-v24-exact-compiler-replay-v2",
+  "scope": "Exact candidate compiler replay; not compiler correctness, constructor execution or deployed-runtime proof",
+  "selectedModules": [
+    "AtomCore",
+    "IntentValidator",
+    "ProtocolConfigRegistry",
+    "ArbitrationCaseManager",
+    "ArbitrationAwardAuthority",
+    "EscrowVault",
+    "SettlementEngine",
+    "SettlementFeePolicy",
+    "AssetRegistry",
+    "DelegationManager",
+    "SessionExecutor",
+    "SessionExecutorFactory",
+    "ATPReceipt",
+    "ATPMetadataRegistry",
+    "TimeExecutor",
+    "SIN"
+  ],
+  "sourceCount": 67,
+  "startedAtUtc": "2026-09-18T07:22:09.267107+00:00",
+  "status": "FAILED_OR_INCOMPLETE"
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "command": [
+      "C:\\Tool\\foundry\\forge.exe",
+      "--version"
+    ],
+    "pid": 24248,
+    "ownedJobAssignedBeforeResume": true,
+    "killDescendantsOnJobClose": true,
+    "timeoutSeconds": 30,
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 0.141
+  },
+  {
+    "command": [
+      "C:\\Users\\proje\\AppData\\Roaming\\svm\\0.8.24\\solc-0.8.24",
+      "--version"
+    ],
+    "pid": 13848,
+    "ownedJobAssignedBeforeResume": true,
+    "killDescendantsOnJobClose": true,
+    "timeoutSeconds": 30,
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 0.86
+  }
+]

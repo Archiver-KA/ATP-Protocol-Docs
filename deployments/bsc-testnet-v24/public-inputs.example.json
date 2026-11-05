@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0",
+  "inputs": {
+    "EXPECTED_CHAIN_ID": "97",
+    "EXPECTED_DEPLOYER": null,
+    "ATP_ADMIN": null,
+    "ATP_GOVERNANCE": null,
+    "ATP_PAUSER": null,
+    "ATP_ISSUER": null,
+    "ATP_EMERGENCY": null,
+    "SIN_INITIAL_HOLDER": null,
+    "SIN_INITIAL_SUPPLY": null,
+    "ATP_COMPANY_TREASURY": null,
+    "ATP_ECOSYSTEM_TREASURY": null,
+    "ATP_DISPUTE_FEE_TREASURY": null,
+    "ATP_USDT": null,
+    "ATP_USDC": null,
+    "ATP_SINERA_APPROVAL_AUTHORITY": null,
+    "ATP_SINERA_EXECUTION_AUTHORITY": null,
+    "ATP_CASE_AUTHORITY": null,
+    "ATP_AWARD_MEMBER_1": null,
+    "ATP_AWARD_MEMBER_2": null,
+    "ATP_AWARD_MEMBER_3": null
+  },
+  "externalContracts": {
+    "ATP_USDT": { "runtimeKeccak256": null, "decimals": null },
+    "ATP_USDC": { "runtimeKeccak256": null, "decimals": null },
+    "ATP_SINERA_APPROVAL_AUTHORITY": { "runtimeKeccak256": null },
+    "ATP_SINERA_EXECUTION_AUTHORITY": { "runtimeKeccak256": null },
+    "ATP_CASE_AUTHORITY": { "runtimeKeccak256": null }
+  }
+}

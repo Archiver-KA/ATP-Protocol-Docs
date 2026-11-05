@@ -1,0 +1,29 @@
+{"transaction": "fund buyer SIN", "hash": "0xcfbcc609c1d2c2fed29c75448ce94d6d720c58e76d3bc5be19d84ac8cba5cb0b", "block": 135493022}
+{"transaction": "fund delegate SIN", "hash": "0x572f5cf047e615a3bc3848aaaea76407b77026bde0b8a914662dc22068d5cd7a", "block": 135493023}
+{"transaction": "approve buyer escrow 0x0cfc12f72acf42433949159700e08e20b8937712", "hash": "0x7ab2c748fbe2c2915034d0ad25b4e72994ef0a4c7808130b728912ff682a1670", "block": 135493024}
+{"transaction": "approve buyer escrow 0x8800279B4a5528628ef069698169C58B89377809", "hash": "0x6bef82eba6e27f0e5a948a6d6727730455b598e6fa12aeb89c74c1204cda04fa", "block": 135493025}
+{"transaction": "approve buyer escrow 0xbdcA834A71F5BFF1420eb5D1B0491d58a33141E5", "hash": "0xcc00b68ce612d89995e0e6a4c5b578b08783bed2017ed000dbd3658bb87b3388", "block": 135493026}
+{"transaction": "approve delegate SIN escrow", "hash": "0x24155278b0e221d4b845c75b6f593de6dff0a9eb5dee5d79ed80102b6a44248a", "block": 135493027}
+{"scenarioGroup": "approve", "status": "PASS"}
+{"transaction": "SIN normal acceptance: create", "hash": "0x74f298157663456b045228b42ed1142c8a288bcbc69347aad72b65f4ed0a53d7", "block": 135493028}
+{"transaction": "SIN normal acceptance: acceptOriginal", "hash": "0x6a73b71d4b833d8a87059cfa22dda4524a19ea07b883819b148735ad8a60932d", "block": 135493029}
+{"transaction": "SIN normal acceptance: confirmCompletion", "hash": "0x5ae7f4553b46e8e3272e28208304dcc2a68f9f06352f2d314277c8e843fe4da5", "block": 135493030}
+{"transaction": "USDT normal acceptance: create", "hash": "0xdd2ac481a1a1bbf50704ea7557fd223d328053980ec179d813a3dff026844a92", "block": 135493031}
+{"transaction": "USDT normal acceptance: acceptOriginal", "hash": "0x873e5911ad1e1dddf2ca962db5178aa3ecc267cd2204e26e1202a0f9d05ed502", "block": 135493032}
+{"transaction": "USDT normal acceptance: confirmCompletion", "hash": "0x4c7f40d2d622cc46a86e490a9c50ec98709a354cac08ade8bc5c85dd4ed44bc0", "block": 135493033}
+{"transaction": "USDC normal acceptance: create", "hash": "0xf0d75dcd120443429e1a7ac448c54004042701398501d3d82ceb8a8ec9611e7a", "block": 135493034}
+{"transaction": "USDC normal acceptance: acceptOriginal", "hash": "0xbc64d5dffbaf922ad294ebfb33251f20b1b480a5723b9effe5edd4b553a40cc3", "block": 135493035}
+{"transaction": "USDC normal acceptance: confirmCompletion", "hash": "0xd94edfd86ba203bf930daa3b85686d9fded1babcb867250c091c6d42e9224e9c", "block": 135493036}
+{"transaction": "pending cancellation by buyer: create", "hash": "0x9ba82beb3eea7056e48e25d8d0a3914cd34ce1451f94e3d129b7d8672743a44f", "block": 135493037}
+{"transaction": "pending cancellation by buyer: cancelPending", "hash": "0xa3253aa666b56db4f26d38f40660d18cde9c0691dbfb36aec00cdd832f1f2ff2", "block": 135493038}
+{"transaction": "pending cancellation by seller: create", "hash": "0x7d89001eb74f746bb917bb3009b230f507a2f7a4125034a02bf82775f6815975", "block": 135493039}
+{"transaction": "pending cancellation by seller: cancelPending", "hash": "0x3c166632476dd35a7927d9d145946669f8f2981d50ee08b5010bc455b1213754", "block": 135493040}
+{"transaction": "revision accepted: create", "hash": "0xa7aff0ddaad893253ab1c2605f233186ef53fcb6d2b835d65f7927f438d91bd9", "block": 135493041}
+{"transaction": "revision accepted: proposeRevision", "hash": "0x907ad5ecaf6384a8c466ea77b2795d58b7866b16e5ac530cd3d660957cfd4e11", "block": 135493042}
+{"transaction": "revision accepted: acceptRevision", "hash": "0xf0c74d69ed17ac247a0ce54dc4c4dc2113e282ab05ed67f01331203e338f01ac", "block": 135493043}
+{"transaction": "revision accepted: confirmCompletion", "hash": "0x9f8034524b1622e7321da83fadc3008180c99f06d6f4073c117b8608ff25504d", "block": 135493044}
+{"transaction": "revision cancelled: create", "hash": "0xcd9dfce5000470eec425ea9ea4ff47bbedf02b998340e493919583415d6202e4", "block": 135493045}
+{"transaction": "revision cancelled: proposeRevision", "hash": "0x9e08c4766f1899fe2f91e71394cf04390692ab02e4ab24a18c5b07eb90a09448", "block": 135493046}
+{"transaction": "revision cancelled: cancelPending", "hash": "0x56492f43b48d3484fb2c755d49c48c8a9da1563c015844d231ed03e2bef7a3a5", "block": 135493047}
+{"scenarioGroup": "lifecycle", "status": "PASS"}
+{"forkRehearsal": "FAILED", "errorType": "RpcError", "detail": null}

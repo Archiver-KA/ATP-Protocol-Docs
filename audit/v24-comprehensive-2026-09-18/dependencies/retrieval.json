@@ -1,0 +1,28 @@
+[
+  {
+    "file": "solidity-bugs.json",
+    "url": "https://raw.githubusercontent.com/ethereum/solidity/develop/docs/bugs.json",
+    "sha256": "bb504a299e08cde52a48fb6a158a9ce61e2a70a8bea676550edbd6e89718ef2b",
+    "retrievedAtUtc": "2026-09-18T06:28:23.892719+00:00"
+  },
+  {
+    "file": "openzeppelin-advisories.json",
+    "url": "https://api.github.com/repos/OpenZeppelin/openzeppelin-contracts/security-advisories?per_page=100",
+    "sha256": "0ecca9b02f959cf9bf62b0da5700a3030b94e4709fc0e6d6f661de215c2d1e1c",
+    "retrievedAtUtc": "2026-09-18T06:28:24.637536+00:00"
+  },
+  {
+    "file": "z3-pypi.json",
+    "url": "https://pypi.org/pypi/z3-solver/json",
+    "sha256": "af20b299aed93b062b90151942981e5f26f055d5e878d83da82f5a269d30bdc0",
+    "retrievedAtUtc": "2026-09-18T06:28:25.235547+00:00"
+  },
+  {
+    "file": "openzeppelin-contracts-v5.0.2.zip",
+    "url": "https://codeload.github.com/OpenZeppelin/openzeppelin-contracts/zip/refs/tags/v5.0.2",
+    "resolvedUrl": "https://codeload.github.com/OpenZeppelin/openzeppelin-contracts/zip/refs/tags/v5.0.2",
+    "sha256": "ca49e0776066328da0087977864dfaef0d5e54a0ea9859236a7cd9ad02abb9e5",
+    "retrievedAtUtc": "2026-09-18T06:52:21.655998+00:00",
+    "purpose": "Fresh HTTPS re-acquisition matched existing archive; not a claim about its original download timestamp"
+  }
+]

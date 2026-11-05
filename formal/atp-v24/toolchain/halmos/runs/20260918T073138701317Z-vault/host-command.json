@@ -1,0 +1,14 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--",
+    "/home/orina/.local/share/atp-halmos-v24/venv/bin/python",
+    "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/source-proof-worker.py",
+    "--run-dir",
+    "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/runs/20260918T073138701317Z-vault",
+    "--execute"
+  ],
+  "startedAt": "2026-09-18T07:31:39.255353+00:00"
+}

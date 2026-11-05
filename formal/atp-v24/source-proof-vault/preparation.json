@@ -1,0 +1,109 @@
+{
+  "schema": "atp-v24-vault-source-harness-preparation-v1",
+  "createdAtUtc": "2026-09-18T07:06:09.476544+00:00",
+  "status": "PREPARED_NOT_COMPILED_OR_PROVED",
+  "target": "src/settlement/EscrowVault.sol",
+  "contract": "EscrowVaultV24SourceProof",
+  "predicateCount": 12,
+  "predicates": [
+    {
+      "name": "check_DepositRequiresExactCore",
+      "parameters": "uint256 amount",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_CoreDepositStillNeedsAdmissionRole",
+      "parameters": "uint256 amount",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_ExactEngineSettlesAfterRoleRevocation",
+      "parameters": "uint256 amount, uint256 fee",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_WrongEngineCannotSettle",
+      "parameters": "uint256 amount",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_PrincipalAndThreeFeeLegsConserve",
+      "parameters": "uint256 amount, uint256 buyerOut, uint256 companyFee, uint256 ecosystemFee, uint256 disputeFee",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_PermissionlessClaimHasFixedRecipient",
+      "parameters": "uint256 amount, uint256 fee, uint8 kindSeed, address caller",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_FailedClaimPreservesLiabilityAndPrincipal",
+      "parameters": "uint256 amount, uint256 fee, uint8 kindSeed",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_FeeClaimAtMostOnce",
+      "parameters": "uint256 amount, uint256 fee, uint8 kindSeed",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_MandatoryPayoutFailureIsStutter",
+      "parameters": "uint256 amount, uint256 buyerOut, uint256 heldFee",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_OverdistributionRejected",
+      "parameters": "uint256 amount",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_HeldFeeIsNotWithdrawableExcess",
+      "parameters": "uint256 amount, uint256 fee",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_TwoAtomSharedLiabilityIsolation",
+      "parameters": "uint256 amountA, uint256 feeA, uint256 amountB, uint256 feeB, uint8 order",
+      "status": "NOT_RUN"
+    }
+  ],
+  "files": [
+    {
+      "path": "formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol",
+      "sha256": "f7b9b4812d7181748effc71c5ed4e9806bfa3dca190a240e3f45d01c86162137",
+      "bytes": 29870
+    },
+    {
+      "path": "formal/atp-v24/source-proof-vault/README.md",
+      "sha256": "1d6c3223e3bddbb1a2c26cacb6997b31c4812f3fbb21c7c07d960fdc71eff3d1",
+      "bytes": 9489
+    },
+    {
+      "path": "src/settlement/EscrowVault.sol",
+      "sha256": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+      "bytes": 13899
+    },
+    {
+      "path": "src/interfaces/IEscrowVault.sol",
+      "sha256": "c37f6df776c3362ee70acee0ab22b594b019ff5b78f34bfb61e95e92001af9d5",
+      "bytes": 2259
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "sha256": "8b407154bd72f635d18ceaab9fa4ee0b484343d47649c980f028ec31ab168c2d",
+      "bytes": 5888
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "sha256": "478331c490a5bd4b63407f32e734b81bc928f05b895389791280a90faec464cd",
+      "bytes": 7259
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "sha256": "5a3c1b4405812d6254f27b32772d9b5e6ac9b8ce1adb7933bc60ed891418dec3",
+      "bytes": 3324
+    }
+  ],
+  "scope": "Exact synchronous ERC20 with optional recipient revert; separate Core/Engine actor wrappers; full uint256 amounts under stated valid-state guards; 2 atoms and all 6 valid post-deposit settle/claim orders; no Core/ACM/Engine policy or callback proof",
+  "manifestLimit": "Selected preparation files only; complete compiler/dependency closure must be captured by scheduled proof runner"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "E500_rounding_witness",
+  "description": "The one-base-unit rounding branch is not vacuous",
+  "expected": "sat",
+  "result": "sat",
+  "seconds": 0.016,
+  "timeoutMs": 15000,
+  "querySha256": "82f94ca00287a249199eab1e5f3100e36f827d5a82689db8068a8601f7309d60",
+  "statistics": "(:added-eqs             12\n :arith-eq-adapter      3\n :arith-branch          1\n :arith-conflicts       1\n :arith-dio-calls       1\n :arith-lower           9\n :arith-make-feasible   4\n :arith-max-columns     23\n :arith-max-rows        9\n :arith-patches         2\n :arith-patches-success 1\n :arith-upper           11\n :binary-propagations   6\n :conflicts             1\n :decisions             1\n :del-clause            3\n :final-checks          2\n :max-memory            18.30\n :memory                17.34\n :mk-bool-var           22\n :mk-clause             3\n :mk-clause-binary      6\n :num-allocs            5993958\n :num-checks            1\n :propagations          6\n :rlimit-count          8169\n :time                  0.01)",
+  "witness": {
+    "seller_gross": "1",
+    "escrow_value": "20"
+  },
+  "expectationMet": true
+}

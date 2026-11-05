@@ -1,0 +1,45 @@
+trace_kind,claim_ids,required_refinement,full_claim_status
+ADAPTER_CLONE_INITIALIZE,CAEM-R1;CAEM-R2;CAEM-S5;CAEM-DEL-11,any first caller may initialize clone storage; factory atomic deployment must establish the intended binding and every revert must stutter,OPEN
+ADAPTER_FACTORY_CREATE,CAEM-R1;CAEM-R2;CAEM-S5;CAEM-DEL-11,exact live-session root deploys and initializes one deterministic bound clone or the transaction stutters,OPEN
+ADAPTER_SESSION_CREATE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-ATOM-06;CAEM-DEL-03;CAEM-DEL-11;CAEM-DEL-12,exact forwarding allowance reset and token callbacks refine one finite serial trace while preserving the created atom config observation,OPEN
+ADAPTER_SWEEP,CAEM-R1;CAEM-R2;CAEM-ATOM-06;CAEM-PAY-11;CAEM-DEL-12,only exact root receives residual funds and callback traces serialize or fully roll back,OPEN
+ADAPTER_TIMEOUT,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-LIFE-03;CAEM-LIFE-06,adapter and any nested settlement callback refine a deterministic finite timeout trace or stutter while preserving terminal observations,OPEN
+ADAPTER_TIMEOUT_BATCH,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-ATOM-06;CAEM-C3;CAEM-LIFE-06,batch result refines an input-length ordered finite serial trace with positionally isolated failed items and preserved terminal observations,OPEN
+ASSET_INVENTORY,CAEM-R1;CAEM-R2;CAEM-ASSET-01;CAEM-S4,inventory delta preserves aggregate asset conservation,OPEN
+ASSET_ISSUANCE,CAEM-R1;CAEM-R2;CAEM-ASSET-01;CAEM-S5,namespaced issuance establishes well formed inventory either by seller self creation or by an issuer role createFor call,OPEN
+ATOM_ACCEPT,CAEM-R1;CAEM-R2;CAEM-LIFE-01;CAEM-ASSET-02,seller activation and reserve commit atomically or stutter,OPEN
+ATOM_ASSET_RESERVE,CAEM-R1;CAEM-R2;CAEM-ASSET-02;CAEM-C3,reserve changes only named atom lock and shared inventory aggregate,OPEN
+ATOM_ASSET_SETTLE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-ASSET-03;CAEM-ASSET-04;CAEM-ASSET-05,one shot disposition conserves lock quantity and preserves terminal entitlement observations,OPEN
+ATOM_CANCEL,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-LIFE-02;CAEM-LIFE-04;CAEM-LIFE-05;CAEM-PAY-05;CAEM-S3,cancellation by either immutable root settles with a legal zero-fee terminal result or stutters,OPEN
+ATOM_COMPLETE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-LIFE-02;CAEM-LIFE-04;CAEM-LIFE-05;CAEM-S3,completion and nested payout callbacks preserve legal immutable terminal observations,OPEN
+ATOM_CREATE_AND_ESCROW,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-ID-01;CAEM-PAY-01,intent consumption config snapshot atom creation optional reserve and exact escrow refine a finite serial trace,OPEN
+ATOM_ESCROW_DEPOSIT,CAEM-R1;CAEM-R2;CAEM-ATOM-06;CAEM-PAY-01;CAEM-PAY-02;CAEM-PAY-03;CAEM-PAY-11,token deltas callbacks and accounted liability establish exact per atom custody or stutter,OPEN
+ATOM_ESCROW_SETTLE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-ATOM-06;CAEM-PAY-02;CAEM-PAY-03;CAEM-PAY-04;CAEM-PAY-08;CAEM-PAY-11,payout callbacks serialize and preserve liabilities solvency exact deltas and terminal payout observations,OPEN
+ATOM_OPEN_DISPUTE,CAEM-R1;CAEM-R2;CAEM-LIFE-05;CAEM-S5,authorized dispute opening preserves atom identity and deadline policy,OPEN
+ATOM_RESOLVE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-LIFE-04;CAEM-LIFE-05;CAEM-S3,authorized decision consumption and callback-capable settlement are atomic and terminal,OPEN
+ATOM_REVISION_ACCEPT,CAEM-R1;CAEM-R2;CAEM-LIFE-08;CAEM-ASSET-02,reacceptance binds revision and atomically commits only the required asset reserve,OPEN
+ATOM_REVISION_PROPOSE,CAEM-R1;CAEM-R2;CAEM-LIFE-08;CAEM-S5,authorized proposal changes only revision snapshot and deadline,OPEN
+ATOM_SETTLEMENT_COMPOSE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-S4;CAEM-PAY-04;CAEM-PAY-06;CAEM-PAY-10;CAEM-ASSET-03,vault and asset dispositions plus callbacks compose into one finite trace and observable terminal result,OPEN
+ATOM_TIMEOUT,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-ATOM-06;CAEM-LIFE-03;CAEM-LIFE-04;CAEM-LIFE-05;CAEM-LIFE-06;CAEM-S3,deadline action derives deterministic legal result and callback-capable finalization exactly once,OPEN
+CONFIG_CORE_BINDING,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-CFG-02;CAEM-S5,governance one time core binding establishes the canonical lifecycle writer and preserves the config observation or stutters,OPEN
+CONFIG_REGISTRATION,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-CFG-01,registration checks code and protocolVersion and records a settle only module-address set while preserving the config observation,OPEN
+CONFIG_RETIREMENT,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-CFG-06,retirement occurs only after every snapshotted live resource drains and preserves the config observation,OPEN
+CONFIG_ROTATION,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-CFG-02;CAEM-CFG-03;CAEM-CFG-04;CAEM-CFG-05;CAEM-CFG-07,activation validates module backlinks exact roles and treasury separation then rotates prospectively while old snapshots remain settleable,OPEN
+DELEGATION_CONSUME,CAEM-R1;CAEM-R2;CAEM-DEL-02;CAEM-DEL-03;CAEM-DEL-04;CAEM-DEL-05;CAEM-DEL-06;CAEM-DEL-07,exact core consumption enforces scopes bounds spend periods revocation and one shot only when configured,OPEN
+DELEGATION_CREATE,CAEM-R1;CAEM-R2;CAEM-DEL-01;CAEM-DEL-08;CAEM-S5,session identity and mandatory terms establish bounded revocable delegated capability,OPEN
+DELEGATION_REVOKE_ALL,CAEM-R1;CAEM-R2;CAEM-DEL-07,epoch advance prevents every prior session from future authorization,OPEN
+DELEGATION_REVOKE_ONE,CAEM-R1;CAEM-R2;CAEM-DEL-07,revoked session cannot authorize a future action,OPEN
+ENVIRONMENT_TOKEN_ACTION,,standalone SIN ledger mutations are explicit environment steps outside CAEM R1 and R2 and may only be nested through separately inventoried ATP token-call traces,OPEN
+FINALITY_PROJECTION,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-REC-01;CAEM-REC-02;CAEM-REC-03,claim reads final state and writes only a one shot non authoritative root-owned soulbound projection,OPEN
+IMPLEMENTATION_PAUSE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-AUTH-02,authorized pause changes creation admission without blocking drain paths and preserves snapshotted config observations,OPEN
+IMPLEMENTATION_UNPAUSE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-AUTH-02,governance only unpause restores creation admission and preserves snapshotted config observations,OPEN
+PROJECTION_APPROVAL,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-REC-03,hidden approval metadata refines stutter and preserves the soulbound receipt projection,OPEN
+RESOLUTION_APPROVAL,CAEM-R1;CAEM-R2;CAEM-LIFE-05;CAEM-S5,root approval contributes only to the matching valid decision,OPEN
+RESOLUTION_CONSUME,CAEM-R1;CAEM-R2;CAEM-LIFE-05;CAEM-S3,decision consumption is exact core and at most once,OPEN
+RESOLUTION_OPEN,CAEM-R1;CAEM-R2;CAEM-LIFE-05;CAEM-S5,case roots and deadline bind the disputed atom exactly once,OPEN
+RESOLUTION_RECORD,CAEM-R1;CAEM-R2;CAEM-LIFE-05;CAEM-S5,resolver record is valid preflighted and final before consumption,OPEN
+REVERT_STUTTER,CAEM-R2;CAEM-R3;CAEM-REC-03,forbidden projection transfer reverts with unchanged receipt projection observable and hidden state,OPEN
+ROLE_GRAPH_MUTATION,CAEM-R1;CAEM-R2;CAEM-S5,role membership and admin mutations are hidden stutter steps whose future guards still refine declared capabilities,OPEN
+TOKEN_DISABLE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-AUTH-03,guardian or governance disable affects new admission only and preserves existing fee snapshots,OPEN
+TOKEN_ENABLE,CAEM-R1;CAEM-R2;CAEM-R3;CAEM-AUTH-03,only policy governance enables or reenables token admission while preserving existing fee snapshots,OPEN
+VAULT_EXCESS_WITHDRAW,CAEM-R1;CAEM-R2;CAEM-ATOM-06;CAEM-PAY-02;CAEM-PAY-03;CAEM-PAY-09;CAEM-PAY-11;CAEM-S5,emergency callback trace cannot reduce liabilities exceed excess or cross subsidize escrows,OPEN

@@ -1,0 +1,19 @@
+{
+  "id": "C04_M_forget_held_liability",
+  "description": "Counterexample if settlement removes fees from accounted custody before payment",
+  "expected": "sat",
+  "result": "sat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "b2706feea39063896fed3f8b300f6e03ccd1ea8e3eb6e823090519f24e6734f2",
+  "statistics": "(:arith-lower         4\n :arith-make-feasible 1\n :arith-max-columns   13\n :arith-max-rows      4\n :arith-upper         5\n :final-checks        1\n :max-memory          18.41\n :memory              18.04\n :mk-bool-var         9\n :num-allocs          36178283\n :num-checks          1\n :rlimit-count        20915\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     2\n :time                0.01)",
+  "witness": {
+    "settled_value": "1",
+    "token_balance": "1",
+    "fee_claims_total": "0",
+    "held_fee": "1",
+    "accounted_total": "1",
+    "principal_total": "1"
+  },
+  "expectationMet": true
+}

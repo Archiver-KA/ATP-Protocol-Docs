@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "runId": "20260920T141636049911Z-composition",
+  "lane": "composition",
+  "harness": "formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol",
+  "contract": "DisputeCompositionV24SourceProof",
+  "expectedChecks": [
+    "check_AwardEligibilityAndEndpointsAtTf",
+    "check_FailedFeeClaimIndependentOfFinality",
+    "check_FirstFinalityBSOrAward",
+    "check_MixedRoutesCloseExactlyAtTn",
+    "check_SecondPayoutRollbackAndSamePackageRetry",
+    "check_StrictExpiryAndFreshPackage"
+  ],
+  "allDeclaredChecks": [
+    "check_AwardEligibilityAndEndpointsAtTf",
+    "check_FailedFeeClaimIndependentOfFinality",
+    "check_FirstFinalityBSOrAward",
+    "check_MixedRoutesCloseExactlyAtTn",
+    "check_SecondPayoutRollbackAndSamePackageRetry",
+    "check_StrictExpiryAndFreshPackage"
+  ],
+  "exactCheckPattern": "^(?:check_AwardEligibilityAndEndpointsAtTf|check_FailedFeeClaimIndependentOfFinality|check_FirstFinalityBSOrAward|check_MixedRoutesCloseExactlyAtTn|check_SecondPayoutRollbackAndSamePackageRetry|check_StrictExpiryAndFreshPackage)\\(",
+  "allDeclaredChecksSelected": true,
+  "archiveSha256": "62efe8464e7108424e6a46db93161d2e8485b18a841359725ca7d84e5e1048a0",
+  "inputFileCount": 363,
+  "linuxRunDir": "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141636049911Z-composition",
+  "limits": {
+    "wallSeconds": 3600,
+    "addressSpaceMiBPerProcess": 3072,
+    "solverMemoryMiB": 1024,
+    "solverThreads": 1,
+    "cpuCount": 2,
+    "branchingTimeoutSeconds": 2,
+    "assertionTimeoutSeconds": 120,
+    "loopBound": 64,
+    "normalWitnessTimeoutSeconds": 30
+  },
+  "scope": "Exactly the selected production-import check functions; no whole-protocol claim",
+  "requiredFiniteCaseCoverage": "PENDING",
+  "network": "fresh namespace, no interfaces except down loopback",
+  "sourceMount": "read-only bind mount in private mount namespace"
+}

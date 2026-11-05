@@ -1,0 +1,23 @@
+{
+  "scope": "Synthetic local Python cache binding demonstration only; installed packages unchanged",
+  "sourceContent": "VALUE = 'B'\n",
+  "sourceSha256": "5db0c1b2ab159b9ae031c64b96094ec26e3a3c7a37d12b29c65b74fc5660c27b",
+  "cacheSha256": "a7bfb79759545f162a061264ffff2e6e57b7b4cb5abd3ccae07d3a53e49b900c",
+  "timestamp": 1789716986,
+  "command": [
+    "/home/orina/.local/share/atp-halmos-v24/venv/bin/python",
+    "-B",
+    "-c",
+    "import review_cache_fixture; print(review_cache_fixture.VALUE)"
+  ],
+  "controlledEnvironment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C.UTF-8",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "noWritesExistingCacheStdout": "A\n",
+  "freshPrefixStdout": "B\n",
+  "bytecodeWriteDisableDoesNotDisableCacheReads": true,
+  "freshPrefixUsesBoundSource": true
+}

@@ -1,0 +1,242 @@
+{
+    "exitcode": 1,
+    "test_results": {
+        "formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:ArbitrationAwardAuthoritySourceProof": [
+            {
+                "name": "check_ApprovingOutsiderRejected(bytes32,uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    4,
+                    3,
+                    0
+                ],
+                "time": [
+                    0.26646016200001554,
+                    0.26644146199998886,
+                    1.3499999994337486e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_ArbitraryCallerHasNoImplicitVote(bytes32,address)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    2,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.318028054999985,
+                    0.3179794549999997,
+                    3.7800000001197986e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_DigestBinding(bytes32,bytes32)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.1704026750000196,
+                    0.1703729750000207,
+                    1.1700000015935075e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_DistinctMemberPairAndReverse(bytes32,uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    4,
+                    3,
+                    0
+                ],
+                "time": [
+                    0.2672863620000214,
+                    0.2672739619999902,
+                    7.399999987001138e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_DuplicateMemberRejected(bytes32,uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    4,
+                    3,
+                    0
+                ],
+                "time": [
+                    0.1518758790000163,
+                    0.15184817900001235,
+                    2.2999999998774e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_MemberSignatureBinding(bytes32,bytes32)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.19661797200001274,
+                    0.19659897200000387,
+                    1.3600000016822378e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_MissingSecondSignatureRejected(bytes32)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.09969018500001425,
+                    0.09967558499999996,
+                    9.299999987888441e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_RevertingMemberFailsClosed(bytes32,bool)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    3,
+                    2,
+                    0
+                ],
+                "time": [
+                    0.22792906800000878,
+                    0.22791666800000598,
+                    7.89999998573876e-06
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_SingleTupleProofRejected(bytes32)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.08792698700000301,
+                    0.08790618700001573,
+                    1.500000001897206e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_SwappedSignatureTokensRejected(bytes32)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.15238277800000333,
+                    0.15235367800002564,
+                    2.1300000014434772e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_TrailingByteRejected(bytes32,uint8)",
+                "exitcode": 1,
+                "num_models": 1,
+                "models": [
+                    {
+                        "model": {
+                            "p_suffix_uint8_9803a9f_00": {
+                                "full_name": "p_suffix_uint8_9803a9f_00",
+                                "variable_name": "suffix",
+                                "solidity_type": "uint8",
+                                "smt_type": "BitVec 256",
+                                "size_bits": 256,
+                                "value": 0
+                            }
+                        },
+                        "is_valid": true
+                    }
+                ],
+                "num_paths": [
+                    3,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.19274527199999625,
+                    0.19253037199999312,
+                    0.000209600000005139
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_TruncatedMagicFailsClosed(bytes32,bool)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    3,
+                    2,
+                    0
+                ],
+                "time": [
+                    0.2713191619999975,
+                    0.27129556200000593,
+                    1.720000000204891e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_WrongMagicFailsClosed(bytes32,bool)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    3,
+                    2,
+                    0
+                ],
+                "time": [
+                    0.22400596800000017,
+                    0.22399026799999433,
+                    9.499999976014806e-06
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

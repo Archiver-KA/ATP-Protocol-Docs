@@ -1,0 +1,11 @@
+{
+  "id": "E500_conservation",
+  "description": "SellerNet + BuyerNet + held fee equals complete escrow",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "25ce0060995c70cce1b6d3fab5741e5beb76f2fd5595b495a4f51141e68f134c",
+  "statistics": "(:max-memory   18.30\n :memory       17.19\n :num-allocs   2151671\n :rlimit-count 5437)",
+  "expectationMet": true
+}

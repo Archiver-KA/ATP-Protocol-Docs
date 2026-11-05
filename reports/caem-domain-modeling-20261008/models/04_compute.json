@@ -1,0 +1,1282 @@
+{
+  "caemIrVersion": "0.2",
+  "intentId": "CAEM-TEMPLATE-D04",
+  "source": {
+    "kind": "DOMAIN_REFERENCE_DERIVED_TEMPLATE",
+    "commercialAgreementProvided": false,
+    "reference": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md",
+    "referenceSHA256": "5c3ec6c1a8a7238a306476dad8772b229b7a8f350757a52995cbd91083b38ba0"
+  },
+  "domain": {
+    "id": "04_compute",
+    "label": "Compute / cloud"
+  },
+  "authorityEffect": "NONE",
+  "principals": [
+    {
+      "id": "D04-B",
+      "type": "UNKNOWN",
+      "name": "Bên thuê compute",
+      "roles": [
+        "COMMERCIAL_PARTY_B"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-S",
+      "type": "UNKNOWN",
+      "name": "Nhà cung cấp compute",
+      "roles": [
+        "COMMERCIAL_PARTY_S"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-B-COMMITMENT_APPROVER",
+      "type": "UNKNOWN",
+      "name": "Vai trò phê duyệt commitment của B",
+      "roles": [
+        "COMMERCIAL_COMMITMENT_APPROVER"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ],
+      "rootRef": "D04-B"
+    },
+    {
+      "id": "D04-B-ROOT_WALLET_SIGNER",
+      "type": "UNKNOWN",
+      "name": "Vai trò ví/chữ ký root của B",
+      "roles": [
+        "ROOT_WALLET_SIGNER_REQUIREMENT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ],
+      "rootRef": "D04-B"
+    },
+    {
+      "id": "D04-S-COMMITMENT_APPROVER",
+      "type": "UNKNOWN",
+      "name": "Vai trò phê duyệt commitment của S",
+      "roles": [
+        "COMMERCIAL_COMMITMENT_APPROVER"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ],
+      "rootRef": "D04-S"
+    },
+    {
+      "id": "D04-S-ROOT_WALLET_SIGNER",
+      "type": "UNKNOWN",
+      "name": "Vai trò ví/chữ ký root của S",
+      "roles": [
+        "ROOT_WALLET_SIGNER_REQUIREMENT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ],
+      "rootRef": "D04-S"
+    },
+    {
+      "id": "D04-OBSERVER",
+      "type": "UNKNOWN",
+      "name": "Nguồn observation chưa xác định",
+      "roles": [
+        "EVIDENCE_ONLY"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-AGENT",
+      "type": "UNKNOWN",
+      "name": "AI planner chưa có mandate execution",
+      "roles": [
+        "PLANNER_BY_DEFAULT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-DELEGATED_EXECUTOR",
+      "type": "UNKNOWN",
+      "name": "Vai trò delegate/executor cần mandate riêng",
+      "roles": [
+        "DELEGATED_EXECUTOR_REQUIREMENT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-EXECUTOR_OPERATOR",
+      "type": "UNKNOWN",
+      "name": "Vai trò operator của executor nếu có",
+      "roles": [
+        "EXECUTOR_OPERATOR_REQUIREMENT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-SUBMITTER",
+      "type": "UNKNOWN",
+      "name": "Vai trò gửi transaction, không tự có quyền quyết định",
+      "roles": [
+        "TRANSACTION_SUBMITTER_REQUIREMENT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-FACT-CAPACITY_RESERVATION",
+      "type": "UNKNOWN",
+      "name": "Thẩm quyền xác nhận capacity reservation",
+      "roles": [
+        "FACT_AUTHORITY_CAPACITY_RESERVATION"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-FACT-METER_VALIDATION",
+      "type": "UNKNOWN",
+      "name": "Thẩm quyền xác nhận compute usage meter",
+      "roles": [
+        "FACT_AUTHORITY_METER_VALIDATION"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-FACT-BILLING_AMOUNT",
+      "type": "UNKNOWN",
+      "name": "Thẩm quyền chốt bill compute",
+      "roles": [
+        "FACT_AUTHORITY_BILLING_AMOUNT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-FACT-SLA_REMEDY",
+      "type": "UNKNOWN",
+      "name": "Thẩm quyền xác định credit do capacity/SLA",
+      "roles": [
+        "FACT_AUTHORITY_SLA_REMEDY"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-BUSINESS_ACCEPTANCE_A1",
+      "type": "UNKNOWN",
+      "name": "Vai trò business acceptance cho Reservation cho một slot",
+      "roles": [
+        "BUSINESS_ACCEPTANCE_AUTHORITY_REQUIREMENT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-BUSINESS_ACCEPTANCE_A2",
+      "type": "UNKNOWN",
+      "name": "Vai trò business acceptance cho Usage của slot đã chốt",
+      "roles": [
+        "BUSINESS_ACCEPTANCE_AUTHORITY_REQUIREMENT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-BUSINESS_ACCEPTANCE_A3",
+      "type": "UNKNOWN",
+      "name": "Vai trò business acceptance cho Credit do thiếu capacity",
+      "roles": [
+        "BUSINESS_ACCEPTANCE_AUTHORITY_REQUIREMENT"
+      ],
+      "authorityStatus": "UNKNOWN",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "D04-O1",
+      "class": "BOUNDED_COMMERCIAL_UNIT",
+      "description": "Reservation cho một slot",
+      "unit": "slot",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-O2",
+      "class": "BOUNDED_COMMERCIAL_UNIT",
+      "description": "Usage của slot đã chốt",
+      "unit": "GPU-hour",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-O3",
+      "class": "PAYABLE",
+      "description": "Credit do thiếu capacity",
+      "unit": "payment",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    }
+  ],
+  "clauses": [],
+  "authorityBindings": [
+    {
+      "principalRef": "D04-B",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-S",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-B-COMMITMENT_APPROVER",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-B-ROOT_WALLET_SIGNER",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-S-COMMITMENT_APPROVER",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-S-ROOT_WALLET_SIGNER",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-OBSERVER",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-AGENT",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-DELEGATED_EXECUTOR",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-EXECUTOR_OPERATOR",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-SUBMITTER",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-FACT-CAPACITY_RESERVATION",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-FACT-METER_VALIDATION",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-FACT-BILLING_AMOUNT",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-FACT-SLA_REMEDY",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-BUSINESS_ACCEPTANCE_A1",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-BUSINESS_ACCEPTANCE_A2",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    },
+    {
+      "principalRef": "D04-BUSINESS_ACCEPTANCE_A3",
+      "address": null,
+      "controllerRef": null,
+      "assignmentStatus": "UNKNOWN",
+      "mandateRef": null,
+      "grantedCapabilities": []
+    }
+  ],
+  "authoritySeparation": {
+    "logicalRoleReferencesDistinct": true,
+    "actualPersonOrControllerIndependence": "UNKNOWN",
+    "roleCoincidencePolicy": "REQUIRES_SOURCE_POLICY_AND_MANDATE; distinct role IDs neither prove independence nor authorize substitution",
+    "skillGrantsAuthority": false
+  },
+  "standingIntents": [
+    {
+      "id": "D04-SI",
+      "principalRef": "D04-B",
+      "objectClass": "04_compute",
+      "constraints": {
+        "scope": "CANDIDATE_TEMPLATE_ONLY",
+        "commercialApproval": "UNKNOWN",
+        "doesNotAuthorizeOtherPartySpending": true,
+        "futurePeriodOrContingentAmount": "MATERIALIZE_ONLY_AFTER_EXACT_TERMS_AND_MANDATE"
+      },
+      "validFrom": null,
+      "validUntil": null,
+      "revocable": true,
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    }
+  ],
+  "candidateAtoms": [
+    {
+      "id": "D04-A1",
+      "obligorRef": "D04-S",
+      "obligeeRef": "D04-B",
+      "beneficiaryRef": "D04-B",
+      "payerRef": "D04-B",
+      "settlementReceiverRef": "D04-S",
+      "objectRef": "D04-O1",
+      "obligationType": "BOUNDED_PERFORMANCE",
+      "quantity": {
+        "mode": "UNKNOWN",
+        "unit": "slot",
+        "value": null
+      },
+      "consideration": {
+        "mode": "UNKNOWN",
+        "value": null,
+        "currency": null
+      },
+      "time": {
+        "notBefore": null,
+        "target": null,
+        "deadline": null,
+        "period": null,
+        "challengeUntil": null,
+        "expiry": null
+      },
+      "authority": {
+        "status": "UNKNOWN",
+        "requiredPrincipalRef": "D04-B",
+        "capability": "ACTION_SPECIFIC_MANDATE_REQUIRED",
+        "commercialParties": [
+          "D04-B",
+          "D04-S"
+        ],
+        "commercialCommitmentApprovers": [
+          "D04-B-COMMITMENT_APPROVER",
+          "D04-S-COMMITMENT_APPROVER"
+        ],
+        "rootWalletSignerRefs": [
+          "D04-B-ROOT_WALLET_SIGNER",
+          "D04-S-ROOT_WALLET_SIGNER"
+        ],
+        "businessAcceptanceAuthorityRef": "D04-BUSINESS_ACCEPTANCE_A1",
+        "factAuthorityRequirementRefs": [
+          "D04-EA-CAPACITY_RESERVATION"
+        ],
+        "evidenceEvaluatorRefs": [
+          "D04-FACT-CAPACITY_RESERVATION"
+        ],
+        "observerRef": "D04-OBSERVER",
+        "delegatedExecutorRef": "D04-DELEGATED_EXECUTOR",
+        "executorOperatorRef": "D04-EXECUTOR_OPERATOR",
+        "transactionSubmitterRef": "D04-SUBMITTER",
+        "rootAuthorizationBindings": "UNKNOWN_REQUIRES_PARTY_TO_WALLET_MANDATE",
+        "evidenceSubmissionImpliesCompletionAuthority": false,
+        "businessAcceptanceImpliesRootSigningAuthority": false,
+        "commitmentApprovalImpliesTransactionSigningAuthority": false,
+        "grantedCapabilities": []
+      },
+      "evidenceRequirementRefs": [
+        "D04-E1",
+        "D04-E1-CAPACITY_RESERVATION"
+      ],
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ],
+      "monetaryTerms": {
+        "status": "BLOCKED_UNQUOTED",
+        "approvedNetPayable": {
+          "value": null,
+          "tokenAddress": null,
+          "baseUnits": null,
+          "recipientRef": "D04-S",
+          "approvalRef": null
+        },
+        "escrowGrossValue": {
+          "value": null,
+          "tokenAddress": null,
+          "baseUnits": null
+        },
+        "businessAmountBasis": "UNKNOWN_NET_OR_GROSS",
+        "feeAllocation": {
+          "feeBearerRef": null,
+          "allocationBasis": "UNKNOWN",
+          "approvalRefs": [],
+          "grossUpAuthorized": false,
+          "roundingPolicy": null
+        },
+        "actualFeeQuotation": {
+          "status": "MISSING",
+          "configId": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+          "feePolicyAddress": null,
+          "expectedFeePolicyHash": null,
+          "tokenAddress": null,
+          "tokenDecimals": null,
+          "quotedAtBlock": null,
+          "quoteValidityBasis": null,
+          "allowedFinalizationRoutes": [],
+          "routePayouts": [],
+          "quotationSourceRef": null
+        },
+        "requiredGates": [
+          "NET_GROSS_AMOUNT_BASIS_APPROVED",
+          "FEE_BEARER_AND_ANY_GROSS_UP_AUTHORIZED",
+          "ACTUAL_CONFIG_TOKEN_ROUTE_BOUND_FEE_QUOTATION_VERIFIED",
+          "ROUNDING_AND_EXPECTED_NET_RECEIPT_RECONCILED"
+        ],
+        "mandatoryChecks": [
+          "Quote the actual fee snapshot for the exact config/token and authorized route; do not use an assumed universal rate.",
+          "Verify rootSeller net proceeds against approvedNetPayable in token base units after rounding.",
+          "A different dispute route requires separate fee/payout reconciliation; a normal-route quote is not a dispute payout guarantee.",
+          "Do not increase grossValue or treat protocol finality as debt discharge without independent authorization and reconciliation."
+        ],
+        "outcomeSemantics": {
+          "RELEASE": {
+            "cashRecipientRef": "D04-S",
+            "businessMeaning": "PAYMENT_ATTEMPT_REQUIRES_NET_RECEIPT_RECONCILIATION"
+          },
+          "REFUND": {
+            "cashRecipientRef": "D04-B",
+            "businessMeaning": "RETURN_OF_THIS_ESCROW_TO_PAYER_NOT_BUSINESS_CREDITOR_REFUND"
+          },
+          "CANCELLED": {
+            "cashRecipientRef": "D04-B",
+            "businessMeaning": "PENDING_ESCROW_CANCELLED_NOT_PAYMENT_OF_APPROVED_PAYABLE"
+          },
+          "EXPIRED": {
+            "cashRecipientRef": "D04-B",
+            "businessMeaning": "PENDING_ESCROW_EXPIRED_NOT_PAYMENT_OF_APPROVED_PAYABLE"
+          },
+          "SPLIT": {
+            "cashRecipientRefs": [
+              "D04-B",
+              "D04-S"
+            ],
+            "businessMeaning": "PARTIAL_CASH_SETTLEMENT_REQUIRES_AUTHORIZED_AMOUNT_AND_FEE_RECONCILIATION"
+          }
+        },
+        "legalDebtDischarge": "NOT_ESTABLISHED_BY_PROTOCOL_OUTCOME_ALONE",
+        "unpaidBalancePolicy": "UNKNOWN_REQUIRES_AUTHORIZED_BUSINESS_DETERMINATION"
+      },
+      "materializationStatus": "BLOCKED",
+      "blockers": [
+        "NO_SOURCE_COMMERCIAL_AGREEMENT",
+        "ROOT_IDENTITIES_AND_MANDATES_UNKNOWN",
+        "EXACT_VALUE_AND_TOKEN_UNKNOWN",
+        "NET_GROSS_FEE_ALLOCATION_UNAPPROVED",
+        "ACTUAL_FEE_QUOTATION_MISSING",
+        "FACT_SCOPED_AUTHORITIES_AND_MANDATES_UNKNOWN",
+        "ROOT_WALLET_SIGNER_BINDINGS_UNKNOWN",
+        "TIME_TERMS_AND_DEFAULT_RELEASE_NOT_APPROVED",
+        "Capacity reservation được xác nhận bên ngoài ATP"
+      ],
+      "runtimeMapping": {
+        "status": "PROPOSED_AFTER_GATES",
+        "rootBuyerRef": "D04-B",
+        "rootSellerRef": "D04-S",
+        "payerRef": "D04-B",
+        "refundBeneficiaryRef": "D04-B",
+        "rootBuyerWalletSignerRef": "D04-B-ROOT_WALLET_SIGNER",
+        "rootSellerWalletSignerRef": "D04-S-ROOT_WALLET_SIGNER",
+        "rootBuyerAddress": null,
+        "rootSellerAddress": null,
+        "payerAddress": null,
+        "immediateCallerBinding": "UNKNOWN_MUST_EQUAL_PAYER_AT_CREATE",
+        "sponsoredPayerOrExecutor": "NOT_AUTHORIZED_BY_THIS_TEMPLATE",
+        "atpQuantity": 0,
+        "assetPolicy": {
+          "assetId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "releaseDisposition": "NONE"
+        },
+        "quantityExplanation": "Payment-only projection; commercial quantity remains in object/policy. Registered ATP asset branch needs separate issuer and balance authorization.",
+        "acceptanceModeProposal": "SELLER",
+        "completionModeProposal": "ROOT_ONLY",
+        "resolutionPolicyProposal": {
+          "openingMode": "EITHER_ROOT",
+          "negotiationWindow": null,
+          "authorityProfileHash": "READ_FROM_CONFIG",
+          "arbitrationAgreementHash": null
+        },
+        "timePolicy": {
+          "acceptanceWindow": null,
+          "reacceptanceWindow": null,
+          "executionDuration": null,
+          "challengeWindow": null
+        },
+        "timePolicyBinding": "runtime-authority-timepolicy.md",
+        "materializationGate": "Capacity reservation được xác nhận bên ngoài ATP",
+        "defaultActiveTimeoutOutcome": "RELEASE_TO_ROOT_SELLER",
+        "mandatoryGate": "Approve timeout release, early completion, pending cancellation/expiry and debt-outcome semantics; authorize fee allocation and verify an actual route-specific fee quotation before materialization.",
+        "grossValueSource": "monetaryTerms.escrowGrossValue; never copy an approved net payable without fee reconciliation",
+        "settlementOutcomeBinding": "monetaryTerms.outcomeSemantics; protocol REFUND returns escrow to this payer, not necessarily the business refund recipient",
+        "commercialPolicyHashRole": "Integrity commitment only; AtomCore does not execute arbitrary policy clauses.",
+        "businessAuthorityGranted": false
+      }
+    },
+    {
+      "id": "D04-A2",
+      "obligorRef": "D04-S",
+      "obligeeRef": "D04-B",
+      "beneficiaryRef": "D04-B",
+      "payerRef": "D04-B",
+      "settlementReceiverRef": "D04-S",
+      "objectRef": "D04-O2",
+      "obligationType": "BOUNDED_PERFORMANCE",
+      "quantity": {
+        "mode": "UNKNOWN",
+        "unit": "GPU-hour",
+        "value": null
+      },
+      "consideration": {
+        "mode": "UNKNOWN",
+        "value": null,
+        "currency": null
+      },
+      "time": {
+        "notBefore": null,
+        "target": null,
+        "deadline": null,
+        "period": null,
+        "challengeUntil": null,
+        "expiry": null
+      },
+      "authority": {
+        "status": "UNKNOWN",
+        "requiredPrincipalRef": "D04-B",
+        "capability": "ACTION_SPECIFIC_MANDATE_REQUIRED",
+        "commercialParties": [
+          "D04-B",
+          "D04-S"
+        ],
+        "commercialCommitmentApprovers": [
+          "D04-B-COMMITMENT_APPROVER",
+          "D04-S-COMMITMENT_APPROVER"
+        ],
+        "rootWalletSignerRefs": [
+          "D04-B-ROOT_WALLET_SIGNER",
+          "D04-S-ROOT_WALLET_SIGNER"
+        ],
+        "businessAcceptanceAuthorityRef": "D04-BUSINESS_ACCEPTANCE_A2",
+        "factAuthorityRequirementRefs": [
+          "D04-EA-METER_VALIDATION",
+          "D04-EA-BILLING_AMOUNT"
+        ],
+        "evidenceEvaluatorRefs": [
+          "D04-FACT-METER_VALIDATION",
+          "D04-FACT-BILLING_AMOUNT"
+        ],
+        "observerRef": "D04-OBSERVER",
+        "delegatedExecutorRef": "D04-DELEGATED_EXECUTOR",
+        "executorOperatorRef": "D04-EXECUTOR_OPERATOR",
+        "transactionSubmitterRef": "D04-SUBMITTER",
+        "rootAuthorizationBindings": "UNKNOWN_REQUIRES_PARTY_TO_WALLET_MANDATE",
+        "evidenceSubmissionImpliesCompletionAuthority": false,
+        "businessAcceptanceImpliesRootSigningAuthority": false,
+        "commitmentApprovalImpliesTransactionSigningAuthority": false,
+        "grantedCapabilities": []
+      },
+      "evidenceRequirementRefs": [
+        "D04-E2",
+        "D04-E2-METER_VALIDATION",
+        "D04-E2-BILLING_AMOUNT"
+      ],
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ],
+      "monetaryTerms": {
+        "status": "BLOCKED_UNQUOTED",
+        "approvedNetPayable": {
+          "value": null,
+          "tokenAddress": null,
+          "baseUnits": null,
+          "recipientRef": "D04-S",
+          "approvalRef": null
+        },
+        "escrowGrossValue": {
+          "value": null,
+          "tokenAddress": null,
+          "baseUnits": null
+        },
+        "businessAmountBasis": "UNKNOWN_NET_OR_GROSS",
+        "feeAllocation": {
+          "feeBearerRef": null,
+          "allocationBasis": "UNKNOWN",
+          "approvalRefs": [],
+          "grossUpAuthorized": false,
+          "roundingPolicy": null
+        },
+        "actualFeeQuotation": {
+          "status": "MISSING",
+          "configId": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+          "feePolicyAddress": null,
+          "expectedFeePolicyHash": null,
+          "tokenAddress": null,
+          "tokenDecimals": null,
+          "quotedAtBlock": null,
+          "quoteValidityBasis": null,
+          "allowedFinalizationRoutes": [],
+          "routePayouts": [],
+          "quotationSourceRef": null
+        },
+        "requiredGates": [
+          "NET_GROSS_AMOUNT_BASIS_APPROVED",
+          "FEE_BEARER_AND_ANY_GROSS_UP_AUTHORIZED",
+          "ACTUAL_CONFIG_TOKEN_ROUTE_BOUND_FEE_QUOTATION_VERIFIED",
+          "ROUNDING_AND_EXPECTED_NET_RECEIPT_RECONCILED"
+        ],
+        "mandatoryChecks": [
+          "Quote the actual fee snapshot for the exact config/token and authorized route; do not use an assumed universal rate.",
+          "Verify rootSeller net proceeds against approvedNetPayable in token base units after rounding.",
+          "A different dispute route requires separate fee/payout reconciliation; a normal-route quote is not a dispute payout guarantee.",
+          "Do not increase grossValue or treat protocol finality as debt discharge without independent authorization and reconciliation."
+        ],
+        "outcomeSemantics": {
+          "RELEASE": {
+            "cashRecipientRef": "D04-S",
+            "businessMeaning": "PAYMENT_ATTEMPT_REQUIRES_NET_RECEIPT_RECONCILIATION"
+          },
+          "REFUND": {
+            "cashRecipientRef": "D04-B",
+            "businessMeaning": "RETURN_OF_THIS_ESCROW_TO_PAYER_NOT_BUSINESS_CREDITOR_REFUND"
+          },
+          "CANCELLED": {
+            "cashRecipientRef": "D04-B",
+            "businessMeaning": "PENDING_ESCROW_CANCELLED_NOT_PAYMENT_OF_APPROVED_PAYABLE"
+          },
+          "EXPIRED": {
+            "cashRecipientRef": "D04-B",
+            "businessMeaning": "PENDING_ESCROW_EXPIRED_NOT_PAYMENT_OF_APPROVED_PAYABLE"
+          },
+          "SPLIT": {
+            "cashRecipientRefs": [
+              "D04-B",
+              "D04-S"
+            ],
+            "businessMeaning": "PARTIAL_CASH_SETTLEMENT_REQUIRES_AUTHORIZED_AMOUNT_AND_FEE_RECONCILIATION"
+          }
+        },
+        "legalDebtDischarge": "NOT_ESTABLISHED_BY_PROTOCOL_OUTCOME_ALONE",
+        "unpaidBalancePolicy": "UNKNOWN_REQUIRES_AUTHORIZED_BUSINESS_DETERMINATION"
+      },
+      "materializationStatus": "BLOCKED",
+      "blockers": [
+        "NO_SOURCE_COMMERCIAL_AGREEMENT",
+        "ROOT_IDENTITIES_AND_MANDATES_UNKNOWN",
+        "EXACT_VALUE_AND_TOKEN_UNKNOWN",
+        "NET_GROSS_FEE_ALLOCATION_UNAPPROVED",
+        "ACTUAL_FEE_QUOTATION_MISSING",
+        "FACT_SCOPED_AUTHORITIES_AND_MANDATES_UNKNOWN",
+        "ROOT_WALLET_SIGNER_BINDINGS_UNKNOWN",
+        "TIME_TERMS_AND_DEFAULT_RELEASE_NOT_APPROVED",
+        "Usage exact và giá exact sau metering được duyệt"
+      ],
+      "runtimeMapping": {
+        "status": "PROPOSED_AFTER_GATES",
+        "rootBuyerRef": "D04-B",
+        "rootSellerRef": "D04-S",
+        "payerRef": "D04-B",
+        "refundBeneficiaryRef": "D04-B",
+        "rootBuyerWalletSignerRef": "D04-B-ROOT_WALLET_SIGNER",
+        "rootSellerWalletSignerRef": "D04-S-ROOT_WALLET_SIGNER",
+        "rootBuyerAddress": null,
+        "rootSellerAddress": null,
+        "payerAddress": null,
+        "immediateCallerBinding": "UNKNOWN_MUST_EQUAL_PAYER_AT_CREATE",
+        "sponsoredPayerOrExecutor": "NOT_AUTHORIZED_BY_THIS_TEMPLATE",
+        "atpQuantity": 0,
+        "assetPolicy": {
+          "assetId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "releaseDisposition": "NONE"
+        },
+        "quantityExplanation": "Payment-only projection; commercial quantity remains in object/policy. Registered ATP asset branch needs separate issuer and balance authorization.",
+        "acceptanceModeProposal": "SELLER",
+        "completionModeProposal": "ROOT_ONLY",
+        "resolutionPolicyProposal": {
+          "openingMode": "EITHER_ROOT",
+          "negotiationWindow": null,
+          "authorityProfileHash": "READ_FROM_CONFIG",
+          "arbitrationAgreementHash": null
+        },
+        "timePolicy": {
+          "acceptanceWindow": null,
+          "reacceptanceWindow": null,
+          "executionDuration": null,
+          "challengeWindow": null
+        },
+        "timePolicyBinding": "runtime-authority-timepolicy.md",
+        "materializationGate": "Usage exact và giá exact sau metering được duyệt",
+        "defaultActiveTimeoutOutcome": "RELEASE_TO_ROOT_SELLER",
+        "mandatoryGate": "Approve timeout release, early completion, pending cancellation/expiry and debt-outcome semantics; authorize fee allocation and verify an actual route-specific fee quotation before materialization.",
+        "grossValueSource": "monetaryTerms.escrowGrossValue; never copy an approved net payable without fee reconciliation",
+        "settlementOutcomeBinding": "monetaryTerms.outcomeSemantics; protocol REFUND returns escrow to this payer, not necessarily the business refund recipient",
+        "commercialPolicyHashRole": "Integrity commitment only; AtomCore does not execute arbitrary policy clauses.",
+        "businessAuthorityGranted": false
+      }
+    },
+    {
+      "id": "D04-A3",
+      "obligorRef": "D04-S",
+      "obligeeRef": "D04-B",
+      "beneficiaryRef": "D04-B",
+      "payerRef": "D04-S",
+      "settlementReceiverRef": "D04-B",
+      "objectRef": "D04-O3",
+      "obligationType": "EXACT_PAYABLE_AFTER_AUTHORIZATION",
+      "quantity": {
+        "mode": "NONE",
+        "unit": "payment",
+        "value": null
+      },
+      "consideration": {
+        "mode": "UNKNOWN",
+        "value": null,
+        "currency": null
+      },
+      "time": {
+        "notBefore": null,
+        "target": null,
+        "deadline": null,
+        "period": null,
+        "challengeUntil": null,
+        "expiry": null
+      },
+      "authority": {
+        "status": "UNKNOWN",
+        "requiredPrincipalRef": "D04-S",
+        "capability": "ACTION_SPECIFIC_MANDATE_REQUIRED",
+        "commercialParties": [
+          "D04-B",
+          "D04-S"
+        ],
+        "commercialCommitmentApprovers": [
+          "D04-B-COMMITMENT_APPROVER",
+          "D04-S-COMMITMENT_APPROVER"
+        ],
+        "rootWalletSignerRefs": [
+          "D04-S-ROOT_WALLET_SIGNER",
+          "D04-B-ROOT_WALLET_SIGNER"
+        ],
+        "businessAcceptanceAuthorityRef": "D04-BUSINESS_ACCEPTANCE_A3",
+        "factAuthorityRequirementRefs": [
+          "D04-EA-SLA_REMEDY"
+        ],
+        "evidenceEvaluatorRefs": [
+          "D04-FACT-SLA_REMEDY"
+        ],
+        "observerRef": "D04-OBSERVER",
+        "delegatedExecutorRef": "D04-DELEGATED_EXECUTOR",
+        "executorOperatorRef": "D04-EXECUTOR_OPERATOR",
+        "transactionSubmitterRef": "D04-SUBMITTER",
+        "rootAuthorizationBindings": "UNKNOWN_REQUIRES_PARTY_TO_WALLET_MANDATE",
+        "evidenceSubmissionImpliesCompletionAuthority": false,
+        "businessAcceptanceImpliesRootSigningAuthority": false,
+        "commitmentApprovalImpliesTransactionSigningAuthority": false,
+        "grantedCapabilities": []
+      },
+      "evidenceRequirementRefs": [
+        "D04-E3",
+        "D04-E3-SLA_REMEDY"
+      ],
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ],
+      "monetaryTerms": {
+        "status": "BLOCKED_UNQUOTED",
+        "approvedNetPayable": {
+          "value": null,
+          "tokenAddress": null,
+          "baseUnits": null,
+          "recipientRef": "D04-B",
+          "approvalRef": null
+        },
+        "escrowGrossValue": {
+          "value": null,
+          "tokenAddress": null,
+          "baseUnits": null
+        },
+        "businessAmountBasis": "UNKNOWN_NET_OR_GROSS",
+        "feeAllocation": {
+          "feeBearerRef": null,
+          "allocationBasis": "UNKNOWN",
+          "approvalRefs": [],
+          "grossUpAuthorized": false,
+          "roundingPolicy": null
+        },
+        "actualFeeQuotation": {
+          "status": "MISSING",
+          "configId": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+          "feePolicyAddress": null,
+          "expectedFeePolicyHash": null,
+          "tokenAddress": null,
+          "tokenDecimals": null,
+          "quotedAtBlock": null,
+          "quoteValidityBasis": null,
+          "allowedFinalizationRoutes": [],
+          "routePayouts": [],
+          "quotationSourceRef": null
+        },
+        "requiredGates": [
+          "NET_GROSS_AMOUNT_BASIS_APPROVED",
+          "FEE_BEARER_AND_ANY_GROSS_UP_AUTHORIZED",
+          "ACTUAL_CONFIG_TOKEN_ROUTE_BOUND_FEE_QUOTATION_VERIFIED",
+          "ROUNDING_AND_EXPECTED_NET_RECEIPT_RECONCILED"
+        ],
+        "mandatoryChecks": [
+          "Quote the actual fee snapshot for the exact config/token and authorized route; do not use an assumed universal rate.",
+          "Verify rootSeller net proceeds against approvedNetPayable in token base units after rounding.",
+          "A different dispute route requires separate fee/payout reconciliation; a normal-route quote is not a dispute payout guarantee.",
+          "Do not increase grossValue or treat protocol finality as debt discharge without independent authorization and reconciliation."
+        ],
+        "outcomeSemantics": {
+          "RELEASE": {
+            "cashRecipientRef": "D04-B",
+            "businessMeaning": "PAYMENT_ATTEMPT_REQUIRES_NET_RECEIPT_RECONCILIATION"
+          },
+          "REFUND": {
+            "cashRecipientRef": "D04-S",
+            "businessMeaning": "RETURN_OF_THIS_ESCROW_TO_PAYER_NOT_BUSINESS_CREDITOR_REFUND"
+          },
+          "CANCELLED": {
+            "cashRecipientRef": "D04-S",
+            "businessMeaning": "PENDING_ESCROW_CANCELLED_NOT_PAYMENT_OF_APPROVED_PAYABLE"
+          },
+          "EXPIRED": {
+            "cashRecipientRef": "D04-S",
+            "businessMeaning": "PENDING_ESCROW_EXPIRED_NOT_PAYMENT_OF_APPROVED_PAYABLE"
+          },
+          "SPLIT": {
+            "cashRecipientRefs": [
+              "D04-S",
+              "D04-B"
+            ],
+            "businessMeaning": "PARTIAL_CASH_SETTLEMENT_REQUIRES_AUTHORIZED_AMOUNT_AND_FEE_RECONCILIATION"
+          }
+        },
+        "legalDebtDischarge": "NOT_ESTABLISHED_BY_PROTOCOL_OUTCOME_ALONE",
+        "unpaidBalancePolicy": "UNKNOWN_REQUIRES_AUTHORIZED_BUSINESS_DETERMINATION"
+      },
+      "materializationStatus": "BLOCKED",
+      "blockers": [
+        "NO_SOURCE_COMMERCIAL_AGREEMENT",
+        "ROOT_IDENTITIES_AND_MANDATES_UNKNOWN",
+        "EXACT_VALUE_AND_TOKEN_UNKNOWN",
+        "NET_GROSS_FEE_ALLOCATION_UNAPPROVED",
+        "ACTUAL_FEE_QUOTATION_MISSING",
+        "FACT_SCOPED_AUTHORITIES_AND_MANDATES_UNKNOWN",
+        "ROOT_WALLET_SIGNER_BINDINGS_UNKNOWN",
+        "TIME_TERMS_AND_DEFAULT_RELEASE_NOT_APPROVED",
+        "Khoản credit được chốt độc lập; không sửa finality của usage"
+      ],
+      "runtimeMapping": {
+        "status": "PROPOSED_AFTER_GATES",
+        "rootBuyerRef": "D04-S",
+        "rootSellerRef": "D04-B",
+        "payerRef": "D04-S",
+        "refundBeneficiaryRef": "D04-S",
+        "rootBuyerWalletSignerRef": "D04-S-ROOT_WALLET_SIGNER",
+        "rootSellerWalletSignerRef": "D04-B-ROOT_WALLET_SIGNER",
+        "rootBuyerAddress": null,
+        "rootSellerAddress": null,
+        "payerAddress": null,
+        "immediateCallerBinding": "UNKNOWN_MUST_EQUAL_PAYER_AT_CREATE",
+        "sponsoredPayerOrExecutor": "NOT_AUTHORIZED_BY_THIS_TEMPLATE",
+        "atpQuantity": 0,
+        "assetPolicy": {
+          "assetId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "releaseDisposition": "NONE"
+        },
+        "quantityExplanation": "Payment-only projection; commercial quantity remains in object/policy. Registered ATP asset branch needs separate issuer and balance authorization.",
+        "acceptanceModeProposal": "SELLER",
+        "completionModeProposal": "ROOT_ONLY",
+        "resolutionPolicyProposal": {
+          "openingMode": "EITHER_ROOT",
+          "negotiationWindow": null,
+          "authorityProfileHash": "READ_FROM_CONFIG",
+          "arbitrationAgreementHash": null
+        },
+        "timePolicy": {
+          "acceptanceWindow": null,
+          "reacceptanceWindow": null,
+          "executionDuration": null,
+          "challengeWindow": null
+        },
+        "timePolicyBinding": "runtime-authority-timepolicy.md",
+        "materializationGate": "Khoản credit được chốt độc lập; không sửa finality của usage",
+        "defaultActiveTimeoutOutcome": "RELEASE_TO_ROOT_SELLER",
+        "mandatoryGate": "Approve timeout release, early completion, pending cancellation/expiry and debt-outcome semantics; authorize fee allocation and verify an actual route-specific fee quotation before materialization.",
+        "grossValueSource": "monetaryTerms.escrowGrossValue; never copy an approved net payable without fee reconciliation",
+        "settlementOutcomeBinding": "monetaryTerms.outcomeSemantics; protocol REFUND returns escrow to this payer, not necessarily the business refund recipient",
+        "commercialPolicyHashRole": "Integrity commitment only; AtomCore does not execute arbitrary policy clauses.",
+        "businessAuthorityGranted": false
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "D04-R2",
+      "type": "RECOVERY_OF",
+      "fromRef": "D04-A3",
+      "toRef": "D04-A1",
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    }
+  ],
+  "settlementGroups": [],
+  "evidenceRequirements": [
+    {
+      "id": "D04-E1",
+      "forAtomRef": "D04-A1",
+      "type": "AUTHORIZED_COMMERCIAL_AGREEMENT",
+      "requiredApproverRefs": [
+        "D04-B-COMMITMENT_APPROVER",
+        "D04-S-COMMITMENT_APPROVER"
+      ],
+      "requiredFor": "MATERIALIZATION",
+      "authorityStatus": "UNKNOWN",
+      "status": "MISSING",
+      "description": "Capacity reservation được xác nhận bên ngoài ATP"
+    },
+    {
+      "id": "D04-E1-CAPACITY_RESERVATION",
+      "forAtomRef": "D04-A1",
+      "type": "CAPACITY_RESERVATION",
+      "externalAuthorityRef": "D04-EA-CAPACITY_RESERVATION",
+      "evaluatorPrincipalRef": "D04-FACT-CAPACITY_RESERVATION",
+      "observerPrincipalRef": "D04-OBSERVER",
+      "requiredFor": "MATERIALIZATION",
+      "authorityStatus": "UNKNOWN",
+      "status": "MISSING",
+      "verificationState": "NOT_VERIFIED",
+      "description": "Candidate fact requirement: Thẩm quyền xác nhận capacity reservation; scope and mandate must be confirmed from the actual agreement."
+    },
+    {
+      "id": "D04-E2",
+      "forAtomRef": "D04-A2",
+      "type": "AUTHORIZED_COMMERCIAL_AGREEMENT",
+      "requiredApproverRefs": [
+        "D04-B-COMMITMENT_APPROVER",
+        "D04-S-COMMITMENT_APPROVER"
+      ],
+      "requiredFor": "MATERIALIZATION",
+      "authorityStatus": "UNKNOWN",
+      "status": "MISSING",
+      "description": "Usage exact và giá exact sau metering được duyệt"
+    },
+    {
+      "id": "D04-E2-METER_VALIDATION",
+      "forAtomRef": "D04-A2",
+      "type": "METER_VALIDATION",
+      "externalAuthorityRef": "D04-EA-METER_VALIDATION",
+      "evaluatorPrincipalRef": "D04-FACT-METER_VALIDATION",
+      "observerPrincipalRef": "D04-OBSERVER",
+      "requiredFor": "MATERIALIZATION",
+      "authorityStatus": "UNKNOWN",
+      "status": "MISSING",
+      "verificationState": "NOT_VERIFIED",
+      "description": "Candidate fact requirement: Thẩm quyền xác nhận compute usage meter; scope and mandate must be confirmed from the actual agreement."
+    },
+    {
+      "id": "D04-E2-BILLING_AMOUNT",
+      "forAtomRef": "D04-A2",
+      "type": "BILLING_AMOUNT",
+      "externalAuthorityRef": "D04-EA-BILLING_AMOUNT",
+      "evaluatorPrincipalRef": "D04-FACT-BILLING_AMOUNT",
+      "observerPrincipalRef": "D04-OBSERVER",
+      "requiredFor": "MATERIALIZATION",
+      "authorityStatus": "UNKNOWN",
+      "status": "MISSING",
+      "verificationState": "NOT_VERIFIED",
+      "description": "Candidate fact requirement: Thẩm quyền chốt bill compute; scope and mandate must be confirmed from the actual agreement."
+    },
+    {
+      "id": "D04-E3",
+      "forAtomRef": "D04-A3",
+      "type": "AUTHORIZED_COMMERCIAL_AGREEMENT",
+      "requiredApproverRefs": [
+        "D04-B-COMMITMENT_APPROVER",
+        "D04-S-COMMITMENT_APPROVER"
+      ],
+      "requiredFor": "MATERIALIZATION",
+      "authorityStatus": "UNKNOWN",
+      "status": "MISSING",
+      "description": "Khoản credit được chốt độc lập; không sửa finality của usage"
+    },
+    {
+      "id": "D04-E3-SLA_REMEDY",
+      "forAtomRef": "D04-A3",
+      "type": "SLA_REMEDY",
+      "externalAuthorityRef": "D04-EA-SLA_REMEDY",
+      "evaluatorPrincipalRef": "D04-FACT-SLA_REMEDY",
+      "observerPrincipalRef": "D04-OBSERVER",
+      "requiredFor": "MATERIALIZATION",
+      "authorityStatus": "UNKNOWN",
+      "status": "MISSING",
+      "verificationState": "NOT_VERIFIED",
+      "description": "Candidate fact requirement: Thẩm quyền xác định credit do capacity/SLA; scope and mandate must be confirmed from the actual agreement."
+    }
+  ],
+  "externalAuthorities": [
+    {
+      "id": "D04-EA-CAPACITY_RESERVATION",
+      "type": "FACT_SCOPED_AUTHORITY_REQUIREMENT",
+      "principalRef": "D04-FACT-CAPACITY_RESERVATION",
+      "scope": [
+        "CAPACITY_RESERVATION"
+      ],
+      "authorityBasis": "UNKNOWN",
+      "mandateRef": null,
+      "address": null,
+      "controllerRef": null,
+      "directMutationPrivilege": false,
+      "grantedCapabilities": [],
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-EA-METER_VALIDATION",
+      "type": "FACT_SCOPED_AUTHORITY_REQUIREMENT",
+      "principalRef": "D04-FACT-METER_VALIDATION",
+      "scope": [
+        "METER_VALIDATION"
+      ],
+      "authorityBasis": "UNKNOWN",
+      "mandateRef": null,
+      "address": null,
+      "controllerRef": null,
+      "directMutationPrivilege": false,
+      "grantedCapabilities": [],
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-EA-BILLING_AMOUNT",
+      "type": "FACT_SCOPED_AUTHORITY_REQUIREMENT",
+      "principalRef": "D04-FACT-BILLING_AMOUNT",
+      "scope": [
+        "BILLING_AMOUNT"
+      ],
+      "authorityBasis": "UNKNOWN",
+      "mandateRef": null,
+      "address": null,
+      "controllerRef": null,
+      "directMutationPrivilege": false,
+      "grantedCapabilities": [],
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    },
+    {
+      "id": "D04-EA-SLA_REMEDY",
+      "type": "FACT_SCOPED_AUTHORITY_REQUIREMENT",
+      "principalRef": "D04-FACT-SLA_REMEDY",
+      "scope": [
+        "SLA_REMEDY"
+      ],
+      "authorityBasis": "UNKNOWN",
+      "mandateRef": null,
+      "address": null,
+      "controllerRef": null,
+      "directMutationPrivilege": false,
+      "grantedCapabilities": [],
+      "sourceRefs": [
+        "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md"
+      ]
+    }
+  ],
+  "unassignedAuthorityScopes": [],
+  "ambiguities": [
+    "Không có hợp đồng, giá, lịch hay mandate của một giao dịch domain thực tế.",
+    "Beneficiary bên thứ ba nếu có cần thêm principal; không mặc định đồng nhất với party B."
+  ],
+  "assumptions": [
+    "Đây là decomposition đề xuất để thiết kế, không phải cam kết được người dùng ký.",
+    "Ba unit là các ví dụ có thể độc lập, không mặc định đều phát sinh hoặc đều phải thanh toán.",
+    "Hai ký hiệu B/S là principal nghiệp vụ; ATP rootBuyer/rootSeller ánh xạ theo cash direction từng Atom.",
+    "Legal-person kind, wallet address, controller, mandate và fact-scope assignment đều UNKNOWN; logical role IDs không chứng minh người/controller độc lập.",
+    "Protocol REFUND/CANCELLED/EXPIRED của khoản payout trả về payer và không tự thanh toán nghĩa vụ đối với creditor.",
+    "Không tạo Atom thanh toán thứ hai cho consideration đã nằm trong cùng Atom performance.",
+    "Quan hệ graph do ứng dụng kiểm soát; không tự tạo cross-Atom atomicity."
+  ],
+  "relationAssumptions": [
+    {
+      "relationRef": "D04-R2",
+      "status": "PROPOSED_NOT_SOURCE_CONFIRMED",
+      "assumption": "Proposed RECOVERY_OF endpoint D04-A3 -> D04-A1; exact target, condition and authorizing principal remain unconfirmed.",
+      "enforcedBeforeConfirmation": false
+    }
+  ],
+  "materializationBlockers": [
+    "COMMERCIAL_FACTS_AND_APPROVALS_MISSING",
+    "FACT_SCOPED_AUTHORITY_AND_ROOT_SIGNER_MANDATES_UNRESOLVED",
+    "NET_GROSS_FEE_ALLOCATION_AND_ACTUAL_QUOTATION_UNRESOLVED",
+    "CURRENT_TESTNET_AUTHORITY_CONTROLLERS_NOT_INDEPENDENT",
+    "ATP không scheduler, không khóa tài nguyên máy, không xác minh GPU-hour hay uptime."
+  ],
+  "status": "CANDIDATE",
+  "businessClocks": [
+    {
+      "name": "Slot start/end",
+      "value": null,
+      "enforcement": "EXTERNAL_APPLICATION_OR_AUTHORITY",
+      "mappedAutomatically": false
+    },
+    {
+      "name": "Khoảng đo GPU-hour",
+      "value": null,
+      "enforcement": "EXTERNAL_APPLICATION_OR_AUTHORITY",
+      "mappedAutomatically": false
+    },
+    {
+      "name": "Uptime measurement window",
+      "value": null,
+      "enforcement": "EXTERNAL_APPLICATION_OR_AUTHORITY",
+      "mappedAutomatically": false
+    },
+    {
+      "name": "Bill cutoff",
+      "value": null,
+      "enforcement": "EXTERNAL_APPLICATION_OR_AUTHORITY",
+      "mappedAutomatically": false
+    }
+  ],
+  "runtimeBinding": {
+    "chainId": 97,
+    "protocolVersion": "2.4.0",
+    "atomCore": "0x5db8ce9604c03cc43a5dc9dc20fb76583ba5a46c",
+    "configId": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+    "manifest": "C:\\Sinera\\ATP\\deployments\\bsc-testnet-20261008\\deployment-manifest.json",
+    "domainIdIsNotOnchainWhitelist": true
+  },
+  "priorRuntimeEvidence": {
+    "scope": "GENERIC_PRIMITIVE_ONLY_NOT_A_LIVE_DOMAIN_SCENARIO",
+    "label": "delegated seller acceptance and buyer completion",
+    "atomId": "0x94b92eabcbec1b6c2c0c68293a908e6added2c9f8d500b5330385898e3170229",
+    "token": "0x0cfc12f72acf42433949159700e08e20b8937712",
+    "grossRaw": "1000000000000000000",
+    "creationHash": "0xe3ef303688d84cdfe8ee759b892be3f02018f539d00bbdbdcb55254f824f18d0",
+    "finalizationRoute": 2
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "allExact": false,
+  "compilerDiagnostics": [
+    {
+      "component": "general",
+      "formattedMessage": "Unknown key \"allowPaths\"",
+      "message": "Unknown key \"allowPaths\"",
+      "severity": "error",
+      "type": "JSONError"
+    }
+  ],
+  "compilerErrors": [
+    {
+      "component": "general",
+      "formattedMessage": "Unknown key \"allowPaths\"",
+      "message": "Unknown key \"allowPaths\"",
+      "severity": "error",
+      "type": "JSONError"
+    }
+  ],
+  "completeCompilerContractKeySetMatches": false,
+  "modules": [
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/core/AtomCore.sol')",
+      "module": "AtomCore",
+      "source": "src/core/AtomCore.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/core/IntentValidator.sol')",
+      "module": "IntentValidator",
+      "source": "src/core/IntentValidator.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/config/ProtocolConfigRegistry.sol')",
+      "module": "ProtocolConfigRegistry",
+      "source": "src/config/ProtocolConfigRegistry.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/resolution/ArbitrationCaseManager.sol')",
+      "module": "ArbitrationCaseManager",
+      "source": "src/resolution/ArbitrationCaseManager.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/resolution/ArbitrationAwardAuthority.sol')",
+      "module": "ArbitrationAwardAuthority",
+      "source": "src/resolution/ArbitrationAwardAuthority.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/settlement/EscrowVault.sol')",
+      "module": "EscrowVault",
+      "source": "src/settlement/EscrowVault.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/settlement/SettlementEngine.sol')",
+      "module": "SettlementEngine",
+      "source": "src/settlement/SettlementEngine.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/settlement/SettlementFeePolicy.sol')",
+      "module": "SettlementFeePolicy",
+      "source": "src/settlement/SettlementFeePolicy.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/asset/AssetRegistry.sol')",
+      "module": "AssetRegistry",
+      "source": "src/asset/AssetRegistry.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/delegation/DelegationManager.sol')",
+      "module": "DelegationManager",
+      "source": "src/delegation/DelegationManager.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/delegation/SessionExecutor.sol')",
+      "module": "SessionExecutor",
+      "source": "src/delegation/SessionExecutor.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/delegation/SessionExecutorFactory.sol')",
+      "module": "SessionExecutorFactory",
+      "source": "src/delegation/SessionExecutorFactory.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/receipt/ATPReceipt.sol')",
+      "module": "ATPReceipt",
+      "source": "src/receipt/ATPReceipt.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/metadata/ATPMetadataRegistry.sol')",
+      "module": "ATPMetadataRegistry",
+      "source": "src/metadata/ATPMetadataRegistry.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/automation/TimeExecutor.sol')",
+      "module": "TimeExecutor",
+      "source": "src/automation/TimeExecutor.sol"
+    },
+    {
+      "allExact": false,
+      "comparisonError": "KeyError('src/token/SIN.sol')",
+      "module": "SIN",
+      "source": "src/token/SIN.sol"
+    }
+  ],
+  "rawCompilerOutput": {
+    "bytes": 162,
+    "path": "formal/atp-v24/compiler-replay/runs/20260918T071402010474Z/compiler-output.json.raw",
+    "sha256": "1396078bf8215cdf788af4b219fe2af6e0ebcb346ad53afbcdbb63e54ac8b6ca"
+  },
+  "sourceIdsMatch": false
+}

@@ -1,0 +1,21 @@
+test_all_read_abis_are_included_without_proof_promotion (__main__.MappingChecks.test_all_read_abis_are_included_without_proof_promotion) ... ok
+test_changed_artifact_hash_rejected_before_map (__main__.MappingChecks.test_changed_artifact_hash_rejected_before_map) ... ok
+test_changed_committee_typehash_preimage_rejected (__main__.MappingChecks.test_changed_committee_typehash_preimage_rejected) ... ok
+test_changed_source_hash_rejected_before_map (__main__.MappingChecks.test_changed_source_hash_rejected_before_map) ... ok
+test_ethereum_keccak_not_sha3 (__main__.MappingChecks.test_ethereum_keccak_not_sha3) ... ok
+test_inherited_and_overloaded_mutators_are_present (__main__.MappingChecks.test_inherited_and_overloaded_mutators_are_present) ... ok
+test_missing_entrypoint_rejected (__main__.MappingChecks.test_missing_entrypoint_rejected) ... ok
+test_missing_selected_module_rejected (__main__.MappingChecks.test_missing_selected_module_rejected) ... ok
+test_missing_source_from_inventory_rejected (__main__.MappingChecks.test_missing_source_from_inventory_rejected) ... ok
+test_nested_tuple_arrays_have_canonical_selector (__main__.MappingChecks.test_nested_tuple_arrays_have_canonical_selector) ... ok
+test_swapped_module_artifact_rejected (__main__.MappingChecks.test_swapped_module_artifact_rejected) ... ok
+test_swapped_normative_enum_ordinals_rejected (__main__.MappingChecks.test_swapped_normative_enum_ordinals_rejected) ... ok
+test_tuple_without_components_rejected (__main__.MappingChecks.test_tuple_without_components_rejected) ... ok
+test_unrecorded_input_tuple_component_change_rejected (__main__.MappingChecks.test_unrecorded_input_tuple_component_change_rejected) ... ok
+test_unrecorded_output_component_change_rejected (__main__.MappingChecks.test_unrecorded_output_component_change_rejected) ... ok
+test_wrong_recorded_selector_rejected (__main__.MappingChecks.test_wrong_recorded_selector_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.150s
+
+OK

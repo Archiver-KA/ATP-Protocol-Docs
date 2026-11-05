@@ -1,0 +1,89 @@
+{
+  "status": "SCOPED_FAKE_CONTROLS_COMPLETE",
+  "scope": "Deployment coordinator local acceptance controls only; no simulation, signed transaction, RPC, compiler, source/runtime equivalence or broad security certification.",
+  "authorTests": {
+    "count": 25,
+    "successful": true,
+    "failures": 0,
+    "errors": 0
+  },
+  "independentControls": [
+    {
+      "check": "missing receipt identity rejected: from",
+      "matches": true
+    },
+    {
+      "check": "missing receipt identity rejected: to",
+      "matches": true
+    },
+    {
+      "check": "missing receipt identity rejected: contractAddress",
+      "matches": true
+    },
+    {
+      "check": "chain change at final receipt acceptance rejected",
+      "matches": true
+    },
+    {
+      "check": "finality below receipt height rejected at zero timeout",
+      "matches": true
+    },
+    {
+      "check": "legacy and no-storage-caching explicitly selected",
+      "matches": true
+    },
+    {
+      "check": "read RPC allowlist excludes every send/sign operation",
+      "matches": true
+    }
+  ],
+  "reviewHardenings": [
+    {
+      "check": "legacy receipt lower effectiveGasPrice rejected",
+      "fixed": true
+    },
+    {
+      "check": "malformed helper input path rejected before inventory",
+      "fixed": true
+    }
+  ],
+  "inputBindingsBefore": {
+    "formal/atp-v24/reviews/deployment-driver/review_driver.py": "83fff545de97a5ce309ee9e78004fc2d4103ccdb94939636c74d917331c2b792",
+    "deployments/bsc-testnet-v24/deploy_driver.py": "a53d908ef541973d9ff073f0b26517964e42cb65dcca3fc09e70cdf71d606026",
+    "deployments/bsc-testnet-v24/test_deploy_driver.py": "a4f723e0dba643c88ecf3f70c517b6f319fb6e577d1d1458140a98edb476e149",
+    "deployments/bsc-testnet-v24/verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "deployments/bsc-testnet-v24/test-identity-plan.json": "cdfc295e3dbd2ed7580267ee5c7136bfef775a9d6737a7a8cb9c2d1d411e0c4b",
+    "deployments/bsc-testnet-v24/DEPLOY_DRIVER.md": "83dc47fbf652f6e6aba2eac2ff422037e21ecb9f0789cb987cb9f9858e38fb94",
+    "deployments/bsc-testnet-v24/support/DeployBscTestnetAuthorityWallets.s.sol": "2f80d5619b5ca080d52a7abe04d62e789d156ad61f84900184dc75ca1e4a4ef7",
+    "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+    "script/DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "foundry.toml": "9e57854a2d6f1c0786c4ec7f33f25b71d202c76b6861105fea59f94974b0d43d",
+    "remappings.txt": "3267041a7230d0c3d6598a0a298c604c1ecd539dd331c548f69ea363252ad693",
+    ".gitignore": "e3f5a7f1ccde468e9b0cd08eab54d0518d368d4b1371bf04b8dc24ea00ce787b"
+  },
+  "inputBindingsAfter": {
+    "formal/atp-v24/reviews/deployment-driver/review_driver.py": "83fff545de97a5ce309ee9e78004fc2d4103ccdb94939636c74d917331c2b792",
+    "deployments/bsc-testnet-v24/deploy_driver.py": "a53d908ef541973d9ff073f0b26517964e42cb65dcca3fc09e70cdf71d606026",
+    "deployments/bsc-testnet-v24/test_deploy_driver.py": "a4f723e0dba643c88ecf3f70c517b6f319fb6e577d1d1458140a98edb476e149",
+    "deployments/bsc-testnet-v24/verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "deployments/bsc-testnet-v24/test-identity-plan.json": "cdfc295e3dbd2ed7580267ee5c7136bfef775a9d6737a7a8cb9c2d1d411e0c4b",
+    "deployments/bsc-testnet-v24/DEPLOY_DRIVER.md": "83dc47fbf652f6e6aba2eac2ff422037e21ecb9f0789cb987cb9f9858e38fb94",
+    "deployments/bsc-testnet-v24/support/DeployBscTestnetAuthorityWallets.s.sol": "2f80d5619b5ca080d52a7abe04d62e789d156ad61f84900184dc75ca1e4a4ef7",
+    "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+    "script/DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "foundry.toml": "9e57854a2d6f1c0786c4ec7f33f25b71d202c76b6861105fea59f94974b0d43d",
+    "remappings.txt": "3267041a7230d0c3d6598a0a298c604c1ecd539dd331c548f69ea363252ad693",
+    ".gitignore": "e3f5a7f1ccde468e9b0cd08eab54d0518d368d4b1371bf04b8dc24ea00ce787b"
+  },
+  "inputsUnchanged": true,
+  "python": {
+    "path": "C:\\Users\\proje\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+  },
+  "credentialReads": 0,
+  "signingOperations": 0,
+  "rpcRequests": 0,
+  "compilerInvocations": 0,
+  "toolInvocations": 0,
+  "fakeTestLogSHA256": "3482792a923247f38609e306ae7d9f69165eb3c8dd8db54f4c94bb495f9755b7"
+}

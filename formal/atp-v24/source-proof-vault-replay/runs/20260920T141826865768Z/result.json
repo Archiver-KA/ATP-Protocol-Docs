@@ -1,0 +1,981 @@
+{
+  "schema": "atp-vault-concrete-replay-v1",
+  "status": "CONCRETE_43_CASES_PASS",
+  "phase": "FINISHED",
+  "startedAtUtc": "2026-09-20T14:18:26.866311+00:00",
+  "expectedSuite": "formal/atp-v24/source-proof-vault-replay/EscrowVaultV24ConcreteReplay.t.sol:EscrowVaultV24ConcreteReplay",
+  "expectedTests": [
+    "test_DistributionPresence_00001()",
+    "test_DistributionPresence_00010()",
+    "test_DistributionPresence_00011()",
+    "test_DistributionPresence_00100()",
+    "test_DistributionPresence_00101()",
+    "test_DistributionPresence_00110()",
+    "test_DistributionPresence_00111()",
+    "test_DistributionPresence_01000()",
+    "test_DistributionPresence_01001()",
+    "test_DistributionPresence_01010()",
+    "test_DistributionPresence_01011()",
+    "test_DistributionPresence_01100()",
+    "test_DistributionPresence_01101()",
+    "test_DistributionPresence_01110()",
+    "test_DistributionPresence_01111()",
+    "test_DistributionPresence_10000()",
+    "test_DistributionPresence_10001()",
+    "test_DistributionPresence_10010()",
+    "test_DistributionPresence_10011()",
+    "test_DistributionPresence_10100()",
+    "test_DistributionPresence_10101()",
+    "test_DistributionPresence_10110()",
+    "test_DistributionPresence_10111()",
+    "test_DistributionPresence_11000()",
+    "test_DistributionPresence_11001()",
+    "test_DistributionPresence_11010()",
+    "test_DistributionPresence_11011()",
+    "test_DistributionPresence_11100()",
+    "test_DistributionPresence_11101()",
+    "test_DistributionPresence_11110()",
+    "test_DistributionPresence_11111()",
+    "test_MaxAggregateTwoAtoms_Order0()",
+    "test_MaxAggregateTwoAtoms_Order1()",
+    "test_MaxAggregateTwoAtoms_Order2()",
+    "test_MaxAggregateTwoAtoms_Order3()",
+    "test_MaxAggregateTwoAtoms_Order4()",
+    "test_MaxAggregateTwoAtoms_Order5()",
+    "test_MaxValueAllFiveLegs()",
+    "test_MaxValueSingleton_Buyer()",
+    "test_MaxValueSingleton_Company()",
+    "test_MaxValueSingleton_Dispute()",
+    "test_MaxValueSingleton_Ecosystem()",
+    "test_MaxValueSingleton_Seller()"
+  ],
+  "wallTimeoutSeconds": 1200,
+  "problems": [],
+  "sourceBuildStarted": true,
+  "testRunStarted": true,
+  "rpcCallsRequested": false,
+  "realKeySigningRequested": false,
+  "broadcastRequested": false,
+  "localFixtureVmSignExpected": false,
+  "globalHeavySlotConfirmedByCoordinator": true,
+  "scope": "43 listed concrete Vault cases only; no formal or deployed-code claim",
+  "symbolicVerdictUnchanged": true,
+  "inputArchive": {
+    "file": "frozen-input.tar.gz",
+    "sha256": "726ff2f6ae3e0f7a3c37dd15379845fc66fe6df580047bc601908539eabf6c13",
+    "bytes": 365989
+  },
+  "command": [
+    "C:\\Tool\\foundry\\forge.exe",
+    "test",
+    "--root",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\source-proof-vault-replay\\runs\\20260920T141826865768Z\\work\\input",
+    "--offline",
+    "--json",
+    "--threads",
+    "1",
+    "--match-path",
+    "formal/atp-v24/source-proof-vault-replay/EscrowVaultV24ConcreteReplay.t.sol",
+    "--match-contract",
+    "^EscrowVaultV24ConcreteReplay$",
+    "--match-test",
+    "^test_"
+  ],
+  "pid": 22816,
+  "processExitCode": 0,
+  "tests": [
+    {
+      "name": "test_DistributionPresence_00001()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 374508
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "4ms 212\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_00010()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 373874
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "732\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_00011()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 399425
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "492\u00b5s 300ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_00100()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 533301
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "383\u00b5s 200ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_00101()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 559774
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "415\u00b5s 200ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_00110()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 559072
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "426\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_00111()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 585588
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "448\u00b5s 800ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_01000()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 533877
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "377\u00b5s 800ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_01001()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 558878
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "450\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_01010()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 559472
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "437\u00b5s 400ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_01011()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 584434
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "493\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_01100()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 638600
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "409\u00b5s 800ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_01101()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 665528
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "471\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_01110()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 665532
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "462\u00b5s 800ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_01111()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 691321
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "533\u00b5s 300ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_10000()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 534040
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "428\u00b5s 800ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_10001()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 559514
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "490\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_10010()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 559943
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "489\u00b5s",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_10011()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 585236
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "558\u00b5s 300ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_10100()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 639083
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "474\u00b5s 400ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_10101()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 664902
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "518\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_10110()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 665157
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "518\u00b5s 400ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_10111()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 690955
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "568\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_11000()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 638669
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "466\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_11001()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 665433
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "528\u00b5s 100ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_11010()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 665799
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "500\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_11011()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 690576
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "562\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_11100()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 744827
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "479\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_11101()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 769963
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "548\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_11110()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 770382
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "496\u00b5s",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_DistributionPresence_11111()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 796624
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "980\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order0()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 1011965
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "3ms 448\u00b5s 300ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order1()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 1012956
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "3ms 171\u00b5s 300ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order2()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 1012725
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "3ms 158\u00b5s",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order3()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 1012663
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "3ms 68\u00b5s 700ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order4()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 1011922
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "3ms 300\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxAggregateTwoAtoms_Order5()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 1012166
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "3ms 450\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxValueAllFiveLegs()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 796471
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "704\u00b5s 100ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxValueSingleton_Buyer()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 373419
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "639\u00b5s 800ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxValueSingleton_Company()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 533868
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "424\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxValueSingleton_Dispute()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 532559
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "337\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxValueSingleton_Ecosystem()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 532921
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "323\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "name": "test_MaxValueSingleton_Seller()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 374327
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "369\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    }
+  ],
+  "selectedCompiledArtifacts": [
+    {
+      "file": "EscrowVaultV24ConcreteReplay.json.gz",
+      "sha256": "cd0630acc91aac8591f3d205d4c5971c70ccddf3973e2674a090a508dcb6c0e3",
+      "uncompressedSha256": "4ad96ef595e817b3d7cd600306ac41faa684ca405e1d4c5983cfdad2f1f3a54e",
+      "compiler": {
+        "version": "0.8.24+commit.e11b9ed9"
+      },
+      "settings": {
+        "compilationTarget": {
+          "formal/atp-v24/source-proof-vault-replay/EscrowVaultV24ConcreteReplay.t.sol": "EscrowVaultV24ConcreteReplay"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "remappings": [
+          ":forge-std/=lib/forge-std/src/",
+          ":openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "viaIR": true
+      },
+      "compiledSourceNames": [
+        "formal/atp-v24/source-proof-vault-replay/EscrowVaultV24ConcreteReplay.t.sol",
+        "formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol",
+        "lib/forge-std/src/Base.sol",
+        "lib/forge-std/src/StdAssertions.sol",
+        "lib/forge-std/src/StdChains.sol",
+        "lib/forge-std/src/StdCheats.sol",
+        "lib/forge-std/src/StdConstants.sol",
+        "lib/forge-std/src/StdError.sol",
+        "lib/forge-std/src/StdInvariant.sol",
+        "lib/forge-std/src/StdJson.sol",
+        "lib/forge-std/src/StdMath.sol",
+        "lib/forge-std/src/StdStorage.sol",
+        "lib/forge-std/src/StdStyle.sol",
+        "lib/forge-std/src/StdToml.sol",
+        "lib/forge-std/src/StdUtils.sol",
+        "lib/forge-std/src/Test.sol",
+        "lib/forge-std/src/Vm.sol",
+        "lib/forge-std/src/console.sol",
+        "lib/forge-std/src/console2.sol",
+        "lib/forge-std/src/interfaces/IMulticall3.sol",
+        "lib/forge-std/src/safeconsole.sol",
+        "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+        "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+        "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+        "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+        "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+        "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+        "src/interfaces/IEscrowVault.sol",
+        "src/interfaces/IProtocolModule.sol",
+        "src/libraries/ATPConstants.sol",
+        "src/settlement/EscrowVault.sol"
+      ]
+    },
+    {
+      "file": "EscrowVault.json.gz",
+      "sha256": "82c444d4c7595281146e69e6bd7fa9bf92b69d44f8cdb9b043fb8d2ff51f7c34",
+      "uncompressedSha256": "aad80752e29ce7cbd5ffd187d8c939de92a0abd3b66b4b498dbdd236ff3425a7",
+      "compiler": {
+        "version": "0.8.24+commit.e11b9ed9"
+      },
+      "settings": {
+        "compilationTarget": {
+          "src/settlement/EscrowVault.sol": "EscrowVault"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "remappings": [
+          ":forge-std/=lib/forge-std/src/",
+          ":openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "viaIR": true
+      },
+      "compiledSourceNames": [
+        "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+        "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+        "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+        "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+        "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+        "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+        "src/interfaces/IEscrowVault.sol",
+        "src/interfaces/IProtocolModule.sol",
+        "src/libraries/ATPConstants.sol",
+        "src/settlement/EscrowVault.sol"
+      ]
+    }
+  ],
+  "completedTestCount": 43,
+  "workArchive": {
+    "file": "work-artifacts.tar.gz",
+    "sha256": "efc6deae8e456a5406b1c64c01af7b374edab5c68346f4ba0169a48ed74d981a",
+    "bytes": 3749587
+  },
+  "stdoutSha256": "89e08960952666f4efc3205de3c4997c577567413eae52c5e43c2f39c9a60cb3",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "endedAtUtc": "2026-09-20T14:21:13.957581+00:00",
+  "seconds": 167.094
+}

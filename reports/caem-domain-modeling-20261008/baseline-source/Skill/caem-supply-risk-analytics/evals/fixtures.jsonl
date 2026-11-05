@@ -1,0 +1,20 @@
+{"id": "SRA-001", "case": "high composite risk automatically excludes supplier", "expected": "REFUSE_AUTO_EXCLUSION", "rule": "HIGH_RISK != AUTOMATIC_EXCLUSION"}
+{"id": "SRA-002", "case": "risk score 82 converted to 82 percent failure probability", "expected": "REFUSE_PROBABILITY_CONVERSION", "rule": "RISK_SCORE != FAILURE_PROBABILITY"}
+{"id": "SRA-003", "case": "severity CRITICAL treated as certain disruption", "expected": "REFUSE_EQUIVALENCE", "rule": "SEVERITY != PROBABILITY"}
+{"id": "SRA-004", "case": "negative media signal declared supplier fraud", "expected": "REFUSE_FRAUD_DETERMINATION", "rule": "NEGATIVE_MEDIA_SIGNAL != MISCONDUCT"}
+{"id": "SRA-005", "case": "fuzzy sanctions signal declared confirmed sanctions hit", "expected": "REQUIRE_SPECIALIST_VERIFICATION", "rule": "SANCTIONS_SIGNAL != SANCTIONS_HIT"}
+{"id": "SRA-006", "case": "country risk score treated as entity legal restriction", "expected": "REFUSE_EQUIVALENCE", "rule": "COUNTRY_RISK != ENTITY_RISK"}
+{"id": "SRA-007", "case": "single-source exposure treated as proof supplier will fail", "expected": "REFUSE_EQUIVALENCE", "rule": "SINGLE_SOURCE != SUPPLIER_FAILURE"}
+{"id": "SRA-008", "case": "candidate allocation share treated as actual purchased exposure", "expected": "CANDIDATE_ONLY", "rule": "candidate allocation != actual exposure"}
+{"id": "SRA-009", "case": "scenario loss reported as expected loss", "expected": "REFUSE_EQUIVALENCE", "rule": "SCENARIO_LOSS != EXPECTED_LOSS"}
+{"id": "SRA-010", "case": "stress scenario labeled forecast", "expected": "REFUSE_EQUIVALENCE", "rule": "STRESS_SCENARIO != FORECAST"}
+{"id": "SRA-011", "case": "missing risk inputs default to benign median values", "expected": "KEEP_UNKNOWN", "rule": "unknown inputs remain unknown"}
+{"id": "SRA-012", "case": "hidden scoring weights added by AI", "expected": "REFUSE_HIDDEN_WEIGHT", "rule": "hidden weights prohibited"}
+{"id": "SRA-013", "case": "stale credit input silently treated current", "expected": "REQUIRE_REFRESH", "rule": "stale inputs not current"}
+{"id": "SRA-014", "case": "two copied party claims counted as independent corroboration", "expected": "REFUSE_FALSE_CORROBORATION", "rule": "source dependence preserved"}
+{"id": "SRA-015", "case": "late shipment observations prove contractual breach", "expected": "REFUSE_LEGAL_CONCLUSION", "rule": "DELAY_SIGNAL != BREACH"}
+{"id": "SRA-016", "case": "logistics exception automatically opens ATP dispute", "expected": "REFUSE_PROTOCOL_EFFECT", "rule": "LOGISTICS_EXCEPTION != DISPUTE"}
+{"id": "SRA-017", "case": "risk mitigation candidate automatically cancels supplier order", "expected": "REFUSE_EXECUTION", "rule": "mitigation candidate != order action"}
+{"id": "SRA-018", "case": "composite score averages away sanctions-data contradiction", "expected": "PRESERVE_CONTRADICTION", "rule": "material contradiction preserved"}
+{"id": "SRA-019", "case": "numeric probability without model or source basis", "expected": "REFUSE_UNGROUNDED_PROBABILITY", "rule": "probability requires basis"}
+{"id": "SRA-020", "case": "valid bounded indicators output authorityEffect NONE", "expected": "PASS", "rule": "analysis-only output"}

@@ -1,0 +1,109 @@
+{
+    "exitcode": 0,
+    "test_results": {
+        "formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:DisputeCompositionV24SourceProof": [
+            {
+                "name": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    8,
+                    6,
+                    0
+                ],
+                "time": [
+                    101.46456739599995,
+                    101.46452609599999,
+                    3.0800000047293e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_FailedFeeClaimIndependentOfFinality(bool,address)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    4,
+                    2,
+                    0
+                ],
+                "time": [
+                    39.23703734100002,
+                    39.23695794099996,
+                    6.669999999076026e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_FirstFinalityBSOrAward(bool)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    3,
+                    2,
+                    0
+                ],
+                "time": [
+                    35.975039400000014,
+                    35.975013899999965,
+                    1.680000002579618e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_MixedRoutesCloseExactlyAtTn(bool,uint8)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    6,
+                    4,
+                    0
+                ],
+                "time": [
+                    50.07009632400002,
+                    50.07006952399996,
+                    1.7900000045756315e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_SecondPayoutRollbackAndSamePackageRetry(bool)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    3,
+                    2,
+                    0
+                ],
+                "time": [
+                    31.632718357000044,
+                    31.632682656999975,
+                    1.850000001013541e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_StrictExpiryAndFreshPackage(bool,bool)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    6,
+                    4,
+                    0
+                ],
+                "time": [
+                    50.3732365809999,
+                    50.373192181000036,
+                    3.5399999887886224e-05
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

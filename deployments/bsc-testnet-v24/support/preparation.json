@@ -1,0 +1,125 @@
+{
+  "schema": "atp-bsc-testnet-authority-support-preparation-v1",
+  "createdAtUtc": "2026-09-18T07:46:21.212943+00:00",
+  "status": "PREPARED_NOT_COMPILED_OR_TESTED",
+  "designation": "NOT_FOR_PRODUCTION",
+  "constructorChainIdGuard": 97,
+  "deploymentOwner": null,
+  "deployedAddress": null,
+  "compilerInvocations": 0,
+  "testInvocations": 0,
+  "signingOperations": 0,
+  "networkOperations": 0,
+  "deploymentTransactions": 0,
+  "tests": [
+    {
+      "name": "test_ValidOwnerSignatureAcceptedByActualERC1271Consumer",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_InvalidSignerAndAlteredDigestAreRejected",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_MalformedLengthInvalidVAndHighSAreRejectedWithoutRevert",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_UnauthorizedExecuteCannotReachTarget",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_OwnerExecutePreservesWalletCallerIdentityReturnDataAndValue",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_TargetRevertBytesArePreservedExactly",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_EmptyTargetRevertIsNotReplacedOrSwallowed",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_ExecuteRejectsNonContractDestination",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_PlainNativeDepositAndOwnerRecoveryWithEmptyCalldata",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_AttachedValueCanFundExplicitExecution",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_ConstructorRejectsZeroAndDeployedContractOwner",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "test_ConstructorRejectsEthereumAndBscMainnet",
+      "status": "NOT_RUN"
+    }
+  ],
+  "supportFiles": [
+    {
+      "path": "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol",
+      "sha256": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+      "bytes": 2755
+    },
+    {
+      "path": "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.t.sol",
+      "sha256": "8ce2e0eb80dfd48163b57536fff2ba5d6b0b150448fb36bd21f1cfeb6ad87fbd",
+      "bytes": 8891
+    },
+    {
+      "path": "deployments/bsc-testnet-v24/support/README.md",
+      "sha256": "e221e46609a78385d5ddac94fe88d18f2086bacf5a47abf232fe244038eca66e",
+      "bytes": 5449
+    },
+    {
+      "path": "deployments/bsc-testnet-v24/support/bind_preparation.py",
+      "sha256": "5133394cf36e125407861bfa0c1f4fe040bafe2d15a1c1c14f6010ac4c025d69",
+      "bytes": 2237
+    }
+  ],
+  "selectedDependencies": [
+    {
+      "path": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+      "sha256": "3c7e5bdc49abd181f865a7f46e66377d96975f580768085d9c4e5b0af28fc9d7",
+      "bytes": 669
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "sha256": "3ee4a67ad61ff87af3f3affec2a4ceed9c81c2c0d3d35caadf1353929979b37a",
+      "bytes": 7905
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "sha256": "9b6a003f5231c7c0ce500d8eb157e2154c1a0e040ac8a99e9c0c3c15d1d1e40f",
+      "bytes": 2322
+    },
+    {
+      "path": "lib/forge-std/src/Test.sol",
+      "sha256": "4e2481d824da48272897c41688af8bc80a13f0de2de59297210335144e36f8db",
+      "bytes": 1107
+    },
+    {
+      "path": "foundry.toml",
+      "sha256": "9e57854a2d6f1c0786c4ec7f33f25b71d202c76b6861105fea59f94974b0d43d",
+      "bytes": 536
+    },
+    {
+      "path": "remappings.txt",
+      "sha256": "3267041a7230d0c3d6598a0a298c604c1ecd539dd331c548f69ea363252ad693",
+      "bytes": 93
+    }
+  ],
+  "remaining": [
+    "review",
+    "isolated compilation and tests",
+    "artifact/compiler binding",
+    "owner/controller choice",
+    "explicit testnet deployment configuration and scheduling"
+  ]
+}

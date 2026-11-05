@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "standing-intent.schema.json",
+  "title": "CAEM Standing Intent",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "principalRef",
+    "objectClass",
+    "constraints",
+    "revocable"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "principalRef": {
+      "type": "string"
+    },
+    "objectClass": {
+      "type": "string"
+    },
+    "constraints": {
+      "type": "object"
+    },
+    "validFrom": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "validUntil": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revocable": {
+      "const": true
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "reviewedAtUtc": "2026-09-20T14:35:07.557393+00:00",
+  "evidencePath": "deployments/bsc-testnet-v24/support/runs/20260920T142710045882Z",
+  "verifierSha256": "6bede1539a7780cc5760b4b670c81edd91022c8c7df93c454608545d4456cde8",
+  "helperSha256": "c9db2cb3dd7e969f70600850f98e79a305dcdd3bd53c77c0d570ff207a579c51",
+  "status": "VERIFIED_CONCRETE_20_TESTS_EVIDENCE",
+  "resultSha256": "ca652a0cf77186fb5a8054ece812a23962d65b354a0bac1740c508ce1b359b06",
+  "artifactIndexSha256": "2190f82ca73962eee85fea358d250150c1c6190a92da03536d8d346a589ebe6c",
+  "exactSuiteCounts": {
+    "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest": 12,
+    "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest": 8
+  },
+  "exactSuccessCount": 20,
+  "selectedArtifacts": [
+    {
+      "contract": "BscTestnetAuthorityWallet",
+      "bytecode": 1425,
+      "deployedBytecode": 1200
+    },
+    {
+      "contract": "BscTestnetAuthorityWalletTest",
+      "bytecode": 16568,
+      "deployedBytecode": 16518
+    },
+    {
+      "contract": "DeployBscTestnetAuthorityWallets",
+      "bytecode": 3783,
+      "deployedBytecode": 3739
+    },
+    {
+      "contract": "DeployBscTestnetAuthorityWalletsTest",
+      "bytecode": 13966,
+      "deployedBytecode": 13916
+    }
+  ],
+  "indexedFiles": 18,
+  "repositoryBindingCount": 343,
+  "frozenInputCount": 332,
+  "toolCount": 3,
+  "workArchiveFileCount": 369,
+  "compilerSourceCount": 27,
+  "compilerInputExactMatchCount": 4,
+  "compilerInputCRLFNormalizedSources": [
+    "lib/forge-std/src/Base.sol",
+    "lib/forge-std/src/Script.sol",
+    "lib/forge-std/src/StdAssertions.sol",
+    "lib/forge-std/src/StdChains.sol",
+    "lib/forge-std/src/StdCheats.sol",
+    "lib/forge-std/src/StdConstants.sol",
+    "lib/forge-std/src/StdError.sol",
+    "lib/forge-std/src/StdInvariant.sol",
+    "lib/forge-std/src/StdJson.sol",
+    "lib/forge-std/src/StdMath.sol",
+    "lib/forge-std/src/StdStorage.sol",
+    "lib/forge-std/src/StdStyle.sol",
+    "lib/forge-std/src/StdToml.sol",
+    "lib/forge-std/src/StdUtils.sol",
+    "lib/forge-std/src/Test.sol",
+    "lib/forge-std/src/Vm.sol",
+    "lib/forge-std/src/console.sol",
+    "lib/forge-std/src/console2.sol",
+    "lib/forge-std/src/interfaces/IMulticall3.sol",
+    "lib/forge-std/src/safeconsole.sol",
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol"
+  ],
+  "currentRepositoryDrift": [],
+  "sourcePins": {
+    "BscTestnetAuthorityWallet.sol": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+    "BscTestnetAuthorityWallet.t.sol": "8ce2e0eb80dfd48163b57536fff2ba5d6b0b150448fb36bd21f1cfeb6ad87fbd",
+    "DeployBscTestnetAuthorityWallets.s.sol": "2f80d5619b5ca080d52a7abe04d62e789d156ad61f84900184dc75ca1e4a4ef7",
+    "DeployBscTestnetAuthorityWallets.t.sol": "f73f37adceeedb5e35ce72af70f9db57f6e62089b1843605cb526adb950ed0e8"
+  },
+  "compilerInvocations": 0,
+  "testInvocations": 0,
+  "networkOperations": 0,
+  "limitations": [
+    "Internal evidence review by preparation author, not an external audit or compiler rebuild.",
+    "Concrete local tests only; script.run(), real signing, RPC simulation, broadcast and deployed runtime linkage remain unverified."
+  ]
+}

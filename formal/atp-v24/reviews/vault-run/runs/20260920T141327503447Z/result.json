@@ -1,0 +1,1954 @@
+{
+  "schema": "atp-v24-independent-vault-retained-run-review-v1",
+  "reviewedAtUtc": "2026-09-20T14:13:27.499842+00:00",
+  "run": "formal/atp-v24/toolchain/halmos/runs/20260918T073138701317Z-vault",
+  "reviewStatus": "EVIDENCE_CONSISTENT_WITH_INCOMPLETE_RUN",
+  "wholeRunStatus": "INCOMPLETE_OR_FAILED",
+  "wholeRunPass": false,
+  "compilerInvocations": 0,
+  "solverInvocations": 0,
+  "retainedScriptsExecuted": 0,
+  "checks": [
+    {
+      "check": "artifact-hashes.json: every named artifact matches",
+      "matches": true,
+      "detail": {
+        "records": 111,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "artifact-hashes-at-process-completion.json: every named artifact matches",
+      "matches": true,
+      "detail": {
+        "records": 108,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "current artifact index exact file set",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "postprocessing adds only documented three files",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "process-completion artifacts unchanged by postprocessing",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "repository baseline/before/after identical",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "input.tar: safe unique regular members",
+      "matches": true,
+      "detail": []
+    },
+    {
+      "check": "input archive exact SHA256",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "input archive matches manifest and both frozen input records",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "captured source/remapping path set matches repository baseline",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "every captured source/remapping hash matches baseline",
+      "matches": true,
+      "detail": []
+    },
+    {
+      "check": "recorded input count exact",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "12 expected checks derived from captured harness",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "all archived runner/tool controls match baseline",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "original repository Foundry config matches baseline",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "recorded tools before/after and pinned file set identical",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "recorded tool symlink set matches pinned targets",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "recorded public binary outputs match installed tool bindings",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "recorded pinned Halmos module __main__.py",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "recorded pinned Halmos module sevm.py",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "recorded pinned Halmos module solve.py",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "locally inspected Halmos result/signal implementation matches pin",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "observer hash matches executed snapshot",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_CoreDepositStillNeedsAdmissionRole",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_DepositRequiresExactCore",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_ExactEngineSettlesAfterRoleRevocation",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_FailedClaimPreservesLiabilityAndPrincipal",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_FeeClaimAtMostOnce",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_HeldFeeIsNotWithdrawableExcess",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_MandatoryPayoutFailureIsStutter",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_OverdistributionRejected",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_PermissionlessClaimHasFixedRecipient",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "unique raw verdict check_PrincipalAndThreeFeeLegsConserve",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "exact raw verdict counts",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "independent outcome derivation matches retained partial-outcomes",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "two-Atom started but lacks verdict; WrongEngine not observed",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "11 normal witness records/hash/query/output bindings match (not assertion proofs)",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "work-artifacts.tar.gz: safe unique regular members",
+      "matches": true,
+      "detail": []
+    },
+    {
+      "check": "retained unresolved assertion-query counts",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "compiler input matches captured sources/settings out/build-info/fcf00988f03b7187.json",
+      "matches": true,
+      "detail": []
+    },
+    {
+      "check": "one retained full compiler build-info",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "whole-run failure retained",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "recorded isolation preflight passed",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "every retained evidence file unchanged during review",
+      "matches": true,
+      "detail": null
+    },
+    {
+      "check": "inspected pinned Halmos source unchanged during review",
+      "matches": true,
+      "detail": null
+    }
+  ],
+  "outcomes": [
+    {
+      "name": "check_CoreDepositStillNeedsAdmissionRole",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_CoreDepositStillNeedsAdmissionRole(uint256) (paths: 1, time: 1.16s (paths: 1.16s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_DepositRequiresExactCore",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_DepositRequiresExactCore(uint256) (paths: 1, time: 0.62s (paths: 0.62s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_ExactEngineSettlesAfterRoleRevocation",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_ExactEngineSettlesAfterRoleRevocation(uint256,uint256) (paths: 2, time: 3.81s (paths: 3.81s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_FailedClaimPreservesLiabilityAndPrincipal",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_FailedClaimPreservesLiabilityAndPrincipal(uint256,uint256,uint8) (paths: 7, time: 54.52s (paths: 54.52s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 6,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      }
+    },
+    {
+      "name": "check_FeeClaimAtMostOnce",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_FeeClaimAtMostOnce(uint256,uint256,uint8) (paths: 7, time: 37.71s (paths: 37.71s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 6,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      }
+    },
+    {
+      "name": "check_HeldFeeIsNotWithdrawableExcess",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_HeldFeeIsNotWithdrawableExcess(uint256,uint256) (paths: 2, time: 4.39s (paths: 4.39s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_MandatoryPayoutFailureIsStutter",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_MandatoryPayoutFailureIsStutter(uint256,uint256,uint256) (paths: 4, time: 40.67s (paths: 17.87s, models: 22.80s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 3,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_OverdistributionRejected",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_OverdistributionRejected(uint256) (paths: 2, time: 1.01s (paths: 1.01s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 1,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_PermissionlessClaimHasFixedRecipient",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_PermissionlessClaimHasFixedRecipient(uint256,uint256,uint8,address) (paths: 20, time: 52.72s (paths: 52.72s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 18,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 2
+      }
+    },
+    {
+      "name": "check_PrincipalAndThreeFeeLegsConserve",
+      "rawVerdict": "TIMEOUT",
+      "rawLineWithoutAnsi": "[TIMEOUT] check_PrincipalAndThreeFeeLegsConserve(uint256,uint256,uint256,uint256,uint256) (paths: 181, time: 2046.37s (paths: 862.15s, models: 1184.23s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 33,
+        "panicOrGlobalFailCandidates": 148,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_TwoAtomSharedLiabilityIsolation",
+      "rawVerdict": "NO_COMPLETED_VERDICT",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 24,
+        "panicOrGlobalFailCandidates": 74,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "executionObservation": "STARTED_BUT_INTERRUPTED"
+    },
+    {
+      "name": "check_WrongEngineCannotSettle",
+      "rawVerdict": "NO_COMPLETED_VERDICT",
+      "normalModelSatObserved": false,
+      "observedEndpoints": null,
+      "executionObservation": "NOT_OBSERVED"
+    }
+  ],
+  "witnessBindings": [
+    {
+      "signature": "check_CoreDepositStillNeedsAdmissionRole(uint256)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_DepositRequiresExactCore(uint256)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_ExactEngineSettlesAfterRoleRevocation(uint256,uint256)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_FailedClaimPreservesLiabilityAndPrincipal(uint256,uint256,uint8)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_FeeClaimAtMostOnce(uint256,uint256,uint8)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_HeldFeeIsNotWithdrawableExcess(uint256,uint256)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_MandatoryPayoutFailureIsStutter(uint256,uint256,uint256)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_OverdistributionRejected(uint256)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_PermissionlessClaimHasFixedRecipient(uint256,uint256,uint8,address)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_PrincipalAndThreeFeeLegsConserve(uint256,uint256,uint256,uint256,uint256)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    },
+    {
+      "signature": "check_TwoAtomSharedLiabilityIsolation(uint256,uint256,uint256,uint256,uint8)",
+      "sourceBindingAndRawOutputsMatch": true,
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        },
+        {
+          "kind": "model",
+          "hashesMatch": true,
+          "exactRecordedQuery": true,
+          "rawSatOutputPresent": true
+        }
+      ]
+    }
+  ],
+  "noCounterexampleClaim": "No counterexample is printed in retained output; missing structured results and unresolved assertions prevent a claim of absence.",
+  "rawCounterexampleMarkersPresent": false,
+  "savedAssertionQueryCounts": {
+    "principalTimeout": 11,
+    "twoAtomError": 5,
+    "twoAtomTimeout": 2,
+    "twoAtomPending": 1
+  },
+  "savedAssertionQueries": [
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/136.smt2",
+      "sha256": "1667bc5411d76edd9e04fec54703e04ff122c947b964667623dbc32917082267",
+      "bytes": 26698
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/155.smt2",
+      "sha256": "b26b603ceb71f7e6c5944e876dde17c8d1b2d6939f96ea7f8361f787be711f60",
+      "bytes": 26698
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/168.smt2",
+      "sha256": "63eab30b5e70b31ad3b3d20793aba4e9c5d8eb9b76861cbe30b3129513e9b906",
+      "bytes": 26698
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/172.smt2",
+      "sha256": "11d41546925db79985eb50a8ff4d421ce84fd9ba3c253f3b27f222df6ab02a51",
+      "bytes": 57314
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/173.smt2",
+      "sha256": "7fce215da349be794d7f6bc19c46bf2d5e68af7548a2ce8c2d3bf4ee1f5074f3",
+      "bytes": 51758
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/174.smt2",
+      "sha256": "d5a4bcbce2e1edfdc69cb6cc0a6a58e3412c20d45f568e1e0fec008dfc6402bf",
+      "bytes": 26704
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/176.smt2",
+      "sha256": "e1963d80b8730e7a82f2f57516dbf02ea8fc3a754a72759dfc4df6b6fef8a068",
+      "bytes": 24576
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/177.smt2",
+      "sha256": "bca8910bc667c11098fdf94386222a20a4c741505d03ed73b1c7ddef846c5a72",
+      "bytes": 24128
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/178.smt2",
+      "sha256": "afd9dc1ac98143f49cff529a84cee3394bbc9bd998c4bd1d462dc0bce67c4f37",
+      "bytes": 23545
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/42.smt2",
+      "sha256": "161713d903252aa633cfa8966f886deb2308a9dfb94dc1fb764a08eada1dfd78",
+      "bytes": 51812
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/43.smt2",
+      "sha256": "89ca3cb1c0a217f3ff87886f74f92f3ff375c059cee6116ca914b1f020123062",
+      "bytes": 26728
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/93.smt2",
+      "sha256": "ef0afb241e3888c191792b2fd37287046ea54a41c3f3ad168991b7a316cfabd0",
+      "bytes": 62214
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/94.smt2",
+      "sha256": "420a648db28518b993d018cf62346ed3cc0e8d4eb578075c22663ba69afb7c04",
+      "bytes": 61869
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/95.smt2",
+      "sha256": "5de9804d54dbad1385fc6e9f8c0c1c4c25776b1e03e60472246288dbc90c3d34",
+      "bytes": 54465
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/96.smt2",
+      "sha256": "ab03107c8d523ede54fb61670f68b53d624d58ab83190835f82cadd59306fad8",
+      "bytes": 54100
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/97.smt2",
+      "sha256": "b7e05c0b442e9fb5a454f1c3bd0c894dd34f048746ddf2c828c4dcb53d19f08f",
+      "bytes": 43550
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/12.smt2",
+      "sha256": "36e83db8a8c5998939a27bae45a5e3fa8989c4299cbc1430d5f9afc8739a285a",
+      "bytes": 63050
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/78.smt2",
+      "sha256": "23db413b14247be53367c08d23a79a87672cc690efd81cf71a1bb047eb7caac3",
+      "bytes": 62891
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f/97.smt2",
+      "sha256": "b7e05c0b442e9fb5a454f1c3bd0c894dd34f048746ddf2c828c4dcb53d19f08f",
+      "bytes": 43550
+    }
+  ],
+  "workArchiveMembers": [
+    {
+      "path": "cache/solidity-files-cache.json",
+      "sha256": "c7a2ef46626385b81c24fcb829180e969d59d2d0987c6dab665e90f64a4d6826",
+      "bytes": 18667
+    },
+    {
+      "path": "out/ATPConstants.sol/ATPConstants.json",
+      "sha256": "29cd9f6d401ad4ac1a0f12618d2738ecfd12868f4f31badc8dc8a49b9ede7498",
+      "bytes": 16366
+    },
+    {
+      "path": "out/AccessControl.sol/AccessControl.json",
+      "sha256": "cec16e0a0c9e70ae6c06d6d87422e4b8a485b9b03aa2c34bc29663ee999b6c12",
+      "bytes": 85767
+    },
+    {
+      "path": "out/Address.sol/Address.json",
+      "sha256": "df93349910c970f9dc404ae5dcceddfb1b1cfe0bd1f51bc6baf5d4d6a5406dd6",
+      "bytes": 62073
+    },
+    {
+      "path": "out/Base.sol/CommonBase.json",
+      "sha256": "352586daa1e1860c55e30e8d00a0a8ad087e926a0571f8972aad1b4421a22a57",
+      "bytes": 23308
+    },
+    {
+      "path": "out/Base.sol/ScriptBase.json",
+      "sha256": "eb6ce0ad9595e0eac05f8316fece5878f21fddd97707d24dcff4c716ffa39732",
+      "bytes": 22157
+    },
+    {
+      "path": "out/Base.sol/TestBase.json",
+      "sha256": "9ea5a77368c548342175cc3dd3237b91e5ddd07f2898d817ab059fc163ee3f22",
+      "bytes": 22127
+    },
+    {
+      "path": "out/Context.sol/Context.json",
+      "sha256": "1aa42b5a6331983ae577f180717e4ba20ad5297fce8ec668cebf71449b7fb955",
+      "bytes": 8204
+    },
+    {
+      "path": "out/ERC165.sol/ERC165.json",
+      "sha256": "eefcb8e7ca5953686a2f9cdf9bb02bf1b23762417204420f96c8222c81407647",
+      "bytes": 9393
+    },
+    {
+      "path": "out/EscrowVault.sol/EscrowVault.json",
+      "sha256": "f6f7809c00f6301b45ea719c9a83a7cd22c38ad4dd4f18ddde0d95d2bd94e469",
+      "bytes": 442779
+    },
+    {
+      "path": "out/EscrowVaultV24SourceProof.t.sol/EscrowVaultV24SourceProof.json",
+      "sha256": "2b72fc15beeaa483328a102c90aca9035721c4e0e1bed1d59ac2afb06ed380a2",
+      "bytes": 1320550
+    },
+    {
+      "path": "out/EscrowVaultV24SourceProof.t.sol/VaultActorSourceModel.json",
+      "sha256": "6a8f1f2d367d163392d9f939257f4bcacfd0981f03c9fdfece6886c673a20698",
+      "bytes": 1041813
+    },
+    {
+      "path": "out/EscrowVaultV24SourceProof.t.sol/VaultExactTokenSourceModel.json",
+      "sha256": "7d3e405a5b657c4884fb2814e90fda04de548820795259b331babf747778f5bf",
+      "bytes": 1034603
+    },
+    {
+      "path": "out/IAccessControl.sol/IAccessControl.json",
+      "sha256": "fe316bb4630a559181c6872d7a33b7acd8ecceaea352f219b8923371c1ff583a",
+      "bytes": 31055
+    },
+    {
+      "path": "out/IERC165.sol/IERC165.json",
+      "sha256": "456416005fdd067172af7669a3f131147208265dc31226bf3b755ae8ba173f96",
+      "bytes": 6497
+    },
+    {
+      "path": "out/IERC20.sol/IERC20.json",
+      "sha256": "c953a7cc0da5c3321b1fe6981a147e3f2ea2d60e82205470ea60d77930045525",
+      "bytes": 29416
+    },
+    {
+      "path": "out/IERC20Permit.sol/IERC20Permit.json",
+      "sha256": "829a99ae66e829501f7ff82517b5e843fe025ac76af02c354cd2485e6f4334d0",
+      "bytes": 19425
+    },
+    {
+      "path": "out/IEscrowVault.sol/IEscrowVault.json",
+      "sha256": "f9db9f58912bb25cc40a05f4abd5479c54f8acca0511d7c6abaf2557a3fa5053",
+      "bytes": 51201
+    },
+    {
+      "path": "out/IMulticall3.sol/IMulticall3.json",
+      "sha256": "7cc79fdb41a62007b989b67022e33fdeab49201d8ca86b1ebd2c1b6d30b063e5",
+      "bytes": 54122
+    },
+    {
+      "path": "out/IProtocolModule.sol/IProtocolModule.json",
+      "sha256": "d0237d33c0b41ac40cccae345766e9b7488d7d3b9a622fe29d60e002023c42fd",
+      "bytes": 4060
+    },
+    {
+      "path": "out/ReentrancyGuard.sol/ReentrancyGuard.json",
+      "sha256": "06a306c686d5c52447b0cc4c2abcf969e9534274682650d67c9132723c34fd67",
+      "bytes": 16720
+    },
+    {
+      "path": "out/SafeERC20.sol/SafeERC20.json",
+      "sha256": "10848be1ef427c35f7f18d12fe5f81374f67dc202d1e4060750608d5c43b5d50",
+      "bytes": 76744
+    },
+    {
+      "path": "out/StdAssertions.sol/StdAssertions.json",
+      "sha256": "93921bc941888a57aec6ed055116f0d1c849de0c3fb00f17b5a6f69860a9d19f",
+      "bytes": 613676
+    },
+    {
+      "path": "out/StdChains.sol/StdChains.json",
+      "sha256": "4e43c8fed388ebe6eaf8771d5dae263b48ec04294a207eaec5e2a6bd52f981e2",
+      "bytes": 316799
+    },
+    {
+      "path": "out/StdCheats.sol/StdCheats.json",
+      "sha256": "8281bdedda44d4f36ee321dc7670d93bba0630ba51d2dfa0b522c918680c34c2",
+      "bytes": 710356
+    },
+    {
+      "path": "out/StdCheats.sol/StdCheatsSafe.json",
+      "sha256": "292d8b858defe26fc077d12fd1dac45f81b41e5a4336ab96009e40038e673f64",
+      "bytes": 707022
+    },
+    {
+      "path": "out/StdConstants.sol/StdConstants.json",
+      "sha256": "a20c27242725968898a6d1469c22febab839bfd2f8b3b616a253f19effd4cc37",
+      "bytes": 15886
+    },
+    {
+      "path": "out/StdError.sol/stdError.json",
+      "sha256": "c88df0dfdecc6d4c2b40b975e1ba7fe31d0e61f3230df9def777fd7fefe8898d",
+      "bytes": 32385
+    },
+    {
+      "path": "out/StdInvariant.sol/StdInvariant.json",
+      "sha256": "00ac63cecec20429b457f5cf9d8183c27378ad9dcf4e9f53b409d8b81a7c0c91",
+      "bytes": 77274
+    },
+    {
+      "path": "out/StdJson.sol/stdJson.json",
+      "sha256": "36c8d3cf3d77863f19c65df1ea654cbfc36af6c0548fbc91b98a7d2096dd105f",
+      "bytes": 222845
+    },
+    {
+      "path": "out/StdMath.sol/stdMath.json",
+      "sha256": "68c947bd42cec69778c7307d9f960c7ba2ca02c82fcdb98f6e70234fdc03c3f0",
+      "bytes": 38627
+    },
+    {
+      "path": "out/StdStorage.sol/stdStorage.json",
+      "sha256": "9904d10128f1c59b3cdfebf305ba51e0a392db06634fc98a1a70c60ac4574ad2",
+      "bytes": 480035
+    },
+    {
+      "path": "out/StdStorage.sol/stdStorageSafe.json",
+      "sha256": "f29eef593b5f4e0fc771ffa18b59635d3515f0275eb7c3c76c874b75902ed53f",
+      "bytes": 481901
+    },
+    {
+      "path": "out/StdStyle.sol/StdStyle.json",
+      "sha256": "416fe771d562e663796754c37f3a2fdf2e51017c84bb67a9ed604cbeded30a82",
+      "bytes": 288765
+    },
+    {
+      "path": "out/StdToml.sol/stdToml.json",
+      "sha256": "fb4a3da0514dd4bef05990338944d2417cb636b405596de1ec38ee2a5d7169b9",
+      "bytes": 223995
+    },
+    {
+      "path": "out/StdUtils.sol/StdUtils.json",
+      "sha256": "998b44c5bd3f6636c479d0af7ce59def27f2e1bfd60037d05d03b43f380bc902",
+      "bytes": 174368
+    },
+    {
+      "path": "out/Test.sol/Test.json",
+      "sha256": "efcca8097ba57381d071534988a3e392fab2ed571fc28ec71043b0eb6d95b077",
+      "bytes": 54640
+    },
+    {
+      "path": "out/Vm.sol/Vm.json",
+      "sha256": "d2654c3bfe088ecbafde670c4915228bb045e23d4ae3e690e7d18c4080e82343",
+      "bytes": 1739786
+    },
+    {
+      "path": "out/Vm.sol/VmSafe.json",
+      "sha256": "b5356a97c9a6357a19942d4b8b44a603fb5d802307784eaa4391f4a4b7d187dc",
+      "bytes": 1603147
+    },
+    {
+      "path": "out/build-info/fcf00988f03b7187.json",
+      "sha256": "a613c4dd2c2d20faa2298387985aecd1411a4c81bf682c350607c49fefe4cd13",
+      "bytes": 17893885
+    },
+    {
+      "path": "out/console.sol/console.json",
+      "sha256": "a0cf6d19166fb4be9a0633990c322a2bb2c270e6e7de73f47bff6b426c53f3e0",
+      "bytes": 2037259
+    },
+    {
+      "path": "out/console2.sol/console2.json",
+      "sha256": "f1144c6501e1aa855cbac6090b1e99434393e7ffec3f253852c6bc5d58115a46",
+      "bytes": 872
+    },
+    {
+      "path": "out/safeconsole.sol/safeconsole.json",
+      "sha256": "1403321f8e4daf0c446c6b44c712aa9eca84d49ed1d1c24edaf77f72d15473eb",
+      "bytes": 7668048
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/136.smt2",
+      "sha256": "1667bc5411d76edd9e04fec54703e04ff122c947b964667623dbc32917082267",
+      "bytes": 26698
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/155.smt2",
+      "sha256": "b26b603ceb71f7e6c5944e876dde17c8d1b2d6939f96ea7f8361f787be711f60",
+      "bytes": 26698
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/168.smt2",
+      "sha256": "63eab30b5e70b31ad3b3d20793aba4e9c5d8eb9b76861cbe30b3129513e9b906",
+      "bytes": 26698
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/172.smt2",
+      "sha256": "11d41546925db79985eb50a8ff4d421ce84fd9ba3c253f3b27f222df6ab02a51",
+      "bytes": 57314
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/173.smt2",
+      "sha256": "7fce215da349be794d7f6bc19c46bf2d5e68af7548a2ce8c2d3bf4ee1f5074f3",
+      "bytes": 51758
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/174.smt2",
+      "sha256": "d5a4bcbce2e1edfdc69cb6cc0a6a58e3412c20d45f568e1e0fec008dfc6402bf",
+      "bytes": 26704
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/176.smt2",
+      "sha256": "e1963d80b8730e7a82f2f57516dbf02ea8fc3a754a72759dfc4df6b6fef8a068",
+      "bytes": 24576
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/177.smt2",
+      "sha256": "bca8910bc667c11098fdf94386222a20a4c741505d03ed73b1c7ddef846c5a72",
+      "bytes": 24128
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/178.smt2",
+      "sha256": "afd9dc1ac98143f49cff529a84cee3394bbc9bd998c4bd1d462dc0bce67c4f37",
+      "bytes": 23545
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/42.smt2",
+      "sha256": "161713d903252aa633cfa8966f886deb2308a9dfb94dc1fb764a08eada1dfd78",
+      "bytes": 51812
+    },
+    {
+      "path": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/43.smt2",
+      "sha256": "89ca3cb1c0a217f3ff87886f74f92f3ff375c059cee6116ca914b1f020123062",
+      "bytes": 26728
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/93.smt2",
+      "sha256": "ef0afb241e3888c191792b2fd37287046ea54a41c3f3ad168991b7a316cfabd0",
+      "bytes": 62214
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/94.smt2",
+      "sha256": "420a648db28518b993d018cf62346ed3cc0e8d4eb578075c22663ba69afb7c04",
+      "bytes": 61869
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/95.smt2",
+      "sha256": "5de9804d54dbad1385fc6e9f8c0c1c4c25776b1e03e60472246288dbc90c3d34",
+      "bytes": 54465
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/96.smt2",
+      "sha256": "ab03107c8d523ede54fb61670f68b53d624d58ab83190835f82cadd59306fad8",
+      "bytes": 54100
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-error/97.smt2",
+      "sha256": "b7e05c0b442e9fb5a454f1c3bd0c894dd34f048746ddf2c828c4dcb53d19f08f",
+      "bytes": 43550
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/12.smt2",
+      "sha256": "36e83db8a8c5998939a27bae45a5e3fa8989c4299cbc1430d5f9afc8739a285a",
+      "bytes": 63050
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/78.smt2",
+      "sha256": "23db413b14247be53367c08d23a79a87672cc690efd81cf71a1bb047eb7caac3",
+      "bytes": 62891
+    },
+    {
+      "path": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f/97.smt2",
+      "sha256": "b7e05c0b442e9fb5a454f1c3bd0c894dd34f048746ddf2c828c4dcb53d19f08f",
+      "bytes": 43550
+    }
+  ],
+  "buildInfos": [
+    {
+      "path": "out/build-info/fcf00988f03b7187.json",
+      "sha256": "a613c4dd2c2d20faa2298387985aecd1411a4c81bf682c350607c49fefe4cd13",
+      "sourceCount": 34,
+      "contractCount": 40,
+      "settings": {
+        "remappings": [
+          "forge-std/=lib/forge-std/src/",
+          "openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "metadata": {
+          "useLiteralContent": false,
+          "bytecodeHash": "ipfs",
+          "appendCBOR": true
+        },
+        "outputSelection": {
+          "formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/Base.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdAssertions.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdChains.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdCheats.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdConstants.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdError.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdInvariant.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdJson.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdMath.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdStorage.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdStyle.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdToml.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/StdUtils.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/Test.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/Vm.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/console.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/console2.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/interfaces/IMulticall3.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/forge-std/src/safeconsole.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/access/AccessControl.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/utils/Address.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/utils/Context.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "src/interfaces/IEscrowVault.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "src/interfaces/IProtocolModule.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "src/libraries/ATPConstants.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          },
+          "src/settlement/EscrowVault.sol": {
+            "": [
+              "ast"
+            ],
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.bytecode.sourceMap",
+              "evm.bytecode.linkReferences",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.sourceMap",
+              "evm.deployedBytecode.linkReferences",
+              "evm.deployedBytecode.immutableReferences",
+              "evm.methodIdentifiers",
+              "metadata",
+              "storageLayout"
+            ]
+          }
+        },
+        "evmVersion": "cancun",
+        "viaIR": true,
+        "libraries": {}
+      }
+    }
+  ],
+  "archivedControls": [
+    {
+      "path": "runner-source/source-proof-entry.sh",
+      "sha256": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f",
+      "matchesBaseline": true
+    },
+    {
+      "path": "runner-source/source-proof-observer.py",
+      "sha256": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+      "matchesBaseline": true
+    },
+    {
+      "path": "runner-source/source-proof-runner.py",
+      "sha256": "0c4f854b608718e9dc85749b415783f24084622568cdebdef2540294e07176e9",
+      "matchesBaseline": true
+    },
+    {
+      "path": "runner-source/source-proof-worker.py",
+      "sha256": "35acbed243dbcd283c147cb5c64bf8957d6f696c2673fca91c1420539e08ef69",
+      "matchesBaseline": true
+    },
+    {
+      "path": "toolchain-bindings/installed-files.json",
+      "sha256": "1b38cfc324195e75608108412840c41d969a3333b41e1b9e07e17e0ee11bec26",
+      "matchesBaseline": true
+    },
+    {
+      "path": "toolchain-bindings/installed-freeze.txt",
+      "sha256": "c7059cbf1b0f106db3081a11392140cb64969d1058258ec898190d09b0b0ea6b",
+      "matchesBaseline": true
+    },
+    {
+      "path": "toolchain-bindings/installed-symlinks.json",
+      "sha256": "7c31245d4283910ce56aaffe317761cf69784acf6ae3e6c56c3a8ed6ddb5a15d",
+      "matchesBaseline": true
+    },
+    {
+      "path": "toolchain-bindings/public-artifacts.json",
+      "sha256": "f353aeecd353a4d2cbc56704c31df4f1368e7eb52430b0715af001f24826784f",
+      "matchesBaseline": true
+    },
+    {
+      "path": "toolchain-bindings/python-runtime-lock.json",
+      "sha256": "c861e237e19c2f78c72f8e1e45850130b2a459e2856912ac09369b0fff8b3461",
+      "matchesBaseline": true
+    },
+    {
+      "path": "toolchain-bindings/requirements.lock",
+      "sha256": "511411c54dd058f0a98fa09b66fdb406bdbe07be8b2737b850e669fdeaf9af4c",
+      "matchesBaseline": true
+    }
+  ],
+  "recordedToolFileCount": 4338,
+  "recordedToolSymlinkCount": 1028,
+  "publicToolOutputBindings": [
+    {
+      "path": "/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools/uv",
+      "sha256": "4266eb4045661930b2406ea2662fca58a3b70c7d9f463d38346438a8f1be4f14",
+      "matchesInstalled": true
+    },
+    {
+      "path": "/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools/forge",
+      "sha256": "a39fc1913b53dde6a35b603756f65d799e13817ef694107ec0d3704c20435cce",
+      "matchesInstalled": true
+    },
+    {
+      "path": "/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools/solc-0.8.24",
+      "sha256": "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f",
+      "matchesInstalled": true
+    }
+  ],
+  "capturedFoundryConfig": "[profile.default]\nsrc = \"_empty_src\"\ntest = \"formal/atp-v24/source-proof-vault\"\nscript = \"_empty_script\"\nout = \"out\"\ncache_path = \"cache\"\nlibs = [\"lib\"]\nsolc = \"/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools/solc-0.8.24\"\noffline = true\noptimizer = true\noptimizer_runs = 500\nvia_ir = true\nevm_version = \"cancun\"\nbytecode_hash = \"ipfs\"\ncbor_metadata = true\nbuild_info = true\nauto_detect_remappings = false\n",
+  "evidenceHashesBefore": {
+    "artifact-hashes-at-process-completion.json": "2797115652136717a94a4d0c7d807ff63d65b964e62ce3942eb79c4fb4a6184a",
+    "artifact-hashes.json": "cdeca093a98010e7a5c94e1fe47cc4feab7a3db7e865b49b909422d3060824a1",
+    "derive-partial-outcomes.py": "0fe756b76e6280d4d68fb9029d4735066155da7576b439a72b9d31debf9207bd",
+    "execution-started.json": "bcee33272e40a7b3bbbd3cd21fa74d0e907fa6b903a9a72bde3491ae4a60b6cd",
+    "frozen-input-after.json": "58785b6efd7b3fdf1341474b72ac71bd79046f38575b18c1054dc703cf5ae6bd",
+    "frozen-input-before.json": "58785b6efd7b3fdf1341474b72ac71bd79046f38575b18c1054dc703cf5ae6bd",
+    "host-command.json": "03e1b4d6d9b6105082d91b30be2ff67901f10f657490e032085b2661cbc8cefa",
+    "host-status.json": "832fa19f47c71d8d6b9f9b63f00e48a94ce781e70f75d11b649de5abfb76f1cd",
+    "input-manifest.json": "58be75fda2a2050e879ab628a0d668f5a44ae44df2ce0066b9a5697a40001767",
+    "input.tar": "2347b0be3582eae8c5a6186c4a6625929a0548efc9b9d02e1eaae8c9e866b212",
+    "partial-outcomes.json": "871acaaa4c56f63314bd28739b886f398a1aedeaa36bbd172e85393b338695b4",
+    "preflight.json": "89f1b973eeb1fff3952c370458aec69285b2083f038f3df02a5452af8481768e",
+    "raw-output.txt": "85df49533febf1cbc7592dbde6e0ff2bb2af2e4c63047b6ecd0c1509807a0341",
+    "repo-after.json": "3e082c09512ed4aef07f0c94b787ef1733244806ce74669e07a10367974164a6",
+    "repo-before.json": "3e082c09512ed4aef07f0c94b787ef1733244806ce74669e07a10367974164a6",
+    "repo-bindings.json": "3e082c09512ed4aef07f0c94b787ef1733244806ce74669e07a10367974164a6",
+    "repository-foundry.toml": "9e57854a2d6f1c0786c4ec7f33f25b71d202c76b6861105fea59f94974b0d43d",
+    "result.json": "0b58d0fedad891c0bb42f731507985c26bebb294f8ae272f69ba2402d13649f1",
+    "run-config.json": "959b71ce2137482f026218d3113a7a285c92f12678809814e4e0ac0e83466f33",
+    "runner-source/source-proof-entry.sh": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f",
+    "runner-source/source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    "runner-source/source-proof-runner.py": "0c4f854b608718e9dc85749b415783f24084622568cdebdef2540294e07176e9",
+    "runner-source/source-proof-worker.py": "35acbed243dbcd283c147cb5c64bf8957d6f696c2673fca91c1420539e08ef69",
+    "snapshot-capture-validation.json": "9e6badaa1c043480a04d14b849c61c7d518fe72a6c423fd4459e13c5c39dbcd5",
+    "toolchain-bindings/installed-files.json": "1b38cfc324195e75608108412840c41d969a3333b41e1b9e07e17e0ee11bec26",
+    "toolchain-bindings/installed-freeze.txt": "c7059cbf1b0f106db3081a11392140cb64969d1058258ec898190d09b0b0ea6b",
+    "toolchain-bindings/installed-symlinks.json": "7c31245d4283910ce56aaffe317761cf69784acf6ae3e6c56c3a8ed6ddb5a15d",
+    "toolchain-bindings/public-artifacts.json": "f353aeecd353a4d2cbc56704c31df4f1368e7eb52430b0715af001f24826784f",
+    "toolchain-bindings/python-runtime-lock.json": "c861e237e19c2f78c72f8e1e45850130b2a459e2856912ac09369b0fff8b3461",
+    "toolchain-bindings/requirements.lock": "511411c54dd058f0a98fa09b66fdb406bdbe07be8b2737b850e669fdeaf9af4c",
+    "tools-after.json": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+    "tools-before.json": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.smt2": "a203d72df003c75df3d1d45b344e1b50d20c1f5fdaa24fbb465f8e3cab102d96",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.smt2": "680a72da1a5fbffea813de506a1ceb13449e3d1e8ef94aadb554217e74ffcffd",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.stdout.txt": "5cc741ae8f7141b35f634150daccb3b9fd8c471d1a77da6baf3d5a96809ef67d",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.original.smt2": "948ec3141ce95b48b9694e84cf5dde3cbb62cd9888586c936866058f3542b041",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.check.smt2": "01ac441eb26711b820da6d2c4d7605c5869c08704d2bc7b74496c6525b51da60",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.model.smt2": "c51cd3d7bfd7a609f899b61122e5202a1a6824c648fa6813deda4ef98677b3b4",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.model.stdout.txt": "1a81d9ae7247e91a53e9d18d34bc7425a1b83e27869a29e811aabb8d7557ea87",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.original.smt2": "1aec6ea8b17bf26661a9e2648fb01c1139597dc372bfa5736642e6944598efd7",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.smt2": "a4caa3dfe78b7cecae2f34f7520af9f38096b265f907064e2fb9f13a9f027dab",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.smt2": "23a710d630047a1ea75355cd4ed2262f6265b05c4d2051d1dae79d8205d1b7d7",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.stdout.txt": "c070f12ac238c6fc61b54167c2a2dc50e9f2dff2b86da9c3fd46cbb775cf138b",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.original.smt2": "7a77cf33bdb009612df29b15d59e012940dc376a277d89cacbf7dea841df6431",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.smt2": "e232eb2755250b12214c98be23d5ff0c33e9b28051a2df15600d53cf62a6af57",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.smt2": "143cd31afcd8d1ba7766c6643f5f8fa55b3bc641117a5ff4a3a98f8ec1126601",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.stdout.txt": "2afd6f730d30b83f86a599fb3c24e289a6c7518e792e394bdfd117080eacdeec",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.original.smt2": "f322b3abc9dce0a51f7df70bd175e37a7bb6c1709de07dcad3ece93eda9a50f1",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.smt2": "c9a6e772814a1f0afab6e93f81167a473db06328d135969186e689fe7754b69c",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.smt2": "0f2cf1084f1fdd5168b3653e2a7d2f7d32e37a83f5f9d16c58b4b59823729e90",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.stdout.txt": "a6626cf59a2828536134e011955258b60ba4558a88de2cac46a291f0d478e74f",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.original.smt2": "fe08da45de153967d5bf92c848b26a2c3837da93f89ffd876da396189c146498",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.smt2": "784cf40d7dcc32ab1b3265d4717779037dc968450ddffcabb4fa0c7d81c86946",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.smt2": "93c0e297d649e19d8ec10924f3926f3fe1a8c5f7fec9d567a0d32f9be6180df0",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.stdout.txt": "33d2c95a567479a31d9f8b716eb00afe4a1b2bce8c1104ce60fbae635b4c9d76",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.original.smt2": "3f0fd635b8018565251741d2f0470a354e20f2755db90a8703d09c395f43abe4",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.smt2": "8b549c208b790d242d1d73697ac96eea9c498fd4a46d4de1178cef9ab747eecb",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.smt2": "964945de5d6dd18e1244bb3883f1a435ab5d7cafea12b8eba1ad0cf2f7305a6c",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.stdout.txt": "7d4f0c9e6aebd009286b6eb1cfdf1bb04412f214ada3cb8dc8b764195568cfe7",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.original.smt2": "b92e2af0654c9c21b6a849a42d0d471c09f91a7f803b7a06f1ae5f29815f79b4",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.check.smt2": "ed07b26de0eeea5e615eb5c6b355f880289d432b036d6e25a9ccbe5435f2881b",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.model.smt2": "ae34ba0e79ef09867d6ff83ef75741c134c4fc023388d7e4301fb4d1058b7218",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.model.stdout.txt": "8b72ab8356cdcc7fe073acb33799e83c21729251489400ba683b1b27dee6345c",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.original.smt2": "28edf870f48eddc1677920d826dedc913f450787a65538957128857903cff408",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.smt2": "0af76ef478b37ceb84c4fb2956d4b620a2fc78721e5044dc28f575be66657a51",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.smt2": "8672c496d56ba346d71dffa80f68e0ae1570c8bc8f398c25932349eba6243d8f",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.stdout.txt": "a4ae1979b09b2fb8e05ff2819373fdfd4fea3829d9afb75b9a3b8484ada29dc1",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.original.smt2": "a9f7f2d32f55068d7e51dfb80ac0993bee87112bd3a61da064780e05c9a0a9ca",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.smt2": "c587d21f6123b5528b8d61e32bd522784747f0bc6c7bcb51b77b489d344008cb",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.smt2": "a889d39c5e762e927b4a34939bfce0a9c37edc43192d39f9184314407ca81a12",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.stdout.txt": "33d6606f0b8821aac7af14db97a1966ab1a410c717e4fec9e901d58c1f3925a2",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.original.smt2": "5821d6bf8068cff475ccb5bdec15062ca3777c22f0042eef4acd51434fccaf8b",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.smt2": "201eb8a73bf6caec92c3177dbe1fea32225710783fe2bba92faff6d77cc85fbc",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.smt2": "4c4bddddd8f73186d2a1ca3c896fb8382ff0a0835b1c41bae9a9d1d6d9886e52",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stdout.txt": "94a243e61dca2f3f6a4d698dd52e3e220d2a6043a12bcf86f20ef295154937b7",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.original.smt2": "c139a82293499cbabbb423d8c6ded90107f37e8329178d49034848c6a6c3dda0",
+    "witnesses/report.json": "9bb9c48de4fb0a4e8b5a123658021f80b565d258b3287daae0844d7109801720",
+    "work-artifacts.tar.gz": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+    "worker-status.json": "23ec379ad7c1627a859710a2cbc985e92fb86c91c8f35b5adf51fed4f21beb57"
+  },
+  "evidenceHashesAfter": {
+    "artifact-hashes-at-process-completion.json": "2797115652136717a94a4d0c7d807ff63d65b964e62ce3942eb79c4fb4a6184a",
+    "artifact-hashes.json": "cdeca093a98010e7a5c94e1fe47cc4feab7a3db7e865b49b909422d3060824a1",
+    "derive-partial-outcomes.py": "0fe756b76e6280d4d68fb9029d4735066155da7576b439a72b9d31debf9207bd",
+    "execution-started.json": "bcee33272e40a7b3bbbd3cd21fa74d0e907fa6b903a9a72bde3491ae4a60b6cd",
+    "frozen-input-after.json": "58785b6efd7b3fdf1341474b72ac71bd79046f38575b18c1054dc703cf5ae6bd",
+    "frozen-input-before.json": "58785b6efd7b3fdf1341474b72ac71bd79046f38575b18c1054dc703cf5ae6bd",
+    "host-command.json": "03e1b4d6d9b6105082d91b30be2ff67901f10f657490e032085b2661cbc8cefa",
+    "host-status.json": "832fa19f47c71d8d6b9f9b63f00e48a94ce781e70f75d11b649de5abfb76f1cd",
+    "input-manifest.json": "58be75fda2a2050e879ab628a0d668f5a44ae44df2ce0066b9a5697a40001767",
+    "input.tar": "2347b0be3582eae8c5a6186c4a6625929a0548efc9b9d02e1eaae8c9e866b212",
+    "partial-outcomes.json": "871acaaa4c56f63314bd28739b886f398a1aedeaa36bbd172e85393b338695b4",
+    "preflight.json": "89f1b973eeb1fff3952c370458aec69285b2083f038f3df02a5452af8481768e",
+    "raw-output.txt": "85df49533febf1cbc7592dbde6e0ff2bb2af2e4c63047b6ecd0c1509807a0341",
+    "repo-after.json": "3e082c09512ed4aef07f0c94b787ef1733244806ce74669e07a10367974164a6",
+    "repo-before.json": "3e082c09512ed4aef07f0c94b787ef1733244806ce74669e07a10367974164a6",
+    "repo-bindings.json": "3e082c09512ed4aef07f0c94b787ef1733244806ce74669e07a10367974164a6",
+    "repository-foundry.toml": "9e57854a2d6f1c0786c4ec7f33f25b71d202c76b6861105fea59f94974b0d43d",
+    "result.json": "0b58d0fedad891c0bb42f731507985c26bebb294f8ae272f69ba2402d13649f1",
+    "run-config.json": "959b71ce2137482f026218d3113a7a285c92f12678809814e4e0ac0e83466f33",
+    "runner-source/source-proof-entry.sh": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f",
+    "runner-source/source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    "runner-source/source-proof-runner.py": "0c4f854b608718e9dc85749b415783f24084622568cdebdef2540294e07176e9",
+    "runner-source/source-proof-worker.py": "35acbed243dbcd283c147cb5c64bf8957d6f696c2673fca91c1420539e08ef69",
+    "snapshot-capture-validation.json": "9e6badaa1c043480a04d14b849c61c7d518fe72a6c423fd4459e13c5c39dbcd5",
+    "toolchain-bindings/installed-files.json": "1b38cfc324195e75608108412840c41d969a3333b41e1b9e07e17e0ee11bec26",
+    "toolchain-bindings/installed-freeze.txt": "c7059cbf1b0f106db3081a11392140cb64969d1058258ec898190d09b0b0ea6b",
+    "toolchain-bindings/installed-symlinks.json": "7c31245d4283910ce56aaffe317761cf69784acf6ae3e6c56c3a8ed6ddb5a15d",
+    "toolchain-bindings/public-artifacts.json": "f353aeecd353a4d2cbc56704c31df4f1368e7eb52430b0715af001f24826784f",
+    "toolchain-bindings/python-runtime-lock.json": "c861e237e19c2f78c72f8e1e45850130b2a459e2856912ac09369b0fff8b3461",
+    "toolchain-bindings/requirements.lock": "511411c54dd058f0a98fa09b66fdb406bdbe07be8b2737b850e669fdeaf9af4c",
+    "tools-after.json": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+    "tools-before.json": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.smt2": "a203d72df003c75df3d1d45b344e1b50d20c1f5fdaa24fbb465f8e3cab102d96",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.smt2": "680a72da1a5fbffea813de506a1ceb13449e3d1e8ef94aadb554217e74ffcffd",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.stdout.txt": "5cc741ae8f7141b35f634150daccb3b9fd8c471d1a77da6baf3d5a96809ef67d",
+    "witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.original.smt2": "948ec3141ce95b48b9694e84cf5dde3cbb62cd9888586c936866058f3542b041",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.check.smt2": "01ac441eb26711b820da6d2c4d7605c5869c08704d2bc7b74496c6525b51da60",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.model.smt2": "c51cd3d7bfd7a609f899b61122e5202a1a6824c648fa6813deda4ef98677b3b4",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.model.stdout.txt": "1a81d9ae7247e91a53e9d18d34bc7425a1b83e27869a29e811aabb8d7557ea87",
+    "witnesses/check_DepositRequiresExactCore_uint256_/path-00000.original.smt2": "1aec6ea8b17bf26661a9e2648fb01c1139597dc372bfa5736642e6944598efd7",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.smt2": "a4caa3dfe78b7cecae2f34f7520af9f38096b265f907064e2fb9f13a9f027dab",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.smt2": "23a710d630047a1ea75355cd4ed2262f6265b05c4d2051d1dae79d8205d1b7d7",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.stdout.txt": "c070f12ac238c6fc61b54167c2a2dc50e9f2dff2b86da9c3fd46cbb775cf138b",
+    "witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.original.smt2": "7a77cf33bdb009612df29b15d59e012940dc376a277d89cacbf7dea841df6431",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.smt2": "e232eb2755250b12214c98be23d5ff0c33e9b28051a2df15600d53cf62a6af57",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.smt2": "143cd31afcd8d1ba7766c6643f5f8fa55b3bc641117a5ff4a3a98f8ec1126601",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.stdout.txt": "2afd6f730d30b83f86a599fb3c24e289a6c7518e792e394bdfd117080eacdeec",
+    "witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.original.smt2": "f322b3abc9dce0a51f7df70bd175e37a7bb6c1709de07dcad3ece93eda9a50f1",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.smt2": "c9a6e772814a1f0afab6e93f81167a473db06328d135969186e689fe7754b69c",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.smt2": "0f2cf1084f1fdd5168b3653e2a7d2f7d32e37a83f5f9d16c58b4b59823729e90",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.stdout.txt": "a6626cf59a2828536134e011955258b60ba4558a88de2cac46a291f0d478e74f",
+    "witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.original.smt2": "fe08da45de153967d5bf92c848b26a2c3837da93f89ffd876da396189c146498",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.smt2": "784cf40d7dcc32ab1b3265d4717779037dc968450ddffcabb4fa0c7d81c86946",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.smt2": "93c0e297d649e19d8ec10924f3926f3fe1a8c5f7fec9d567a0d32f9be6180df0",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.stdout.txt": "33d2c95a567479a31d9f8b716eb00afe4a1b2bce8c1104ce60fbae635b4c9d76",
+    "witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.original.smt2": "3f0fd635b8018565251741d2f0470a354e20f2755db90a8703d09c395f43abe4",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.smt2": "8b549c208b790d242d1d73697ac96eea9c498fd4a46d4de1178cef9ab747eecb",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.smt2": "964945de5d6dd18e1244bb3883f1a435ab5d7cafea12b8eba1ad0cf2f7305a6c",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.stdout.txt": "7d4f0c9e6aebd009286b6eb1cfdf1bb04412f214ada3cb8dc8b764195568cfe7",
+    "witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.original.smt2": "b92e2af0654c9c21b6a849a42d0d471c09f91a7f803b7a06f1ae5f29815f79b4",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.check.smt2": "ed07b26de0eeea5e615eb5c6b355f880289d432b036d6e25a9ccbe5435f2881b",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.model.smt2": "ae34ba0e79ef09867d6ff83ef75741c134c4fc023388d7e4301fb4d1058b7218",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.model.stdout.txt": "8b72ab8356cdcc7fe073acb33799e83c21729251489400ba683b1b27dee6345c",
+    "witnesses/check_OverdistributionRejected_uint256_/path-00001.original.smt2": "28edf870f48eddc1677920d826dedc913f450787a65538957128857903cff408",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.smt2": "0af76ef478b37ceb84c4fb2956d4b620a2fc78721e5044dc28f575be66657a51",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.smt2": "8672c496d56ba346d71dffa80f68e0ae1570c8bc8f398c25932349eba6243d8f",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.stdout.txt": "a4ae1979b09b2fb8e05ff2819373fdfd4fea3829d9afb75b9a3b8484ada29dc1",
+    "witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.original.smt2": "a9f7f2d32f55068d7e51dfb80ac0993bee87112bd3a61da064780e05c9a0a9ca",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.smt2": "c587d21f6123b5528b8d61e32bd522784747f0bc6c7bcb51b77b489d344008cb",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.smt2": "a889d39c5e762e927b4a34939bfce0a9c37edc43192d39f9184314407ca81a12",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.stdout.txt": "33d6606f0b8821aac7af14db97a1966ab1a410c717e4fec9e901d58c1f3925a2",
+    "witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.original.smt2": "5821d6bf8068cff475ccb5bdec15062ca3777c22f0042eef4acd51434fccaf8b",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.smt2": "201eb8a73bf6caec92c3177dbe1fea32225710783fe2bba92faff6d77cc85fbc",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.smt2": "4c4bddddd8f73186d2a1ca3c896fb8382ff0a0835b1c41bae9a9d1d6d9886e52",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stdout.txt": "94a243e61dca2f3f6a4d698dd52e3e220d2a6043a12bcf86f20ef295154937b7",
+    "witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.original.smt2": "c139a82293499cbabbb423d8c6ded90107f37e8329178d49034848c6a6c3dda0",
+    "witnesses/report.json": "9bb9c48de4fb0a4e8b5a123658021f80b565d258b3287daae0844d7109801720",
+    "work-artifacts.tar.gz": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+    "worker-status.json": "23ec379ad7c1627a859710a2cbc985e92fb86c91c8f35b5adf51fed4f21beb57"
+  },
+  "inspectedPinnedHalmosMain": {
+    "path": ".audit-tools/halmos-v24-cache/archive-v0/TtGFl8wvihLPVdNm/halmos/__main__.py",
+    "sha256": "49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876"
+  },
+  "reviewerScriptSha256": "137ddb126f2a0a9c3bb4467b31c7a69457ae7f96992e21e1b06a3e1f7bb7e3a1",
+  "limits": [
+    "Nine PASS lines are raw partial results, not a completed accepted suite; full structured per-function TestResult objects are absent.",
+    "Normal SAT witnesses are existential under the Halmos model and do not discharge assertion candidates or establish branch coverage.",
+    "Tool comparisons validate retained before/after records against pinned manifests; they are not a fresh installed-tool execution or historical import attestation.",
+    "This run predates fresh PYTHONPYCACHEPREFIX isolation; prior 183-cache code-equivalence evidence does not attest every historical import.",
+    "No solver replay, source-proof rerun, deployed-bytecode proof or whole-protocol security/liveness claim is made."
+  ]
+}

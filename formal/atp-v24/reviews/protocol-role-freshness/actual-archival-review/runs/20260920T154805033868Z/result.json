@@ -1,0 +1,1083 @@
+{
+  "status": "RETAINED_ARCHIVAL_ROLE_EVIDENCE_MATCHES",
+  "sourceReportSHA256": "c9525229bb24b6847dd7ab26bb52d6cb9a1d77d89951ef1810e71a57f2c648e8",
+  "freshnessEvidenceMode": "HISTORICAL_CODE_ABSENCE",
+  "historicalCodeAbsenceChecked": true,
+  "recordedHistoricalCodeEmptyModules": 6,
+  "events": 36,
+  "receipts": 30,
+  "roleGroups": 17,
+  "rawSuccessfulChecks": 177,
+  "broadcasterAbsentFromAllRoleGroups": true,
+  "block": {
+    "number": "0x7e09b9b",
+    "hash": "0xfee156d62f6a8c5dfff705307ec2186d9ed31998fcbeae81f441cc1bce078529",
+    "timestamp": "0x6aafff80"
+  },
+  "fromBlock": 132156927,
+  "checks": [
+    {
+      "check": "exact selected report SHA256",
+      "matches": true
+    },
+    {
+      "check": "current public/source binding: C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\public-inputs.json",
+      "matches": true
+    },
+    {
+      "check": "current public/source binding: C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\deployment-manifest.json",
+      "matches": true
+    },
+    {
+      "check": "current public/source binding: C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_role_history.py",
+      "matches": true
+    },
+    {
+      "check": "current public/source binding: C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_deployment.py",
+      "matches": true
+    },
+    {
+      "check": "current public/source binding: C:\\Sinera\\ATP\\script\\DeployATP.s.sol",
+      "matches": true
+    },
+    {
+      "check": "reported exact role allowlist and event topics",
+      "matches": true
+    },
+    {
+      "check": "successful default archival mode, no CREATE substitution",
+      "matches": true
+    },
+    {
+      "check": "snapshot and event interval cover deployment",
+      "matches": true
+    },
+    {
+      "check": "177 unique successful consistent check rows",
+      "matches": true
+    },
+    {
+      "check": "retained check: AtomCore.creationPaused",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.absentBeforeDeployment",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.codePresent",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.absentBeforeDeployment",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.codePresent",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.absentBeforeDeployment",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.codePresent",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.absentBeforeDeployment",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.codePresent",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.absentBeforeDeployment",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.codePresent",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementEngine.absentBeforeDeployment",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementEngine.codePresent",
+      "matches": true
+    },
+    {
+      "check": "all36 raw logs exactly normalize to retained events",
+      "matches": true
+    },
+    {
+      "check": "independent role-set/admin replay agrees",
+      "matches": true
+    },
+    {
+      "check": "exact30 event receipt identities retained",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x200aa5331f24240b093fb8e9b2c1919a9a4b86c4c5e5d4f7937320586c6723fe",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x200aa5331f24240b093fb8e9b2c1919a9a4b86c4c5e5d4f7937320586c6723fe",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x3c81d955ccad6e5337b36fa18adc8cf70a57e9ad8f43f6e2f074eac19c4d6dbb",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x3c81d955ccad6e5337b36fa18adc8cf70a57e9ad8f43f6e2f074eac19c4d6dbb",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x45c388172a92184c69dfa633ae609ee75534702b34d1995dfdd6b38705228bd2",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x45c388172a92184c69dfa633ae609ee75534702b34d1995dfdd6b38705228bd2",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x57929556449561913b523e37cf4a28472c7b13c0de29975b3f2931dcfb159701",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x57929556449561913b523e37cf4a28472c7b13c0de29975b3f2931dcfb159701",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x6280c0bfc054c70138d869928f15238a6bf2dec01b1374ace9d7a1595cf96b21",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x6280c0bfc054c70138d869928f15238a6bf2dec01b1374ace9d7a1595cf96b21",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x67736fde11bab541f7ec666942585f262bea30b5215462fdf144b3780aa109b6",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x67736fde11bab541f7ec666942585f262bea30b5215462fdf144b3780aa109b6",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x69844a52901731d1e4d1aec0fbca6517a761b21b77529c473beaa2fba8e2abe4",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x69844a52901731d1e4d1aec0fbca6517a761b21b77529c473beaa2fba8e2abe4",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x69fbbb59cb02f074a1cc505db76517a1eeb80cca60f67c1ccd21a715eb666fed",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x69fbbb59cb02f074a1cc505db76517a1eeb80cca60f67c1ccd21a715eb666fed",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x6ea13fb9ebbb6545a5ffb1fa84a75433ac0ed64c62e9f44c15457db2a07e6987",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x6ea13fb9ebbb6545a5ffb1fa84a75433ac0ed64c62e9f44c15457db2a07e6987",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x6fbf0b80869c8ad26018040b9f3439d816707ba723843d5cd05ff510a391d19f",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x6fbf0b80869c8ad26018040b9f3439d816707ba723843d5cd05ff510a391d19f",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x7756926530ea34a9d9bc25d3a01292516947efd797f2e197c90564e5963106e3",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x7756926530ea34a9d9bc25d3a01292516947efd797f2e197c90564e5963106e3",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x7adafcac889fdc857cc3e60b0e9cf1e318240d2c7a0b8a9f227a963250df2500",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x7adafcac889fdc857cc3e60b0e9cf1e318240d2c7a0b8a9f227a963250df2500",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x85486e9c21a2d2833ac79e296d61c16bde4192c077a02f89ae84def2b5a22775",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x85486e9c21a2d2833ac79e296d61c16bde4192c077a02f89ae84def2b5a22775",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x8578a8699a13f83e74278eaad5fb6939b7b89f8205115bf2bc9ea34cc4af7810",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x8578a8699a13f83e74278eaad5fb6939b7b89f8205115bf2bc9ea34cc4af7810",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x910c18cfe85bb7f38a6678f505db4fd46415d0f4f1e0f5db6212a0f65c87148c",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x910c18cfe85bb7f38a6678f505db4fd46415d0f4f1e0f5db6212a0f65c87148c",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0x9af5910eb54357c3886a6b3dcb27af0dde5ac173a716eecf0d0d7a89e913fd95",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0x9af5910eb54357c3886a6b3dcb27af0dde5ac173a716eecf0d0d7a89e913fd95",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xacfde5f75719b100b27a9c70691e1280b5a5f123bae09b74f4885db1ac829577",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xacfde5f75719b100b27a9c70691e1280b5a5f123bae09b74f4885db1ac829577",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xaf0d0bf4413ffebdbc385618f586b2972df53697f86422a10fb51054b22614e4",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xaf0d0bf4413ffebdbc385618f586b2972df53697f86422a10fb51054b22614e4",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xb1cb32173e4a8c32775d3dca1b046ca1a0020eff199be84a37b0a5efb3c55117",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xb1cb32173e4a8c32775d3dca1b046ca1a0020eff199be84a37b0a5efb3c55117",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xb6444dafa3175eb9076169c547fd06664183d80258bd224a26cea4644f6f3a78",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xb6444dafa3175eb9076169c547fd06664183d80258bd224a26cea4644f6f3a78",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xb7fb5b078893c821a01e2422c54195ddc89d95c16a1f2c9b572c8cb29bdb3a37",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xb7fb5b078893c821a01e2422c54195ddc89d95c16a1f2c9b572c8cb29bdb3a37",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xd74a5ba4e20894459146206ef2f1d5e1c225d5ef41ea6848929799a5bd0111ce",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xd74a5ba4e20894459146206ef2f1d5e1c225d5ef41ea6848929799a5bd0111ce",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xdb448eecad3e37e706c159e5d8f97342076fa775602feafd31b1d983ae9695ef",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xdb448eecad3e37e706c159e5d8f97342076fa775602feafd31b1d983ae9695ef",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xde2cba89ef14990631cc0d6bb3bbec8b080aba30ac6909a96608cf44f3d4484f",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xde2cba89ef14990631cc0d6bb3bbec8b080aba30ac6909a96608cf44f3d4484f",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xe32450df102e1e825378d1bade18e6fe92aae2fb4e90c6292c5882b787259599",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xe32450df102e1e825378d1bade18e6fe92aae2fb4e90c6292c5882b787259599",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xe5f824642cee9041eb068c81006120c047a9f9c86d1e80475b64565ce46e1831",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xe5f824642cee9041eb068c81006120c047a9f9c86d1e80475b64565ce46e1831",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xeace52f1f6d7500ddbcd52f6ac2dfef2e51271bb6c3d2e792e95e4755810563a",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xeace52f1f6d7500ddbcd52f6ac2dfef2e51271bb6c3d2e792e95e4755810563a",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xf2804bbd8174c0a98d8c1f74440899ad238501ae54fd42b7092e7976eb6062f5",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xf2804bbd8174c0a98d8c1f74440899ad238501ae54fd42b7092e7976eb6062f5",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xf285c16cd8ca0be3c89fb5a53457e9d2dd3948f3fa12a75bf77889055360d46f",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xf285c16cd8ca0be3c89fb5a53457e9d2dd3948f3fa12a75bf77889055360d46f",
+      "matches": true
+    },
+    {
+      "check": "receipt identity/full role log replay: 0xf771709d791b307ec07a308e3e983928ec03811269a59bfd7f38294063c75e37",
+      "matches": true
+    },
+    {
+      "check": "retained check: receiptEvents.0xf771709d791b307ec07a308e3e983928ec03811269a59bfd7f38294063c75e37",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132156943",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132156973",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132156980",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132156988",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132156996",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157019",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157074",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157082",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157089",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157097",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157104",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157128",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157136",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157144",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157151",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157160",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157168",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157176",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157184",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157191",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157200",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157207",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157215",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157223",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157230",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157238",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157246",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157253",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157262",
+      "matches": true
+    },
+    {
+      "check": "retained check: eventBlockCanonical.132157270",
+      "matches": true
+    },
+    {
+      "check": "no unknown reconstructed role",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: AssetRegistry.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: AssetRegistry.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.knownRole.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.fullMembers.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.adminHistory.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.adminState.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: AssetRegistry.0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: AssetRegistry.0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.knownRole.0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.fullMembers.0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.adminHistory.0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.adminState.0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.membershipState.0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.membershipState.0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: AssetRegistry.0x166dd142f324932e2bb9b86545e760e8c544f1f10f7296e5bc613dfb913294b7",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: AssetRegistry.0x166dd142f324932e2bb9b86545e760e8c544f1f10f7296e5bc613dfb913294b7",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.knownRole.0x166dd142f324932e2bb9b86545e760e8c544f1f10f7296e5bc613dfb913294b7",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.fullMembers.0x166dd142f324932e2bb9b86545e760e8c544f1f10f7296e5bc613dfb913294b7",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.adminHistory.0x166dd142f324932e2bb9b86545e760e8c544f1f10f7296e5bc613dfb913294b7",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.adminState.0x166dd142f324932e2bb9b86545e760e8c544f1f10f7296e5bc613dfb913294b7",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.membershipState.0x166dd142f324932e2bb9b86545e760e8c544f1f10f7296e5bc613dfb913294b7.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.membershipState.0x166dd142f324932e2bb9b86545e760e8c544f1f10f7296e5bc613dfb913294b7.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: AssetRegistry.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: AssetRegistry.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.knownRole.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.fullMembers.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.adminHistory.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.adminState.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: AssetRegistry.membershipState.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: DelegationManager.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: DelegationManager.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.knownRole.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.fullMembers.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.adminHistory.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.adminState.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: DelegationManager.0x9d56108290ea0bc9c5c59c3ad357dca9d1b29ed7f3ae1443bef2fa2159bdf5e8",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: DelegationManager.0x9d56108290ea0bc9c5c59c3ad357dca9d1b29ed7f3ae1443bef2fa2159bdf5e8",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.knownRole.0x9d56108290ea0bc9c5c59c3ad357dca9d1b29ed7f3ae1443bef2fa2159bdf5e8",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.fullMembers.0x9d56108290ea0bc9c5c59c3ad357dca9d1b29ed7f3ae1443bef2fa2159bdf5e8",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.adminHistory.0x9d56108290ea0bc9c5c59c3ad357dca9d1b29ed7f3ae1443bef2fa2159bdf5e8",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.adminState.0x9d56108290ea0bc9c5c59c3ad357dca9d1b29ed7f3ae1443bef2fa2159bdf5e8",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.membershipState.0x9d56108290ea0bc9c5c59c3ad357dca9d1b29ed7f3ae1443bef2fa2159bdf5e8.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: DelegationManager.membershipState.0x9d56108290ea0bc9c5c59c3ad357dca9d1b29ed7f3ae1443bef2fa2159bdf5e8.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: EscrowVault.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: EscrowVault.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.knownRole.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.fullMembers.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.adminHistory.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.adminState.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: EscrowVault.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: EscrowVault.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.knownRole.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.fullMembers.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.adminHistory.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.adminState.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.membershipState.0x6666bf5bfee463d10a7fc50448047f8a53b7762d7e28fbc5c643182785f3fd3f.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: EscrowVault.0x8f4f2da22e8ac8f11e15f9fc141cddbb5deea8800186560abb6e68c5496619a9",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: EscrowVault.0x8f4f2da22e8ac8f11e15f9fc141cddbb5deea8800186560abb6e68c5496619a9",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.knownRole.0x8f4f2da22e8ac8f11e15f9fc141cddbb5deea8800186560abb6e68c5496619a9",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.fullMembers.0x8f4f2da22e8ac8f11e15f9fc141cddbb5deea8800186560abb6e68c5496619a9",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.adminHistory.0x8f4f2da22e8ac8f11e15f9fc141cddbb5deea8800186560abb6e68c5496619a9",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.adminState.0x8f4f2da22e8ac8f11e15f9fc141cddbb5deea8800186560abb6e68c5496619a9",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.membershipState.0x8f4f2da22e8ac8f11e15f9fc141cddbb5deea8800186560abb6e68c5496619a9.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.membershipState.0x8f4f2da22e8ac8f11e15f9fc141cddbb5deea8800186560abb6e68c5496619a9.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: EscrowVault.0xbf233dd2aafeb4d50879c4aa5c81e96d92f6e6945c906a58f9f2d1c1631b4b26",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: EscrowVault.0xbf233dd2aafeb4d50879c4aa5c81e96d92f6e6945c906a58f9f2d1c1631b4b26",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.knownRole.0xbf233dd2aafeb4d50879c4aa5c81e96d92f6e6945c906a58f9f2d1c1631b4b26",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.fullMembers.0xbf233dd2aafeb4d50879c4aa5c81e96d92f6e6945c906a58f9f2d1c1631b4b26",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.adminHistory.0xbf233dd2aafeb4d50879c4aa5c81e96d92f6e6945c906a58f9f2d1c1631b4b26",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.adminState.0xbf233dd2aafeb4d50879c4aa5c81e96d92f6e6945c906a58f9f2d1c1631b4b26",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.membershipState.0xbf233dd2aafeb4d50879c4aa5c81e96d92f6e6945c906a58f9f2d1c1631b4b26.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: EscrowVault.membershipState.0xbf233dd2aafeb4d50879c4aa5c81e96d92f6e6945c906a58f9f2d1c1631b4b26.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: ProtocolConfigRegistry.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: ProtocolConfigRegistry.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.knownRole.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.fullMembers.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.adminHistory.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.adminState.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: ProtocolConfigRegistry.0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: ProtocolConfigRegistry.0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.knownRole.0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.fullMembers.0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.adminHistory.0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.adminState.0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.membershipState.0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.membershipState.0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: ProtocolConfigRegistry.0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: ProtocolConfigRegistry.0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.knownRole.0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.fullMembers.0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.adminHistory.0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.adminState.0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.membershipState.0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: ProtocolConfigRegistry.membershipState.0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: SettlementEngine.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: SettlementEngine.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementEngine.knownRole.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementEngine.fullMembers.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementEngine.adminHistory.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementEngine.adminState.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementEngine.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementEngine.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: SettlementFeePolicy.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: SettlementFeePolicy.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.knownRole.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.fullMembers.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.adminHistory.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.adminState.0x0000000000000000000000000000000000000000000000000000000000000000",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.membershipState.0x0000000000000000000000000000000000000000000000000000000000000000.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: SettlementFeePolicy.0x92a77e8f7c791c5a81587b08bbe0790bbf5a9c48c156eec943a333398957ef07",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: SettlementFeePolicy.0x92a77e8f7c791c5a81587b08bbe0790bbf5a9c48c156eec943a333398957ef07",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.knownRole.0x92a77e8f7c791c5a81587b08bbe0790bbf5a9c48c156eec943a333398957ef07",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.fullMembers.0x92a77e8f7c791c5a81587b08bbe0790bbf5a9c48c156eec943a333398957ef07",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.adminHistory.0x92a77e8f7c791c5a81587b08bbe0790bbf5a9c48c156eec943a333398957ef07",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.adminState.0x92a77e8f7c791c5a81587b08bbe0790bbf5a9c48c156eec943a333398957ef07",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.membershipState.0x92a77e8f7c791c5a81587b08bbe0790bbf5a9c48c156eec943a333398957ef07.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.membershipState.0x92a77e8f7c791c5a81587b08bbe0790bbf5a9c48c156eec943a333398957ef07.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact reconstructed membership: SettlementFeePolicy.0xace7350211ab645c1937904136ede4855ac3aa1eabb4970e1a51a335d2e19920",
+      "matches": true
+    },
+    {
+      "check": "reconstructed admin: SettlementFeePolicy.0xace7350211ab645c1937904136ede4855ac3aa1eabb4970e1a51a335d2e19920",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.knownRole.0xace7350211ab645c1937904136ede4855ac3aa1eabb4970e1a51a335d2e19920",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.fullMembers.0xace7350211ab645c1937904136ede4855ac3aa1eabb4970e1a51a335d2e19920",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.adminHistory.0xace7350211ab645c1937904136ede4855ac3aa1eabb4970e1a51a335d2e19920",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.adminState.0xace7350211ab645c1937904136ede4855ac3aa1eabb4970e1a51a335d2e19920",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.membershipState.0xace7350211ab645c1937904136ede4855ac3aa1eabb4970e1a51a335d2e19920.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "matches": true
+    },
+    {
+      "check": "retained check: SettlementFeePolicy.membershipState.0xace7350211ab645c1937904136ede4855ac3aa1eabb4970e1a51a335d2e19920.0x282be18838d7079c215f49749a9606d77e00888b",
+      "matches": true
+    },
+    {
+      "check": "exact17 retained role summaries",
+      "matches": true
+    },
+    {
+      "check": "retained check: pinnedBlockStillCanonical",
+      "matches": true
+    },
+    {
+      "check": "retained check: chainStill97",
+      "matches": true
+    },
+    {
+      "check": "encoder before/after identity",
+      "matches": true
+    },
+    {
+      "check": "recorded native encoder still hash matches without invoking it",
+      "matches": true
+    },
+    {
+      "check": "retained check: boundCastUnchanged",
+      "matches": true
+    },
+    {
+      "check": "retained check: inputsAndToolUnchanged",
+      "matches": true
+    },
+    {
+      "check": "all177 check names expected, none missing or extra",
+      "matches": true
+    },
+    {
+      "check": "all review inputs unchanged",
+      "matches": true
+    }
+  ],
+  "bindingsBefore": {
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\protocol-role-history-20260920-publicnode.json": "c9525229bb24b6847dd7ab26bb52d6cb9a1d77d89951ef1810e71a57f2c648e8",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\reviews\\protocol-role-freshness\\actual-archival-review\\review_actual.py": "1e716155f4d93031c6ff4f7648625d66127d3ca85819c0a3f81d01a8788c30c9",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\public-inputs.json": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\deployment-manifest.json": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_role_history.py": "9b3eb27f6c93ed011a76576177e05497948a92411a03822e98f213df8e4a8f99",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_deployment.py": "14a020be864860898246ad9e23997494c15f7bf550be4457551d4ba3b7cfc9d4",
+    "C:\\Sinera\\ATP\\script\\DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "C:\\Tool\\foundry\\cast.exe": "12c936efbf93b5e3faeb1ad345daee345fc7215df0bc8892f0b854ece62445f2"
+  },
+  "bindingsAfter": {
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\protocol-role-history-20260920-publicnode.json": "c9525229bb24b6847dd7ab26bb52d6cb9a1d77d89951ef1810e71a57f2c648e8",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\reviews\\protocol-role-freshness\\actual-archival-review\\review_actual.py": "1e716155f4d93031c6ff4f7648625d66127d3ca85819c0a3f81d01a8788c30c9",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\public-inputs.json": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\deployment-manifest.json": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_role_history.py": "9b3eb27f6c93ed011a76576177e05497948a92411a03822e98f213df8e4a8f99",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_deployment.py": "14a020be864860898246ad9e23997494c15f7bf550be4457551d4ba3b7cfc9d4",
+    "C:\\Sinera\\ATP\\script\\DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "C:\\Tool\\foundry\\cast.exe": "12c936efbf93b5e3faeb1ad345daee345fc7215df0bc8892f0b854ece62445f2"
+  },
+  "rpcRequests": 0,
+  "toolInvocations": 0,
+  "scope": "Offline consistency/reconstruction of retained archival-mode RPC evidence only. No fresh RPC or independent completeness/finality attestation; six module role scope only."
+}

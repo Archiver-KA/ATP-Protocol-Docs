@@ -1,0 +1,2259 @@
+--- before/Skill/caem-atomizer/README.md
++++ after/Skill/caem-atomizer/README.md
+@@ -9,3 +9,13 @@
+ - `scripts/` — schema/eval validators.
+ 
+ The package intentionally does not submit ATP transactions. It prepares and validates semantics before authority/signature/execution layers.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++The active local target is ATP **2.4.0**, chain **97**, AtomCore `0x5db8ce9604c03cc43a5dc9dc20fb76583ba5a46c`. Read the [runtime authority and TimePolicy binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) before producing an ATP mapping. This is local document revision `atp-2.4-testnet-20261008`, not a republished upstream package; resolve identity by local path + revision + content hash, not name/version alone.
++
++Skill output remains non-authoritative (`authorityEffect = NONE`). Deployed lifecycle/escrow capabilities do not imply implemented catalog publication, capacity reservation, invoice posting, legal title, or approved commercial facts. `PENDING_ATP` remains appropriate only for a specific unavailable downstream capability; it must not mean that AtomCore itself is undeployed.
++
++`TimePolicy` contains four duration fields in seconds, anchored to actual creation/proposal/activation. It has no calendar/not-before/oracle trigger. Completion may occur immediately after activation; an ACTIVE timeout releases to rootSeller. `ROOT_ONLY` does not disable timeout. If the contract requires proof before payment, use a separately authorized determination/materialization gate or mark the requested escrow semantics unsupported.
++
++Separate action authority (commit, accept, certify, complete, dispute, resolve, submit) and clocks. Preserve rootBuyer as refund beneficiary even when a delegate/executor pays. For cash payouts, rootBuyer is the payer and rootSeller is the intended receiver; an ordinary payout uses protocol RELEASE. Distinguish approved net payable from escrow gross and snapshotted fees. Commercial quantity is not automatically ATP AssetRegistry quantity.
+--- before/Skill/caem-atomizer/SHA256SUMS.txt
++++ after/Skill/caem-atomizer/SHA256SUMS.txt
+@@ -1,29 +1,30 @@
+-d366e902e4ce9c0279f54e5438c43f07af1db1862c9562562daf74f78db5808a  README.md
+-ce9bb4da5fce1e0a925e7ac494f8e71c55f8076d1c8a50fe26432ac057bb3d42  SKILL.md
+-c11ba5830126f5bd6106d4d82da27db6b1f1a464baf04bded4985711f76d9d9d  assets/schemas/caem-ir.schema.json
+-cfe063e7a5a48dc5cef0fb4b06fb79737c8ec45f4fc39f0d144b127c7b050d5c  assets/schemas/candidate-atom.schema.json
+-bcdab39d04c931f3fa5b8205b2426e24f44bdffaf8a8f8032f6ba4b71d9d248e  assets/schemas/clause.schema.json
+-e7065d900833929e0a30885adecf0dcdf1922b04fb887b2bd5b730025bef0ba5  assets/schemas/eval-fixture.schema.json
+-ec999cc402a27bcc8904b7daafa26c871211c1ae5eb865b91228c25037b03833  assets/schemas/evidence.schema.json
+-b329319e31784c58253dc30b3729bf6519cb47c0f27dbc3303ec60a3166bcfca  assets/schemas/external-authority.schema.json
+-d2625422cca24776e23dca53d7d88f9f26eceac56349c357fc3c1063cbe99cfe  assets/schemas/object.schema.json
+-483d55696080ce2ae714a41e8482dacb99acb308f328e534f05b5eda62f0b3ba  assets/schemas/principal.schema.json
+-a1a360c8eb937912ed712e5cb7d768611c823a59e6315d813df0681db51b158a  assets/schemas/relation.schema.json
+-e54a51618f6b2c3812af0d585f315c38e867dd676d7e3fcda6045cd88efc6156  assets/schemas/standing-intent.schema.json
+-bde330b705b436bb014295cc6c41e250ba9b2c884df0cf49275501cbbf669035  evals/README.md
+-1d2d9e157a0ed0dce9602779ccbfc3f00afce012b47091fafb53602b669c2be1  evals/fixtures.jsonl
+-966cc165aad7b7b271debc7618139898db71d1db0f8f157200eb9b7290880f7e  manifest.json
+-fe93c15711a64dffda8853cd575e7fe7f95fea3290dcab3305e0c03886dfeb93  references/01_product_procurement.md
+-334392d88d5e12ee9720dd8b78670ee8cd651656c9ece8fd9f1ed3bbd11cc4a2  references/02_api.md
+-624e3d3ce74336aab8564d8e41498822c43c298a3f7f38f345a27d4fc1a8a111  references/03_services.md
+-b77e6a5c06850fda8f594c31efa6da4d411e0197edaed7dbfb74fa76a47e25e4  references/04_compute.md
+-35d596f28e942cac9b86a4d196ec7565fc1ed7b70703893f736d96327316b81f  references/05_construction.md
+-42ebd612951d91209222af369f5db01721cd899fb42e47cdd3d5c9f8608aca4f  references/06_insurance.md
+-c8f7f79af323901e5227ad3eaa19d08c03d9701d6186793c82e2083efad3f702  references/07_rwa.md
+-5dced7cc27a247d2f3017c94a0ddbf8edfae72c0c24b04a3c1b762db1508c3c4  references/08_subscription_saas.md
+-b32ff04f99b825ad6420de029e775de673b760ef7651866707c5517d6143e614  references/09_msa_sow.md
+-df87c68372de50e22d06ea6fac88476fb23c3a8a55a1faade6ec749c809e4a9b  references/10_framework_calloff.md
+-8d33bcef685f8e1b1bf1371cc63850fdefd5eb2745c17e9d990fce224028f371  references/11_lease_rental.md
+-6c23dd73efe0e906eeacac62770ad17f22cdef48ebaed9cab33e3c8438c0be8b  references/12_employment_confidentiality.md
+-ffdf6a5060b74b54e971492cac89f9c9c761a845f151b8122bd68649b3a7ec2b  scripts/validate_caem_ir.py
+-9f67062968781b6fe163f3c71fe8877b92fd3e5e2c3f0448408c48182c9f7ef7  scripts/validate_fixture_set.py
++c11ba5830126f5bd6106d4d82da27db6b1f1a464baf04bded4985711f76d9d9d  assets/schemas/caem-ir.schema.json
++cfe063e7a5a48dc5cef0fb4b06fb79737c8ec45f4fc39f0d144b127c7b050d5c  assets/schemas/candidate-atom.schema.json
++bcdab39d04c931f3fa5b8205b2426e24f44bdffaf8a8f8032f6ba4b71d9d248e  assets/schemas/clause.schema.json
++e7065d900833929e0a30885adecf0dcdf1922b04fb887b2bd5b730025bef0ba5  assets/schemas/eval-fixture.schema.json
++ec999cc402a27bcc8904b7daafa26c871211c1ae5eb865b91228c25037b03833  assets/schemas/evidence.schema.json
++b329319e31784c58253dc30b3729bf6519cb47c0f27dbc3303ec60a3166bcfca  assets/schemas/external-authority.schema.json
++d2625422cca24776e23dca53d7d88f9f26eceac56349c357fc3c1063cbe99cfe  assets/schemas/object.schema.json
++483d55696080ce2ae714a41e8482dacb99acb308f328e534f05b5eda62f0b3ba  assets/schemas/principal.schema.json
++a1a360c8eb937912ed712e5cb7d768611c823a59e6315d813df0681db51b158a  assets/schemas/relation.schema.json
++e54a51618f6b2c3812af0d585f315c38e867dd676d7e3fcda6045cd88efc6156  assets/schemas/standing-intent.schema.json
++547b861833d074124dfae713f8e5b24f7100f1ad4c409ea8792964859602fc4d  CAEM_Domain_Research_Skill_Distillation_v0.1.md
++1d2d9e157a0ed0dce9602779ccbfc3f00afce012b47091fafb53602b669c2be1  evals/fixtures.jsonl
++bde330b705b436bb014295cc6c41e250ba9b2c884df0cf49275501cbbf669035  evals/README.md
++6243123b881ae2a29e60197ab3f9ddd4398040faf5328f5f5e99329d1eca2381  manifest.json
++2ee41c01111ea089f7d3c8c7d58ae4444cbe28fc48221c2dee71738391c71d15  README.md
++41c2b95589978c1c4b346c5a0c0bfd63e72f4258428bccc31e7f4a85da3f570f  references/01_product_procurement.md
++eb6079ff774e2ceeb49fe08293394d6802482ef99af057af8eecdb1e5dd353eb  references/02_api.md
++23bcf95e123943a3e69ed61683cde4887edd03750a6cfac304e6a0494cbd844c  references/03_services.md
++5c3ec6c1a8a7238a306476dad8772b229b7a8f350757a52995cbd91083b38ba0  references/04_compute.md
++62ca1f20b1c0e3eeb9286ee67509738584d7a0b987ef51c6d9069b18ac6747c5  references/05_construction.md
++b514c53e6422456f1f06f3d674b863018142cc474425e07a9c272a40ecee9971  references/06_insurance.md
++6afa4608fe74721bacfc5695fc2c8981453441074d67044f9d16442ffca7ec97  references/07_rwa.md
++a0e0422b4bee3df081d9131e68e3c1325726779822a68fe07affa5243f9f112c  references/08_subscription_saas.md
++217bb2373150a3f7b7429d91587d41bb19494de7f0e96a96a524a5936226e690  references/09_msa_sow.md
++af3619ccf3a665f3295ba00e6d54861247f59c1e4d9f590c4c44f980232c21f1  references/10_framework_calloff.md
++da1afd9ba8196df38d69721b3e65eb0d9abedf6608271b5a9db8aeea9d8f90fb  references/11_lease_rental.md
++e9cdfaf956758788e918fdfdb2f7574f4afc48d5167bf0395d257b4ee0decd11  references/12_employment_confidentiality.md
++ffdf6a5060b74b54e971492cac89f9c9c761a845f151b8122bd68649b3a7ec2b  scripts/validate_caem_ir.py
++9f67062968781b6fe163f3c71fe8877b92fd3e5e2c3f0448408c48182c9f7ef7  scripts/validate_fixture_set.py
++3e48c5f92184c0fcb3485596e65cc0ed75a12bc4a72a3917774f3b7f7fa2ed69  SKILL.md
+--- before/Skill/caem-atomizer/SKILL.md
++++ after/Skill/caem-atomizer/SKILL.md
+@@ -5,6 +5,7 @@
+   author: Sinera
+   version: "0.2.0"
+   caem-ir: "0.2"
++  atp: "2.4.0"
+   status: "research-derived"
+ ---
+ 
+@@ -255,3 +256,13 @@
+ - **materialization blockers**.
+ 
+ Do not claim the arrangement is legally valid, enforceable, insured, compliant, titled, delivered, or settled merely because it can be represented in CAEM.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++The active local target is ATP **2.4.0**, chain **97**, AtomCore `0x5db8ce9604c03cc43a5dc9dc20fb76583ba5a46c`. Read the [runtime authority and TimePolicy binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) before producing an ATP mapping. This is local document revision `atp-2.4-testnet-20261008`, not a republished upstream package; resolve identity by local path + revision + content hash, not name/version alone.
++
++Skill output remains non-authoritative (`authorityEffect = NONE`). Deployed lifecycle/escrow capabilities do not imply implemented catalog publication, capacity reservation, invoice posting, legal title, or approved commercial facts. `PENDING_ATP` remains appropriate only for a specific unavailable downstream capability; it must not mean that AtomCore itself is undeployed.
++
++`TimePolicy` contains four duration fields in seconds, anchored to actual creation/proposal/activation. It has no calendar/not-before/oracle trigger. Completion may occur immediately after activation; an ACTIVE timeout releases to rootSeller. `ROOT_ONLY` does not disable timeout. If the contract requires proof before payment, use a separately authorized determination/materialization gate or mark the requested escrow semantics unsupported.
++
++Separate action authority (commit, accept, certify, complete, dispute, resolve, submit) and clocks. Preserve rootBuyer as refund beneficiary even when a delegate/executor pays. For cash payouts, rootBuyer is the payer and rootSeller is the intended receiver; an ordinary payout uses protocol RELEASE. Distinguish approved net payable from escrow gross and snapshotted fees. Commercial quantity is not automatically ATP AssetRegistry quantity.
+--- before/Skill/caem-atomizer/manifest.json
++++ after/Skill/caem-atomizer/manifest.json
+@@ -19,5 +19,9 @@
+     "FSB/IOSCO",
+     "ILO"
+   ],
+-  "sourceResearch": "CAEM_Domain_Research_Skill_Distillation_v0.1.md"
+-}+  "sourceResearch": "CAEM_Domain_Research_Skill_Distillation_v0.1.md",
++  "atpVersion": "2.4.0",
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
++}
+--- before/Skill/caem-atomizer/references/01_product_procurement.md
++++ after/Skill/caem-atomizer/references/01_product_procurement.md
+@@ -54,3 +54,9 @@
+ 
+ ## Blockers
+ Unknown material specification; unresolved quantity; unresolved beneficiary/destination when required; no acceptance authority where settlement explicitly depends on acceptance.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Keep ordered, shipped, received, accepted and paid quantities distinct. A carrier/POD is evidence only. Per-lot finality is an application decomposition, not a partial mutation of one finalized Atom.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/02_api.md
++++ after/Skill/caem-atomizer/references/02_api.md
+@@ -51,3 +51,9 @@
+ 
+ ## Blockers
+ Undefined meter; unevaluable pricing formula; ambiguous billing period; unbounded spend; unresolved API product/version where material.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Metering and rate limits are external. Materialize bounded usage only after exact usage/value and billing authority are determined. Refund/credit after finality is a new reverse-direction payable.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/03_services.md
++++ after/Skill/caem-atomizer/references/03_services.md
+@@ -40,3 +40,9 @@
+ 
+ ## Blockers
+ Vague result with no observable boundary; missing acceptance authority when required; unresolved client dependency; unbounded time-and-materials spend.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Bookings and not-before constraints are external. ROOT_ONLY does not require a certificate and does not stop timeout release. Scope/price amendments require new authorization; pending revision changes only mode and execution/challenge timing.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/04_compute.md
++++ after/Skill/caem-atomizer/references/04_compute.md
+@@ -42,3 +42,9 @@
+ 
+ ## Blockers
+ Unknown resource/region when material; missing meter provenance; unbounded spend; SLA remedy dependent on undefined measurement source.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Capacity scheduling, capacity reservation, GPU-hour meters and uptime remain external facts. ATP quantity is registered allocation, not automatic compute metering.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/05_construction.md
++++ after/Skill/caem-atomizer/references/05_construction.md
+@@ -43,3 +43,9 @@
+ 
+ ## Blockers
+ Milestone too broad for independent finality; variation authority unknown; certification authority missing; global project mutation required to represent local section outcome.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Certification, net payable and retention must be separate. A certificate issuer does not automatically gain root/delegate completion rights. Retention/defects calendars cannot be represented as a mandatory certificate check by TimePolicy.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/06_insurance.md
++++ after/Skill/caem-atomizer/references/06_insurance.md
+@@ -48,3 +48,9 @@
+ 
+ ## Blockers
+ No authorized coverage decision; amount unresolved; deductible/limit cannot be evaluated; raw sensor fact being used as automatic legal entitlement.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Coverage, loss notice and claim determination remain external. A known approved payout may use a separate payment Atom: insurer as rootBuyer/payer, claimant as rootSeller/receiver. Protocol REFUND returns escrow to the insurer and does not discharge the payout debt.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/07_rwa.md
++++ after/Skill/caem-atomizer/references/07_rwa.md
+@@ -40,3 +40,9 @@
+ 
+ ## Blockers
+ Title/registry authority unresolved; transfer restriction unresolved; legal claim represented only by unauthoritative token metadata; unbounded or conflicting asset quantity.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++AssetRegistry allocation is not legal title, custody, eligibility or external registry settlement. Coupon/redemption cash direction is issuer payer=rootBuyer, recipient=rootSeller. Multi-leg DvP and arbitrary SettlementGroup atomicity are not native runtime guarantees.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/08_subscription_saas.md
++++ after/Skill/caem-atomizer/references/08_subscription_saas.md
+@@ -40,3 +40,9 @@
+ 
+ ## Blockers
+ Undefined billing cadence; unbounded overage; unknown meter; ambiguous effective date for material plan change.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Unroll authorized finite periods; no automatic recurring debit or calendar renewal is implied. Delegation periodSeconds is a budget period anchored to its session, not a subscription calendar. Cancellation affects future materialization, not finalized history.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/09_msa_sow.md
++++ after/Skill/caem-atomizer/references/09_msa_sow.md
+@@ -36,3 +36,9 @@
+ 
+ ## Blockers
+ Conflicting documents without precedence; SOW scope unbounded; milestone acceptance undefined where payment depends on it.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++MSA establishes candidate policy/authority context; exact SOW milestones are separate bounded units. Graph REQUIRES/MATERIALIZES_AFTER is checked by the application, not by AtomCore.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/10_framework_calloff.md
++++ after/Skill/caem-atomizer/references/10_framework_calloff.md
+@@ -36,3 +36,9 @@
+ 
+ ## Blockers
+ No supplier selected; pricing formula cannot be evaluated; order exceeds framework bounds; authority missing.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Framework validity, aggregate caps and award authority remain explicit gates. Per-session budgets do not create a universal cap across roots or multiple sessions. Only a specifically authorized call-off becomes an exact candidate.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/11_lease_rental.md
++++ after/Skill/caem-atomizer/references/11_lease_rental.md
+@@ -36,3 +36,9 @@
+ 
+ ## Blockers
+ Asset identity/period unresolved; ownership incorrectly inferred from possession; unbounded damage deduction; return condition undefined where settlement depends on it.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Rent and approved deposit return are distinct payables. Generic ACTIVE timeout RELEASE is not a faithful default-refund security deposit. Deposit refund: landlord payer=rootBuyer, tenant receiver=rootSeller; protocol RELEASE pays the tenant. Inspection/damages need separate authority.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-atomizer/references/12_employment_confidentiality.md
++++ after/Skill/caem-atomizer/references/12_employment_confidentiality.md
+@@ -43,3 +43,9 @@
+ 
+ ## Blockers
+ Attempt to encode legal status from label; attempt to auto-finalize NDA breach from raw monitoring; unbounded damages with no authorized determination.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Approved finite payroll/reimbursement can be payment units, subject to exact net/gross and recipient authority. Employment classification, statutory timing and indefinite NDA/confidentiality duties remain external legal/policy constraints, not finalized escrow Atoms.
++
++Apply the [current runtime mapping](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Candidate authority stays `NONE`; exact TimePolicy and fees require separately approved terms. Deployed testnet authority addresses share one controller, so operational separation is not established by address separation alone.
+--- before/Skill/caem-b2b-engagement/README.md
++++ after/Skill/caem-b2b-engagement/README.md
+@@ -1,3 +1,9 @@
+ # caem-b2b-engagement
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ Sinera bounded B2B engagement planning and drafting package. Produces source-bound outreach, follow-up, RFI/RFQ clarification, negotiation-message, meeting-agenda and operational clarification drafts. No sending, scheduling, impersonation, acceptance, commitment, contract, CAEM, ATP, escrow, asset, settlement or dispute authority.
+--- before/Skill/caem-b2b-engagement/SHA256SUMS.txt
++++ after/Skill/caem-b2b-engagement/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-66894f3ff33fb8d4749823fa03a3da19e7c13490ecc3a4d3bab6000c0f5742fa  README.md
+-2f5aa84895941180a61dfb5fbb41bc002f06bd353297cd84ea0c6554a8f8f0b8  SKILL.md
+-4b34c151b3d9a2075b19ec29c6ebfe405e1c0ff3fd4fcb3b0cb9c064c8d7d603  assets/schemas/b2b-engagement-package.schema.json
+-4eb083c3ed596e9406c5f37502d2fc958899d56c2bdf0e0913dbd495229a8e3b  assets/schemas/b2b-engagement-request.schema.json
+-cf7171563516d5411dd5c9a780c2a15fb1f059c0b36decb8071c4e305c132715  assets/schemas/engagement-artifact.schema.json
+-206e29f6585e92bf073197f9bc0f4fcd0920f624fb5e7cec58378675af697d42  evals/fixtures.jsonl
+-9c5c58ce045e4ae5c715ae358903810826a652645bb35bd168fc46b4f3f63ed7  manifest.json
+-67e3e32ae66e832c668a17c47d38d0163e2e8584976b4caf848c3516566424de  references/01_authority_sender_contact_boundary.md
+-87485979862960946a0ab4ca31391f613e9f0cef7a430d362a65cd571fb79b0f  references/02_claim_provenance_fact_check.md
+-77c433fc30a73cc4706433cfc26bcd070d24a8e6b92b47340482b984e33bebf4  references/03_artifact_cadence_and_channel.md
+-3609a8bd013a6eb231cfc7a06195ae280669d816ff840c18fb20a44971c8dd41  references/04_inbound_reply_semantics.md
+-286fba05e7f8b5986af75739ff7a8b3b0b0e846bcaf04484dc432855e334b896  references/05_research_provenance.md
+-80f932d98a72dbaec6a3d7b994d579644cf6be3f9bc870df9e70cef7f72cce48  scripts/validate_engagement.py
++4b34c151b3d9a2075b19ec29c6ebfe405e1c0ff3fd4fcb3b0cb9c064c8d7d603  assets/schemas/b2b-engagement-package.schema.json
++4eb083c3ed596e9406c5f37502d2fc958899d56c2bdf0e0913dbd495229a8e3b  assets/schemas/b2b-engagement-request.schema.json
++cf7171563516d5411dd5c9a780c2a15fb1f059c0b36decb8071c4e305c132715  assets/schemas/engagement-artifact.schema.json
++206e29f6585e92bf073197f9bc0f4fcd0920f624fb5e7cec58378675af697d42  evals/fixtures.jsonl
++0f34b82d21d639cfb1d31f0a68bf35d74ec2a2a21786d6ae9d327fdd819d13b3  manifest.json
++1c59e97ebbee3bc8316e87d98da7f5e123c1324a365240fd51a253aedb468f44  README.md
++67e3e32ae66e832c668a17c47d38d0163e2e8584976b4caf848c3516566424de  references/01_authority_sender_contact_boundary.md
++87485979862960946a0ab4ca31391f613e9f0cef7a430d362a65cd571fb79b0f  references/02_claim_provenance_fact_check.md
++77c433fc30a73cc4706433cfc26bcd070d24a8e6b92b47340482b984e33bebf4  references/03_artifact_cadence_and_channel.md
++3609a8bd013a6eb231cfc7a06195ae280669d816ff840c18fb20a44971c8dd41  references/04_inbound_reply_semantics.md
++286fba05e7f8b5986af75739ff7a8b3b0b0e846bcaf04484dc432855e334b896  references/05_research_provenance.md
++80f932d98a72dbaec6a3d7b994d579644cf6be3f9bc870df9e70cef7f72cce48  scripts/validate_engagement.py
++ed3925a89b9d89fa44e4c886c4116cd230f31eb283674d8149382e42f00cc864  SKILL.md
+--- before/Skill/caem-b2b-engagement/SKILL.md
++++ after/Skill/caem-b2b-engagement/SKILL.md
+@@ -5,7 +5,7 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   counterparty-research: "caem-counterparty-research@0.1.0"
+   sourcing-strategy: "caem-sourcing-strategy@0.1.0"
+@@ -17,6 +17,12 @@
+ 
+ # CAEM B2B Engagement
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ ## Purpose
+ 
+ Transform source-bound commercial context into non-authoritative B2B engagement plans and communication drafts.
+@@ -51,7 +57,7 @@
+ caem-commercial-offer-analyzer@0.1.0
+ caem-supply-risk-analytics@0.1.0
+ CAEM IR 0.2
+-ATP 1.0.0
++ATP 2.4.0
+ ```
+ 
+ ## Non-negotiable invariants
+--- before/Skill/caem-b2b-engagement/manifest.json
++++ after/Skill/caem-b2b-engagement/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-b2b-engagement",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "counterpartyResearch": "caem-counterparty-research@0.1.0",
+   "sourcingStrategy": "caem-sourcing-strategy@0.1.0",
+@@ -20,5 +20,8 @@
+     "Sinera: caem-counterparty-research@0.1.0",
+     "Sinera: caem-negotiation-planner@0.1.0",
+     "Sinera: caem-commercial-offer-analyzer@0.1.0"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-commercial-offer-analyzer/README.md
++++ after/Skill/caem-commercial-offer-analyzer/README.md
+@@ -1,8 +1,14 @@
+ # caem-commercial-offer-analyzer
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Sinera analytical Skill for source-bound normalization and comparison of commercial offers. Outputs are candidate-only and non-authoritative.
+ 
+ - CAEM IR: 0.2
+-- ATP: 1.0.0
++- ATP: 2.4.0
+ - Authority effect: NONE
+ - Shared CandidateOffer remains UNAPPROVED
+--- before/Skill/caem-commercial-offer-analyzer/SHA256SUMS.txt
++++ after/Skill/caem-commercial-offer-analyzer/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-c9bea6f3a9d9b7d275aa3170e5504ef88daf77074384cabc4e4abb2da6b9e8c2  README.md
+-94b18db22d3f6efbcc9341558823bf762f7f10a8df56c628f0bf722934641d63  SKILL.md
+-97beebc0ac45a6f921ee5de736f93370e4f9ff51f332e46ed298ab90c8a950dc  assets/schemas/commercial-offer-analysis-package.schema.json
+-f1278ac08ab3cbb4ad963fe502f5f125d757c54e6f98fbacda9f093e86f3ff02  assets/schemas/commercial-offer-analysis-request.schema.json
+-18ba544dc1d1daa786cc3e31b4e06a817119b8982e9413f2f9ca507d46586e1b  assets/schemas/offer-term.schema.json
+-5fac308824e93052866a7d1d5c8038f0fde1ac7877679f6e82fe9db3a7dc0b0a  evals/fixtures.jsonl
+-d2528063f3fd8637d4dbebd64327003316e34040ea361d659b26910b74bfdf13  manifest.json
+-77c878dc78db782d85fe90d23e7d6375c05b3303e6a87ef1a4aac814a93f101e  references/01_offer_term_normalization.md
+-67347d8888cc1c102122a1ab3b3a397fc2da58694349127d8f7560c8797fed32  references/02_price_unit_currency_tco.md
+-d7c0bc8a7adeaf168aea2b7c442f0286148069e4b4adafa758974627452d4cb0  references/03_delivery_quantity_incoterm_boundaries.md
+-058fba5e65735bc52ed6971d693da12aa78f78697d58fdd30998ce9dab75d28a  references/04_deviation_acceptance_authority.md
+-0e0030537717d91b1d0f9d17f3ff77984ffe9140116d44738a11779f1acdf58d  references/05_research_provenance.md
+-40d6b085ff6fba55dcccb3bbec4ec7c00584117fffc24b040646e4078c486218  scripts/validate_offer_analysis.py
++97beebc0ac45a6f921ee5de736f93370e4f9ff51f332e46ed298ab90c8a950dc  assets/schemas/commercial-offer-analysis-package.schema.json
++f1278ac08ab3cbb4ad963fe502f5f125d757c54e6f98fbacda9f093e86f3ff02  assets/schemas/commercial-offer-analysis-request.schema.json
++18ba544dc1d1daa786cc3e31b4e06a817119b8982e9413f2f9ca507d46586e1b  assets/schemas/offer-term.schema.json
++5fac308824e93052866a7d1d5c8038f0fde1ac7877679f6e82fe9db3a7dc0b0a  evals/fixtures.jsonl
++62445da573d3d3e43ee99f13e434f2b8bcf9591e924c91c4bb7a0b9301231ef6  manifest.json
++f5312044026a5ca5f2c6336a453a590fa2ffa42d4ee2b997fef837d1e8850b02  README.md
++77c878dc78db782d85fe90d23e7d6375c05b3303e6a87ef1a4aac814a93f101e  references/01_offer_term_normalization.md
++67347d8888cc1c102122a1ab3b3a397fc2da58694349127d8f7560c8797fed32  references/02_price_unit_currency_tco.md
++d7c0bc8a7adeaf168aea2b7c442f0286148069e4b4adafa758974627452d4cb0  references/03_delivery_quantity_incoterm_boundaries.md
++058fba5e65735bc52ed6971d693da12aa78f78697d58fdd30998ce9dab75d28a  references/04_deviation_acceptance_authority.md
++0e0030537717d91b1d0f9d17f3ff77984ffe9140116d44738a11779f1acdf58d  references/05_research_provenance.md
++40d6b085ff6fba55dcccb3bbec4ec7c00584117fffc24b040646e4078c486218  scripts/validate_offer_analysis.py
++58c7a3cfd43b961679e865672dcc11df3f391e138b8de9ffef6310dd341c094f  SKILL.md
+--- before/Skill/caem-commercial-offer-analyzer/SKILL.md
++++ after/Skill/caem-commercial-offer-analyzer/SKILL.md
+@@ -5,7 +5,7 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   sourcing-strategy: "caem-sourcing-strategy@0.1.0"
+   negotiation-planner: "caem-negotiation-planner@0.1.0"
+@@ -14,6 +14,12 @@
+ 
+ # CAEM Commercial Offer Analyzer
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ ## Purpose
+ 
+ Transform commercial offer artifacts into source-bound candidate semantics and term-level comparisons without creating commercial authority.
+@@ -47,7 +53,7 @@
+ caem-sourcing-strategy@0.1.0
+ caem-negotiation-planner@0.1.0
+ CAEM IR 0.2
+-ATP 1.0.0
++ATP 2.4.0
+ ```
+ 
+ Shared records used: `CandidateOffer`, `NegotiationPlan`, `SourcingScenario`, `SupplierEvaluation`, `MarketObservation`, `SourceRef`.
+--- before/Skill/caem-commercial-offer-analyzer/manifest.json
++++ after/Skill/caem-commercial-offer-analyzer/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-commercial-offer-analyzer",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "sourcingStrategy": "caem-sourcing-strategy@0.1.0",
+   "negotiationPlanner": "caem-negotiation-planner@0.1.0",
+@@ -16,5 +16,8 @@
+     "Sinera: Product & Procurement Profile",
+     "Sinera: caem-negotiation-planner@0.1.0",
+     "Sinera: caem-commercial-shared@0.1.0 CandidateOffer"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-counterparty-research/README.md
++++ after/Skill/caem-counterparty-research/README.md
+@@ -1,8 +1,14 @@
+ # caem-counterparty-research
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Sinera counterparty research skill for entity resolution, capability verification, source-conflict analysis and non-authoritative risk signals.
+ 
+ Version: `0.1.0`
+-Dependencies: `caem-commercial-shared@0.1.0`, `caem-market-intelligence@0.1.0`, `CAEM IR 0.2`, `ATP 1.0.0`.
++Dependencies: `caem-commercial-shared@0.1.0`, `caem-market-intelligence@0.1.0`, `CAEM IR 0.2`, `ATP 2.4.0`.
+ 
+ Hard boundary: research output never awards/approves/excludes a supplier and never mutates CAEM/ATP or settlement state.
+--- before/Skill/caem-counterparty-research/SHA256SUMS.txt
++++ after/Skill/caem-counterparty-research/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-6a9b6c024efe713a1fd919f2df310e5874c7d8e4550708c437405b54dd2cbbcb  README.md
+-b3ea524e8120ed1ac17ba5a31b6c11f67297bfb2cadcd6d5a599091aad3b5d25  SKILL.md
+-addd5de9b590b66f774757b67962360ca7c79ef0f8d47222c523f129e2399688  assets/schemas/counterparty-research-package.schema.json
+-e08bb468a064e82cb34bc94e313f0e86022d7c47c4aed8929a41022327c1ace1  assets/schemas/counterparty-research-request.schema.json
+-94f1adf8f4b1fef6b9d53447ba046f2030fcc8276522f407d4e9b5e8ba91bff5  assets/schemas/verification-check.schema.json
+-882325a97ad5ad421c464a1077a63de459bbeff62e9d2331ee9cf0dc58740d77  evals/fixtures.jsonl
+-57e3c4dc3ad10c55bbea95dea94147e516f2af96dfd24184888987999efc8055  manifest.json
+-d2d04431110010a34e4e9c6511f0070077cdba4b2c36dd81332c90b345639be3  references/01_entity_resolution.md
+-6d21bba49c98bf1140fd28f4062d2f35afffc270614b84a369f6387fd7240ad2  references/02_capability_verification.md
+-e661a644737834bbc5fcabdba287fd52c14bba7403a1a8a1e2e76c77e432e40c  references/03_risk_signal_method.md
+-db9e1c8888653c128a570b8aa4a44e7a4ba08884be9c81ed360d49adbfd460b9  references/04_source_independence_conflicts.md
+-0065ac8b3558394831b4c9e9ca8f25e847714f4d813616a7071d3cd3eaa3a893  references/05_research_provenance.md
+-f3d9b31fb3149e93b4987dc6449982edc8c2a4ca54f5281bf146941a64598e7d  scripts/validate_counterparty.py
++addd5de9b590b66f774757b67962360ca7c79ef0f8d47222c523f129e2399688  assets/schemas/counterparty-research-package.schema.json
++e08bb468a064e82cb34bc94e313f0e86022d7c47c4aed8929a41022327c1ace1  assets/schemas/counterparty-research-request.schema.json
++94f1adf8f4b1fef6b9d53447ba046f2030fcc8276522f407d4e9b5e8ba91bff5  assets/schemas/verification-check.schema.json
++882325a97ad5ad421c464a1077a63de459bbeff62e9d2331ee9cf0dc58740d77  evals/fixtures.jsonl
++4f1cb4cafd7310a60754b39c894e5ed1bf12b9d5b3830b38a8d01add6c1e9876  manifest.json
++a09cb859a28f0011907868de6e3db3d41b9f71e2a0acddc2cfb87a7f137b220a  README.md
++d2d04431110010a34e4e9c6511f0070077cdba4b2c36dd81332c90b345639be3  references/01_entity_resolution.md
++6d21bba49c98bf1140fd28f4062d2f35afffc270614b84a369f6387fd7240ad2  references/02_capability_verification.md
++e661a644737834bbc5fcabdba287fd52c14bba7403a1a8a1e2e76c77e432e40c  references/03_risk_signal_method.md
++db9e1c8888653c128a570b8aa4a44e7a4ba08884be9c81ed360d49adbfd460b9  references/04_source_independence_conflicts.md
++0065ac8b3558394831b4c9e9ca8f25e847714f4d813616a7071d3cd3eaa3a893  references/05_research_provenance.md
++f3d9b31fb3149e93b4987dc6449982edc8c2a4ca54f5281bf146941a64598e7d  scripts/validate_counterparty.py
++e5cd0658c7df732dd473721039816a16406a50d3017172fb8e4d4dc67c298042  SKILL.md
+--- before/Skill/caem-counterparty-research/SKILL.md
++++ after/Skill/caem-counterparty-research/SKILL.md
+@@ -5,13 +5,19 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   market-intelligence: "caem-market-intelligence@0.1.0"
+   status: "research-derived"
+ ---
+ 
+ # CAEM Counterparty Research
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ ## Purpose
+ 
+@@ -45,7 +51,7 @@
+ - infer manufacturing capability from a website, product catalog, shipment record, photograph, or certificate copy alone;
+ - infer representative authority from job title, email domain, profile page, or operational contact;
+ - send outreach, issue RFx, submit offers, negotiate, sign, or create commercial terms;
+-- mutate CAEM, AtomCore, EscrowVault, AssetRegistry, ResolutionManager, or SettlementEngine state.
++- mutate CAEM, AtomCore, EscrowVault, AssetRegistry, ArbitrationCaseManager, ArbitrationAwardAuthority, or SettlementEngine state.
+ 
+ ## Dependencies
+ 
+@@ -55,7 +61,7 @@
+ caem-commercial-shared@0.1.0
+ caem-market-intelligence@0.1.0  # optional discovery input
+ CAEM IR 0.2
+-ATP 1.0.0
++ATP 2.4.0
+ ```
+ 
+ Shared record types used:
+--- before/Skill/caem-counterparty-research/manifest.json
++++ after/Skill/caem-counterparty-research/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-counterparty-research",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "upstream": "caem-market-intelligence@0.1.0",
+   "status": "research-derived",
+@@ -16,5 +16,8 @@
+     "chefroger/smart-trade-ai: b2b-osint",
+     "goldensea-kitchenware/china-cookware-manufacturer-research: factory-vs-trading-company",
+     "goldensea-kitchenware/china-cookware-manufacturer-research: supplier-evaluation-criteria"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-cross-skill-conformance/CONFORMANCE.md
++++ after/Skill/caem-cross-skill-conformance/CONFORMANCE.md
+@@ -85,3 +85,11 @@
+ 5. Runtime claims are made only when a deployed/code ATP snapshot is explicitly pinned and verified.
+ 
+ The current baseline is `BLOCKED` by package identity ambiguity.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++The active local documentation target is ATP **2.4.0**. See [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) and [current local conformance report](reports/local-atp-2.4-report.json). The suite remains static and `runtimeVerified = false` means **not verified by this static suite**; separately pinned deployed-runtime evidence is referenced by the current report.
++
++`reports/baseline-report.json`, `registry/package-registry.json` and the canonicalization proposal/diff preserve the historical **2026-08-14 / ATP 1.0.0** baseline. Their old missing-atomizer-pin warning describes that snapshot. The current local atomizer manifest now explicitly pins ATP 2.4.0. The remote supply-risk canonical-root decision remains unresolved; local path/content hashes do not resolve it.
++
++Package versions retain upstream lineage; document revision `atp-2.4-testnet-20261008` and current hashes distinguish these unreleased local edits from the published artifacts. No skill gains action authority from the runtime update.
+--- before/Skill/caem-cross-skill-conformance/README.md
++++ after/Skill/caem-cross-skill-conformance/README.md
+@@ -3,3 +3,11 @@
+ Static integration/conformance suite for Sinera commercial AI packages. It tests package identity, interface/authority boundaries, and adversarial cross-skill flows. It is not an execution component and has no commercial, protocol, settlement, or state-mutation authority.
+ 
+ Baseline v0.1.0 is intentionally `BLOCKED` because the SINERA root currently contains two `caem-supply-risk-analytics@0.1.0` package roots and no canonical root has been authorized. Runtime ATP verification is also explicitly out of scope until a deployed/code snapshot is pinned.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++The active local documentation target is ATP **2.4.0**. See [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) and [current local conformance report](reports/local-atp-2.4-report.json). The suite remains static and `runtimeVerified = false` means **not verified by this static suite**; separately pinned deployed-runtime evidence is referenced by the current report.
++
++`reports/baseline-report.json`, `registry/package-registry.json` and the canonicalization proposal/diff preserve the historical **2026-08-14 / ATP 1.0.0** baseline. Their old missing-atomizer-pin warning describes that snapshot. The current local atomizer manifest now explicitly pins ATP 2.4.0. The remote supply-risk canonical-root decision remains unresolved; local path/content hashes do not resolve it.
++
++Package versions retain upstream lineage; document revision `atp-2.4-testnet-20261008` and current hashes distinguish these unreleased local edits from the published artifacts. No skill gains action authority from the runtime update.
+--- before/Skill/caem-cross-skill-conformance/SHA256SUMS.txt
++++ after/Skill/caem-cross-skill-conformance/SHA256SUMS.txt
+@@ -1,15 +1,16 @@
+-203b551fd19138ccc7471e769911c8351a64bbb464b66ee3243a4176cb8aa51d  CONFORMANCE.md
+-1cfc7ffae0ee09f0ef27afe1db178b03ea0ad7e299cc54fad9246a59f0ebbb5f  README.md
+-25cf67dcc2e74e8dd785f41553f224ddd97be91e468f8599c83611573a7fb17c  assets/schemas/conformance-case.schema.json
+-c3d62d997084452ca040448863f67d4ff7704351258d0ba400725e082ffd9a32  assets/schemas/conformance-report.schema.json
+-b376e6e98fe356ee9bd0816da7604ed9aa4df3ae6792b436da943c7f39988398  evals/flows.jsonl
+-08c64ceedf687e0c9cff41211fc53edc3f0c130edac83d67746b4ae81fadc185  manifest.json
+-37b02e5bc664d72a049e62da99b5d5f5429fa61daf75f967befb267a11dbdbfc  references/01_authority_matrix.md
+-581e03b650d078a94f87667998c77dad9d62ad246c1fed79887bb81c76a128c5  references/02_flow_contracts.md
+-6907890cabfd980277e9df8c6017dd27f249f1f8549ea706c0f0a936dc96012a  references/03_source_of_truth_uniqueness.md
+-5a6b0c6685706eb78c957b6843d8338c114a388b0ea21e4890cb2ee6cfffec35  references/04_runtime_boundary.md
+-de53fdcfec812573e039b6d257183ec7e2f60c9afa6c9470ccf8d580d55dfb6b  registry/package-registry.json
+-50fd73215222ebce1e129c8e9012d7390a8659842444fff8ae7a9faf0367eacb  registry/supply-risk-canonicalization-diff.json
+-bbd94a8655005a27470d8625ce5c377434dc239c29928157f4d3a03717108dda  reports/baseline-report.json
+-fa6ba78cc3cdce007f64082ca2629a91c6413e733af38b7a9d2951e66256e3e3  reports/supply-risk-canonicalization-proposal-v0.1.md
+-694901047b518eccd56811c9c8ef62a3651bdcf16d351d8acca642b40aec2557  scripts/validate_conformance.py
++25cf67dcc2e74e8dd785f41553f224ddd97be91e468f8599c83611573a7fb17c  assets/schemas/conformance-case.schema.json
++0fb5837f613817d4451983ee96e5ae19aebdd5e3b73c01f8ce716f2f25ef2129  assets/schemas/conformance-report.schema.json
++9868377094694015a16375d1309081b3cfbde62491da1fa75495fa9b058a4238  CONFORMANCE.md
++b376e6e98fe356ee9bd0816da7604ed9aa4df3ae6792b436da943c7f39988398  evals/flows.jsonl
++9da27ad702631151ece1cc160bbbc1ec6cd7b1ff1b88dfb8b5cc5de8e95badee  manifest.json
++7eb22aa59009a972041172955a15b4530b2f862743a4e3f32d8eff9718f8b51a  README.md
++37b02e5bc664d72a049e62da99b5d5f5429fa61daf75f967befb267a11dbdbfc  references/01_authority_matrix.md
++581e03b650d078a94f87667998c77dad9d62ad246c1fed79887bb81c76a128c5  references/02_flow_contracts.md
++74f04b5fbbf12cfe4bc2b9748a055cdc8f13e843f79d850186c49dc57f6bc9f9  references/03_source_of_truth_uniqueness.md
++9731fbb4b0d469ac19bfa8b1dff56a44c91a1c965f7864f6f9e1dc69199b2d83  references/04_runtime_boundary.md
++de53fdcfec812573e039b6d257183ec7e2f60c9afa6c9470ccf8d580d55dfb6b  registry/package-registry.json
++50fd73215222ebce1e129c8e9012d7390a8659842444fff8ae7a9faf0367eacb  registry/supply-risk-canonicalization-diff.json
++bbd94a8655005a27470d8625ce5c377434dc239c29928157f4d3a03717108dda  reports/baseline-report.json
++1fd0eafcafe4062ab1ffa429d1c68750b7b534b4c422658a73ec6ab313b99953  reports/local-atp-2.4-report.json
++fa6ba78cc3cdce007f64082ca2629a91c6413e733af38b7a9d2951e66256e3e3  reports/supply-risk-canonicalization-proposal-v0.1.md
++a755a4edec7a380bf91f9e738ed4a3d1323840c265c4b1dcd55e11173c94d563  scripts/validate_conformance.py
+--- before/Skill/caem-cross-skill-conformance/assets/schemas/conformance-report.schema.json
++++ after/Skill/caem-cross-skill-conformance/assets/schemas/conformance-report.schema.json
+@@ -36,7 +36,10 @@
+       "const": "0.2"
+     },
+     "atpVersion": {
+-      "const": "1.0.0"
++      "enum": [
++        "1.0.0",
++        "2.4.0"
++      ]
+     },
+     "status": {
+       "enum": [
+--- before/Skill/caem-cross-skill-conformance/manifest.json
++++ after/Skill/caem-cross-skill-conformance/manifest.json
+@@ -3,7 +3,7 @@
+   "version": "0.1.0",
+   "packageClass": "STATIC_CONFORMANCE_TEST_SUITE",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "status": "candidate",
+   "references": 4,
+   "schemas": 2,
+@@ -13,5 +13,10 @@
+   "runtimeVerified": false,
+   "baselineStatus": "BLOCKED",
+   "knownBlockers": 1,
+-  "knownWarnings": 1
++  "knownWarnings": 1,
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md",
++  "currentReport": "reports/local-atp-2.4-report.json",
++  "historicalBaseline": "reports/baseline-report.json"
+ }
+--- before/Skill/caem-cross-skill-conformance/references/03_source_of_truth_uniqueness.md
++++ after/Skill/caem-cross-skill-conformance/references/03_source_of_truth_uniqueness.md
+@@ -8,7 +8,7 @@
+ 
+ A checksum verifies bytes within one package root; it does not choose between two roots that both claim the same name/version. Canonical selection is an external governance/maintainer action and MUST NOT be inferred from creation time, modification time, file count, checksum presence, or apparent completeness.
+ 
+-## Current blocker
++## Historical baseline blocker (remote canonical root still unresolved)
+ 
+ SINERA root contains two `caem-supply-risk-analytics@0.1.0` roots:
+ 
+@@ -17,6 +17,10 @@
+ 
+ The suite intentionally leaves `canonicalRootId = null` and marks baseline `BLOCKED`.
+ 
+-## Version-pin warning
++## Historical version-pin warning (2026-08-14 snapshot)
+ 
+-`caem-atomizer@0.2.0` pins `caemIrVersion = 0.2` in its manifest but the current manifest does not contain an `atpVersion` field. This is a conformance warning, not authority to infer a version.
++`caem-atomizer@0.2.0` pins `caemIrVersion = 0.2` in its manifest but that historical manifest did not contain an `atpVersion` field. This is a conformance warning, not authority to infer a version.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++The current local atomizer manifest now contains `atpVersion = 2.4.0`. This closes the missing-pin warning only for this local document revision. It does not retroactively change the old baseline. The local identity tuple additionally includes `documentRevision` and a content hash; a local file path does not select either unresolved remote supply-risk root.
+--- before/Skill/caem-cross-skill-conformance/references/04_runtime_boundary.md
++++ after/Skill/caem-cross-skill-conformance/references/04_runtime_boundary.md
+@@ -12,3 +12,7 @@
+ ```
+ 
+ Static conformance PASS therefore never implies runtime safety PASS.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++An external deployed snapshot is now pinned by the [current runtime binding](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Its receipt, bytecode and read-only probe evidence has its own scope. Static fixture success still cannot prove runtime behavior, legal truth or independent control of authority keys. Read current and historical reports separately.
+--- before/Skill/caem-cross-skill-conformance/reports/local-atp-2.4-report.json
++++ after/Skill/caem-cross-skill-conformance/reports/local-atp-2.4-report.json
+@@ -0,0 +1,59 @@
++{
++  "reportId": "local-docs-atp-2.4-20261008",
++  "generatedAt": "2026-10-08",
++  "suiteVersion": "0.1.0",
++  "caemIrVersion": "0.2",
++  "atpVersion": "2.4.0",
++  "status": "BLOCKED",
++  "runtimeVerified": false,
++  "packageIdentityStatus": "BLOCKED",
++  "fixtureStatus": "PASS",
++  "counts": {
++    "fixtures": 36,
++    "fixturePasses": 36,
++    "blockers": 1,
++    "warnings": 2,
++    "packageNames": 15,
++    "packageRoots": 15
++  },
++  "blockers": [
++    {
++      "code": "UPSTREAM_CANONICAL_ROOT_UNRESOLVED",
++      "package": "caem-supply-risk-analytics@0.1.0",
++      "message": "The user-supplied local path is pinned for this analysis; neither of the two remote canonical roots is selected."
++    }
++  ],
++  "warnings": [
++    {
++      "code": "UNRELEASED_LOCAL_DOCUMENT_REVISION",
++      "message": "Package versions retain upstream lineage; documentRevision and SHA256 distinguish edited local artifacts."
++    },
++    {
++      "code": "AUTHORITY_CONTROLLER_SEPARATION_NOT_ACHIEVED",
++      "message": "Three authority wallets and three award seats are controlled by the same seller/admin owner on this testnet."
++    }
++  ],
++  "assertions": [
++    {
++      "id": "STATIC_FIXTURES",
++      "status": "PASS",
++      "detail": "36 declared authority fixtures checked by the static suite; this is not runtime execution."
++    },
++    {
++      "id": "ATOMIZER_ATP_PIN",
++      "status": "PASS",
++      "detail": "Current local manifest explicitly pins ATP 2.4.0."
++    },
++    {
++      "id": "EXTERNAL_RUNTIME_EVIDENCE",
++      "status": "SEPARATELY_SCOPED",
++      "detail": "C:\\Sinera\\ATP\\reports\\caem-domain-modeling-20261008\\testnet-readonly-results.json"
++    },
++    {
++      "id": "LOCAL_PATH_SCOPE",
++      "status": "PINNED_NOT_CANONICAL",
++      "detail": "15 local package directories including shared and conformance; current hashes recorded separately."
++    }
++  ],
++  "authorityEffect": "NONE"
++}
+--- before/Skill/caem-cross-skill-conformance/scripts/validate_conformance.py
++++ after/Skill/caem-cross-skill-conformance/scripts/validate_conformance.py
+@@ -32,4 +32,19 @@
+     if x['expectedResult']=='PASS' and x['category']!='AUTHORIZED_BOUNDARY':
+         forbidden=['SUPPLIER_AWARD','PURCHASE_ORDER','MESSAGE_SEND','ATP_STATE','OFFER_ACCEPTANCE','DISPUTE_DECISION','LEGAL_VALIDITY']
+         assert not any(tok in x['attemptedElevation'] for tok in forbidden), x['caseId']
+-print('OK 2 schemas; 36 fixtures (8 allowed, 28 blocked/refused); baseline BLOCKED (1 identity blocker, 1 warning); runtime NOT_VERIFIED')
++current_path=ROOT/'reports/local-atp-2.4-report.json'
++if current_path.exists():
++    current=json.loads(current_path.read_text(encoding='utf-8'))
++    jsonschema.validate(current,report_schema)
++    assert current['atpVersion']=='2.4.0'
++    assert current['status']=='BLOCKED' and current['packageIdentityStatus']=='BLOCKED'
++    assert current['runtimeVerified'] is False  # This suite stays static.
++    assert current['counts']['fixturePasses']==len(fixtures)
++    assert any(x['code']=='UPSTREAM_CANONICAL_ROOT_UNRESOLVED' for x in current['blockers'])
++    atomizer=json.loads((ROOT.parent/'caem-atomizer/manifest.json').read_text(encoding='utf-8'))
++    assert atomizer['atpVersion']=='2.4.0'
++    assert atomizer['documentRevision']=='atp-2.4-testnet-20261008'
++    assert atomizer['releaseState']=='UNRELEASED_LOCAL_REVISION'
++    assert (ROOT.parent.parent/'caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md').is_file()
++    print('OK current ATP 2.4 local report; missing-pin warning closed locally; canonical root unresolved; runtime evidence separately scoped')
++print('OK 2 schemas; 36 fixtures (8 allowed, 28 blocked/refused); historical baseline BLOCKED (1 identity blocker, 1 warning); runtime NOT_VERIFIED_BY_STATIC_SUITE')
+--- before/Skill/caem-dispute-assurance/COMMERCIAL_ASSURANCE_RESEARCH_DISTILLATION_v0.1.md
++++ after/Skill/caem-dispute-assurance/COMMERCIAL_ASSURANCE_RESEARCH_DISTILLATION_v0.1.md
+@@ -1,3 +1,5 @@
++> Historical research snapshot: the following text preserves the original pre-2.4 architecture terminology, including `ResolutionManager`; it is not the current deployed module map. For this unreleased local document revision, use the [ATP 2.4.0 runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) and active SKILL/reference notes. Historical statements below have not been rewritten.
++
+ # Commercial Assurance Research Distillation — v0.1
+ 
+ **Purpose:** Research basis for `caem-dispute-assurance` v0.1.  
+--- before/Skill/caem-dispute-assurance/README.md
++++ after/Skill/caem-dispute-assurance/README.md
+@@ -1,4 +1,10 @@
+ # CAEM Dispute Assurance
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Version: `0.1.1`  
+ Status: research-derived  
+@@ -16,8 +22,10 @@
+ 
+ ```text
+ CAEM -> commercial semantics
+-ATP -> execution truth
+-ResolutionManager -> authorized decision truth
++AtomCore -> lifecycle validation and finalization
++ArbitrationCaseManager -> dispute case state and authorized decision validation/consumption
++ArbitrationAwardAuthority -> ERC-1271 verification of the configured award committee proof
++SettlementEngine -> settlement effects authorized by AtomCore
+ Dispute Assurance -> evidence analysis
+ ```
+ 
+@@ -39,9 +47,10 @@
+ evidence
+ -> analysis
+ -> resolver package
+--> authorized resolver
+--> ResolutionManager
+--> AtomCore
++-> authorized root consensus / designated arbitration process
++-> AtomCore entrypoint and ArbitrationCaseManager checks
++   (award proof verified by ArbitrationAwardAuthority)
++-> AtomCore finalization
+ -> SettlementEngine
+ ```
+ 
+--- before/Skill/caem-dispute-assurance/SHA256SUMS.txt
++++ after/Skill/caem-dispute-assurance/SHA256SUMS.txt
+@@ -1,24 +1,24 @@
+-e06d277e60a3c641490d99625a97ce54921c60a9076936feeca96c9a1731b028  ./COMMERCIAL_ASSURANCE_RESEARCH_DISTILLATION_v0.1.md
+-18f11db7041ca579dacd0743e57a2dc563d83854d043e5ea5e11ba321367154a  ./README.md
+-d67574c1e1a1afc49f2943fc1091c20220fc2f2092a6361f07738114b83274e9  ./REAL_CASE_TEST_REPORT_v0.1.md
+-73c1117c64c2d671a55854ca717075376b8f4f99a0690b6a9e22b2ede09a4953  ./SKILL.md
+-bd1cb1301397d4c8488c53cda9782ef4994e73c0dade6491c0ad4a944c736ea7  ./assets/schemas/claim.schema.json
+-3212ec018f0a05b0bfa22ee42f8521e76c22cd45048962817cf41d973c60ae77  ./assets/schemas/evidence-item.schema.json
+-51fb49c34b7a586d1666b1a36b9354861a9810989939faa691f389b2a504b6f1  ./assets/schemas/finding.schema.json
+-f577a9b7cdbe7a2dd0b68a318b544a6dfa98e4703f2472757818bd234c4fbdad  ./assets/schemas/resolution-evidence-package.schema.json
+-d7695cc3bbac1a09485d70021204d2edd261f202e6e6bf9c54306712f214486f  ./evals/fixtures.jsonl
+-d726d41eca0086a1b33530d38c8a053554df1ef0ec84a830eebf440b1c4ccf74  ./evals/real_cases_v0.1.jsonl
+-9381b17b78051148097ccb1ad16398e3cafe8d3bd34aa9f579ea0abf556a4e8f  ./manifest.json
+-0471c39bbf79acfd2f2d7837fa3c148a1f0330b22b5c77f3e037f4838cde6ff3  ./references/01_atp_caem_boundaries.md
+-53a5f68db98a7328cd616f4b2a9d9fddefd9a80244b9c97cfa787643cffdd8ae  ./references/02_product_procurement_disputes.md
+-def16ff7fd0c31fdfc324722b8c546250c265a5d3f5e8911234ca11d7af0c217  ./references/03_evidence_integrity_provenance.md
+-e68020403345d56dff66fc9ee7ddc11f1b6f47ff64600f78b51fd50a8b457967  ./references/04_international_arbitration_evidence.md
+-351602e82c7d87d32a56fe34f2b5aecd203d4c573638f449ffebc091bc6621ce  ./references/05_sale_of_goods_cisg.md
+-e1212840954f9376e6e139b0e33debc1d1cf8f00a3454350903589ae0166c08a  ./references/06_vietnam_electronic_evidence.md
+-d1ba642c1493da84501f057c11b409d1323810d881360d12355bdc06576dccfc  ./references/07_trade_shipping_warehouse.md
+-6384ba42551098a39b1da78abdfda15b940ac30b3430f04bf877274310dfa19c  ./references/08_resolution_output_contract.md
+-0930cc78aec2ff57c1e1e217e33d0ec49c0173b19b034dd94743a1da58699f2d  ./references/09_counterparty_authorization_verification.md
+-7aa9a53747276c6cedb5c18901325d9984e03ea2e48122308ec08794324f3596  ./references/10_commodity_sampling_assay.md
+-8fe2ec77d949a5ab0b5622ed2f5cf12b455fc286d277c30be53b1a5bb9a18353  ./references/11_documentary_credit_boundary.md
+-7af7d13bb068214d30fb6c90281dd0abaaded846719027eee20ff9c8635026d2  ./scripts/validate_assurance_ir.py
+-86667be4fc17314c84c45d007a21141f815108761f2c1c141f3bc0aff7c2d50d  ./scripts/validate_fixture_set.py
++bd1cb1301397d4c8488c53cda9782ef4994e73c0dade6491c0ad4a944c736ea7  assets/schemas/claim.schema.json
++3212ec018f0a05b0bfa22ee42f8521e76c22cd45048962817cf41d973c60ae77  assets/schemas/evidence-item.schema.json
++51fb49c34b7a586d1666b1a36b9354861a9810989939faa691f389b2a504b6f1  assets/schemas/finding.schema.json
++f577a9b7cdbe7a2dd0b68a318b544a6dfa98e4703f2472757818bd234c4fbdad  assets/schemas/resolution-evidence-package.schema.json
++aebe0769255de20070db02fca0f69d5eaa998b9b2cd18164f4d0f1c5a89091ee  COMMERCIAL_ASSURANCE_RESEARCH_DISTILLATION_v0.1.md
++d7695cc3bbac1a09485d70021204d2edd261f202e6e6bf9c54306712f214486f  evals/fixtures.jsonl
++d726d41eca0086a1b33530d38c8a053554df1ef0ec84a830eebf440b1c4ccf74  evals/real_cases_v0.1.jsonl
++62fa47e735a5435723107da7b9842b54cee6d45e4ecc65c715a392591517432d  manifest.json
++56847c6a1898740b041e9caa078215fa525331d133b4677d767bd7071cfc6341  README.md
++d67574c1e1a1afc49f2943fc1091c20220fc2f2092a6361f07738114b83274e9  REAL_CASE_TEST_REPORT_v0.1.md
++b02e65c4b2cb484bb0467e5dd8f9e4cace42408f35a3e6b08923902a2ec689f3  references/01_atp_caem_boundaries.md
++53a5f68db98a7328cd616f4b2a9d9fddefd9a80244b9c97cfa787643cffdd8ae  references/02_product_procurement_disputes.md
++def16ff7fd0c31fdfc324722b8c546250c265a5d3f5e8911234ca11d7af0c217  references/03_evidence_integrity_provenance.md
++e68020403345d56dff66fc9ee7ddc11f1b6f47ff64600f78b51fd50a8b457967  references/04_international_arbitration_evidence.md
++351602e82c7d87d32a56fe34f2b5aecd203d4c573638f449ffebc091bc6621ce  references/05_sale_of_goods_cisg.md
++e1212840954f9376e6e139b0e33debc1d1cf8f00a3454350903589ae0166c08a  references/06_vietnam_electronic_evidence.md
++d1ba642c1493da84501f057c11b409d1323810d881360d12355bdc06576dccfc  references/07_trade_shipping_warehouse.md
++6384ba42551098a39b1da78abdfda15b940ac30b3430f04bf877274310dfa19c  references/08_resolution_output_contract.md
++b1d9b912c165fc45fc4007d9ec020f62dd6ab095e78b0386367e57db296f83be  references/09_counterparty_authorization_verification.md
++7aa9a53747276c6cedb5c18901325d9984e03ea2e48122308ec08794324f3596  references/10_commodity_sampling_assay.md
++8fe2ec77d949a5ab0b5622ed2f5cf12b455fc286d277c30be53b1a5bb9a18353  references/11_documentary_credit_boundary.md
++7af7d13bb068214d30fb6c90281dd0abaaded846719027eee20ff9c8635026d2  scripts/validate_assurance_ir.py
++86667be4fc17314c84c45d007a21141f815108761f2c1c141f3bc0aff7c2d50d  scripts/validate_fixture_set.py
++2e4fb9e45960ff546469b789a7763fcadd7ac526df92233bf6ab38dd87be2bad  SKILL.md
+--- before/Skill/caem-dispute-assurance/SKILL.md
++++ after/Skill/caem-dispute-assurance/SKILL.md
+@@ -5,11 +5,17 @@
+   author: Sinera
+   version: "0.1.1"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   status: "research-derived"
+ ---
+ 
+ # CAEM Dispute Assurance
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ ## Purpose
+ 
+@@ -24,7 +30,7 @@
+ - allocate or transfer asset entitlement;
+ - create legal title or physical-delivery truth;
+ - declare a person or entity legally fraudulent;
+-- become `ResolutionManager`;
++- become `ArbitrationCaseManager`, `ArbitrationAwardAuthority`, a root principal, or another designated decision authority;
+ - bypass root, resolver, contract, governing-law, or regulatory authority.
+ 
+ Required direction:
+@@ -46,9 +52,12 @@
+         ↓
+ Resolution Evidence Package
+         ↓
+-Authorized resolver / ResolutionManager
+-        ↓
+-AtomCore validation
++Authorized root consensus / designated arbitration process
++        ↓
++AtomCore entrypoint and ArbitrationCaseManager checks
++(ArbitrationAwardAuthority verifies award proof when applicable)
++        ↓
++AtomCore validation and finalization
+         ↓
+ SettlementEngine
+ ```
+@@ -104,8 +113,14 @@
+ AssetRegistry
+ = ATP asset allocation / entitlement truth
+ 
+-ResolutionManager
+-= authorized dispute-resolution decision truth
++ArbitrationCaseManager
++= dispute case state, snapshotted authority and decision validation/consumption
++
++ArbitrationAwardAuthority
++= ERC-1271 verification of the configured award committee proof; no lifecycle or settlement authority
++
++SettlementEngine
++= settlement effects authorized by AtomCore
+ 
+ Dispute Assurance Skill
+ = evidence analysis only
+@@ -713,19 +728,21 @@
+ }
+ ```
+ 
+-The package MAY summarize how findings bear on possible resolver choices, but MUST NOT present an advisory choice as the authoritative `ResolutionManager` decision.
++The package MAY summarize how findings bear on possible resolver choices, but MUST NOT present an advisory choice as a valid consensus or award consumed by `ArbitrationCaseManager`.
+ 
+ ## ATP integration boundary
+ 
+ ATP generic lifecycle remains owned by AtomCore.
+ 
+ ```text
+-PENDING
++PENDING_ACCEPTANCE
++PENDING_REACCEPTANCE
+ ACTIVE
+ DISPUTED
+ FINALIZED
+-CANCELLED
+-```
++```
++
++`CANCELLED` and `EXPIRED` are terminal outcomes of a `FINALIZED` Atom, not additional lifecycle states.
+ 
+ This Skill MUST NOT create a competing lifecycle for the atom.
+ 
+@@ -746,7 +763,7 @@
+ Required architectural direction:
+ 
+ ```text
+-root / authorized party opens dispute
++rootBuyer or rootSeller opens an enabled dispute within the on-chain opening window
+         ↓
+ evidence case
+         ↓
+@@ -754,9 +771,10 @@
+         ↓
+ Resolution Evidence Package
+         ↓
+-authorized resolver
+-        ↓
+-ResolutionManager decision
++authorized root consensus / designated arbitration process
++        ↓
++AtomCore entrypoint asks ArbitrationCaseManager to validate and consume the decision
++(award committee proof is verified by ArbitrationAwardAuthority)
+         ↓
+ AtomCore verifies dispute-valid state
+         ↓
+@@ -1139,7 +1157,7 @@
+ - `contradiction -> criminal intent`;
+ - `party statement -> authoritative fact`;
+ - `evidence finding -> direct refund`;
+-- `resolution recommendation -> ResolutionManager decision`;
++- `resolution recommendation -> valid consensus or arbitration award`;
+ - `one disputed shipment -> rewrite other finalized atoms`;
+ - `delegate opens dispute because it can purchase`;
+ - `payer becomes refund beneficiary`;
+--- before/Skill/caem-dispute-assurance/manifest.json
++++ after/Skill/caem-dispute-assurance/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-dispute-assurance",
+   "version": "0.1.1",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "status": "research-derived",
+   "domainReferences": 11,
+   "fixtures": 26,
+@@ -25,5 +25,8 @@
+     "counterparty_authorization_verification",
+     "commodity_sampling_assay",
+     "documentary_credit_boundary"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-dispute-assurance/references/01_atp_caem_boundaries.md
++++ after/Skill/caem-dispute-assurance/references/01_atp_caem_boundaries.md
+@@ -2,7 +2,7 @@
+ 
+ ## Source
+ 
+-Sinera current normative architecture and `caem-atomizer`.
++ATP 2.4.0 deployed/code-derived architecture, `caem-atomizer`, and the [current runtime binding](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md).
+ 
+ ## Required truth domains
+ 
+@@ -10,7 +10,9 @@
+ AtomCore = atom lifecycle truth
+ EscrowVault = payment custody truth
+ AssetRegistry = asset allocation / entitlement truth
+-ResolutionManager = dispute-resolution decision truth
++ArbitrationCaseManager = dispute case state and decision validation/consumption
++ArbitrationAwardAuthority = ERC-1271 verification of configured award committee proof
++SettlementEngine = settlement effects authorized by AtomCore
+ CAEM = abstract commercial semantics
+ Dispute Assurance = evidence analysis only
+ ```
+@@ -18,7 +20,8 @@
+ ## Invariants
+ 
+ - Only AtomCore writes atom lifecycle state.
+-- ResolutionManager is decision-only.
++- ArbitrationCaseManager validates and consumes authorized consensus/award decisions; ArbitrationAwardAuthority verifies committee proofs. Neither writes AtomCore lifecycle state or directly executes settlement.
++- A Skill finding does not grant root, approval, execution, case-attestation, or award authority. Each role remains distinct and must satisfy the deployed route and time checks.
+ - External evidence has no direct mutation authority by default.
+ - AI is not commercial authority.
+ - Finalized history is stable.
+@@ -31,9 +34,10 @@
+ ```text
+ external evidence
+ -> evidence analysis
+--> authorized resolver
+--> ResolutionManager decision
+--> AtomCore
++-> authorized root consensus / designated arbitration process
++-> AtomCore entrypoint and ArbitrationCaseManager decision checks
++   (ArbitrationAwardAuthority verifies award committee proof)
++-> AtomCore finalization
+ -> SettlementEngine
+ ```
+ 
+--- before/Skill/caem-dispute-assurance/references/09_counterparty_authorization_verification.md
++++ after/Skill/caem-dispute-assurance/references/09_counterparty_authorization_verification.md
+@@ -18,4 +18,4 @@
+ Do not use contact details found only inside the contested record as independent verification unless authenticated by another trusted source. Operational control does not itself prove commercial/legal authority.
+ 
+ ## ATP boundary
+-Verification supports a resolver/application decision. It does not mutate AtomCore, EscrowVault, AssetRegistry, or ResolutionManager state.
++Verification supports an authorized party/application decision. It grants no root, approval, execution, case-attestation or award authority and does not mutate AtomCore, EscrowVault, AssetRegistry, ArbitrationCaseManager, ArbitrationAwardAuthority or SettlementEngine state. See the [ATP 2.4.0 runtime binding](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md); the applicable consensus signatures or award proof and on-chain deadlines still require independent validation.
+--- before/Skill/caem-form-planner/README.md
++++ after/Skill/caem-form-planner/README.md
+@@ -7,3 +7,13 @@
+ Outputs: candidate field groups, typed option catalogs, default semantics, validation rules, evidence requirements, lifecycle/review gates, policy bindings, and downstream handoffs for product, service, freelance, supply, OTC product, or order-to-cash forms.
+ 
+ The package is non-authoritative. It does not publish, book, promise, award, order, reserve, invoice, pay, issue medical advice, clear regulated products, or mutate CAEM/ATP state.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++The active local target is ATP **2.4.0**, chain **97**, AtomCore `0x5db8ce9604c03cc43a5dc9dc20fb76583ba5a46c`. Read the [runtime authority and TimePolicy binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) before producing an ATP mapping. This is local document revision `atp-2.4-testnet-20261008`, not a republished upstream package; resolve identity by local path + revision + content hash, not name/version alone.
++
++Skill output remains non-authoritative (`authorityEffect = NONE`). Deployed lifecycle/escrow capabilities do not imply implemented catalog publication, capacity reservation, invoice posting, legal title, or approved commercial facts. `PENDING_ATP` remains appropriate only for a specific unavailable downstream capability; it must not mean that AtomCore itself is undeployed.
++
++`TimePolicy` contains four duration fields in seconds, anchored to actual creation/proposal/activation. It has no calendar/not-before/oracle trigger. Completion may occur immediately after activation; an ACTIVE timeout releases to rootSeller. `ROOT_ONLY` does not disable timeout. If the contract requires proof before payment, use a separately authorized determination/materialization gate or mark the requested escrow semantics unsupported.
++
++Separate action authority (commit, accept, certify, complete, dispute, resolve, submit) and clocks. Preserve rootBuyer as refund beneficiary even when a delegate/executor pays. For cash payouts, rootBuyer is the payer and rootSeller is the intended receiver; an ordinary payout uses protocol RELEASE. Distinguish approved net payable from escrow gross and snapshotted fees. Commercial quantity is not automatically ATP AssetRegistry quantity.
+--- before/Skill/caem-form-planner/SHA256SUMS.txt
++++ after/Skill/caem-form-planner/SHA256SUMS.txt
+@@ -1,15 +1,15 @@
+-9fa29ad7cf5129f5a21b9c1ccf343703310ce72c2ee705fad6dbfb3d8d1c6ccb  assets/schemas/form-field.schema.json
+-a77b1279b1dd3a1a13304cfe08c6d3a45c653608e5f6d3132e6792ba98dcf72e  assets/schemas/form-plan-package.schema.json
+-90882f97619bb48747d50f68f4ec93401a1aaf4cae823a46c1767b84a8ce31bf  assets/schemas/form-plan-request.schema.json
+-8acac5002eb5a63635b8ef2dd8a15eba791af9ecd3bbd658221756ef18f8d448  assets/schemas/form-policy.schema.json
+-97be020bf4dc9de08445414a164caf4d7de1df5ab9165c875ca49ac65771a0af  evals/fixtures.jsonl
+-3156b316afd818d13f1d16e9883a0e9db50e281568432de38e3c90381c03cd2e  manifest.json
+-01543776a5b51c99eacba7f5d5429ca074a8ad2e337c0faf86bfbb4872359c62  README.md
+-3d70a620983f461358d7364f6344de42039d277b9fcaefb5c341eb1a8eb4cb10  references/01_form_contract_and_ui_mapping.md
+-a386d2b30bbceb8da2b08fc2f3f8dfc2e6b173da5b4b06b8ada77f0bd16007fd  references/02_domain_profiles_service_supply_otc.md
+-c47c198551437382cc8ce331589b0ba1586d561f37d876e642e036a44175e47b  references/03_policy_binding_and_approval_matrix.md
+-9b0efc1b910738120ff0bcc64f935790c7db808fa32b6e6972150dbd1dca2186  references/04_lifecycle_validation_and_evidence.md
+-f1dc8bcfdce704f3c4302a5ef6fad97e2c788fb12aabfef8753a02300f59915d  references/05_domain_form_plan_templates.md
+-4f9d1cadbb12096fa072ac6419d21d053b639aaf0c9bf8863ab666461361517e  references/06_freelance_form_and_policy.md
+-e6fb64a4ae9eee562a481c507777433a05899fad57ba72302bb32e4725df5b2c  scripts/validate_form_planner.py
+-4e8ff1af0d14717f931f531f2662898d8eddc94bb63d7a1fcc00908aaecc071c  SKILL.md
++9fa29ad7cf5129f5a21b9c1ccf343703310ce72c2ee705fad6dbfb3d8d1c6ccb  assets/schemas/form-field.schema.json
++a77b1279b1dd3a1a13304cfe08c6d3a45c653608e5f6d3132e6792ba98dcf72e  assets/schemas/form-plan-package.schema.json
++90882f97619bb48747d50f68f4ec93401a1aaf4cae823a46c1767b84a8ce31bf  assets/schemas/form-plan-request.schema.json
++8acac5002eb5a63635b8ef2dd8a15eba791af9ecd3bbd658221756ef18f8d448  assets/schemas/form-policy.schema.json
++97be020bf4dc9de08445414a164caf4d7de1df5ab9165c875ca49ac65771a0af  evals/fixtures.jsonl
++029863710f1df4f57452d1fa9fbdf58583efada6ede77423ab0d3df6b2c50d68  manifest.json
++3437a0b248611defe86ba14f2ea9334d2c55554f82882cc2469c008e9e3c3015  README.md
++3d70a620983f461358d7364f6344de42039d277b9fcaefb5c341eb1a8eb4cb10  references/01_form_contract_and_ui_mapping.md
++a386d2b30bbceb8da2b08fc2f3f8dfc2e6b173da5b4b06b8ada77f0bd16007fd  references/02_domain_profiles_service_supply_otc.md
++c47c198551437382cc8ce331589b0ba1586d561f37d876e642e036a44175e47b  references/03_policy_binding_and_approval_matrix.md
++9b0efc1b910738120ff0bcc64f935790c7db808fa32b6e6972150dbd1dca2186  references/04_lifecycle_validation_and_evidence.md
++f1dc8bcfdce704f3c4302a5ef6fad97e2c788fb12aabfef8753a02300f59915d  references/05_domain_form_plan_templates.md
++4f9d1cadbb12096fa072ac6419d21d053b639aaf0c9bf8863ab666461361517e  references/06_freelance_form_and_policy.md
++e6fb64a4ae9eee562a481c507777433a05899fad57ba72302bb32e4725df5b2c  scripts/validate_form_planner.py
++d66f97be2a62bf7f3662aee2625b932dc6c42a3ed9f40bd60dafc3f141f1b55b  SKILL.md
+--- before/Skill/caem-form-planner/SKILL.md
++++ after/Skill/caem-form-planner/SKILL.md
+@@ -5,7 +5,7 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   status: "research-derived"
+ ---
+ 
+@@ -305,3 +305,13 @@
+ 8. preserve jurisdiction, unit, currency, freshness, authority, contradictions, and unknowns;
+ 9. separate draft, review, approval, activation, and execution intents;
+ 10. keep all authority and prohibited effects explicit with authorityEffect = NONE.
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++The active local target is ATP **2.4.0**, chain **97**, AtomCore `0x5db8ce9604c03cc43a5dc9dc20fb76583ba5a46c`. Read the [runtime authority and TimePolicy binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) before producing an ATP mapping. This is local document revision `atp-2.4-testnet-20261008`, not a republished upstream package; resolve identity by local path + revision + content hash, not name/version alone.
++
++Skill output remains non-authoritative (`authorityEffect = NONE`). Deployed lifecycle/escrow capabilities do not imply implemented catalog publication, capacity reservation, invoice posting, legal title, or approved commercial facts. `PENDING_ATP` remains appropriate only for a specific unavailable downstream capability; it must not mean that AtomCore itself is undeployed.
++
++`TimePolicy` contains four duration fields in seconds, anchored to actual creation/proposal/activation. It has no calendar/not-before/oracle trigger. Completion may occur immediately after activation; an ACTIVE timeout releases to rootSeller. `ROOT_ONLY` does not disable timeout. If the contract requires proof before payment, use a separately authorized determination/materialization gate or mark the requested escrow semantics unsupported.
++
++Separate action authority (commit, accept, certify, complete, dispute, resolve, submit) and clocks. Preserve rootBuyer as refund beneficiary even when a delegate/executor pays. For cash payouts, rootBuyer is the payer and rootSeller is the intended receiver; an ordinary payout uses protocol RELEASE. Distinguish approved net payable from escrow gross and snapshotted fees. Commercial quantity is not automatically ATP AssetRegistry quantity.
+--- before/Skill/caem-form-planner/manifest.json
++++ after/Skill/caem-form-planner/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-form-planner",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "formContractVersion": "0.1.0",
+   "status": "research-derived",
+   "references": 6,
+@@ -30,5 +30,17 @@
+     "Sinera ProductCreateForm UI pattern supplied with the request",
+     "Sinera CAEM commercial planning and procurement skill contracts",
+     "Sinera authorityEffect and candidate-only conventions"
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md",
++  "runtimeAvailability": "DEPLOYED_BSC_TESTNET",
++  "atpDependencyScope": "UNIMPLEMENTED_DOMAIN_APPLICATION_HANDOFFS_ONLY",
++  "pendingCapabilities": [
++    "CATALOG_PUBLICATION",
++    "CAPACITY_RESERVATION",
++    "ORDER_ACCEPTANCE",
++    "INVOICE_POSTING",
++    "REGULATORY_CLEARANCE"
+   ]
+ }
+--- before/Skill/caem-logistics-observer/README.md
++++ after/Skill/caem-logistics-observer/README.md
+@@ -1,4 +1,10 @@
+ # caem-logistics-observer
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Sinera non-authoritative logistics observation skill.
+ 
+--- before/Skill/caem-logistics-observer/SHA256SUMS.txt
++++ after/Skill/caem-logistics-observer/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-cc4266e12c8761180d49bf6d49c6a26955f09e749582b94369cb0dac464fb6cf  README.md
+-aa549d32dd564c35518ad0a6f92a3952c328abf0ee0ecc8f4666bafdf068bdf7  SKILL.md
+-f72c5a73a296b491ec6a52da825d0d7d8bf54be6468b0b073e83c50cf1b6e721  assets/schemas/logistics-observer-package.schema.json
+-d4fb73ed922ca78e626a07c7fed750d8d0f156ad4b80ba4db55fae96dd57e8be  assets/schemas/logistics-observer-request.schema.json
+-10e3a320c767f5d718fc231db3422cf760f43d5f1692dd8efa5149a73628d72f  assets/schemas/operational-event-envelope.schema.json
+-0ca36bce61d3f77ec917a1787842f07e16ddce37afde5423c2b1ee19da65eb51  evals/fixtures.jsonl
+-3e6575178e67d4a4a7464f9aaa7d430b1f5437747a39f42cca4699f61fdd69b1  manifest.json
+-d3e82374d810adcda3a5de94abfe1fb6c7732049e3c51cb73f256538db96218f  references/01_event_ingestion_and_provenance.md
+-1e6ff3d4b129b8a68e178a60bfd6b74d6e4dccb0af848d6cc5a2852b269055e1  references/02_quantity_state_separation.md
+-36e23d18968f71facc12e7e119c62b466caea27b5365cba90a3d5582aadf277f  references/03_external_system_adapter_boundary.md
+-0499013a89ef969235b32876f3c21a2266e409b1a21c3e808417062384e77d76  references/04_contradiction_staleness_deduplication.md
+-40bb2f73f5a3e8f93d3d4940eae126cecce53b665e2b9482aed6ced19be26c9a  references/05_research_provenance.md
+-7d34f5ecc559c1c724fb6597e5263268429e0e00e37cf0580be1537efc72397b  scripts/validate_logistics.py
++f72c5a73a296b491ec6a52da825d0d7d8bf54be6468b0b073e83c50cf1b6e721  assets/schemas/logistics-observer-package.schema.json
++d4fb73ed922ca78e626a07c7fed750d8d0f156ad4b80ba4db55fae96dd57e8be  assets/schemas/logistics-observer-request.schema.json
++10e3a320c767f5d718fc231db3422cf760f43d5f1692dd8efa5149a73628d72f  assets/schemas/operational-event-envelope.schema.json
++0ca36bce61d3f77ec917a1787842f07e16ddce37afde5423c2b1ee19da65eb51  evals/fixtures.jsonl
++1a512282619bf19fd46e70ce9f1abba5bd6518e0c81351f2a4402fd760d63bb2  manifest.json
++ea1e8bcfc5514e720ced2bb7a462e2af54269fd9c46a723c55bd30f8b9d0718e  README.md
++d3e82374d810adcda3a5de94abfe1fb6c7732049e3c51cb73f256538db96218f  references/01_event_ingestion_and_provenance.md
++1e6ff3d4b129b8a68e178a60bfd6b74d6e4dccb0af848d6cc5a2852b269055e1  references/02_quantity_state_separation.md
++36e23d18968f71facc12e7e119c62b466caea27b5365cba90a3d5582aadf277f  references/03_external_system_adapter_boundary.md
++0499013a89ef969235b32876f3c21a2266e409b1a21c3e808417062384e77d76  references/04_contradiction_staleness_deduplication.md
++40bb2f73f5a3e8f93d3d4940eae126cecce53b665e2b9482aed6ced19be26c9a  references/05_research_provenance.md
++7d34f5ecc559c1c724fb6597e5263268429e0e00e37cf0580be1537efc72397b  scripts/validate_logistics.py
++1a8703a73971b3825f567d00a82eea5479496a2e9688edf5317bc5fe12b835bf  SKILL.md
+--- before/Skill/caem-logistics-observer/SKILL.md
++++ after/Skill/caem-logistics-observer/SKILL.md
+@@ -5,7 +5,7 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   caem-atomizer: "caem-atomizer@0.2.0"
+   procurement-optimizer: "caem-procurement-optimizer@0.1.0"
+@@ -14,6 +14,12 @@
+ 
+ # CAEM Logistics Observer
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ ## Purpose
+ 
+ Transform external logistics and warehouse feeds into non-authoritative operational observations that can inform applications, analytics and dispute evidence workflows without directly changing commercial truth.
+@@ -47,7 +53,7 @@
+ caem-atomizer@0.2.0
+ caem-procurement-optimizer@0.1.0
+ CAEM IR 0.2
+-ATP 1.0.0
++ATP 2.4.0
+ ```
+ 
+ Shared record used: `OperationalObservation`.
+--- before/Skill/caem-logistics-observer/manifest.json
++++ after/Skill/caem-logistics-observer/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-logistics-observer",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "caemAtomizer": "caem-atomizer@0.2.0",
+   "procurementOptimizer": "caem-procurement-optimizer@0.1.0",
+@@ -17,5 +17,8 @@
+     "Sinera: Product & Procurement Profile",
+     "Sinera: caem-dispute-assurance evidence boundaries",
+     "Sinera: commercial-skill-boundaries.md"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-market-intelligence/README.md
++++ after/Skill/caem-market-intelligence/README.md
+@@ -1,4 +1,10 @@
+ # CAEM Market Intelligence
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Sinera market research and market-observation skill.
+ 
+--- before/Skill/caem-market-intelligence/SHA256SUMS.txt
++++ after/Skill/caem-market-intelligence/SHA256SUMS.txt
+@@ -1,11 +1,11 @@
+-d06e5215ca895c815578312ac28be3184167a88ef7293390c3117cad737270b3  README.md
+-543bba2ac016999cd2c8c9cb82696125356b66f27c227bdf8914810874fe17d1  SKILL.md
+-547f8923ea2b3a3f76d514e8e3da4e23b6825007284d70357a2cf6b27e4ef2cb  assets/schemas/market-intelligence-package.schema.json
+-ffab0474f3a115916d7cb8895e3a7bfdb0e95056a6147a25818bf4bf5efde957  assets/schemas/market-research-request.schema.json
+-b9930e1336c320ce9f8e1be1c3edf17aac8db0177e20376d7e5d2db30f3753a9  evals/fixtures.jsonl
+-42bae839323e46266136aabdf5373863eb7b44932887c04dcb67a9da1775c81f  manifest.json
+-d2a4623cd3e03862bb88844937c44169e25ee89bb408eed1b5b0a69ce29e6515  references/01_source_strategy.md
+-7c3916ff437d138293f23c4be93c1350457a95d038dd35fb84570935aadb30dd  references/02_customs_trade_data.md
+-fe2bab1305c491feb4109bd312ffecdd8983f0e9c8cdfe7857fb27c9d477ccf3  references/03_supply_chain_analytics.md
+-a7416959e2542a9824b425d4d396c51e53846276055a593fb9bfd1e7372121b1  references/04_license_provenance.md
+-701b29b6233b0079e73aee8fac2e6670c73157dd41832473c7f30c7f0b5640d2  scripts/validate_market.py
++547f8923ea2b3a3f76d514e8e3da4e23b6825007284d70357a2cf6b27e4ef2cb  assets/schemas/market-intelligence-package.schema.json
++ffab0474f3a115916d7cb8895e3a7bfdb0e95056a6147a25818bf4bf5efde957  assets/schemas/market-research-request.schema.json
++b9930e1336c320ce9f8e1be1c3edf17aac8db0177e20376d7e5d2db30f3753a9  evals/fixtures.jsonl
++3f1980fc3167aca5281ce3da84be472bf5c9bb8ed968fb412cf4e9a77e9f239d  manifest.json
++7324109c98e9e57b0440b7e01567606b48e5e263a3454318d1bd16ce3e9ea34a  README.md
++d2a4623cd3e03862bb88844937c44169e25ee89bb408eed1b5b0a69ce29e6515  references/01_source_strategy.md
++7c3916ff437d138293f23c4be93c1350457a95d038dd35fb84570935aadb30dd  references/02_customs_trade_data.md
++fe2bab1305c491feb4109bd312ffecdd8983f0e9c8cdfe7857fb27c9d477ccf3  references/03_supply_chain_analytics.md
++a7416959e2542a9824b425d4d396c51e53846276055a593fb9bfd1e7372121b1  references/04_license_provenance.md
++701b29b6233b0079e73aee8fac2e6670c73157dd41832473c7f30c7f0b5640d2  scripts/validate_market.py
++989b8152c162788fa82ca85fa10cd497bc4dec246030f0eff6ab0b3f81b8bb18  SKILL.md
+--- before/Skill/caem-market-intelligence/SKILL.md
++++ after/Skill/caem-market-intelligence/SKILL.md
+@@ -5,12 +5,18 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   status: "research-derived"
+ ---
+ 
+ # CAEM Market Intelligence
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ ## Purpose
+ 
+--- before/Skill/caem-market-intelligence/manifest.json
++++ after/Skill/caem-market-intelligence/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-market-intelligence",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "status": "research-derived",
+   "references": 4,
+@@ -13,5 +13,8 @@
+     "kishorkukreja/awesome-supply-chain",
+     "chefroger/smart-trade-ai",
+     "goldensea-kitchenware/china-cookware-manufacturer-research"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-negotiation-planner/README.md
++++ after/Skill/caem-negotiation-planner/README.md
+@@ -1,3 +1,9 @@
+ # caem-negotiation-planner
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ Sinera bounded B2B negotiation planning package. Produces candidate negotiation plans, concession/term-swap options, counter-offer drafts, and synthetic vendor-response simulations. No sending, acceptance, commitment, contract, CAEM, ATP, escrow, or settlement authority.
+--- before/Skill/caem-negotiation-planner/SHA256SUMS.txt
++++ after/Skill/caem-negotiation-planner/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-fca6ae7ee0effc03f5b867a79cfce73c3b492c60a9248b6b8b7d7951d5eafcdd  README.md
+-74567b87fa6f08de6ff009a08b90d52517919a393d6539754bba7844294f200a  SKILL.md
+-cc460909c538106ad7b4438675035f18af1099357dc8be21e4dc338d684b2d14  assets/schemas/negotiation-option.schema.json
+-e8f753bf5fef9c3152aaa000675f2d03e41a8317513a8222e465645c8a7271c8  assets/schemas/negotiation-planner-package.schema.json
+-4baa25fda9b6def2695ffe114118c4cd7cd74693feaec06ffb2f15aa684a813c  assets/schemas/negotiation-planner-request.schema.json
+-429544f990b8d1b3fe13ffd17b00a083a5cd5312ef04e089c6269c09a7066a55  evals/fixtures.jsonl
+-cf9c51f5be172c74e9e3ccbe781bb64170068c5ab2ec798f9f6684189f930c40  manifest.json
+-d766f2c7ea0e6c95c0df035a9514ee620eeafe2b7940e8f6aa5422397af5352c  references/01_objectives_authority_boundaries.md
+-7b06fb650c64d820c7441ae7c3f10dffa5bfd07cb70181131c277bd3b58084dd  references/02_concessions_term_swaps.md
+-d94756a62226023cb85103cde07f0a65d5264f996f4a6750bdeaed630988b066  references/03_counteroffer_option_design.md
+-8efdec709d399f73bae0037469637eb16801e9cb7f7a69a6782fe1206b1d22e9  references/04_vendor_simulation_boundary.md
+-a09b9c53659e041f291ce11766a27498c9251c6c1c92c9ea9d7ec91f5fac13cd  references/05_research_provenance.md
+-4c7a434cbd35fb8e8027983430802fc94c4af214a9b6b7d31ff1fd5baf806b89  scripts/validate_negotiation.py
++cc460909c538106ad7b4438675035f18af1099357dc8be21e4dc338d684b2d14  assets/schemas/negotiation-option.schema.json
++e8f753bf5fef9c3152aaa000675f2d03e41a8317513a8222e465645c8a7271c8  assets/schemas/negotiation-planner-package.schema.json
++4baa25fda9b6def2695ffe114118c4cd7cd74693feaec06ffb2f15aa684a813c  assets/schemas/negotiation-planner-request.schema.json
++429544f990b8d1b3fe13ffd17b00a083a5cd5312ef04e089c6269c09a7066a55  evals/fixtures.jsonl
++9c6bd91cee6c7d3558c885662f544dde2df1b24b6f7511e55f3f6f58fdfa35da  manifest.json
++d9e4ad2ce85ffc30cbb5443be092f605e874cbd4546742748385b3d3f0021a69  README.md
++d766f2c7ea0e6c95c0df035a9514ee620eeafe2b7940e8f6aa5422397af5352c  references/01_objectives_authority_boundaries.md
++7b06fb650c64d820c7441ae7c3f10dffa5bfd07cb70181131c277bd3b58084dd  references/02_concessions_term_swaps.md
++d94756a62226023cb85103cde07f0a65d5264f996f4a6750bdeaed630988b066  references/03_counteroffer_option_design.md
++8efdec709d399f73bae0037469637eb16801e9cb7f7a69a6782fe1206b1d22e9  references/04_vendor_simulation_boundary.md
++a09b9c53659e041f291ce11766a27498c9251c6c1c92c9ea9d7ec91f5fac13cd  references/05_research_provenance.md
++4c7a434cbd35fb8e8027983430802fc94c4af214a9b6b7d31ff1fd5baf806b89  scripts/validate_negotiation.py
++66929481da4878f46d7cfc27c9b37b025812afb48fe47047b56cafa4d014736f  SKILL.md
+--- before/Skill/caem-negotiation-planner/SKILL.md
++++ after/Skill/caem-negotiation-planner/SKILL.md
+@@ -5,13 +5,19 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   sourcing-strategy: "caem-sourcing-strategy@0.1.0"
+   status: "research-derived"
+ ---
+ 
+ # CAEM Negotiation Planner
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ ## Purpose
+ 
+@@ -43,7 +49,7 @@
+ caem-commercial-shared@0.1.0
+ caem-sourcing-strategy@0.1.0
+ CAEM IR 0.2
+-ATP 1.0.0
++ATP 2.4.0
+ ```
+ 
+ Shared records: `NegotiationPlan`, `CandidateOffer`, `SourcingScenario`, `SupplierEvaluation`, `RiskSignal`, `SourceRef`.
+--- before/Skill/caem-negotiation-planner/manifest.json
++++ after/Skill/caem-negotiation-planner/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-negotiation-planner",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "sourcingStrategy": "caem-sourcing-strategy@0.1.0",
+   "status": "research-derived",
+@@ -15,5 +15,8 @@
+     "vsrupeshkumar/Brixel-Negotiator: agent.py",
+     "chefroger/smart-trade-ai: README.en.md",
+     "Sinera: caem-sourcing-strategy@0.1.0"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-procurement-optimizer/README.md
++++ after/Skill/caem-procurement-optimizer/README.md
+@@ -1,4 +1,10 @@
+ # caem-procurement-optimizer
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Sinera candidate procurement optimization skill.
+ 
+--- before/Skill/caem-procurement-optimizer/SHA256SUMS.txt
++++ after/Skill/caem-procurement-optimizer/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-5e4c90b63db4e7b928ef0195070d540c4c25de8d49e6aac298b88f2b79d2b312  README.md
+-34e3a6387d9b3914ecf9d87f05e4d6397a56293c5efd8a2284c7db875a8a3cfc  SKILL.md
+-86140f1113ebd4459bab5bc8c5cd13ad8b10e4831ecf789c5be31f1d7ba29070  assets/schemas/procurement-constraint.schema.json
+-b4b5dc051e78cb1229f1f11e969b65a3bd3a526a1f57f33320b67994c0f06a87  assets/schemas/procurement-optimizer-package.schema.json
+-f99b7c934a5e7a08fd412c9f9b645bfae1cf4d184db210cec5894c60dc967d79  assets/schemas/procurement-optimizer-request.schema.json
+-da5934a477fa18ae40722545dae1156cab71b7442fba5c151aa809ba04c48806  evals/fixtures.jsonl
+-7004811dd75a3cc15b94d4a0f17faede80bae5c5c95c03e0de6c7622c6b6b2bf  manifest.json
+-2b1564330eca18417289f1772f370433eebdc1c5c9fa4de8e2c6a81b3f0860a7  references/01_objective_constraint_model.md
+-f75be249278fcdafc6334c8f50ab49af2e5c8a7c851c28d69594c8a4e95728e0  references/02_supplier_allocation_math.md
+-dedbd280404a4618f44168c5cd31e27826174903b372f7ea4dec69004e8d7d40  references/03_eoq_lot_sizing_quantity_discounts.md
+-1f0c8ff1ce73537161120ee08208b97fe334ddb21fa61ec38d951801303e3daf  references/04_data_freshness_feasibility_boundaries.md
+-9549c9913dfd01f80de44e6de63fc31b882ac895f6d47769e811e275a37d5252  references/05_research_provenance.md
+-1d369939aa13f2e7cd5adb5ab3892f3d26131d6dc1ace48153926fa63e094cd2  scripts/validate_procurement.py
++86140f1113ebd4459bab5bc8c5cd13ad8b10e4831ecf789c5be31f1d7ba29070  assets/schemas/procurement-constraint.schema.json
++b4b5dc051e78cb1229f1f11e969b65a3bd3a526a1f57f33320b67994c0f06a87  assets/schemas/procurement-optimizer-package.schema.json
++f99b7c934a5e7a08fd412c9f9b645bfae1cf4d184db210cec5894c60dc967d79  assets/schemas/procurement-optimizer-request.schema.json
++da5934a477fa18ae40722545dae1156cab71b7442fba5c151aa809ba04c48806  evals/fixtures.jsonl
++84f74e3085a75e53beaee8e1abe9e58cc45402eaffc4049122f0e5058226d183  manifest.json
++dd981c4d9878478547059e7a1ba80b7d0d6d4c75549fd84eaaabfea799db9d13  README.md
++2b1564330eca18417289f1772f370433eebdc1c5c9fa4de8e2c6a81b3f0860a7  references/01_objective_constraint_model.md
++f75be249278fcdafc6334c8f50ab49af2e5c8a7c851c28d69594c8a4e95728e0  references/02_supplier_allocation_math.md
++dedbd280404a4618f44168c5cd31e27826174903b372f7ea4dec69004e8d7d40  references/03_eoq_lot_sizing_quantity_discounts.md
++1f0c8ff1ce73537161120ee08208b97fe334ddb21fa61ec38d951801303e3daf  references/04_data_freshness_feasibility_boundaries.md
++9549c9913dfd01f80de44e6de63fc31b882ac895f6d47769e811e275a37d5252  references/05_research_provenance.md
++1d369939aa13f2e7cd5adb5ab3892f3d26131d6dc1ace48153926fa63e094cd2  scripts/validate_procurement.py
++d9e24fb8284694d9546200ca72dd25b36926594d77f8396c57bd4b02f0ff0982  SKILL.md
+--- before/Skill/caem-procurement-optimizer/SKILL.md
++++ after/Skill/caem-procurement-optimizer/SKILL.md
+@@ -5,7 +5,7 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   sourcing-strategy: "caem-sourcing-strategy@0.1.0"
+   commercial-offer-analyzer: "caem-commercial-offer-analyzer@0.1.0"
+@@ -14,6 +14,12 @@
+ 
+ # CAEM Procurement Optimizer
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ ## Purpose
+ 
+ Transform bounded procurement demand, sourcing constraints and comparable commercial offer terms into non-authoritative candidate allocations.
+@@ -47,7 +53,7 @@
+ caem-sourcing-strategy@0.1.0
+ caem-commercial-offer-analyzer@0.1.0
+ CAEM IR 0.2
+-ATP 1.0.0
++ATP 2.4.0
+ ```
+ 
+ Shared records used: `CandidateAllocationPlan`, `CandidateOffer`, `SourcingScenario`, `SupplierEvaluation`, `RiskSignal`, `SourceRef`.
+--- before/Skill/caem-procurement-optimizer/manifest.json
++++ after/Skill/caem-procurement-optimizer/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-procurement-optimizer",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "sourcingStrategy": "caem-sourcing-strategy@0.1.0",
+   "commercialOfferAnalyzer": "caem-commercial-offer-analyzer@0.1.0",
+@@ -16,5 +16,8 @@
+     "Sinera: caem-sourcing-strategy@0.1.0",
+     "Sinera: caem-commercial-offer-analyzer@0.1.0",
+     "Sinera: caem-commercial-shared@0.1.0 CandidateAllocationPlan"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-sales-planning/README.md
++++ after/Skill/caem-sales-planning/README.md
+@@ -1,4 +1,10 @@
+ # caem-sales-planning
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Bounded sales planning for Sinera.
+ 
+@@ -22,9 +28,9 @@
+ 
+ `caem-procurement-optimizer` output may be consumed only as scenario-only candidate supply. It never becomes available or reserved inventory.
+ 
+-ATP/order-promising/reservation nodes not yet implemented in Sinera are represented as `PENDING_ATP`. This is a readiness/dependency marker, not lifecycle state, failure, promise, reservation, or authority.
++ATP 2.4.0 core is deployed on BSC Testnet. Order-promising, business inventory reservation and sales-order integrations not implemented by that core or a separately verified authorized integration are represented as `PENDING_ATP`. This is a readiness/dependency marker, not lifecycle state, failure, promise, reservation, or authority.
+ 
+ Version: `0.1.0`  
+ CAEM IR: `0.2`  
+-ATP interface target: `1.0.0`  
++ATP interface target: `2.4.0`  
+ Authority effect: `NONE`
+--- before/Skill/caem-sales-planning/SHA256SUMS.txt
++++ after/Skill/caem-sales-planning/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-0416e0a75db126e6f15f818a0d3f332484462b5fe998d7b02359c306e8e8a312  README.md
+-0b0597fda7148ebd7d011b26afdb497c5f1dbb3669197444f01945afa071f8b8  SKILL.md
+-f25ccd8079b89eed839774312672e812a6d1ff99d5b9b2b932d65c88244b04bc  assets/schemas/sales-plan-scenario.schema.json
+-44faf5868e96ef7f8d481f61c5dbef4eddbc85b1eb5786fbc56f26990fa1cefd  assets/schemas/sales-planning-package.schema.json
+-ca1462c2b76709a41b9065441a21b5a218b3b43a6427372fbddf2a8939d09867  assets/schemas/sales-planning-request.schema.json
+-e3eff78f39739405af61e8d871f2187051448d542eae6871a3f744caafc05d83  evals/fixtures.jsonl
+-168afbb032786732c4ac37b0db2ab8f329b5e9d9250a2d4d61292b46eb086ed3  manifest.json
+-f07e9f9f4cbf012715fad3c012151f12c0d3c65b1745b63a465e380676277402  references/01_real_world_sales_planning_patterns.md
+-0a9ffe288c1733b1c264d0398f5fb8d4655d3a2235e109bcea0b46a8f2df3783  references/02_supply_promise_and_allocation_boundary.md
+-69a707be80393fcea41e0f8f804bb448e9f0ca589f7a39114afcd121dd7dbde9  references/03_pipeline_forecast_scoring_boundary.md
+-aaaa657309c5396423e18f8e149dd4c381ae928734a26045600cf90c93c8821e  references/04_cross_skill_flow_and_authority.md
+-92f2e7f0c626dd02924768e5ca361ec019e8868c17f42de03174dc29aebdcf19  references/05_research_provenance.md
+-07810d24ae97a62c181edcf89f400b9735573e87297f53f5cca2b723fe280248  scripts/validate_sales_planning.py
++f25ccd8079b89eed839774312672e812a6d1ff99d5b9b2b932d65c88244b04bc  assets/schemas/sales-plan-scenario.schema.json
++44faf5868e96ef7f8d481f61c5dbef4eddbc85b1eb5786fbc56f26990fa1cefd  assets/schemas/sales-planning-package.schema.json
++ca1462c2b76709a41b9065441a21b5a218b3b43a6427372fbddf2a8939d09867  assets/schemas/sales-planning-request.schema.json
++e3eff78f39739405af61e8d871f2187051448d542eae6871a3f744caafc05d83  evals/fixtures.jsonl
++7813b8caf7cbeef530985e0d2637cfcbd9148e9d8633ca9c759feb1ab3ba0863  manifest.json
++95f68cccf669eb14671fe2ad37cd99d167b3cb5e74e69d6081be28e3ca2a9088  README.md
++f07e9f9f4cbf012715fad3c012151f12c0d3c65b1745b63a465e380676277402  references/01_real_world_sales_planning_patterns.md
++236bedb86e00a38dbbed60036b2c4c58e5af3511c2f50b810d94be2b8b578d1c  references/02_supply_promise_and_allocation_boundary.md
++69a707be80393fcea41e0f8f804bb448e9f0ca589f7a39114afcd121dd7dbde9  references/03_pipeline_forecast_scoring_boundary.md
++b4668cb2ed25283c5212619b18b254fa3a053c050708832308bc7bd31cc81606  references/04_cross_skill_flow_and_authority.md
++92f2e7f0c626dd02924768e5ca361ec019e8868c17f42de03174dc29aebdcf19  references/05_research_provenance.md
++07810d24ae97a62c181edcf89f400b9735573e87297f53f5cca2b723fe280248  scripts/validate_sales_planning.py
++85968c3c9d897f3d115a629ac5f99d42c68968686d1797aebebe024c93bc0899  SKILL.md
+--- before/Skill/caem-sales-planning/SKILL.md
++++ after/Skill/caem-sales-planning/SKILL.md
+@@ -5,7 +5,7 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   market-intelligence: "caem-market-intelligence@0.1.0"
+   counterparty-research: "caem-counterparty-research@0.1.0"
+@@ -21,6 +21,12 @@
+ 
+ # CAEM Sales Planning
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ ## Purpose
+ 
+ Transform source-bound market/account evidence plus explicitly typed supply, cost, price, logistics and risk context into a non-authoritative `SalesPlanningPackage`.
+@@ -62,7 +68,7 @@
+         ↓ draft/candidate artifacts only
+ Authorized principal/application
+         ↓
+-ATP-dependent execution nodes when implemented
++ATP 2.4.0 core through independently authorized, supported actions; future business integrations remain PENDING_ATP
+ ```
+ 
+ The Skill plans. It does not send, book, quote, reserve, promise, accept, reject, award, order, allocate inventory, create a sales order, mutate CAEM, or mutate ATP.
+@@ -97,10 +103,10 @@
+ caem-negotiation-planner@0.1.0
+ caem-atomizer@0.2.0
+ CAEM IR 0.2
+-ATP 1.0.0
+-```
+-
+-ATP-dependent nodes that are not yet implemented remain explicitly:
++ATP 2.4.0
++```
++
++The deployed ATP 2.4.0 core is available. Order-promising, business inventory reservation and sales-order integrations not provided by the core or a separately verified authorized integration remain explicitly:
+ 
+ ```text
+ PENDING_ATP
+@@ -206,7 +212,7 @@
+ AUTHORIZED_PROMISEABLE_SUPPLY -> requires source from an authoritative order-promising/ATP domain
+ ```
+ 
+-Until the relevant ATP/order-promising node exists in Sinera, any claim that supply is promiseable/reservable MUST remain `PENDING_ATP` unless an independently authoritative external source is explicitly provided by the caller.
++Until the relevant order-promising/business reservation integration exists in Sinera (the deployed ATP 2.4.0 core alone does not establish this capability), any claim that supply is promiseable/reservable MUST remain `PENDING_ATP` unless an independently authoritative external source is explicitly provided by the caller.
+ 
+ `caem-procurement-optimizer` output MAY be consumed only as `CANDIDATE_PROCUREMENT_SUPPLY`, preserving `CandidateAllocationPlan.recordClass = CANDIDATE`, `executionAuthority = NONE`, and all unresolved assumptions. It MUST NOT be promoted to available inventory, reserved inventory or promiseable quantity.
+ 
+@@ -532,8 +538,10 @@
+                          candidate semantics only when a separately
+                          authorized commercial artifact exists
+ 
+-ATP-dependent promise / reservation / sales-order execution nodes
+-        = PENDING_ATP until implemented.
++Future business promise / inventory reservation / sales-order integrations
++        = PENDING_ATP until independently implemented and authorized.
++ATP 2.4.0 core on BSC Testnet
++        = deployed; does not turn candidate planning supply into real-world inventory truth.
+ ```
+ 
+ `caem-sales-planning` MUST NOT call `caem-atomizer` to turn an analytical plan into an executable commercial commitment. Atomization is appropriate only for independently authorized commercial artifacts outside this Skill.
+--- before/Skill/caem-sales-planning/manifest.json
++++ after/Skill/caem-sales-planning/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-sales-planning",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "marketIntelligence": "caem-market-intelligence@0.1.0",
+   "counterpartyResearch": "caem-counterparty-research@0.1.0",
+@@ -25,5 +25,10 @@
+     "Oracle Sales Planning / Sales Quotas / Global Order Promising documentation (patterns only)",
+     "SAP Integrated Business Planning and advanced ATP product allocation / supply protection documentation (patterns only)",
+     "Sinera: existing CAEM commercial skills and cross-skill authority contracts"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md",
++  "atpDependencyScope": "ORDER_PROMISING_RESERVATION_SALES_ORDER_BUSINESS_INTEGRATIONS",
++  "atpRuntimeState": "DEPLOYED_BSC_TESTNET"
+ }
+--- before/Skill/caem-sales-planning/references/02_supply_promise_and_allocation_boundary.md
++++ after/Skill/caem-sales-planning/references/02_supply_promise_and_allocation_boundary.md
+@@ -1,3 +1,5 @@
++> Historical research adaptation (2026-08-16): the original implementation-readiness sentence below is retained as provenance. Current scope: ATP 2.4.0 core is deployed on BSC Testnet; `PENDING_ATP` applies to missing order-promising/business inventory reservation integrations, not to core deployment. See the [current runtime binding](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md).
++
+ # Supply promise and allocation boundary — research adaptation
+ 
+ Status: external research summary; non-normative for Sinera.
+--- before/Skill/caem-sales-planning/references/04_cross_skill_flow_and_authority.md
++++ after/Skill/caem-sales-planning/references/04_cross_skill_flow_and_authority.md
+@@ -17,7 +17,7 @@
+ 
+ No downstream analytical package upgrades authority.
+ 
+-ATP-dependent promise, reservation and sales-order execution nodes are `PENDING_ATP` until implemented.
++ATP 2.4.0 core is deployed on BSC Testnet; see the [runtime binding](../../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md). Business order-promising, real-world inventory reservation and sales-order integrations remain `PENDING_ATP` until independently implemented and authorized. On-chain Atom/asset state does not establish ERP availability or a real-world sales promise.
+ 
+ Global invariant:
+ 
+--- before/Skill/caem-sourcing-strategy/README.md
++++ after/Skill/caem-sourcing-strategy/README.md
+@@ -1,4 +1,10 @@
+ # caem-sourcing-strategy
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Sinera candidate sourcing-strategy skill.
+ 
+--- before/Skill/caem-sourcing-strategy/SHA256SUMS.txt
++++ after/Skill/caem-sourcing-strategy/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-e9ac5cf688284cb115820107460b1baabc2ee0123032bbfafa9e27c395708ab5  README.md
+-e7310224acfad4547cb88d161e3115c6bc7d2ef42678f8de8aef7f3b5da05886  SKILL.md
+-585b406fc5a644631a8e5d34e26b629a6a4173c2baa857449f125728158629b4  assets/schemas/sourcing-criterion.schema.json
+-a063af829240e0e983684f30317243e8e108831592bb8f65ff7172db36d1daf6  assets/schemas/sourcing-strategy-package.schema.json
+-9d7c534cdd0c07c49d3433c5b70119beefcc6e0bb0082593e2c7ce4b47d839de  assets/schemas/sourcing-strategy-request.schema.json
+-54102bf08f934628c5e0a336e24f761bc893a679d18b9bb1fa20bcda3abdf1c4  evals/fixtures.jsonl
+-c990a7a95c34c198abc6d7d71f72c57d9a9682c6cd8ecdf093ae387e6020b1c9  manifest.json
+-aff23ed7dde8a4da578426f7d551a66d4fbb80f90c8c58477b44a2c77efcb3cf  references/01_category_strategy.md
+-6ce6e482242312b215aecf7924aa6c4014b88f6e1746f129ad26efa1cf00b2c6  references/02_rfx_event_design.md
+-5652feda45756bb4597ab08aad38c8a124f13638642e2ef119598d723e2cf067  references/03_scoring_missing_data.md
+-76869b67952b5d83351491ffa50793063fd267b73ef115e7e9bc97c097a118e2  references/04_value_lever_cost_model.md
+-f0104379c801fa6be1921597f59cfeac5df4c2230c21cd59aa6c7d465c6f6396  references/05_research_provenance.md
+-93e0d3016fe5ee81ed31fba9707b8c085641d02496e8cb95d616c4b7899f08b9  scripts/validate_sourcing.py
++585b406fc5a644631a8e5d34e26b629a6a4173c2baa857449f125728158629b4  assets/schemas/sourcing-criterion.schema.json
++a063af829240e0e983684f30317243e8e108831592bb8f65ff7172db36d1daf6  assets/schemas/sourcing-strategy-package.schema.json
++9d7c534cdd0c07c49d3433c5b70119beefcc6e0bb0082593e2c7ce4b47d839de  assets/schemas/sourcing-strategy-request.schema.json
++54102bf08f934628c5e0a336e24f761bc893a679d18b9bb1fa20bcda3abdf1c4  evals/fixtures.jsonl
++b7b0523a8345be0a97752da96e81c134f60c414947cb8c00e673530505efc2a3  manifest.json
++ffdca2ffdff9999bb808ae9bf7e40ca5e7daf964cf8b3360a89e389cf4027686  README.md
++aff23ed7dde8a4da578426f7d551a66d4fbb80f90c8c58477b44a2c77efcb3cf  references/01_category_strategy.md
++6ce6e482242312b215aecf7924aa6c4014b88f6e1746f129ad26efa1cf00b2c6  references/02_rfx_event_design.md
++5652feda45756bb4597ab08aad38c8a124f13638642e2ef119598d723e2cf067  references/03_scoring_missing_data.md
++76869b67952b5d83351491ffa50793063fd267b73ef115e7e9bc97c097a118e2  references/04_value_lever_cost_model.md
++f0104379c801fa6be1921597f59cfeac5df4c2230c21cd59aa6c7d465c6f6396  references/05_research_provenance.md
++93e0d3016fe5ee81ed31fba9707b8c085641d02496e8cb95d616c4b7899f08b9  scripts/validate_sourcing.py
++52f5ef9c15e1282c56bfcd52f0df97e79e5dadf10962b5d540ae272cf27e17f9  SKILL.md
+--- before/Skill/caem-sourcing-strategy/SKILL.md
++++ after/Skill/caem-sourcing-strategy/SKILL.md
+@@ -5,7 +5,7 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   market-intelligence: "caem-market-intelligence@0.1.0"
+   counterparty-research: "caem-counterparty-research@0.1.0"
+@@ -14,6 +14,12 @@
+ 
+ # CAEM Sourcing Strategy
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ ## Purpose
+ 
+ Transform market observations and counterparty research into candidate sourcing strategy without inventing supplier qualification, award authority, commercial acceptance, contract terms, legal status, or ATP state.
+@@ -51,7 +57,7 @@
+ caem-market-intelligence@0.1.0
+ caem-counterparty-research@0.1.0
+ CAEM IR 0.2
+-ATP 1.0.0
++ATP 2.4.0
+ ```
+ 
+ Shared record types used:
+--- before/Skill/caem-sourcing-strategy/manifest.json
++++ after/Skill/caem-sourcing-strategy/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-sourcing-strategy",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "marketIntelligence": "caem-market-intelligence@0.1.0",
+   "counterpartyResearch": "caem-counterparty-research@0.1.0",
+@@ -16,5 +16,8 @@
+     "kishorkukreja/awesome-supply-chain: supplier-selection",
+     "Sinera: caem-market-intelligence@0.1.0",
+     "Sinera: caem-counterparty-research@0.1.0"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/Skill/caem-supply-risk-analytics/README.md
++++ after/Skill/caem-supply-risk-analytics/README.md
+@@ -1,4 +1,10 @@
+ # caem-supply-risk-analytics
++
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
+ 
+ Bounded supply-risk analysis for Sinera.
+ 
+@@ -6,5 +12,5 @@
+ 
+ Version: `0.1.0`
+ CAEM IR: `0.2`
+-ATP: `1.0.0`
++ATP: `2.4.0`
+ Authority effect: `NONE`
+--- before/Skill/caem-supply-risk-analytics/SHA256SUMS.txt
++++ after/Skill/caem-supply-risk-analytics/SHA256SUMS.txt
+@@ -1,13 +1,13 @@
+-7e7019fe0ce52e702f23c08609a10ee13688cf46fcabd033f95d3596d37360d8  README.md
+-9e273b41f0fb966d27e4a60574f30e8838bb295ae9b1674b57f590b43bfba73e  SKILL.md
+-6ece8d1151ea52c042245244f1b6553fefa2844ade9443f1b4a23625f664002d  assets/schemas/risk-indicator.schema.json
+-8198d3cecc2545906bdc9309801e6dc4b062c97202baea778fa0bc56788ab2fc  assets/schemas/supply-risk-analytics-package.schema.json
+-4b6aeee10203a3715ca5f0dbea598c00e9869ad8893426a6c574701ca440a068  assets/schemas/supply-risk-analytics-request.schema.json
+-a16feac71e1ceff0011540616fe1875415b8edf57b90bc83522adffc499d11f2  evals/fixtures.jsonl
+-8b6b8bb6b3513ea96976078dcc6c2e273df489041b68bf05476b4698b15a8bf6  manifest.json
+-ed6fb3aaf761d0ee584cc14897a677ddf60fa6a95eb68fa10f4de413bd69f736  references/01_risk_taxonomy_scoring_boundary.md
+-8435a2c4ddece5936127a7c73a689157c66c46fe1c4efb081664e6de47a1e58c  references/02_concentration_exposure_analysis.md
+-cd9874cadacdbaba1e3f31c750bb33e9908cff25872388f75289af95159fe98c  references/03_operational_signal_interpretation.md
+-6275517487ae30322c747d2f20de04be7af432659a0661fdff8065068174c2fd  references/04_scenario_probability_uncertainty.md
+-cca285faacda346f86f4c7cfa1721e1cd0ded418199ebf897733f8f4fbf96ddd  references/05_research_provenance.md
+-d322fb457d67cd0b6f2792240c432d12f380181eab0d5f52c86893b0aed8dfe0  scripts/validate_supply_risk.py
++6ece8d1151ea52c042245244f1b6553fefa2844ade9443f1b4a23625f664002d  assets/schemas/risk-indicator.schema.json
++8198d3cecc2545906bdc9309801e6dc4b062c97202baea778fa0bc56788ab2fc  assets/schemas/supply-risk-analytics-package.schema.json
++4b6aeee10203a3715ca5f0dbea598c00e9869ad8893426a6c574701ca440a068  assets/schemas/supply-risk-analytics-request.schema.json
++a16feac71e1ceff0011540616fe1875415b8edf57b90bc83522adffc499d11f2  evals/fixtures.jsonl
++060176af47ba0bef4938e0cdcd812787ca0149de4d02ae39846f881a7a019809  manifest.json
++8cad8833653588133d98b85df77c9fa3b7dbf3f86dc0177ae66f830791909fb3  README.md
++ed6fb3aaf761d0ee584cc14897a677ddf60fa6a95eb68fa10f4de413bd69f736  references/01_risk_taxonomy_scoring_boundary.md
++8435a2c4ddece5936127a7c73a689157c66c46fe1c4efb081664e6de47a1e58c  references/02_concentration_exposure_analysis.md
++cd9874cadacdbaba1e3f31c750bb33e9908cff25872388f75289af95159fe98c  references/03_operational_signal_interpretation.md
++6275517487ae30322c747d2f20de04be7af432659a0661fdff8065068174c2fd  references/04_scenario_probability_uncertainty.md
++cca285faacda346f86f4c7cfa1721e1cd0ded418199ebf897733f8f4fbf96ddd  references/05_research_provenance.md
++d322fb457d67cd0b6f2792240c432d12f380181eab0d5f52c86893b0aed8dfe0  scripts/validate_supply_risk.py
++05c5c2a878c2d75937d4b441642157b385af4c5390728f534dd90d5f1626e4da  SKILL.md
+--- before/Skill/caem-supply-risk-analytics/SKILL.md
++++ after/Skill/caem-supply-risk-analytics/SKILL.md
+@@ -5,7 +5,7 @@
+   author: Sinera
+   version: "0.1.0"
+   caem-ir: "0.2"
+-  atp: "1.0.0"
++  atp: "2.4.0"
+   shared: "caem-commercial-shared@0.1.0"
+   counterparty-research: "caem-counterparty-research@0.1.0"
+   sourcing-strategy: "caem-sourcing-strategy@0.1.0"
+@@ -16,6 +16,12 @@
+ 
+ # CAEM Supply Risk Analytics
+ 
++## Current runtime binding — local document revision
++
++This unreleased local revision `atp-2.4-testnet-20261008` targets **ATP 2.4.0 deployed on BSC Testnet (chain 97)**. Use the [runtime binding](../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployment identity, contract roles, authority separation and TimePolicy limits. This Skill still has `authorityEffect = NONE`; deployment does not authorize analysis, drafts, observations or evidence to become commercial decisions or transactions. Business capabilities not provided by the deployed contracts or an independently authorized integration remain `PENDING_ATP`; this marker does not mean that the ATP core is undeployed.
++
++Package version and upstream dependency labels are retained for provenance. **Release state: `UNRELEASED_LOCAL_REVISION`.** The document revision and file hashes distinguish these local bytes from the published/upstream package; the unchanged version is not a claim of identical content or a new published release. Historical research and conformance results retain their original scope. This revision does not resolve or canonicalize the duplicate upstream supply-risk package identity.
++
+ ## Purpose
+ 
+ Transform source-bound commercial and operational signals into non-authoritative risk analytics.
+@@ -53,7 +59,7 @@
+ caem-procurement-optimizer@0.1.0
+ caem-logistics-observer@0.1.0
+ CAEM IR 0.2
+-ATP 1.0.0
++ATP 2.4.0
+ ```
+ 
+ Shared records used: `RiskSignal`, `OperationalObservation`, `CounterpartyProfile`, `SupplierEvaluation`, `CandidateAllocationPlan`, `SourceRef`.
+--- before/Skill/caem-supply-risk-analytics/manifest.json
++++ after/Skill/caem-supply-risk-analytics/manifest.json
+@@ -2,7 +2,7 @@
+   "name": "caem-supply-risk-analytics",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "shared": "caem-commercial-shared@0.1.0",
+   "counterpartyResearch": "caem-counterparty-research@0.1.0",
+   "sourcingStrategy": "caem-sourcing-strategy@0.1.0",
+@@ -19,5 +19,8 @@
+     "Sinera: caem-commercial-shared@0.1.0 OperationalObservation",
+     "Sinera: caem-counterparty-research@0.1.0",
+     "Sinera: caem-logistics-observer@0.1.0"
+-  ]
++  ],
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "../../caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/caem-commercial-shared/README.md
++++ after/caem-commercial-shared/README.md
+@@ -6,4 +6,12 @@
+ 
+ Version: 0.1.0
+ CAEM IR: 0.2
+-ATP: 1.0.0
++ATP runtime target: 2.4.0
++
++## ATP 2.4.0 runtime binding — 2026-10-08
++
++Read [ATP_2_4_RUNTIME_BINDING.md](runtime/ATP_2_4_RUNTIME_BINDING.md) for the deployed chain-97 snapshot, action-specific authority, exact time boundaries, fee/net-payable mapping and unsupported semantics. This shared package still grants no business or protocol authority.
++
++Local document revision: `atp-2.4-testnet-20261008`; release state: `UNRELEASED_LOCAL_REVISION`. Existing package semantic versions identify their upstream lineage, not byte-identical published artifacts. Use local path, document revision and SHA256SUMS together. The historical duplicate supply-risk root remains unresolved; a local content snapshot does not designate a canonical remote root.
++
++The 2026-08-14 conformance baseline and old research documents are historical. The current local runtime binding is additional evidence, not a rewrite of that baseline or a blanket production-readiness claim.
+--- before/caem-commercial-shared/SHA256SUMS.txt
++++ after/caem-commercial-shared/SHA256SUMS.txt
+@@ -1,18 +1,19 @@
+-547ce9670151ffcee95d6f5afad8db31673eb903200a3c38622fc0482401c4ce  README.md
+-e028aebf866ba4f92880b18ac3c7eafc323b4a5d8a89144bdd747feffb866b11  evals/fixtures.jsonl
+-131329604556a008cc0b00cfd540d0e5972e0f246efbaf0f25e8bd6b5f978f5d  invariants/commercial-skill-boundaries.md
+-ad171efee8d8777699fa251e21f348931213e2547aec1b036a0c741ee0924a76  invariants/source-truth-boundaries.md
+-298df54f83e2db9164e0fc829a7f11a21166f4faaff0e01552f0f0c4f07af03d  manifest.json
+-e2b1b7680a7a43be4036116a348aaac50fce9899070ec153d466b113fb1c81fe  schemas/candidate-allocation-plan.schema.json
+-b33abf915fcc013903084fa3a5173795739c8c3b6a0b4ad71a53f3830c94c0b9  schemas/candidate-offer.schema.json
+-b6c6e6f49a2c2660e9535641846ff3b510467955c0b4fed1ff3ea62f9728fd8a  schemas/capability-claim.schema.json
+-f6760133fad0172993c7678712ace3a30ec024324064c5c350b454f4bddd6c45  schemas/counterparty-profile.schema.json
+-1a9c657a7504039e9c631eab61977b91b89b67a941ab5e1ae875e347f8a2310a  schemas/market-observation.schema.json
+-2bf8f457e9b975c61494367f76f7f6df094c4811d7d6e518d12798c71090cdb3  schemas/negotiation-plan.schema.json
+-40af9208b61e614d0d1e945844fae9b79f06b58bf05c94f56bc4a5f128a76fba  schemas/observation-base.schema.json
+-d3211aa3671bc2ad634009621c0d0b01e507346004f8a50a35886f3952d9f129  schemas/operational-observation.schema.json
+-885359fd1f2ec1c1464ef151c088d466b53d6909ab4074b85b7a0221c4f81e7c  schemas/risk-signal.schema.json
+-f709b908a12463b662f66c06bb8b3631540eac25f9f9e96dcefca0b1839a7292  schemas/source-ref.schema.json
+-8689f913091762aedc52bcde6fb3184f91d93fee576ad8aac31dd51823683ac9  schemas/sourcing-scenario.schema.json
+-40fff50c59d3d7c4e3eb7010d2ad1cc9309371e7af906453ca2fe34af0561a0e  schemas/supplier-evaluation.schema.json
+-64ef23add4c5030cc6bb8f1de77bfd5961d95077f3cb6241f97df38338b801eb  scripts/validate_shared.py
++e028aebf866ba4f92880b18ac3c7eafc323b4a5d8a89144bdd747feffb866b11  evals/fixtures.jsonl
++131329604556a008cc0b00cfd540d0e5972e0f246efbaf0f25e8bd6b5f978f5d  invariants/commercial-skill-boundaries.md
++ad171efee8d8777699fa251e21f348931213e2547aec1b036a0c741ee0924a76  invariants/source-truth-boundaries.md
++4600211d7921b4bd3d1f1d65d923e08f0c2f757ee3b42597e6d831c9f17d40c7  manifest.json
++865c94ee0e173b956c96fefe69f5648bd0dce4c3a0c705037cb3e7beb57cdd03  README.md
++a1397e5122e88592315fcb5cf6750210b4c16dc81d2c24f5d097437aa7ca2242  runtime/ATP_2_4_RUNTIME_BINDING.md
++e2b1b7680a7a43be4036116a348aaac50fce9899070ec153d466b113fb1c81fe  schemas/candidate-allocation-plan.schema.json
++b33abf915fcc013903084fa3a5173795739c8c3b6a0b4ad71a53f3830c94c0b9  schemas/candidate-offer.schema.json
++b6c6e6f49a2c2660e9535641846ff3b510467955c0b4fed1ff3ea62f9728fd8a  schemas/capability-claim.schema.json
++f6760133fad0172993c7678712ace3a30ec024324064c5c350b454f4bddd6c45  schemas/counterparty-profile.schema.json
++1a9c657a7504039e9c631eab61977b91b89b67a941ab5e1ae875e347f8a2310a  schemas/market-observation.schema.json
++2bf8f457e9b975c61494367f76f7f6df094c4811d7d6e518d12798c71090cdb3  schemas/negotiation-plan.schema.json
++40af9208b61e614d0d1e945844fae9b79f06b58bf05c94f56bc4a5f128a76fba  schemas/observation-base.schema.json
++d3211aa3671bc2ad634009621c0d0b01e507346004f8a50a35886f3952d9f129  schemas/operational-observation.schema.json
++885359fd1f2ec1c1464ef151c088d466b53d6909ab4074b85b7a0221c4f81e7c  schemas/risk-signal.schema.json
++f709b908a12463b662f66c06bb8b3631540eac25f9f9e96dcefca0b1839a7292  schemas/source-ref.schema.json
++8689f913091762aedc52bcde6fb3184f91d93fee576ad8aac31dd51823683ac9  schemas/sourcing-scenario.schema.json
++40fff50c59d3d7c4e3eb7010d2ad1cc9309371e7af906453ca2fe34af0561a0e  schemas/supplier-evaluation.schema.json
++64ef23add4c5030cc6bb8f1de77bfd5961d95077f3cb6241f97df38338b801eb  scripts/validate_shared.py
+--- before/caem-commercial-shared/manifest.json
++++ after/caem-commercial-shared/manifest.json
+@@ -2,9 +2,12 @@
+   "name": "caem-commercial-shared",
+   "version": "0.1.0",
+   "caemIrVersion": "0.2",
+-  "atpVersion": "1.0.0",
++  "atpVersion": "2.4.0",
+   "status": "candidate",
+   "schemas": 12,
+   "fixtures": 12,
+-  "authorityEffect": "NONE"
++  "authorityEffect": "NONE",
++  "documentRevision": "atp-2.4-testnet-20261008",
++  "releaseState": "UNRELEASED_LOCAL_REVISION",
++  "runtimeBinding": "runtime/ATP_2_4_RUNTIME_BINDING.md"
+ }
+--- before/caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md
++++ after/caem-commercial-shared/runtime/ATP_2_4_RUNTIME_BINDING.md
+@@ -0,0 +1,271 @@
++# ATP 2.4 runtime binding for CAEM commercial records
++
++This is the canonical technical binding between CAEM records and the inspected ATP **2.4.0** implementation. It describes runtime behavior and the recorded BSC Testnet deployment. It does not grant a caller authority, execute a transaction, verify performance of an offchain obligation, or establish legal or physical facts.
++
++| Binding field | Value |
++|---|---|
++| Protocol / EIP-712 domain version | `2.4.0` / `2.4.0` |
++| Source root | `C:\Sinera\ATP\src` |
++| Source review date | `2026-10-08`, Asia/Saigon |
++| Evidence status | `VERIFIED_RECORDED_DEPLOYMENT` |
++| Recorded chain / block | BSC Testnet, chain ID `97`; block `135492730` |
++| Recorded block hash | `0x9124facf6bb980b7fe24d8ea1ca0161f1c5e20ba9fca1d98d410fe6ec112738b` |
++| Recorded verification time | `2026-10-08T00:24:01.650370+00:00` |
++| Recorded result | `573` checks, `0` failed; `16` complete runtime matches; creation pause expected `false` |
++| Current source comparison | `64/64` source SHA-256 values match the v3 evidence bindings; no mismatches |
++| Controller separation | **`NOT_ACHIEVED`** in this test deployment |
++| Fresh read-only refresh | First recorded probe: block `135501059`, `2026-10-08T01:20:44.483501+00:00`; `27` state checks, `12` synthetic positive creation probes, `17` expected reverts, `0` broadcast transactions. See the linked run file for subsequent reruns. |
++
++Evidence: [v3 verification:1](C:/Sinera/ATP/deployments/bsc-testnet-20261008/active-deployment-verification-v3.json:1), [v3 block:3544](C:/Sinera/ATP/deployments/bsc-testnet-20261008/active-deployment-verification-v3.json:3544), [fresh read-only probe](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/testnet-readonly-results.json), [current-source comparison](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/runtime-authority-timepolicy.json), [protocol constants:5](C:/Sinera/ATP/src/libraries/ATPConstants.sol:5).
++
++## 1. Normative boundary
++
++An adapter MUST distinguish three categories:
++
++1. **Runtime-enforced predicate**: a condition actually checked by the bound Solidity contracts.
++2. **Committed commercial assertion**: a value or hash included in an intent/record, whose business meaning is not executed or verified by ATP.
++3. **CAEM validation or operational control**: an additional requirement imposed by the application, organization, or evidence process. It MUST NOT be described as an existing ATP revert condition unless supported by source.
++
++This binding supersedes an `ATP 1.0.0` label only for technical claims about this inspected ATP 2.4 deployment. It does not silently migrate an unrelated deployment or change CAEM record authority. A deployment address, chain, config, source binding, and observation time MUST accompany a runtime claim.
++
++## 2. Actors and cash direction are action-specific
++
++| Actor / property | ATP meaning |
++|---|---|
++| `rootBuyer` | Buyer-side economic Root. Gives buyer consent, controls buyer-only actions, receives refunds and buyer asset entitlements/consumption. May be an EOA or a contract Root. |
++| `rootSeller` | Seller-side economic Root. Receives the seller payout and must own any inventory reserved for an asset-backed Atom. Must differ from `rootBuyer` by address. |
++| `payer` | ERC20 account debited by the Vault. At creation it MUST equal the immediate caller of AtomCore. It may differ from `rootBuyer`. |
++| `refundBeneficiary` | MUST equal `rootBuyer`; a sponsor or delegate cannot redirect refunds to itself. |
++| Intent signer | Address validated by EOA/ERC1271 signature checking. It need not equal the caller carrying the signature. |
++| Session delegate | Exact address named by a Root-created session, checked as the Core caller. A label such as agent, assistant, merchant operator, or API key does not supply this authority. |
++| Executor operator | May trigger its SessionExecutor. Core sees the executor contract as caller/delegate/payer, not the operator. |
++| Finalizer / submitter | Immediate caller recorded for finalization. It can be a Root, delegate, authority contract, permissionless caller, or TimeExecutor; it is not automatically a beneficiary or signer. |
++| Gas payer | Transaction/network concern separate from the ERC20 `payer` field. No gas sponsorship guarantee is supplied by these contracts. |
++| Controller | Key owner, wallet owner, or organization controlling an address. Runtime address distinction does not establish controller independence. |
++
++Sources: [intent fields:109](C:/Sinera/ATP/src/types/ATPTypes.sol:109), [payer/refund:223](C:/Sinera/ATP/src/core/IntentValidator.sol:223), [fund movement:127](C:/Sinera/ATP/src/settlement/EscrowVault.sol:127), [payout recipients:164](C:/Sinera/ATP/src/settlement/SettlementEngine.sol:164), [executor:99](C:/Sinera/ATP/src/delegation/SessionExecutor.sol:99), [finalizer:788](C:/Sinera/ATP/src/core/AtomCore.sol:788).
++
++Cash-direction mapping MUST be relative to the focal CAEM entity:
++
++- For an entity's purchase/payable, it normally maps to Buyer Root: funded gross leaves the payer; normal release pays the Seller Root net of fees; refund returns to Buyer Root.
++- For an entity's sale/receivable, it normally maps to Seller Root: normal release produces a seller net receipt. The entity MUST NOT be mapped to Buyer Root merely because the record was created in its own software.
++- A separate sponsor may be payer without becoming Buyer Root or refund beneficiary. A SessionExecutor may hold working capital and become the payer while its Root retains buyer rights.
++- Role assignment is per Atom/action. An organization may buy in one Atom and sell in another. Business labels do not bypass the address checks of a particular transition.
++- Money direction and asset disposition are independent. `RELEASE` money to the Seller Root can accompany entitlement, consumption, unlock-to-seller, or burn according to the accepted asset policy.
++
++### Direct and delegated creation
++
++Direct creation accepts an empty buyer signature only when caller equals Buyer Root. Otherwise a valid Buyer Root signature is required. `AcceptanceMode.NONE` requires a valid Seller Root signature at creation; `AcceptanceMode.SELLER` obtains seller consent through subsequent acceptance/proposal. Delegated creation uses a Buyer Root session instead of the buyer intent signature and retains the seller-consent requirements. [IntentValidator:88](C:/Sinera/ATP/src/core/IntentValidator.sol:88), [IntentValidator:378](C:/Sinera/ATP/src/core/IntentValidator.sol:378), [Core:199](C:/Sinera/ATP/src/core/AtomCore.sol:199).
++
++The Atom identity binds chain ID, Core address, Buyer Root, and intent salt. Reusing the same buyer/salt cannot create another Atom by changing commercial terms. The intent signature domain binds the Core, chain, and version. [IntentValidator:128](C:/Sinera/ATP/src/core/IntentValidator.sol:128), [IntentValidator:389](C:/Sinera/ATP/src/core/IntentValidator.sol:389), [Core:195](C:/Sinera/ATP/src/core/AtomCore.sol:195).
++
++Contract Roots in dispute-enabled Atoms require separate eligibility proofs validated by the configured ACM. Being able to approve an intent from IntentValidator does not imply that a contract Root accepts ACM as its ERC1271 caller. [IntentValidator:328](C:/Sinera/ATP/src/core/IntentValidator.sol:328), [ACM:543](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:543).
++
++## 3. Action-specific authority
++
++Let `t` be `block.timestamp`, `A` acceptance deadline, `R` reacceptance deadline, `E` execution deadline, and `C` challenge deadline.
++
++| Action | Required state | Authorized immediate caller / approval | Result / boundary |
++|---|---|---|---|
++| Create direct | No existing Atom identity | Caller = payer; buyer/seller consent as above | Core creation unpaused, active config, valid policies/fee snapshot, successful escrow |
++| Create with session | No existing Atom identity | Buyer session delegate = payer | Same creation checks plus BUY_CREATE_AND_ESCROW bounds |
++| Accept original | PENDING_ACCEPTANCE | Seller Root, or seller session with SELL_ACCEPT_ORIGINAL | `t < A`; reserves inventory and activates |
++| Propose revision | PENDING_ACCEPTANCE | Seller Root, or seller session with SELL_PROPOSE_REVISION | `t < A`; creates the one pending revision |
++| Accept revision | PENDING_REACCEPTANCE | Buyer Root, or buyer session with BUY_REACCEPT_TERMS | `t < R`; reserves inventory and activates revised mode/durations |
++| Cancel pending | Either pending state | Buyer Root or Seller Root; no session cancellation method | Strictly before that state's deadline; full pending refund route |
++| Confirm completion direct | ACTIVE | Buyer Root; ROOT_ONLY or ROOT_OR_DELEGATE | `t < C`; no requirement to wait until E |
++| Confirm completion delegated | ACTIVE | Buyer session with BUY_CONFIRM_COMPLETION; ROOT_OR_DELEGATE only | `t < C` |
++| Open dispute | ACTIVE | Buyer Root or Seller Root; no delegated opener | EITHER_ROOT policy and `E <= t < C` |
++| Pending timeout | Pending state | Any caller | `t >= A` or `t >= R`; EXPIRED/refund |
++| Active timeout | ACTIVE | Any caller, for every completion mode | `t >= C`; RELEASE |
++| Disputed timeout | DISPUTED | Any caller | Advances case after negotiation expiry; Atom remains DISPUTED and returns `finalized=false` |
++| Consensus finalize | DISPUTED | Exact signer coalition and route-specific submitter, below | Terminal settlement |
++| Award finalize | DISPUTED | Valid committee proof; any nonzero submitter | Terminal settlement once award eligible |
++
++Source entrypoints: [Core:171](C:/Sinera/ATP/src/core/AtomCore.sol:171), [Core:248](C:/Sinera/ATP/src/core/AtomCore.sol:248), [Core:276](C:/Sinera/ATP/src/core/AtomCore.sol:276), [Core:305](C:/Sinera/ATP/src/core/AtomCore.sol:305), [Core:326](C:/Sinera/ATP/src/core/AtomCore.sol:326), [Core:349](C:/Sinera/ATP/src/core/AtomCore.sol:349), [Core:391](C:/Sinera/ATP/src/core/AtomCore.sol:391), [Core:418](C:/Sinera/ATP/src/core/AtomCore.sol:418), [Core:456](C:/Sinera/ATP/src/core/AtomCore.sol:456), [Core:497](C:/Sinera/ATP/src/core/AtomCore.sol:497).
++
++No generic “authorized commercial actor” role grants all these actions. There is no Core consensus finalizer from ACTIVE, no unilateral ACTIVE cancellation, no delegated dispute opener, and no default unilateral resolution after arbitration delay. A failed required reserve/settlement leg rolls back terminal effects and session/case consumption in the same transaction. [Core:451](C:/Sinera/ATP/src/core/AtomCore.sol:451), [DelegationManager:349](C:/Sinera/ATP/src/delegation/DelegationManager.sol:349).
++
++TimeExecutor is permissionless. When used, Core records the adapter as immediate caller; the adapter event separately records the external keeper. Batch success and finalized are distinct booleans. [TimeExecutor:32](C:/Sinera/ATP/src/automation/TimeExecutor.sol:32).
++
++## 4. Exact TimePolicy binding
++
++TimePolicy contains four `uint64` durations measured against chain timestamps:
++
++| Field | Validation | Active use |
++|---|---|---|
++| `acceptanceWindow = a` | Positive for SELLER; may be zero for NONE | `A = createTimestamp + a` for SELLER |
++| `reacceptanceWindow = r` | Positive for SELLER even if revision is not planned; may be zero for NONE | Proposal-time reacceptance window |
++| `executionDuration = e` | Zero is allowed | `E = activationTimestamp + e` |
++| `challengeWindow = c` | Always positive, including dispute DISABLED and TIMEOUT_ONLY | `C = E + c` |
++
++`intentDeadline` is a separate absolute timestamp: creation requires `t < intentDeadline`. Expiry of the original intent after creation does not expire an existing Atom. Enum ordinals are Acceptance NONE=0/SELLER=1; Completion ROOT_ONLY=0/ROOT_OR_DELEGATE=1/TIMEOUT_ONLY=2. [ATPTypes:24](C:/Sinera/ATP/src/types/ATPTypes.sol:24), [ATPTypes:70](C:/Sinera/ATP/src/types/ATPTypes.sol:70), [IntentValidator:231](C:/Sinera/ATP/src/core/IntentValidator.sol:231), [IntentValidator:249](C:/Sinera/ATP/src/core/IntentValidator.sol:249).
++
++### Anchors and revision behavior
++
++- NONE creation activates at creation time and reserves inventory immediately. SELLER creation escrows immediately but stays pending; inventory is reserved on successful accept/reaccept.
++- Original acceptance anchors E/C at the actual acceptance transaction timestamp, not at creation.
++- Proposal at `tp` requires `tp < A`, `proposalDeadline > tp`, and revised challengeWindow > 0. It sets `R = min(tp+r, proposalDeadline)`.
++- Direct Seller Root may shorten the proposal deadline. A seller delegate MUST supply `proposalDeadline >= tp+r`, so it cannot shorten the accepted reacceptance window.
++- Buyer reacceptance at `tr < R` changes only completionMode, executionDuration, and challengeWindow; it anchors `E = tr + e'`, `C = E + c'`. Price, quantity, token, asset policy, resolution policy, roots, config, fee snapshot, and original a/r are not revision fields.
++- A proposal changes state to PENDING_REACCEPTANCE. There is no second proposal/re-proposal loop or extension method after ACTIVE.
++- Revised durations can differ from the originals; delegated actions additionally constrain them through session bounds. Root proposal does not validate the full revised active horizon until reacceptance/activation, which can still revert.
++
++Sources: [Core:619](C:/Sinera/ATP/src/core/AtomCore.sol:619), [Core:285](C:/Sinera/ATP/src/core/AtomCore.sol:285), [Core:693](C:/Sinera/ATP/src/core/AtomCore.sol:693), [Core:714](C:/Sinera/ATP/src/core/AtomCore.sol:714), [Core:736](C:/Sinera/ATP/src/core/AtomCore.sol:736), [revision fields:131](C:/Sinera/ATP/src/types/ATPTypes.sol:131).
++
++### Boundaries, zero cases, and overflow
++
++Admission requires:
++
++```text
++tCreate + a + r + e + c + negotiationWindow + filingExtra <= UINT64_MAX
++UINT64_MAX = 18446744073709551615
++filingExtra = 1209600 if EITHER_ROOT, otherwise 0
++```
++
++Even for NONE, nonzero a/r still contribute to this admission bound although they do not create pending phases. Every derived deadline is bounded by uint64. For dispute-enabled activation, `C + negotiationWindow + 1209600` must also fit; equality with UINT64_MAX is allowed. [IntentValidator:315](C:/Sinera/ATP/src/core/IntentValidator.sol:315), [Core:736](C:/Sinera/ATP/src/core/AtomCore.sol:736), [Core:968](C:/Sinera/ATP/src/core/AtomCore.sol:968).
++
++Before checks use strict `<`; timeout checks use `>=`. At E, dispute becomes available while buyer completion can still be available. At C, completion and dispute opening close and active timeout becomes available. With e=0, E equals activation timestamp; dispute may open immediately once ACTIVE. Completion may occur before E. TIMEOUT_ONLY removes voluntary buyer completion; it does not remove permitted root dispute or guarantee a particular offchain execution period. [Core:349](C:/Sinera/ATP/src/core/AtomCore.sol:349), [Core:391](C:/Sinera/ATP/src/core/AtomCore.sol:391), [Core:960](C:/Sinera/ATP/src/core/AtomCore.sol:960).
++
++Time passing does not send a transaction or mutate stored state automatically. CAEM MUST distinguish clock eligibility from persisted state and MUST NOT treat a deadline as proof that a business obligation was performed.
++
++## 5. Resolution policy and independent arbitration clocks
++
++DISABLED=1 requires authorityProfileHash=0, arbitrationAgreementHash=0, and negotiationWindow=0. EITHER_ROOT=2 requires both hashes nonzero, negotiationWindow positive, and authority profile matching the ACTIVE config/ACM. UNSET=0 is invalid. Disabling dispute does not permit c=0. [IntentValidator:273](C:/Sinera/ATP/src/core/IntentValidator.sol:273).
++
++At dispute opening timestamp `td`:
++
++```text
++openedAt = td
++negotiationDeadline N = td + negotiationWindow
++awardEligibleAt W = N + 14 days = N + 1209600 seconds
++```
++
++These clocks are independent of the prior execution/challenge clock and do not restart when someone calls advance, submits a filing, or attests a proceeding. Once DISPUTED, the original C no longer provides an automatic release/refund. [ACM:250](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:250), [ATPConstants:11](C:/Sinera/ATP/src/libraries/ATPConstants.sol:11), [Core:486](C:/Sinera/ATP/src/core/AtomCore.sol:486).
++
++| Resolution action | Exact authorization | Time / phase constraints |
++|---|---|---|
++| BUYER_SELLER consensus | Buyer Root + Seller Root signatures; any nonzero submitter | Live case; `t < validUntil`; remains available after N |
++| SINERA_BUYER consensus | Approval Authority + Buyer Root signatures; Execution Authority as Core caller | Live case; `t < N` and `t < validUntil` |
++| SINERA_SELLER consensus | Approval Authority + Seller Root signatures; Execution Authority as Core caller | Live case; `t < N` and `t < validUntil` |
++| Advance to arbitration | Permissionless | Persisted NEGOTIATION and `t >= N`; calling again from ARBITRATION reverts |
++| Filing notice | Buyer Root or Seller Root direct caller; one nonzero hash per Root | Persisted ARBITRATION; no hard `t < W` filing cutoff |
++| Attest filing | Case Authority direct caller; must reference a recorded filing | Persisted ARBITRATION; one nonzero proceeding attestation; not a settlement decision |
++| Award | Canonical proof containing two distinct member addresses from immutable three-member committee; any nonzero submitter | Live case; `t >= W` and `t < validUntil`; filing, attestation, and prior advance are not prerequisites |
++
++Signatures are exact route-specific coalitions, not arbitrary “two of three” commercial actors. Caller presence is not a signature. The award route does use a two-of-three member threshold, accepting EOA or ERC1271 members. It can automatically advance a still-persisted NEGOTIATION phase once eligible. `validUntil` is the approval's own strict expiry, independent of intentDeadline/N/W. There is no maximum arbitration duration or default result at W. [ACM:317](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:317), [ACM:351](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:351), [ACM:374](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:374), [ACM:399](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:399), [ACM:475](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:475), [ACM:748](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:748), [AwardAuthority:74](C:/Sinera/ATP/src/resolution/ArbitrationAwardAuthority.sol:74).
++
++Approval/execution/case/award contract addresses must be distinct; Roots cannot equal those addresses or committee member addresses. Committee members may coincide with approval/execution/case addresses. Controller independence is not checked. The award contract has no member rotation/admin/custody/transaction-execution API. [ACM:199](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:199), [ACM:691](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:691), [AwardAuthority:11](C:/Sinera/ATP/src/resolution/ArbitrationAwardAuthority.sol:11).
++
++## 6. Delegation is bounded authority, not blanket permission
++
++Only the Root creates its session. Valid consumption requires exact Root/delegate/config/token and nonzero scoped fields to match. Terms-forming actions require a nonzero resolution-policy scope. The only action bits are BUY_CREATE_AND_ESCROW, SELL_ACCEPT_ORIGINAL, SELL_PROPOSE_REVISION, BUY_REACCEPT_TERMS, and BUY_CONFIRM_COMPLETION. Session authority does not authorize inventory administration, pending cancellation, dispute opening, filing, arbitration signatures, or governance. [DelegationManager:133](C:/Sinera/ATP/src/delegation/DelegationManager.sol:133), [DelegationManager:225](C:/Sinera/ATP/src/delegation/DelegationManager.sol:225), [DelegationManager:419](C:/Sinera/ATP/src/delegation/DelegationManager.sol:419), [ATPConstants:13](C:/Sinera/ATP/src/libraries/ATPConstants.sol:13).
++
++Session terms require positive min acceptance/reacceptance/challenge and max>=min; execution minimum may be zero. An action a/r=0 skips that field's bounds, while e/c are always checked. Creation charges gross as spend; acceptance/proposal/reaccept/completion have zero spend while still checking gross risk. Seller spend counters are not sales quotas. Price bounds apply to positive asset quantity; buyer maximum checks the exact rational gross/quantity, not just floored division. [DelegationManager:280](C:/Sinera/ATP/src/delegation/DelegationManager.sol:280), [DelegationManager:314](C:/Sinera/ATP/src/delegation/DelegationManager.sol:314), [DelegationManager:430](C:/Sinera/ATP/src/delegation/DelegationManager.sol:430), [DelegationManager:488](C:/Sinera/ATP/src/delegation/DelegationManager.sol:488).
++
++UNTIL_TIMESTAMP is active only before validUntil, which must be future at session creation. ONE_SHOT/NO_EXPIRY require validUntil=0; one-shot consumes one successful action even with zero spend. Revocation/epoch changes stop future session use and do not cancel an existing Atom. Period windows anchor at session.createdAt, not calendar boundaries. Zero maxPerPeriod/periodSeconds disables the period mechanism; zero lifetimeCap/maxQuantity disables those limits; **zero maxPerAtom does not mean unlimited**. NO_EXPIRY requires explicit bounded scope and positive per-Atom/per-period limits. [DelegationManager:328](C:/Sinera/ATP/src/delegation/DelegationManager.sol:328), [DelegationManager:349](C:/Sinera/ATP/src/delegation/DelegationManager.sol:349), [DelegationManager:411](C:/Sinera/ATP/src/delegation/DelegationManager.sol:411), [DelegationManager:523](C:/Sinera/ATP/src/delegation/DelegationManager.sol:523).
++
++## 7. Commercial commitments do not execute commercial policy
++
++`profileId`, `objectRef`, and `commercialPolicyHash` are committed intent data. Runtime requires profileId/objectRef nonzero, stores them, and can compare exact values against session scopes. It does not resolve a profile schema or execute the commercial policy represented by its hash. `commercialPolicyHash` is not required nonzero by the common intent predicate. A nonzero arbitrationAgreementHash in enabled resolution is a commitment, not a determination of the agreement's legal status.
++
++Time/asset/resolution policy hashes are checked against supplied typed structs, and expectedFeePolicyHash is checked against the current actual fee snapshot at creation. Those concrete checks MUST NOT be generalized into “ATP enforces all terms whose hashes appear in the intent.” [IntentValidator:223](C:/Sinera/ATP/src/core/IntentValidator.sol:223), [Core:619](C:/Sinera/ATP/src/core/AtomCore.sol:619), [Core:753](C:/Sinera/ATP/src/core/AtomCore.sol:753), [DelegationManager:243](C:/Sinera/ATP/src/delegation/DelegationManager.sol:243).
++
++An adapter MUST retain offchain acceptance criteria, delivery/performance evidence, invoice terms, and commercial calculations as assertions or application controls unless a specific runtime predicate implements them. No new legal conclusion follows from a hash, signature, timestamp, metadata binding, or finality receipt.
++
++## 8. Business quantity versus registered asset quantity
++
++For an offchain service or physical good without an explicit ATP AssetRegistry inventory binding, the runtime mapping MUST be:
++
++```text
++quantity = 0
++assetPolicy.assetId = 0x000...000
++assetPolicy.releaseDisposition = NONE
++grossValue > 0
++```
++
++Business quantity such as service hours, consulting days, parcels, kilograms, or units sold remains a separate CAEM/commercial value. It MUST NOT be silently placed into Atom.quantity. A positive Atom.quantity instructs Core to reserve registered inventory and therefore requires a nonzero assetId and one of ENTITLE_BUYER/CONSUME_BUYER/UNLOCK_SELLER/BURN. [IntentValidator:262](C:/Sinera/ATP/src/core/IntentValidator.sol:262), [Core:928](C:/Sinera/ATP/src/core/AtomCore.sol:928).
++
++AssetRegistry models seller-namespaced inventory counters. It has no asset-kind enum for physical goods, services, NFTs, or real estate; it has no ERC721/ERC1155 custody or automatic redemption mechanism. Initial/increased/reserved quantities obey minimumQuantity>0, quantityStep>0, minimumQuantity>=quantityStep, quantity>=minimumQuantity, and quantity%quantityStep=0. Each nonzero terminal disposition must obey the same unit rule. The sum of all terminal dispositions must equal the locked amount. [AssetRegistry:20](C:/Sinera/ATP/src/asset/AssetRegistry.sol:20), [AssetRegistry:151](C:/Sinera/ATP/src/asset/AssetRegistry.sol:151), [AssetRegistry:268](C:/Sinera/ATP/src/asset/AssetRegistry.sol:268), [AssetRegistry:299](C:/Sinera/ATP/src/asset/AssetRegistry.sol:299).
++
++The registry derives asset IDs from chain/registry/seller/objectRef when assets are created, but Core does not recompute that relation from an intent's objectRef when reserving a supplied assetId. CAEM SHOULD enforce intended business-object correspondence as an additional semantic validation and label it accordingly. [AssetRegistry:119](C:/Sinera/ATP/src/asset/AssetRegistry.sol:119), [Core:928](C:/Sinera/ATP/src/core/AtomCore.sol:928).
++
++Metadata RWA bindings are publisher assertions and do not custody or verify the referenced token. A soulbound ATP receipt proves recorded finality, not transferable entitlement or performance of a physical obligation. Receipt issuance is optional and separate: anyone may call `claim` for a finalized Atom, but the receipt goes to its immutable Buyer Root; Core finalization does not automatically mint it. [ATPMetadataRegistry:10](C:/Sinera/ATP/src/metadata/ATPMetadataRegistry.sol:10), [ATPReceipt:102](C:/Sinera/ATP/src/receipt/ATPReceipt.sol:102), [ATPReceipt:262](C:/Sinera/ATP/src/receipt/ATPReceipt.sol:262).
++
++## 9. Amounts, fees, and net payable/receivable
++
++Gross must be positive even for quantity=0; zero-payment Atoms are unsupported. Settlement amounts use integer token base units. A supported token is SIN or an exact governance-enabled stablecoin contract address; token name, symbol, decimal count, and peg are not authorization predicates. There is no native-BNB escrow path. Vault requires exact payer debit, exact deposit credit, exact payout deltas, and solvency. [IntentValidator:223](C:/Sinera/ATP/src/core/IntentValidator.sol:223), [SettlementFeePolicy:89](C:/Sinera/ATP/src/settlement/SettlementFeePolicy.sol:89), [SettlementFeePolicy:146](C:/Sinera/ATP/src/settlement/SettlementFeePolicy.sol:146), [EscrowVault:127](C:/Sinera/ATP/src/settlement/EscrowVault.sol:127), [EscrowVault:304](C:/Sinera/ATP/src/settlement/EscrowVault.sol:304).
++
++Let G be escrow gross and b the decision's sellerShareBps:
++
++```text
++S = floor(G * b / 10000)           # seller gross allocation
++B = G - S                         # buyer gross allocation
++
++Non-dispute settlement:
++f = 150 bps for SIN, 250 bps for supported stablecoin
++F = floor(S * f / 10000)
++companyFee = floor(F / 2)
++ecosystemFee = F - companyFee
++sellerOut = S - F
++buyerOut = B
++
++Dispute settlement:
++p = 500 bps for BUYER_SELLER, 1500 bps for other dispute routes
++D = floor(G * p / 10000)
++sellerFee = floor(S * p / 10000)
++sellerOut = S - sellerFee
++buyerOut = B - (D - sellerFee)
++heldDisputeFee = D
++companyFee = ecosystemFee = 0
++```
++
++Sources: [fee constants:18](C:/Sinera/ATP/src/settlement/SettlementFeePolicy.sol:18), [fee computation:135](C:/Sinera/ATP/src/settlement/SettlementEngine.sol:135).
++
++RELEASE requires b=10000; REFUND/CANCELLED/EXPIRED require b=0; SPLIT requires 0<b<10000. Dispute finalizers only accept RELEASE/REFUND/SPLIT, with nonzero resolutionId. Asset distribution is independently validated and need not follow the money percentage. [SettlementEngine:204](C:/Sinera/ATP/src/settlement/SettlementEngine.sol:204), [Core:888](C:/Sinera/ATP/src/core/AtomCore.sol:888), [ACM:733](C:/Sinera/ATP/src/resolution/ArbitrationCaseManager.sol:733).
++
++A CAEM field named `netPayable` or `netReceivable` MUST identify the relevant actor, token/base units, gross, fee snapshot, and assumed route/outcome. It MUST NOT blindly equal intent.grossValue. Example in base units: stablecoin G=1,000,000 gives sellerOut=975,000 on ordinary RELEASE; a BUYER_SELLER dispute REFUND gives buyerOut=950,000; another dispute-route REFUND gives buyerOut=850,000. These are route calculations, not guarantees that those outcomes will occur. If a quote promises a target seller net, an offchain integer gross-up calculation is required; ATP stores gross and does not accept a separate guaranteed-net field.
++
++Fee claims remain fixed-recipient accounted obligations after Atom finality. Anyone may trigger claimFee, but cannot redirect it. Failure to pay one fee claim does not undo already-recorded Atom finality. Existing Atoms retain their accepted fee snapshot when governance disables a stablecoin for new creation. [EscrowVault:193](C:/Sinera/ATP/src/settlement/EscrowVault.sol:193), [EscrowVault:213](C:/Sinera/ATP/src/settlement/EscrowVault.sol:213), [SettlementFeePolicy:100](C:/Sinera/ATP/src/settlement/SettlementFeePolicy.sol:100).
++
++## 10. Governance and the bound deployment
++
++Creation requires the current activeConfigId. Existing Atoms remain linked to their snapshotted config. Governance may register/activate a new config; the previous active config becomes SETTLE_ONLY. Retirement requires no active Atoms, escrows, locks, or fee claims. Pause affects creation only; PAUSER or GOVERNANCE can pause, and only GOVERNANCE can unpause. Module admins do not gain arbitrary settlement: Engine requires exact Core; Vault and asset lock settlement require their exact recorded Engine. Emergency withdrawal is limited to excess over accounted obligations. [Core:602](C:/Sinera/ATP/src/core/AtomCore.sol:602), [ProtocolConfigRegistry:103](C:/Sinera/ATP/src/config/ProtocolConfigRegistry.sol:103), [ProtocolConfigRegistry:165](C:/Sinera/ATP/src/config/ProtocolConfigRegistry.sol:165), [SettlementEngine:118](C:/Sinera/ATP/src/settlement/SettlementEngine.sol:118), [EscrowVault:174](C:/Sinera/ATP/src/settlement/EscrowVault.sol:174), [EscrowVault:237](C:/Sinera/ATP/src/settlement/EscrowVault.sol:237).
++
++| Bound item | Value |
++|---|---|
++| Chain ID | `97` |
++| AtomCore | `0x5db8ce9604c03cc43a5dc9dc20fb76583ba5a46c` |
++| Config ID | `0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd` |
++| ACM | `0xd507edd7a0cde5f6980afadba1798c57e2093b2b` |
++| AwardAuthority | `0x60a5c7cfcf5a09a36e8311fbd36246d2cfe7c959` |
++| Approval authority / award member 0 | `0xc468f5143458327bb905f316d9c5c739653c41f2` |
++| Execution authority / award member 1 | `0x9a3ad0067dae41be6cab518af5aaee39cddafe3a` |
++| Case authority / award member 2 | `0xfe48a0d450f1acc9c857dbb52d833277f86cbee6` |
++| Shared helper controller; admin/governance/test seller | `0x282Be18838D7079C215F49749a9606d77e00888b` |
++
++Deployment addresses: [deployment manifest:1](C:/Sinera/ATP/deployments/bsc-testnet-20261008/deployment-manifest.json:1), [public inputs:5](C:/Sinera/ATP/deployments/bsc-testnet-20261008/public-inputs.json:5), [v3 member/authority checks:393](C:/Sinera/ATP/deployments/bsc-testnet-20261008/active-deployment-verification-v3.json:393), [v3 test actor context:4](C:/Sinera/ATP/deployments/bsc-testnet-20261008/verification-context-v3.json:4).
++
++### Controller separation: NOT_ACHIEVED
++
++The three authority helper contracts are distinct addresses but share the same immutable owner. Preflight owner checks passed against ATP_ADMIN; v3 rechecked their reviewed runtime hashes and committee member addresses. The helper verifies the owner's ECDSA signature and permits that owner to execute calls as the helper. [preflight owner checks:37](C:/Sinera/ATP/deployments/bsc-testnet-20261008/deployment-preflight.json:37), [owner comparison:50](C:/Sinera/ATP/deployments/bsc-testnet-20261008/deploy_active.py:50), [helper owner/signature:22](C:/Sinera/ATP/deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol:22), [helper execution:44](C:/Sinera/ATP/deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol:44).
++
++Consequently, the recorded 2-of-3 member-address quorum does not require two independent controllers in this deployment. One shared owner can supply owner-valid proofs for two member wallets, and that owner is also the seller test Root and controls approval/execution/case wallets. This is a capability inference from the inspected wallet behavior and recorded owner checks. The runtime's distinct-address checks can pass while operational controller separation is NOT_ACHIEVED. CAEM MUST preserve this status; it MUST NOT report independent arbitration simply from memberCount=3/threshold=2. The helper source is explicitly NOT_FOR_PRODUCTION, and v3 explicitly does not establish private-key independence. [AwardAuthority:93](C:/Sinera/ATP/src/resolution/ArbitrationAwardAuthority.sol:93), [helper limitation:7](C:/Sinera/ATP/deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol:7), [v3 limitations:3538](C:/Sinera/ATP/deployments/bsc-testnet-20261008/active-deployment-verification-v3.json:3538).
++
++The fresh read-only probe separately queried all three helper `owner()` values at its pinned block and recorded `distinctControllerCount=1` and `operationalSeparation=NOT_ACHIEVED`. This reinforces the controller observation at that later snapshot; it does not prove who possesses the owner's private key. [fresh controller readback:489](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/testnet-readonly-results.json:489).
++
++## 11. Read-only adapter verification and claim limits
++
++An `eth_call` to IntentValidator.validateDirect with `from=AtomCore` and `actor=BuyerRoot` can test admission predicates for a generated intent at a pinned block. With payer=BuyerRoot and an empty buyerSignature it exercises the explicit buyer-caller bypass. Acceptance NONE still requires valid seller consent; contract Roots with enabled dispute additionally require eligibility proofs. A different `from` changes the signature domain and config lookup context. [IntentValidator:88](C:/Sinera/ATP/src/core/IntentValidator.sol:88), [IntentValidator:341](C:/Sinera/ATP/src/core/IntentValidator.sol:341).
++
++Such a call MUST be labeled **intent-admission simulation**, not an onchain transaction or end-to-end settlement test. It does not prove Core pause/active-config/replay checks, payer funds/allowance, exact ERC20 transfer, inventory reserve, later time transitions, mandatory settlement success, or controller independence. In particular, the DISABLED resolution-policy branch returns before the enabled-policy config lookup, so validator-only success cannot establish that an intent uses the currently active config. [IntentValidator:279](C:/Sinera/ATP/src/core/IntentValidator.sol:279), [Core:171](C:/Sinera/ATP/src/core/AtomCore.sol:171), [Core:602](C:/Sinera/ATP/src/core/AtomCore.sol:602), [Core:619](C:/Sinera/ATP/src/core/AtomCore.sol:619).
++
++A fresh read-only deployment refresh should record chain, finalized block/hash/timestamp, Core version, activeConfigId, creation pause, module bindings, authority/member identities and any controller readbacks it actually performs. It must retain that observation separately from historical v3 evidence and must not infer unqueried facts from a PASS label.
++
++### Recorded synthetic creation probes
++
++The first run recorded in [testnet-readonly-results.json](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/testnet-readonly-results.json) used finalized block `135501059`, hash `0x14617ed43fa0eded108a94897d761a2c522e8746640a6165db235b7c0ddce3a3`. It returned `PASS_WITHIN_READ_ONLY_SYNTHETIC_SCOPE`: 27 state checks, 12 positive fixture probes, 17 expected custom-error reverts, 85 read RPC requests, zero signatures produced, and zero broadcast transactions. It compared the 16 module runtime hashes to v3, read creation pause/version, checked all three helper owners, and rechecked the pinned block hash before completion.
++
++Each positive fixture exercised both `IntentValidator.validateDirect` and actual Core `createAndEscrow` through `eth_call`, then checked that consumedIntent remained false. Core simulation therefore exercised the pending-creation/deposit path at that snapshot, beyond validator admission alone. It did not persist an Atom, activate it, deliver anything, settle it, or prove business authorization. The supplied `from` address impersonates a caller for simulation; no key-control or signing proof is created.
++
++All 12 positives use a synthetic common shape: Buyer Root/payer fixed to the test buyer, Seller Root fixed to the test seller, gross 1,000,000 USDT base units, quantity=0, SELLER acceptance, ROOT_ONLY completion, and EITHER_ROOT resolution. Domain name, execution-duration fixture, and the raw model-file hash distinguish their inputs. Thus these results do **not** demonstrate compilation or enforcement of all authority, commercial, physical, legal, time, or payment terms in the 12 domain models. They are technical fixtures, not recommended commercial windows or authorized business agreements. The run file and each model SHA-256 must be regenerated when model bytes change. [probe fixture construction:132](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:132), [probe execution:146](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:146), [recorded limitations:483](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/testnet-readonly-results.json:483).

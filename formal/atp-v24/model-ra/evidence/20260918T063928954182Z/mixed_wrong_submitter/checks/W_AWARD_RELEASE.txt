@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = RELEASE))  is true

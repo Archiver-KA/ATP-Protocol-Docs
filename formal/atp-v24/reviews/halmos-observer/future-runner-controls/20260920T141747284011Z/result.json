@@ -1,0 +1,124 @@
+{
+  "status": "SYNTHETIC_CONTROLS_PASS",
+  "scope": "Extracted pure helper checks only, not a process-launch or proof run",
+  "checks": [
+    {
+      "check": "reviewed source pin source-proof-runner.py",
+      "pass": true
+    },
+    {
+      "check": "reviewed source pin source-proof-worker.py",
+      "pass": true
+    },
+    {
+      "check": "reviewed source pin source-proof-observer.py",
+      "pass": true
+    },
+    {
+      "check": "pinned Halmos result/filter source",
+      "pass": true
+    },
+    {
+      "check": "award exact subset and pinned Halmos filter",
+      "pass": true
+    },
+    {
+      "check": "award rejects unknown selection",
+      "pass": true
+    },
+    {
+      "check": "award rejects duplicate selection",
+      "pass": true
+    },
+    {
+      "check": "vault exact subset and pinned Halmos filter",
+      "pass": true
+    },
+    {
+      "check": "vault rejects unknown selection",
+      "pass": true
+    },
+    {
+      "check": "vault rejects duplicate selection",
+      "pass": true
+    },
+    {
+      "check": "composition exact subset and pinned Halmos filter",
+      "pass": true
+    },
+    {
+      "check": "composition rejects unknown selection",
+      "pass": true
+    },
+    {
+      "check": "composition rejects duplicate selection",
+      "pass": true
+    },
+    {
+      "check": "empty prefix plus launch guards accepted",
+      "pass": true
+    },
+    {
+      "check": "nonempty prefix rejected",
+      "pass": true
+    },
+    {
+      "check": "missing no-write launch guard rejected",
+      "pass": true
+    },
+    {
+      "check": "interpreter prefix/environment disagreement rejected",
+      "pass": true
+    },
+    {
+      "check": "namespace command carries empty-prefix/no-write/user-site guards",
+      "pass": true
+    },
+    {
+      "check": "all reviewed source bytes unchanged",
+      "pass": true
+    }
+  ],
+  "compilerInvocations": 0,
+  "solverInvocations": 0,
+  "wslInvocations": 0,
+  "selections": [
+    {
+      "lane": "award",
+      "declaredCount": 13,
+      "fullPattern": "^(?:check_ApprovingOutsiderRejected|check_ArbitraryCallerHasNoImplicitVote|check_DigestBinding|check_DistinctMemberPairAndReverse|check_DuplicateMemberRejected|check_MemberSignatureBinding|check_MissingSecondSignatureRejected|check_RevertingMemberFailsClosed|check_SingleTupleProofRejected|check_SwappedSignatureTokensRejected|check_TrailingByteRejected|check_TruncatedMagicFailsClosed|check_WrongMagicFailsClosed)\\(",
+      "subsetPattern": "^(?:check_WrongMagicFailsClosed)\\("
+    },
+    {
+      "lane": "vault",
+      "declaredCount": 12,
+      "fullPattern": "^(?:check_CoreDepositStillNeedsAdmissionRole|check_DepositRequiresExactCore|check_ExactEngineSettlesAfterRoleRevocation|check_FailedClaimPreservesLiabilityAndPrincipal|check_FeeClaimAtMostOnce|check_HeldFeeIsNotWithdrawableExcess|check_MandatoryPayoutFailureIsStutter|check_OverdistributionRejected|check_PermissionlessClaimHasFixedRecipient|check_PrincipalAndThreeFeeLegsConserve|check_TwoAtomSharedLiabilityIsolation|check_WrongEngineCannotSettle)\\(",
+      "subsetPattern": "^(?:check_WrongEngineCannotSettle)\\("
+    },
+    {
+      "lane": "composition",
+      "declaredCount": 6,
+      "fullPattern": "^(?:check_AwardEligibilityAndEndpointsAtTf|check_FailedFeeClaimIndependentOfFinality|check_FirstFinalityBSOrAward|check_MixedRoutesCloseExactlyAtTn|check_SecondPayoutRollbackAndSamePackageRetry|check_StrictExpiryAndFreshPackage)\\(",
+      "subsetPattern": "^(?:check_StrictExpiryAndFreshPackage)\\("
+    }
+  ],
+  "sourceHashesBefore": {
+    "formal\\atp-v24\\toolchain\\halmos\\source-proof-runner.py": "97a7d60434607a0dfcfe386d8487a9a2a8fa399adb40fbf12cc069ed4faf9de9",
+    "formal\\atp-v24\\toolchain\\halmos\\source-proof-worker.py": "c08cc5a4614e37156bf3e641250e6b4307df34d5f63bf6bfb2fc6eeb5711ea2c",
+    "formal\\atp-v24\\toolchain\\halmos\\source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    ".audit-tools\\halmos-v24-cache\\archive-v0\\TtGFl8wvihLPVdNm\\halmos\\__main__.py": "49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876",
+    "formal\\atp-v24\\source-proof-award\\ArbitrationAwardAuthoritySourceProof.t.sol": "531268db6a1144c62e5950f6c555bb0cce77c4ca44d3a187cab912cdc9b81bbc",
+    "formal\\atp-v24\\source-proof-vault\\EscrowVaultV24SourceProof.t.sol": "039ade305a0c7c2ca5e409fc6077853e9013105625c22ee422c33dfa945c3873",
+    "formal\\atp-v24\\source-proof-composition\\DisputeCompositionV24SourceProof.t.sol": "4d9b9100468105a91bfc8472b6f726dccde3dfcdfe9c7cd2375d726cc1bae328"
+  },
+  "sourceHashesAfter": {
+    "formal\\atp-v24\\toolchain\\halmos\\source-proof-runner.py": "97a7d60434607a0dfcfe386d8487a9a2a8fa399adb40fbf12cc069ed4faf9de9",
+    "formal\\atp-v24\\toolchain\\halmos\\source-proof-worker.py": "c08cc5a4614e37156bf3e641250e6b4307df34d5f63bf6bfb2fc6eeb5711ea2c",
+    "formal\\atp-v24\\toolchain\\halmos\\source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    ".audit-tools\\halmos-v24-cache\\archive-v0\\TtGFl8wvihLPVdNm\\halmos\\__main__.py": "49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876",
+    "formal\\atp-v24\\source-proof-award\\ArbitrationAwardAuthoritySourceProof.t.sol": "531268db6a1144c62e5950f6c555bb0cce77c4ca44d3a187cab912cdc9b81bbc",
+    "formal\\atp-v24\\source-proof-vault\\EscrowVaultV24SourceProof.t.sol": "039ade305a0c7c2ca5e409fc6077853e9013105625c22ee422c33dfa945c3873",
+    "formal\\atp-v24\\source-proof-composition\\DisputeCompositionV24SourceProof.t.sol": "4d9b9100468105a91bfc8472b6f726dccde3dfcdfe9c7cd2375d726cc1bae328"
+  },
+  "reviewerSha256": "558731cc035279ed9b0b91177350f7f98754915f652467fea41bf28fde6ff848"
+}

@@ -1,0 +1,808 @@
+{
+  "status": "INCOMPLETE_OR_FAILED",
+  "problems": [
+    "process exit 124",
+    "Halmos exitcode 143",
+    "unexpected/missing contract suite",
+    "witness/check signature set differs"
+  ],
+  "observedSuites": [],
+  "normalPathNonvacuity": {
+    "complete": false,
+    "problems": [
+      "witness/check signature set differs"
+    ],
+    "report": {
+      "schemaVersion": 1,
+      "observerSha256": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+      "pinnedHalmosModules": {
+        "__main__.py": "49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876",
+        "sevm.py": "89c29b200c4e94ef4321243d6eb801d1c4b36ca9504f1d822cfd0bcbd5e0edc4",
+        "solve.py": "bf481deb6a8d82c35cec80354162556c4eb025fa42bf92bfa15d7b7a567f175a"
+      },
+      "halmosVersion": "0.3.3",
+      "scope": "SAT under the pinned Halmos symbolic model; not a concrete EVM replay",
+      "stateOrAssertionSemanticsModified": false,
+      "maxConcurrentExternalSolvers": 1,
+      "timeoutSeconds": 30,
+      "solverMemoryMiB": 1024,
+      "errors": [],
+      "checks": {
+        "check_CoreDepositStillNeedsAdmissionRole(uint256)": {
+          "endpointCounts": {
+            "normalCandidates": 1,
+            "panicOrGlobalFailCandidates": 0,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 0
+          },
+          "errorTerminalTypes": {},
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "b2f5cfa1"
+              },
+              "originalSmt": "check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.original.smt2",
+              "originalSha256": "948ec3141ce95b48b9694e84cf5dde3cbb62cd9888586c936866058f3542b041",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.smt2": "a203d72df003c75df3d1d45b344e1b50d20c1f5fdaa24fbb465f8e3cab102d96",
+                  "check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.smt2": "680a72da1a5fbffea813de506a1ceb13449e3d1e8ef94aadb554217e74ffcffd",
+                  "check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.stdout.txt": "5cc741ae8f7141b35f634150daccb3b9fd8c471d1a77da6baf3d5a96809ef67d",
+                  "check_CoreDepositStillNeedsAdmissionRole_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_CoreDepositStillNeedsAdmissionRole",
+            "signature": "check_CoreDepositStillNeedsAdmissionRole(uint256)",
+            "selector": "b2f5cfa1",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_DepositRequiresExactCore(uint256)": {
+          "endpointCounts": {
+            "normalCandidates": 1,
+            "panicOrGlobalFailCandidates": 0,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 0
+          },
+          "errorTerminalTypes": {},
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "18e58659"
+              },
+              "originalSmt": "check_DepositRequiresExactCore_uint256_/path-00000.original.smt2",
+              "originalSha256": "1aec6ea8b17bf26661a9e2648fb01c1139597dc372bfa5736642e6944598efd7",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_DepositRequiresExactCore_uint256_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_DepositRequiresExactCore_uint256_/path-00000.check.smt2": "01ac441eb26711b820da6d2c4d7605c5869c08704d2bc7b74496c6525b51da60",
+                  "check_DepositRequiresExactCore_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_DepositRequiresExactCore_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_DepositRequiresExactCore_uint256_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_DepositRequiresExactCore_uint256_/path-00000.model.smt2": "c51cd3d7bfd7a609f899b61122e5202a1a6824c648fa6813deda4ef98677b3b4",
+                  "check_DepositRequiresExactCore_uint256_/path-00000.model.stdout.txt": "1a81d9ae7247e91a53e9d18d34bc7425a1b83e27869a29e811aabb8d7557ea87",
+                  "check_DepositRequiresExactCore_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_DepositRequiresExactCore",
+            "signature": "check_DepositRequiresExactCore(uint256)",
+            "selector": "18e58659",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_ExactEngineSettlesAfterRoleRevocation(uint256,uint256)": {
+          "endpointCounts": {
+            "normalCandidates": 2,
+            "panicOrGlobalFailCandidates": 0,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 0
+          },
+          "errorTerminalTypes": {},
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "811b79cd"
+              },
+              "originalSmt": "check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.original.smt2",
+              "originalSha256": "7a77cf33bdb009612df29b15d59e012940dc376a277d89cacbf7dea841df6431",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.smt2": "a4caa3dfe78b7cecae2f34f7520af9f38096b265f907064e2fb9f13a9f027dab",
+                  "check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.smt2": "23a710d630047a1ea75355cd4ed2262f6265b05c4d2051d1dae79d8205d1b7d7",
+                  "check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.stdout.txt": "c070f12ac238c6fc61b54167c2a2dc50e9f2dff2b86da9c3fd46cbb775cf138b",
+                  "check_ExactEngineSettlesAfterRoleRevocation_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_ExactEngineSettlesAfterRoleRevocation",
+            "signature": "check_ExactEngineSettlesAfterRoleRevocation(uint256,uint256)",
+            "selector": "811b79cd",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_FailedClaimPreservesLiabilityAndPrincipal(uint256,uint256,uint8)": {
+          "endpointCounts": {
+            "normalCandidates": 6,
+            "panicOrGlobalFailCandidates": 0,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 1
+          },
+          "errorTerminalTypes": {
+            "Revert": 1
+          },
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "96cc484b"
+              },
+              "originalSmt": "check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.original.smt2",
+              "originalSha256": "f322b3abc9dce0a51f7df70bd175e37a7bb6c1709de07dcad3ece93eda9a50f1",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.smt2": "e232eb2755250b12214c98be23d5ff0c33e9b28051a2df15600d53cf62a6af57",
+                  "check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.smt2": "143cd31afcd8d1ba7766c6643f5f8fa55b3bc641117a5ff4a3a98f8ec1126601",
+                  "check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.stdout.txt": "2afd6f730d30b83f86a599fb3c24e289a6c7518e792e394bdfd117080eacdeec",
+                  "check_FailedClaimPreservesLiabilityAndPrincipal_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_FailedClaimPreservesLiabilityAndPrincipal",
+            "signature": "check_FailedClaimPreservesLiabilityAndPrincipal(uint256,uint256,uint8)",
+            "selector": "96cc484b",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_FeeClaimAtMostOnce(uint256,uint256,uint8)": {
+          "endpointCounts": {
+            "normalCandidates": 6,
+            "panicOrGlobalFailCandidates": 0,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 1
+          },
+          "errorTerminalTypes": {
+            "Revert": 1
+          },
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "e80f7efe"
+              },
+              "originalSmt": "check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.original.smt2",
+              "originalSha256": "fe08da45de153967d5bf92c848b26a2c3837da93f89ffd876da396189c146498",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.smt2": "c9a6e772814a1f0afab6e93f81167a473db06328d135969186e689fe7754b69c",
+                  "check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.smt2": "0f2cf1084f1fdd5168b3653e2a7d2f7d32e37a83f5f9d16c58b4b59823729e90",
+                  "check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.stdout.txt": "a6626cf59a2828536134e011955258b60ba4558a88de2cac46a291f0d478e74f",
+                  "check_FeeClaimAtMostOnce_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_FeeClaimAtMostOnce",
+            "signature": "check_FeeClaimAtMostOnce(uint256,uint256,uint8)",
+            "selector": "e80f7efe",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_HeldFeeIsNotWithdrawableExcess(uint256,uint256)": {
+          "endpointCounts": {
+            "normalCandidates": 2,
+            "panicOrGlobalFailCandidates": 0,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 0
+          },
+          "errorTerminalTypes": {},
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "247dd8c7"
+              },
+              "originalSmt": "check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.original.smt2",
+              "originalSha256": "3f0fd635b8018565251741d2f0470a354e20f2755db90a8703d09c395f43abe4",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.smt2": "784cf40d7dcc32ab1b3265d4717779037dc968450ddffcabb4fa0c7d81c86946",
+                  "check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.smt2": "93c0e297d649e19d8ec10924f3926f3fe1a8c5f7fec9d567a0d32f9be6180df0",
+                  "check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.stdout.txt": "33d2c95a567479a31d9f8b716eb00afe4a1b2bce8c1104ce60fbae635b4c9d76",
+                  "check_HeldFeeIsNotWithdrawableExcess_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_HeldFeeIsNotWithdrawableExcess",
+            "signature": "check_HeldFeeIsNotWithdrawableExcess(uint256,uint256)",
+            "selector": "247dd8c7",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_MandatoryPayoutFailureIsStutter(uint256,uint256,uint256)": {
+          "endpointCounts": {
+            "normalCandidates": 1,
+            "panicOrGlobalFailCandidates": 3,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 0
+          },
+          "errorTerminalTypes": {},
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "e83ec437"
+              },
+              "originalSmt": "check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.original.smt2",
+              "originalSha256": "b92e2af0654c9c21b6a849a42d0d471c09f91a7f803b7a06f1ae5f29815f79b4",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.smt2": "8b549c208b790d242d1d73697ac96eea9c498fd4a46d4de1178cef9ab747eecb",
+                  "check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.smt2": "964945de5d6dd18e1244bb3883f1a435ab5d7cafea12b8eba1ad0cf2f7305a6c",
+                  "check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.stdout.txt": "7d4f0c9e6aebd009286b6eb1cfdf1bb04412f214ada3cb8dc8b764195568cfe7",
+                  "check_MandatoryPayoutFailureIsStutter_uint256_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_MandatoryPayoutFailureIsStutter",
+            "signature": "check_MandatoryPayoutFailureIsStutter(uint256,uint256,uint256)",
+            "selector": "e83ec437",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_OverdistributionRejected(uint256)": {
+          "endpointCounts": {
+            "normalCandidates": 1,
+            "panicOrGlobalFailCandidates": 1,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 0
+          },
+          "errorTerminalTypes": {},
+          "queries": [
+            {
+              "pathIndex": 1,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "73108aa1"
+              },
+              "originalSmt": "check_OverdistributionRejected_uint256_/path-00001.original.smt2",
+              "originalSha256": "28edf870f48eddc1677920d826dedc913f450787a65538957128857903cff408",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_OverdistributionRejected_uint256_/path-00001.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_OverdistributionRejected_uint256_/path-00001.check.smt2": "ed07b26de0eeea5e615eb5c6b355f880289d432b036d6e25a9ccbe5435f2881b",
+                  "check_OverdistributionRejected_uint256_/path-00001.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_OverdistributionRejected_uint256_/path-00001.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_OverdistributionRejected_uint256_/path-00001.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_OverdistributionRejected_uint256_/path-00001.model.smt2": "ae34ba0e79ef09867d6ff83ef75741c134c4fc023388d7e4301fb4d1058b7218",
+                  "check_OverdistributionRejected_uint256_/path-00001.model.stdout.txt": "8b72ab8356cdcc7fe073acb33799e83c21729251489400ba683b1b27dee6345c",
+                  "check_OverdistributionRejected_uint256_/path-00001.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_OverdistributionRejected",
+            "signature": "check_OverdistributionRejected(uint256)",
+            "selector": "73108aa1",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_PermissionlessClaimHasFixedRecipient(uint256,uint256,uint8,address)": {
+          "endpointCounts": {
+            "normalCandidates": 18,
+            "panicOrGlobalFailCandidates": 0,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 2
+          },
+          "errorTerminalTypes": {
+            "Revert": 2
+          },
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "78f9e947"
+              },
+              "originalSmt": "check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.original.smt2",
+              "originalSha256": "a9f7f2d32f55068d7e51dfb80ac0993bee87112bd3a61da064780e05c9a0a9ca",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.smt2": "0af76ef478b37ceb84c4fb2956d4b620a2fc78721e5044dc28f575be66657a51",
+                  "check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.smt2": "8672c496d56ba346d71dffa80f68e0ae1570c8bc8f398c25932349eba6243d8f",
+                  "check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.stdout.txt": "a4ae1979b09b2fb8e05ff2819373fdfd4fea3829d9afb75b9a3b8484ada29dc1",
+                  "check_PermissionlessClaimHasFixedRecipient_uint256_uint256_uint8_address_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_PermissionlessClaimHasFixedRecipient",
+            "signature": "check_PermissionlessClaimHasFixedRecipient(uint256,uint256,uint8,address)",
+            "selector": "78f9e947",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_PrincipalAndThreeFeeLegsConserve(uint256,uint256,uint256,uint256,uint256)": {
+          "endpointCounts": {
+            "normalCandidates": 33,
+            "panicOrGlobalFailCandidates": 148,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 0
+          },
+          "errorTerminalTypes": {},
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "8408cbd8"
+              },
+              "originalSmt": "check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.original.smt2",
+              "originalSha256": "5821d6bf8068cff475ccb5bdec15062ca3777c22f0042eef4acd51434fccaf8b",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.smt2": "c587d21f6123b5528b8d61e32bd522784747f0bc6c7bcb51b77b489d344008cb",
+                  "check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.smt2": "a889d39c5e762e927b4a34939bfce0a9c37edc43192d39f9184314407ca81a12",
+                  "check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.stdout.txt": "33d6606f0b8821aac7af14db97a1966ab1a410c717e4fec9e901d58c1f3925a2",
+                  "check_PrincipalAndThreeFeeLegsConserve_uint256_uint256_uint256_uint256_uint256_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_PrincipalAndThreeFeeLegsConserve",
+            "signature": "check_PrincipalAndThreeFeeLegsConserve(uint256,uint256,uint256,uint256,uint256)",
+            "selector": "8408cbd8",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        },
+        "check_TwoAtomSharedLiabilityIsolation(uint256,uint256,uint256,uint256,uint8)": {
+          "endpointCounts": {
+            "normalCandidates": 24,
+            "panicOrGlobalFailCandidates": 74,
+            "stuckCandidates": 0,
+            "errorTerminalCandidates": 1
+          },
+          "errorTerminalTypes": {
+            "Revert": 1
+          },
+          "queries": [
+            {
+              "pathIndex": 0,
+              "terminal": {
+                "callDepth": 1,
+                "callbackIsNone": true,
+                "returnScheme": 243,
+                "errorIsNone": true,
+                "outputBytes": 0,
+                "selector": "5bb0376e"
+              },
+              "originalSmt": "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.original.smt2",
+              "originalSha256": "c139a82293499cbabbb423d8c6ded90107f37e8329178d49034848c6a6c3dda0",
+              "upstreamArithmeticRefinementChangedSmt": false,
+              "satisfiability": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.smt2": "201eb8a73bf6caec92c3177dbe1fea32225710783fe2bba92faff6d77cc85fbc",
+                  "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+                  "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": false
+              },
+              "model": {
+                "status": "SAT",
+                "command": [
+                  "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+                  "-smt2",
+                  "-memory:1024",
+                  "/home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.smt2"
+                ],
+                "exitCode": 0,
+                "artifacts": {
+                  "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.smt2": "4c4bddddd8f73186d2a1ca3c896fb8382ff0a0835b1c41bae9a9d1d6d9886e52",
+                  "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stdout.txt": "94a243e61dca2f3f6a4d698dd52e3e220d2a6043a12bcf86f20ef295154937b7",
+                  "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "withModel": true
+              }
+            }
+          ],
+          "satWitness": true,
+          "entryBinding": {
+            "contractName": "EscrowVaultV24SourceProof",
+            "functionName": "check_TwoAtomSharedLiabilityIsolation",
+            "signature": "check_TwoAtomSharedLiabilityIsolation(uint256,uint256,uint256,uint256,uint8)",
+            "selector": "5bb0376e",
+            "callDepth": 1,
+            "maxPriorTransactionDepth": 0,
+            "callScheme": 241,
+            "target": "728815563385977040452943777879061427756277306518",
+            "callbackIsNone": true
+          }
+        }
+      }
+    },
+    "scope": "Existential normal-path feasibility under the pinned Halmos model, not concrete EVM replay"
+  },
+  "processExitCode": 124,
+  "wallTimeout": true,
+  "startedAt": "2026-09-18T07:32:07.347089+00:00",
+  "completedAt": "2026-09-18T08:32:27.151716+00:00",
+  "sourceBindingsUnchanged": true,
+  "toolBindingsUnchanged": true
+}

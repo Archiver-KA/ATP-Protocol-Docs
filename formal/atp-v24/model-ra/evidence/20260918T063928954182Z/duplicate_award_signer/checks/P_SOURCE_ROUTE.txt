@@ -1,0 +1,1 @@
+-- specification AG ((((source = BUYER_SELLER) = (final_route = ROUTE_BS) & (source = SINERA_BUYER) = (final_route = ROUTE_MIX_B)) & (source = SINERA_SELLER) = (final_route = ROUTE_MIX_S)) & (source = ARBITRATION_AWARD) = (final_route = ROUTE_AWARD))  is true

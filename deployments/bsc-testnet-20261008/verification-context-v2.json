@@ -1,0 +1,30 @@
+{
+  "startedAtUTC": "2026-10-08T00:21:34.170240+00:00",
+  "chainId": 97,
+  "accounts": {
+    "buyer": "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+    "seller": "0x282Be18838D7079C215F49749a9606d77e00888b",
+    "delegate": "0x181900C2a330207f8F2b1659D08bb589a474A17F"
+  },
+  "transactions": [],
+  "checks": [
+    {
+      "label": "BSC testnet chain ID",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "toolingSHA256": {
+    "deploy_active.py": "be429cd19f123cc7c7788eeed4527b0715481f3c16d643039ce73016cf66368e",
+    "live_common.py": "8bd445244d0ebb228cf6c539f026c02de1327d54dd838012ee103eb808295110",
+    "live_scenarios.py": "fa424ec032ec9fd8aa3098a775dca2ec187c19330dfa457a34d0df5c3b13083e",
+    "rehearse_live.py": "755e8e525d55ebb080a51479fcd96da64852d4a68a9c84dd3d6ca607d1462860",
+    "report_results.py": "027a14966bc260dc5b2593d2c19771377271aba94b95ac4931df5c0e4c552f98",
+    "run_live.py": "0ce4201c182656835cf19b3105950cbe31e23ddb3b7116f056e41ab0c788bc5d",
+    "verify_active.py": "a8b2d2a6177156ff38f774bc338e5a0870c6885346675f20759f228970e5f514"
+  },
+  "manifestSHA256": "9cda0b325cfeda970fabace2b10a08d74ffa5863a974f51b6bfa1450882745dd",
+  "status": "STOPPED",
+  "errorType": "VerificationError",
+  "failure": "Unexpected read-only verification error; provider diagnostics suppressed."
+}

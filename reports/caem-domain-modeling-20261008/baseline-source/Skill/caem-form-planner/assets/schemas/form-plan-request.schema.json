@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FormPlanRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "domain",
+    "formPurpose",
+    "sourceFormRefs",
+    "scope",
+    "requestedOutput",
+    "authorityEffect"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "enum": [
+        "PRODUCT_CATALOG",
+        "SERVICE_OFFER",
+        "FREELANCE_OFFER",
+        "SUPPLY_REQUEST",
+        "OTC_PRODUCT",
+        "ORDER_TO_CASH",
+        "CUSTOM"
+      ]
+    },
+    "formPurpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceFormRefs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "actorRoles",
+        "processBoundary"
+      ],
+      "properties": {
+        "actorRoles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "jurisdiction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "market": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unitBasis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "processBoundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "requestedOutput": {
+      "enum": [
+        "FORM_PLAN_PACKAGE"
+      ]
+    },
+    "policyRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

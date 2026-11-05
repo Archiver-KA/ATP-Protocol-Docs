@@ -1,0 +1,71 @@
+Compiling 69 files with Solc 0.8.24
+Solc 0.8.24 finished in 136.73s
+Compiler run successful!
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:49:31
+   |
+49 |     bytes32 private immutable _token;
+   |                               ^^^^^^ help: consider using: `_TOKEN`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:165:14
+    |
+165 |     function check_FirstFinalityBSOrAward(bool awardFirst) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkFirstFinalityBsOrAward`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:183:14
+    |
+183 |     function check_SecondPayoutRollbackAndSamePackageRetry(bool byAward) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkSecondPayoutRollbackAndSamePackageRetry`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:199:14
+    |
+199 |     function check_FailedFeeClaimIndependentOfFinality(bool byAward, address claimCaller) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkFailedFeeClaimIndependentOfFinality`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:218:14
+    |
+218 |     function check_MixedRoutesCloseExactlyAtTn(bool sellerRoute, uint8 boundary) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkMixedRoutesCloseExactlyAtTn`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:242:14
+    |
+242 |     function check_AwardEligibilityAndEndpointsAtTf(uint8 boundary, uint8 endpoint) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkAwardEligibilityAndEndpointsAtTf`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:262:14
+    |
+262 |     function check_StrictExpiryAndFreshPackage(bool byAward, bool exactlyExpired) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkStrictExpiryAndFreshPackage`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+
+Running 6 tests for formal/atp-v24/source-proof-composition/DisputeCompositionV24SourceProof.t.sol:DisputeCompositionV24SourceProof
+setup: 11.21s (decode: 0.10s, run: 11.11s)
+[32m[PASS][0m check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) (paths: 8, time: 101.46s (paths: 101.46s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_FailedFeeClaimIndependentOfFinality(bool,address) (paths: 4, time: 39.24s (paths: 39.24s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_FirstFinalityBSOrAward(bool) (paths: 3, time: 35.98s (paths: 35.98s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_MixedRoutesCloseExactlyAtTn(bool,uint8) (paths: 6, time: 50.07s (paths: 50.07s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_SecondPayoutRollbackAndSamePackageRetry(bool) (paths: 3, time: 31.63s (paths: 31.63s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_StrictExpiryAndFreshPackage(bool,bool) (paths: 6, time: 50.37s (paths: 50.37s, models: 0.00s), bounds: [])
+Symbolic test result: 6 passed; 0 failed; time: 320.12s
+
+[time] total: 462.87s (build: 139.28s, load: 3.45s, tests: 320.13s)

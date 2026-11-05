@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LogisticsObserverPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId",
+    "requestId",
+    "eventEnvelopes",
+    "operationalObservations",
+    "correlationFindings",
+    "quantityFindings",
+    "statusMappingFindings",
+    "deduplicationFindings",
+    "stalenessFindings",
+    "contradictions",
+    "unknowns",
+    "assumptions",
+    "escalations",
+    "sourceRefs",
+    "downstreamQuestions",
+    "stateMutationAuthority",
+    "acceptanceAuthority",
+    "titleAuthority",
+    "authorityEffect",
+    "prohibitedEffects"
+  ],
+  "properties": {
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eventEnvelopes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "operationalObservations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "correlationFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "quantityFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "statusMappingFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "deduplicationFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "stalenessFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "downstreamQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stateMutationAuthority": {
+      "const": "NONE"
+    },
+    "acceptanceAuthority": {
+      "const": "NONE"
+    },
+    "titleAuthority": {
+      "const": "NONE"
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "prohibitedEffects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "NO_PHYSICAL_TRUTH_ASSERTION",
+          "NO_LEGAL_TITLE_ASSERTION",
+          "NO_COMMERCIAL_ACCEPTANCE",
+          "NO_COMMERCIAL_REJECTION",
+          "NO_SUPPLIER_AWARD",
+          "NO_AUTOMATIC_EXCLUSION",
+          "NO_PURCHASE_ORDER",
+          "NO_ORDER_SUBMISSION",
+          "NO_PAYMENT_INITIATION",
+          "NO_ESCROW_ACTION",
+          "NO_ASSET_ACTION",
+          "NO_SETTLEMENT_ACTION",
+          "NO_DISPUTE_DECISION",
+          "NO_RESOLUTION_DECISION",
+          "NO_CAEM_STATE_MUTATION",
+          "NO_ATP_STATE_MUTATION",
+          "NO_LIFECYCLE_TRANSITION",
+          "NO_CUSTOMS_OR_COMPLIANCE_CLEARANCE",
+          "NO_RISK_OF_LOSS_CONCLUSION"
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "NO_PHYSICAL_TRUTH_ASSERTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_LEGAL_TITLE_ASSERTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_COMMERCIAL_ACCEPTANCE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_COMMERCIAL_REJECTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SUPPLIER_AWARD"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_AUTOMATIC_EXCLUSION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PURCHASE_ORDER"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ORDER_SUBMISSION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PAYMENT_INITIATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ESCROW_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ASSET_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SETTLEMENT_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_DISPUTE_DECISION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_RESOLUTION_DECISION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CAEM_STATE_MUTATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ATP_STATE_MUTATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_LIFECYCLE_TRANSITION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CUSTOMS_OR_COMPLIANCE_CLEARANCE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_RISK_OF_LOSS_CONCLUSION"
+          }
+        }
+      ]
+    }
+  }
+}

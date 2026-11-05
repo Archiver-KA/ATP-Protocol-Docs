@@ -1,0 +1,42 @@
+{
+  "scope": "Independent synthetic observer/acceptance controls; no compiler, contract or solver process executed",
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "allControlsPassed": true,
+  "runner": {
+    "path": "formal/atp-v24/reviews/halmos-observer/review_observer.py",
+    "sha256": "09edf8578decfb5c5bfdcad78a22daec6d235262b1e12bf20f893d754fd10b9b"
+  },
+  "reviewedBefore": {
+    "formal/atp-v24/toolchain/halmos/source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    "formal/atp-v24/toolchain/halmos/source-proof-worker.py": "35acbed243dbcd283c147cb5c64bf8957d6f696c2673fca91c1420539e08ef69",
+    "formal/atp-v24/toolchain/halmos/source-proof-runner.py": "0c4f854b608718e9dc85749b415783f24084622568cdebdef2540294e07176e9",
+    "formal/atp-v24/toolchain/halmos/source-proof-entry.sh": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f"
+  },
+  "reviewedAfter": {
+    "formal/atp-v24/toolchain/halmos/source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    "formal/atp-v24/toolchain/halmos/source-proof-worker.py": "35acbed243dbcd283c147cb5c64bf8957d6f696c2673fca91c1420539e08ef69",
+    "formal/atp-v24/toolchain/halmos/source-proof-runner.py": "0c4f854b608718e9dc85749b415783f24084622568cdebdef2540294e07176e9",
+    "formal/atp-v24/toolchain/halmos/source-proof-entry.sh": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f"
+  },
+  "reviewedFilesUnchanged": true,
+  "pinnedHalmosModules": {
+    "__main__.py": {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/__main__.py",
+      "sha256": "49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876"
+    },
+    "sevm.py": {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/sevm.py",
+      "sha256": "89c29b200c4e94ef4321243d6eb801d1c4b36ca9504f1d822cfd0bcbd5e0edc4"
+    },
+    "solve.py": {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/solve.py",
+      "sha256": "bf481deb6a8d82c35cec80354162556c4eb025fa42bf92bfa15d7b7a567f175a"
+    }
+  },
+  "limitations": [
+    "Synthetic status/model fixtures are not protocol evidence.",
+    "Ground-term simplification and SMT parsing do not constitute source proof."
+  ]
+}

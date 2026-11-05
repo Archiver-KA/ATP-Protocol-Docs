@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "external-authority.schema.json",
+  "title": "CAEM External Authority",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "type",
+    "authorityBasis",
+    "directMutationPrivilege"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityBasis": {
+      "enum": [
+        "CONTRACT_DECLARED",
+        "REGULATORY",
+        "SYSTEM_CONFIGURED",
+        "UNKNOWN"
+      ]
+    },
+    "directMutationPrivilege": {
+      "const": false
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+-- specification AG ((final_route = ROUTE_BS -> fee = FIVE_PERCENT) & (((final_route = ROUTE_MIX_B | final_route = ROUTE_MIX_S) | final_route = ROUTE_AWARD) -> fee = FIFTEEN_PERCENT))  is true

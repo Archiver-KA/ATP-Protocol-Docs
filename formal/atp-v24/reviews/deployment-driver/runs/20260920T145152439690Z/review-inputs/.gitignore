@@ -1,0 +1,9 @@
+cache/
+out/
+broadcast/
+coverage/
+lcov.info
+slither-report.json
+.env
+.audit-runs/
+.audit-tools/

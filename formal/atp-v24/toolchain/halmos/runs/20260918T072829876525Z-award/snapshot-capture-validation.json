@@ -1,0 +1,22 @@
+{
+  "capturedRepositoryFiles": 362,
+  "captureDigestMismatches": [],
+  "archivedHarnessChecks": [
+    "check_ApprovingOutsiderRejected",
+    "check_ArbitraryCallerHasNoImplicitVote",
+    "check_DigestBinding",
+    "check_DistinctMemberPairAndReverse",
+    "check_DuplicateMemberRejected",
+    "check_MemberSignatureBinding",
+    "check_MissingSecondSignatureRejected",
+    "check_RevertingMemberFailsClosed",
+    "check_SingleTupleProofRejected",
+    "check_SwappedSignatureTokensRejected",
+    "check_TrailingByteRejected",
+    "check_TruncatedMagicFailsClosed",
+    "check_WrongMagicFailsClosed"
+  ],
+  "checkSelectionMatchesArchivedHarness": true,
+  "capturedHarnessMatchesRepositoryBinding": true,
+  "status": "PASS"
+}

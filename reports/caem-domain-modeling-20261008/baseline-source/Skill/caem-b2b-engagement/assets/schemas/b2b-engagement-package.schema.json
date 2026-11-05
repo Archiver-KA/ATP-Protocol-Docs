@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B2BEngagementPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId",
+    "requestId",
+    "engagementArtifacts",
+    "engagementPlan",
+    "claimVerificationFindings",
+    "inboundSignalFindings",
+    "followUpCandidates",
+    "contradictions",
+    "unknowns",
+    "assumptions",
+    "escalations",
+    "sourceRefs",
+    "downstreamQuestions",
+    "sendAuthority",
+    "representationAuthority",
+    "commitmentAuthority",
+    "acceptanceAuthority",
+    "stateMutationAuthority",
+    "authorityEffect",
+    "prohibitedEffects"
+  ],
+  "properties": {
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engagementArtifacts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "engagementPlan": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "claimVerificationFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "inboundSignalFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "followUpCandidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "downstreamQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sendAuthority": {
+      "const": "NONE"
+    },
+    "representationAuthority": {
+      "const": "NONE"
+    },
+    "commitmentAuthority": {
+      "const": "NONE"
+    },
+    "acceptanceAuthority": {
+      "const": "NONE"
+    },
+    "stateMutationAuthority": {
+      "const": "NONE"
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "prohibitedEffects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "NO_MESSAGE_SEND",
+          "NO_EMAIL_SEND",
+          "NO_SOCIAL_MESSAGE_SEND",
+          "NO_CALL_PLACEMENT",
+          "NO_MEETING_BOOKING",
+          "NO_IMPERSONATION",
+          "NO_UNVERIFIED_CLAIM",
+          "NO_UNVERIFIED_PRICE",
+          "NO_UNVERIFIED_CERTIFICATION",
+          "NO_UNVERIFIED_LEAD_TIME",
+          "NO_OFFER_SUBMISSION",
+          "NO_COUNTEROFFER_SUBMISSION",
+          "NO_OFFER_ACCEPTANCE",
+          "NO_OFFER_REJECTION",
+          "NO_COMMERCIAL_COMMITMENT",
+          "NO_RFX_ISSUANCE",
+          "NO_CONTRACT_EXECUTION",
+          "NO_PURCHASE_ORDER",
+          "NO_PAYMENT_INITIATION",
+          "NO_SUPPLIER_AWARD",
+          "NO_AUTOMATIC_PIPELINE_ADVANCE",
+          "NO_CAEM_STATE_MUTATION",
+          "NO_ATP_STATE_MUTATION",
+          "NO_LIFECYCLE_TRANSITION",
+          "NO_ESCROW_ACTION",
+          "NO_ASSET_ACTION",
+          "NO_SETTLEMENT_ACTION",
+          "NO_DISPUTE_DECISION"
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "NO_MESSAGE_SEND"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_EMAIL_SEND"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SOCIAL_MESSAGE_SEND"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CALL_PLACEMENT"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_MEETING_BOOKING"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_IMPERSONATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_UNVERIFIED_CLAIM"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_UNVERIFIED_PRICE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_UNVERIFIED_CERTIFICATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_UNVERIFIED_LEAD_TIME"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_OFFER_SUBMISSION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_COUNTEROFFER_SUBMISSION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_OFFER_ACCEPTANCE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_OFFER_REJECTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_COMMERCIAL_COMMITMENT"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_RFX_ISSUANCE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CONTRACT_EXECUTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PURCHASE_ORDER"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PAYMENT_INITIATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SUPPLIER_AWARD"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_AUTOMATIC_PIPELINE_ADVANCE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CAEM_STATE_MUTATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ATP_STATE_MUTATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_LIFECYCLE_TRANSITION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ESCROW_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ASSET_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SETTLEMENT_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_DISPUTE_DECISION"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,833 @@
+{
+  "label": "mixed_at_tn",
+  "startedAtUtc": "2026-09-18T06:41:38.812055+00:00",
+  "endedAtUtc": "2026-09-18T06:41:42.377376+00:00",
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "/usr/bin/unshare",
+    "-Urn",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "180s",
+    "/usr/bin/prlimit",
+    "--as=805306368",
+    "--cpu=180",
+    "--",
+    "/mnt/c/ATPFormalTools/NuSMV-2.7.0-executable",
+    "-s",
+    "-dynamic",
+    "-source",
+    "/mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/commands.txt"
+  ],
+  "exitCode": 0,
+  "privacy": {
+    "environmentCleared": true,
+    "networkNamespace": "unshare -Urn",
+    "sourceUpload": false,
+    "newUserNamespace": true
+  },
+  "limits": {
+    "addressSpaceBytes": 805306368,
+    "wallSeconds": 180,
+    "cpuSeconds": 180
+  },
+  "binarySha256": "73abf81cd9d49dbfe7d42c67001d33b6df0bb4b31fe68160a2b1804e95803743",
+  "propertiesExpected": 57,
+  "runnerSnapshotSha256": "0463bce783930b652d13aa99c5978920d0c2546a25169c9abb6ed35eeb64bc89",
+  "verdictsCompleteAndUniquelyNamed": true,
+  "sourceSnapshotUnchanged": true,
+  "transitionRelationTotal": true,
+  "reachableStateOutput": [
+    "system diameter: 18",
+    "reachable states: 225898 (2^17.7853) out of 6.70305e+20 (2^69.1834)"
+  ],
+  "results": {
+    "P_OPEN_AUTH_TIME": true,
+    "P_CORE_CASE_PAIR": true,
+    "P_CONSUMED_IS_TERMINAL": true,
+    "P_FINALITY_AT_MOST_ONCE": true,
+    "P_TERMINAL_IMMUTABLE": true,
+    "P_FINAL_ACCOUNTING": true,
+    "P_LIVE_HAS_NO_ECONOMICS": true,
+    "P_MIXED_TIMESTAMP_CUTOFF": false,
+    "P_AWARD_TIMESTAMP_CUTOFF": true,
+    "P_AWARD_EXACT_QUORUM": true,
+    "P_CONSENSUS_EXACT_PAIR": true,
+    "P_CONSENSUS_BOTH_SIGNATURES": true,
+    "P_EXACT_CALLERS": true,
+    "P_EXPIRY_STRICT": true,
+    "P_PACKAGE_REQUIRED": true,
+    "P_TIMEOUT_NO_DISPUTE_PAYOUT": true,
+    "P_REVERT_STORAGE_STUTTER": true,
+    "P_PROCEDURE_NO_ECONOMICS": true,
+    "P_FEE_ROUTE": true,
+    "P_SOURCE_ROUTE": true,
+    "P_TRACE_BOUND": true,
+    "P_ATTEST_REQUIRES_FILING": true,
+    "P_BS_REMAINS_AVAILABLE": true,
+    "P_AWARD_AVAILABLE_FROM_TF": true,
+    "P_ADVANCE_AVAILABLE_FROM_TN": true,
+    "P_AWARD_AUTO_ADVANCE_TRACE": true,
+    "P_RETRY_AFTER_SETTLEMENT_FAILURE": true,
+    "P_DISABLED_HAS_NO_CASE": true,
+    "W_OPEN_BUYER": true,
+    "W_OPEN_SELLER": true,
+    "W_DISABLED_TIMEOUT": true,
+    "W_BS_NEGOTIATION": true,
+    "W_BS_ARBITRATION": true,
+    "W_MIX_BUYER_TN_MINUS": true,
+    "W_MIX_SELLER_TN_MINUS": true,
+    "W_MIX_REJECTED_TN_STALE": false,
+    "W_MIX_REJECTED_TN_PLUS": true,
+    "W_AWARD_REJECTED_TF_MINUS": true,
+    "W_AWARD_TF_STALE_NO_FILING": true,
+    "W_AWARD_TF_ARBITRATION": true,
+    "W_AWARD_TF_PLUS_RELAYER": true,
+    "W_QUORUM_12": true,
+    "W_QUORUM_13": true,
+    "W_QUORUM_23": true,
+    "W_BS_BEATS_OFFCHAIN_AWARD": true,
+    "W_AWARD_WINS_THEN_BS_REJECTED": true,
+    "W_BS_WINS_THEN_AWARD_REJECTED": true,
+    "W_ADVANCE_TN": true,
+    "W_FILING_AND_ATTESTATION": true,
+    "W_AWARD_RELEASE": true,
+    "W_AWARD_REFUND": true,
+    "W_AWARD_SPLIT": true,
+    "W_DIRECT_CONSUME_REJECTED": true,
+    "W_EXPIRY_EXACT_REJECTED": true,
+    "W_EXPIRY_PAST_REJECTED": true,
+    "W_SETTLEMENT_FAILURE": true,
+    "W_FINAL_STAGE_CAN_STALL": true
+  },
+  "falseProperties": [
+    "P_MIXED_TIMESTAMP_CUTOFF",
+    "W_MIX_REJECTED_TN_STALE"
+  ],
+  "expectedFalseProperties": [
+    "P_MIXED_TIMESTAMP_CUTOFF"
+  ],
+  "toolErrors": [],
+  "expectedCounterexampleTracesPresent": true,
+  "propertyRecords": [
+    {
+      "name": "P_OPEN_AUTH_TIME",
+      "formula": "AG !bad_open\r",
+      "invocation": "check_ctlspec -P P_OPEN_AUTH_TIME",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_OPEN_AUTH_TIME.txt",
+        "bytes": 39,
+        "sha256": "bd4ae083a997250882b8b65420def69d712752ecee3520aded91efcfdd9a28bb"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_CORE_CASE_PAIR",
+      "formula": "AG ((core = DISPUTED) = (phase = NEGOTIATION | phase = ARBITRATION))\r",
+      "invocation": "check_ctlspec -P P_CORE_CASE_PAIR",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_CORE_CASE_PAIR.txt",
+        "bytes": 93,
+        "sha256": "01774d674a41baff9141ba278e05fed2bc5e8a0ce4b7c324fe019073e8cf4679"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_CONSUMED_IS_TERMINAL",
+      "formula": "AG (phase = CONSUMED -> core = FINALIZED)\r",
+      "invocation": "check_ctlspec -P P_CONSUMED_IS_TERMINAL",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_CONSUMED_IS_TERMINAL.txt",
+        "bytes": 68,
+        "sha256": "31f88061c073b03d6505e06e845db42ee6888c011bce00813c53c6fc6306e422"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_FINALITY_AT_MOST_ONCE",
+      "formula": "AG (finalize_count <= 1)\r",
+      "invocation": "check_ctlspec -P P_FINALITY_AT_MOST_ONCE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_FINALITY_AT_MOST_ONCE.txt",
+        "bytes": 49,
+        "sha256": "bb1161ac15a482eca714bd1eb4bc869dc1c22fd0ff60f84c2a56bb2917d80065"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_TERMINAL_IMMUTABLE",
+      "formula": "AG !bad_terminal_stability\r",
+      "invocation": "check_ctlspec -P P_TERMINAL_IMMUTABLE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_TERMINAL_IMMUTABLE.txt",
+        "bytes": 53,
+        "sha256": "226c4376a9507fe79e13a9994cbf7d3059b61b0c643464b36421e934f7d94b97"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_FINAL_ACCOUNTING",
+      "formula": "AG ((core = FINALIZED) = (!escrowed & !locked & settled & finalize_count = 1))\r",
+      "invocation": "check_ctlspec -P P_FINAL_ACCOUNTING",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_FINAL_ACCOUNTING.txt",
+        "bytes": 107,
+        "sha256": "aea5dc5f3d5f4d34ca9baae9a53658c55d26f00d086159db3f9a1bb4e3f9b5a3"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_LIVE_HAS_NO_ECONOMICS",
+      "formula": "AG (core != FINALIZED -> source = NO_SOURCE & final_route = NO_ROUTE & outcome = NO_OUTCOME & fee = NO_FEE)\r",
+      "invocation": "check_ctlspec -P P_LIVE_HAS_NO_ECONOMICS",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_LIVE_HAS_NO_ECONOMICS.txt",
+        "bytes": 140,
+        "sha256": "44023b9e8448b2fed45512f5f4b81bc6f2d572173ffef581b88e19ed0dae7ac9"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_MIXED_TIMESTAMP_CUTOFF",
+      "formula": "AG !bad_mixed_cutoff\r",
+      "invocation": "check_ctlspec -P P_MIXED_TIMESTAMP_CUTOFF",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_MIXED_TIMESTAMP_CUTOFF.txt",
+        "bytes": 5815,
+        "sha256": "a9f804d9c5d3cd83fe9f76ec48e93f31c47d7547a632d404e52ed2228b6e232b"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": true
+    },
+    {
+      "name": "P_AWARD_TIMESTAMP_CUTOFF",
+      "formula": "AG !bad_award_cutoff\r",
+      "invocation": "check_ctlspec -P P_AWARD_TIMESTAMP_CUTOFF",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_AWARD_TIMESTAMP_CUTOFF.txt",
+        "bytes": 47,
+        "sha256": "ccbc240a91a576b25df855fb7dce75d03989f479c728a0d5c13efd6c8a9c5255"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_AWARD_EXACT_QUORUM",
+      "formula": "AG !bad_quorum\r",
+      "invocation": "check_ctlspec -P P_AWARD_EXACT_QUORUM",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_AWARD_EXACT_QUORUM.txt",
+        "bytes": 41,
+        "sha256": "f610e3b66ac125f056924ac19d03e9e0f6f66d3c74a8fb1512d566f18acd3986"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_CONSENSUS_EXACT_PAIR",
+      "formula": "AG !bad_coalition",
+      "invocation": "check_ctlspec -P P_CONSENSUS_EXACT_PAIR",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_CONSENSUS_EXACT_PAIR.txt",
+        "bytes": 44,
+        "sha256": "d8293921a885a49882c757afa58fae0e49b6f11ab8a117924dad353bbbcae0eb"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_CONSENSUS_BOTH_SIGNATURES",
+      "formula": "AG !bad_consensus_signature",
+      "invocation": "check_ctlspec -P P_CONSENSUS_BOTH_SIGNATURES",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_CONSENSUS_BOTH_SIGNATURES.txt",
+        "bytes": 54,
+        "sha256": "b2ec2d12963184310c03d9d171333bd14dbd8c0df7214cc83fdb17713dc3985b"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_EXACT_CALLERS",
+      "formula": "AG !bad_caller\r",
+      "invocation": "check_ctlspec -P P_EXACT_CALLERS",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_EXACT_CALLERS.txt",
+        "bytes": 41,
+        "sha256": "ec4770c463af4d1c693d436157c4c20758d275c0c78dde83bee1a064655d32ab"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_EXPIRY_STRICT",
+      "formula": "AG !bad_expiry\r",
+      "invocation": "check_ctlspec -P P_EXPIRY_STRICT",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_EXPIRY_STRICT.txt",
+        "bytes": 41,
+        "sha256": "e8524f92e796186f343ea1520191008028f418b80e3ef582a9488e505bc9489e"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_PACKAGE_REQUIRED",
+      "formula": "AG !bad_package\r",
+      "invocation": "check_ctlspec -P P_PACKAGE_REQUIRED",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_PACKAGE_REQUIRED.txt",
+        "bytes": 42,
+        "sha256": "16da7ccd02265123e15436db7201eabccd3ffd823edd4744efa88b0701da46af"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_TIMEOUT_NO_DISPUTE_PAYOUT",
+      "formula": "AG !bad_timeout_payout\r",
+      "invocation": "check_ctlspec -P P_TIMEOUT_NO_DISPUTE_PAYOUT",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_TIMEOUT_NO_DISPUTE_PAYOUT.txt",
+        "bytes": 49,
+        "sha256": "2983be6c3ac56655669612ce46aaf5bacd09866c9978081560080eb5fd6c787d"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_REVERT_STORAGE_STUTTER",
+      "formula": "AG !bad_revert_stutter\r",
+      "invocation": "check_ctlspec -P P_REVERT_STORAGE_STUTTER",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_REVERT_STORAGE_STUTTER.txt",
+        "bytes": 49,
+        "sha256": "22690a368a2d1d63a486d2e097ffeeeeb3ed2b111bb6d0d3e50903a7d1f8d59b"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_PROCEDURE_NO_ECONOMICS",
+      "formula": "AG !bad_proc_economics\r",
+      "invocation": "check_ctlspec -P P_PROCEDURE_NO_ECONOMICS",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_PROCEDURE_NO_ECONOMICS.txt",
+        "bytes": 49,
+        "sha256": "618ac8690c518b6768e8c5e9b605b1aed37bec464c2c9090b07d690836033015"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_FEE_ROUTE",
+      "formula": "AG ((final_route = ROUTE_BS -> fee = FIVE_PERCENT) & ((final_route = ROUTE_MIX_B | final_route = ROUTE_MIX_S | final_route = ROUTE_AWARD) -> fee = FIFTEEN_PERCENT))\r",
+      "invocation": "check_ctlspec -P P_FEE_ROUTE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_FEE_ROUTE.txt",
+        "bytes": 193,
+        "sha256": "6ca0766a460dcaf18cfc164afdb6f39b57f7cbe7d8aa49735ae7436b69d04849"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_SOURCE_ROUTE",
+      "formula": "AG (((source = BUYER_SELLER) = (final_route = ROUTE_BS)) & ((source = SINERA_BUYER) = (final_route = ROUTE_MIX_B)) & ((source = SINERA_SELLER) = (final_route = ROUTE_MIX_S)) & ((source = ARBITRATION_AWARD) = (final_route = ROUTE_AWARD)))",
+      "invocation": "check_ctlspec -P P_SOURCE_ROUTE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_SOURCE_ROUTE.txt",
+        "bytes": 260,
+        "sha256": "195d27cb23e0daaee4b9b7fba5a7828334f4149f40d6e4aa39d19a08ac410f6c"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_TRACE_BOUND",
+      "formula": "AG (trace_sequence <= 6 & (phase = NO_CASE -> trace_sequence = 0) & (phase != NO_CASE -> trace_sequence >= 1))\r",
+      "invocation": "check_ctlspec -P P_TRACE_BOUND",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_TRACE_BOUND.txt",
+        "bytes": 139,
+        "sha256": "c7db9ebc191909ef8e4e084f4a24d9502e635d5086b644142f8349b5316cab4f"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_ATTEST_REQUIRES_FILING",
+      "formula": "AG (attested -> buyer_filed | seller_filed)\r",
+      "invocation": "check_ctlspec -P P_ATTEST_REQUIRES_FILING",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_ATTEST_REQUIRES_FILING.txt",
+        "bytes": 72,
+        "sha256": "e6ed4069ea72ba142c8a0820d864e6995c16162a0940850a2ba77a2da48ee744"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_BS_REMAINS_AVAILABLE",
+      "formula": "AG (core = DISPUTED -> EX (last = COMMITTED_BS & core = FINALIZED))\r",
+      "invocation": "check_ctlspec -P P_BS_REMAINS_AVAILABLE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_BS_REMAINS_AVAILABLE.txt",
+        "bytes": 94,
+        "sha256": "c48b219be82483a0efe1ec9d84a0ba7092e11a497501cb42c2be82d72f2f353c"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_AWARD_AVAILABLE_FROM_TF",
+      "formula": "AG (core = DISPUTED & clock >= 5 -> EX (last = COMMITTED_AWARD & core = FINALIZED))\r",
+      "invocation": "check_ctlspec -P P_AWARD_AVAILABLE_FROM_TF",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_AWARD_AVAILABLE_FROM_TF.txt",
+        "bytes": 112,
+        "sha256": "0262a849e59329b6e5b513e853f8d8baf086377023121eca0b8716dfbcd715ad"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_ADVANCE_AVAILABLE_FROM_TN",
+      "formula": "AG (core = DISPUTED & phase = NEGOTIATION & clock >= 2 -> EX (last = ADVANCED & core = DISPUTED & phase = ARBITRATION))",
+      "invocation": "check_ctlspec -P P_ADVANCE_AVAILABLE_FROM_TN",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_ADVANCE_AVAILABLE_FROM_TN.txt",
+        "bytes": 152,
+        "sha256": "5d33a4503fdf1f8ba13d880b792346b77e1307c0ab8b005a0dc975517a8b7418"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_AWARD_AUTO_ADVANCE_TRACE",
+      "formula": "AG !bad_auto_advance_trace",
+      "invocation": "check_ctlspec -P P_AWARD_AUTO_ADVANCE_TRACE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_AWARD_AUTO_ADVANCE_TRACE.txt",
+        "bytes": 53,
+        "sha256": "e43c3f6b85e307bde895ecee4f0b29e3aeb56dfdbede7a7d31a8d975989f982a"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_RETRY_AFTER_SETTLEMENT_FAILURE",
+      "formula": "AG (last_settlement_failure -> EX (last = COMMITTED_BS & core = FINALIZED))",
+      "invocation": "check_ctlspec -P P_RETRY_AFTER_SETTLEMENT_FAILURE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_RETRY_AFTER_SETTLEMENT_FAILURE.txt",
+        "bytes": 102,
+        "sha256": "6144523c1c612979cb37a0453f1832087db1255be312f744401f26a3705f0440"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "P_DISABLED_HAS_NO_CASE",
+      "formula": "!opening_enabled -> AG (phase = NO_CASE)",
+      "invocation": "check_ctlspec -P P_DISABLED_HAS_NO_CASE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/P_DISABLED_HAS_NO_CASE.txt",
+        "bytes": 67,
+        "sha256": "8b53f203573856cd4b9625f640aee364ceaa833ad00698f3c262315b86159808"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_OPEN_BUYER",
+      "formula": "opening_enabled -> EF (last = OPENED_BUYER)\r",
+      "invocation": "check_ctlspec -P W_OPEN_BUYER",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_OPEN_BUYER.txt",
+        "bytes": 70,
+        "sha256": "00b4a84048ca09d1913aa21472afd07e5bfd06368b04bfd1451bbd743d1af07e"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_OPEN_SELLER",
+      "formula": "opening_enabled -> EF (last = OPENED_SELLER)\r",
+      "invocation": "check_ctlspec -P W_OPEN_SELLER",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_OPEN_SELLER.txt",
+        "bytes": 71,
+        "sha256": "58b17f92b67cad0cf575130aca26f70cf35bfab8b8fee8148256b996aa94b0bd"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_DISABLED_TIMEOUT",
+      "formula": "!opening_enabled -> EF (!opening_enabled & last = COMMITTED_TIMEOUT)\r",
+      "invocation": "check_ctlspec -P W_DISABLED_TIMEOUT",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_DISABLED_TIMEOUT.txt",
+        "bytes": 97,
+        "sha256": "bcf7307ddbd778051836a071eef4d2d6d000714afdac7b3074193652cf70386f"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_BS_NEGOTIATION",
+      "formula": "opening_enabled -> EF (last = COMMITTED_BS & last_phase = NEGOTIATION & last_clock = 1)\r",
+      "invocation": "check_ctlspec -P W_BS_NEGOTIATION",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_BS_NEGOTIATION.txt",
+        "bytes": 118,
+        "sha256": "3e79208bdba4de73372a1db8800f7c8abda01c81bd2fc74bd20292dab212c11c"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_BS_ARBITRATION",
+      "formula": "opening_enabled -> EF (last = COMMITTED_BS & last_phase = ARBITRATION & last_clock = 7)\r",
+      "invocation": "check_ctlspec -P W_BS_ARBITRATION",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_BS_ARBITRATION.txt",
+        "bytes": 118,
+        "sha256": "a04886d90359e5e4dcc77f6645dfaff069418da6ede7020c4307ac0be85ca936"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_MIX_BUYER_TN_MINUS",
+      "formula": "opening_enabled -> EF (last = COMMITTED_MIX_B & last_clock = 1)\r",
+      "invocation": "check_ctlspec -P W_MIX_BUYER_TN_MINUS",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_MIX_BUYER_TN_MINUS.txt",
+        "bytes": 92,
+        "sha256": "3344a180c947ae77539a2ee4ff2a19bbc0ee042cd8a27daa405ab10872cf0686"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_MIX_SELLER_TN_MINUS",
+      "formula": "opening_enabled -> EF (last = COMMITTED_MIX_S & last_clock = 1)\r",
+      "invocation": "check_ctlspec -P W_MIX_SELLER_TN_MINUS",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_MIX_SELLER_TN_MINUS.txt",
+        "bytes": 92,
+        "sha256": "fd7fc31c0fc7e9ad5bf9eb644500747a6bbafbdad5c175578c1e011fd08d4a0d"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_MIX_REJECTED_TN_STALE",
+      "formula": "opening_enabled -> EF (last_cutoff_rejection & last_clock = 2 & last_phase = NEGOTIATION)",
+      "invocation": "check_ctlspec -P W_MIX_REJECTED_TN_STALE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_MIX_REJECTED_TN_STALE.txt",
+        "bytes": 1723,
+        "sha256": "e77066f0af585bb027f1af90ff3edbd9a21ff79baaf2c7f187bd42580fc3b81b"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": true
+    },
+    {
+      "name": "W_MIX_REJECTED_TN_PLUS",
+      "formula": "opening_enabled -> EF (last_cutoff_rejection & last_clock = 3)",
+      "invocation": "check_ctlspec -P W_MIX_REJECTED_TN_PLUS",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_MIX_REJECTED_TN_PLUS.txt",
+        "bytes": 91,
+        "sha256": "41706c32c82e707f69e0568876b04b70f4971cf32518916114f1ad7ea563ba3d"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_AWARD_REJECTED_TF_MINUS",
+      "formula": "opening_enabled -> EF (last_early_award_rejection & last_clock = 4)",
+      "invocation": "check_ctlspec -P W_AWARD_REJECTED_TF_MINUS",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_AWARD_REJECTED_TF_MINUS.txt",
+        "bytes": 96,
+        "sha256": "f9023a94787144093b6904f51b0b8f949c6cbb18e2d420c31a70cb67372b6d85"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_AWARD_TF_STALE_NO_FILING",
+      "formula": "opening_enabled -> EF (last = COMMITTED_AWARD & last_clock = 5 & last_phase = NEGOTIATION & !last_had_filing & !last_had_attestation)\r",
+      "invocation": "check_ctlspec -P W_AWARD_TF_STALE_NO_FILING",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_AWARD_TF_STALE_NO_FILING.txt",
+        "bytes": 168,
+        "sha256": "e8fce18af6113f9a981df9f16b5bdc98ecbd4c61b3d90c2b8c2970dd905e524b"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_AWARD_TF_ARBITRATION",
+      "formula": "opening_enabled -> EF (last = COMMITTED_AWARD & last_clock = 5 & last_phase = ARBITRATION)\r",
+      "invocation": "check_ctlspec -P W_AWARD_TF_ARBITRATION",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_AWARD_TF_ARBITRATION.txt",
+        "bytes": 121,
+        "sha256": "650908d0fc2a308d3b9301016f9a6c767acc0e4cf8d38fb63cb3cc54f7fb4e02"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_AWARD_TF_PLUS_RELAYER",
+      "formula": "opening_enabled -> EF (last = COMMITTED_AWARD & last_clock = 6 & last_actor = OTHER)\r",
+      "invocation": "check_ctlspec -P W_AWARD_TF_PLUS_RELAYER",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_AWARD_TF_PLUS_RELAYER.txt",
+        "bytes": 115,
+        "sha256": "2a85d97fedf2953a7e9716eddd24f65b9746ca2881cddf3330b7d48d3816bb41"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_QUORUM_12",
+      "formula": "opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_12)\r",
+      "invocation": "check_ctlspec -P W_QUORUM_12",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_QUORUM_12.txt",
+        "bytes": 104,
+        "sha256": "f4f979e4d0e08b673e4f94e46720d5350ba0120e5dbafd3caa1da365d10d398f"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_QUORUM_13",
+      "formula": "opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_13)\r",
+      "invocation": "check_ctlspec -P W_QUORUM_13",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_QUORUM_13.txt",
+        "bytes": 104,
+        "sha256": "43ea2a983b07ee306073ea34a3e3a1157439973ef0dda135ba4cb528ce4d71c9"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_QUORUM_23",
+      "formula": "opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_23)\r",
+      "invocation": "check_ctlspec -P W_QUORUM_23",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_QUORUM_23.txt",
+        "bytes": 104,
+        "sha256": "11f05061e56814e44934a51bb0064b2201a652b1915cbf6f7b8bb9e576af6ffd"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_BS_BEATS_OFFCHAIN_AWARD",
+      "formula": "opening_enabled -> EF (last = COMMITTED_BS & last_offchain_award & last_clock >= 5)\r",
+      "invocation": "check_ctlspec -P W_BS_BEATS_OFFCHAIN_AWARD",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_BS_BEATS_OFFCHAIN_AWARD.txt",
+        "bytes": 114,
+        "sha256": "67a6bb6ae2704ca416e5a2536adc12864edceb9c4b3865abe78b371bb0d8c600"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_AWARD_WINS_THEN_BS_REJECTED",
+      "formula": "opening_enabled -> EF (final_route = ROUTE_AWARD & last_rejected_action = CONSENSUS_REJECTED)\r",
+      "invocation": "check_ctlspec -P W_AWARD_WINS_THEN_BS_REJECTED",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_AWARD_WINS_THEN_BS_REJECTED.txt",
+        "bytes": 122,
+        "sha256": "e5f727b8a2e0206b561270823ad1f521d663a49ad410d9190548f36317a73191"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_BS_WINS_THEN_AWARD_REJECTED",
+      "formula": "opening_enabled -> EF (final_route = ROUTE_BS & last_rejected_action = AWARD_REJECTED)\r",
+      "invocation": "check_ctlspec -P W_BS_WINS_THEN_AWARD_REJECTED",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_BS_WINS_THEN_AWARD_REJECTED.txt",
+        "bytes": 115,
+        "sha256": "c09c0485b487745ad3f8ecf83bdd5b8d5229d5ba64207e783a0bd7bc0bbdafab"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_ADVANCE_TN",
+      "formula": "opening_enabled -> EF (last = ADVANCED & last_clock = 2)\r",
+      "invocation": "check_ctlspec -P W_ADVANCE_TN",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_ADVANCE_TN.txt",
+        "bytes": 85,
+        "sha256": "6f9a3646e22d72066e92445695a8f280d6b16b4af2891a22a223fb9b8dea5053"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_FILING_AND_ATTESTATION",
+      "formula": "opening_enabled -> EF (buyer_filed & seller_filed & attested & core = DISPUTED)\r",
+      "invocation": "check_ctlspec -P W_FILING_AND_ATTESTATION",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_FILING_AND_ATTESTATION.txt",
+        "bytes": 112,
+        "sha256": "8fe0afe6f98a65b44d4deb44d7f53f6180ac99af44ebc3d988c36631a6e85cf6"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_AWARD_RELEASE",
+      "formula": "opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = RELEASE)\r",
+      "invocation": "check_ctlspec -P W_AWARD_RELEASE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_AWARD_RELEASE.txt",
+        "bytes": 98,
+        "sha256": "b6af6dc63b492cbff11eb15c489a9f1d3bb976ffc9e7d6a8332ce40d515e4812"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_AWARD_REFUND",
+      "formula": "opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = REFUND)\r",
+      "invocation": "check_ctlspec -P W_AWARD_REFUND",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_AWARD_REFUND.txt",
+        "bytes": 97,
+        "sha256": "bac06dacaab0fa3f266291077ff8507bed294db7a10881774d3fbf98409874f7"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_AWARD_SPLIT",
+      "formula": "opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = SPLIT)\r",
+      "invocation": "check_ctlspec -P W_AWARD_SPLIT",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_AWARD_SPLIT.txt",
+        "bytes": 96,
+        "sha256": "4b0097b18be9d3a305359d9105e166fe434a24ab5e5457a3dc7012190cf96b43"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_DIRECT_CONSUME_REJECTED",
+      "formula": "opening_enabled -> EF (last_rejected_action = DIRECT_REJECTED & core = DISPUTED)",
+      "invocation": "check_ctlspec -P W_DIRECT_CONSUME_REJECTED",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_DIRECT_CONSUME_REJECTED.txt",
+        "bytes": 109,
+        "sha256": "a3476af959fb6e563398bc5593cc024bdb29d7e5ca0639338a4fa3c5948a853d"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_EXPIRY_EXACT_REJECTED",
+      "formula": "opening_enabled -> EF (last_expiry_rejection & last_expiry = EXACT)",
+      "invocation": "check_ctlspec -P W_EXPIRY_EXACT_REJECTED",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_EXPIRY_EXACT_REJECTED.txt",
+        "bytes": 96,
+        "sha256": "0c0ba114270e07ac281b1473e9c04b1d34051dc5490f2743305257d59a6ca52d"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_EXPIRY_PAST_REJECTED",
+      "formula": "opening_enabled -> EF (last_expiry_rejection & last_expiry = PAST)",
+      "invocation": "check_ctlspec -P W_EXPIRY_PAST_REJECTED",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_EXPIRY_PAST_REJECTED.txt",
+        "bytes": 95,
+        "sha256": "1ca0266c71fe794b2205c06e783fe2b7b15acb6725acd9b8d6f17bd2dfcff4be"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_SETTLEMENT_FAILURE",
+      "formula": "opening_enabled -> EF (last_settlement_failure & core = DISPUTED)",
+      "invocation": "check_ctlspec -P W_SETTLEMENT_FAILURE",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_SETTLEMENT_FAILURE.txt",
+        "bytes": 94,
+        "sha256": "6d920d7e52ea9becc9247d396364b0457e810094126564bd85c97aad10c42fc8"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    },
+    {
+      "name": "W_FINAL_STAGE_CAN_STALL",
+      "formula": "opening_enabled -> EF (core = DISPUTED & clock = 7 & EG (core = DISPUTED & clock = 7))",
+      "invocation": "check_ctlspec -P W_FINAL_STAGE_CAN_STALL",
+      "file": {
+        "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/checks/W_FINAL_STAGE_CAN_STALL.txt",
+        "bytes": 117,
+        "sha256": "7b52dce82ac0398f24eabecb6c91b1a67fe37cdb1dd9a94aab30e6dfac4f264d"
+      },
+      "verdictCount": 1,
+      "counterexampleTracePresent": false
+    }
+  ],
+  "status": "MODEL_MUTANT_KILLED",
+  "files": [
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/input.smv",
+      "bytes": 21962,
+      "sha256": "17b981b1a939c91967f01dae23b60cf34e59ad031653ab21f3911d17ea4e5371"
+    },
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/commands.txt",
+      "bytes": 9327,
+      "sha256": "48d8810aa5bde017ea97abbc68fbbfc56505ad22c2d5c23d3368ff59ecb1cf2a"
+    },
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/stdout.txt",
+      "bytes": 16615,
+      "sha256": "a8634bf239a6f6ac75a7126920cba36a0c254d860a2837c3c12b26923aff7648"
+    },
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/started.json",
+      "bytes": 600,
+      "sha256": "62de15ad66dce7241a23f609102beee0cfc13e4b5a67b9eebe9ae684dfe1dc6b"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "clientDate": "2026-10-08",
+  "scope": "Local EVM suite and offline Python regression tests; no live RPC, signer, broadcast or fork",
+  "forgeVersion": "forge Version: 1.5.1-v1.5.1\r\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\r\nBuild Timestamp: 2025-12-19T14:09:59.439684500Z (1766153399)\r\nBuild Profile: maxperf",
+  "compiler": "0.8.24",
+  "optimizer": true,
+  "optimizerRuns": 500,
+  "viaIr": true,
+  "evmVersion": "cancun",
+  "fuzzRuns": 512,
+  "invariantRuns": 256,
+  "invariantDepth": 128,
+  "invariantFailOnRevert": true,
+  "commands": [
+    "forge test --out deployments/bsc-testnet-20261008/local-validation/out --cache-path deployments/bsc-testnet-20261008/local-validation/cache -vv",
+    "python -m unittest discover -s scripts/offchain -p test_*.py -v",
+    "python -m unittest discover -s deployments/bsc-testnet-v24 -p test_*.py -v",
+    "forge fmt --check"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CounterpartyResearchPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId", "requestId", "researchPurpose", "entityProfiles", "verificationChecks",
+    "capabilityClaims", "riskSignals", "contradictions", "unknowns", "assumptions",
+    "escalations", "sourceRefs", "downstreamQuestions", "authorityEffect", "prohibitedEffects"
+  ],
+  "properties": {
+    "packageId": {"type": "string", "minLength": 1},
+    "requestId": {"type": "string", "minLength": 1},
+    "researchPurpose": {"type": "string", "minLength": 1},
+    "entityProfiles": {"type": "array", "items": {"type": "object"}},
+    "verificationChecks": {"type": "array", "items": {"type": "object"}},
+    "capabilityClaims": {"type": "array", "items": {"type": "object"}},
+    "riskSignals": {"type": "array", "items": {"type": "object"}},
+    "contradictions": {"type": "array", "items": {"type": "object"}},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "escalations": {"type": "array", "items": {"type": "string"}},
+    "sourceRefs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "downstreamQuestions": {"type": "array", "items": {"type": "string"}},
+    "authorityEffect": {"const": "NONE"},
+    "prohibitedEffects": {
+      "type": "array",
+      "uniqueItems": true,
+      "allOf": [
+        {"contains": {"const": "NO_SUPPLIER_AWARD"}},
+        {"contains": {"const": "NO_SUPPLIER_APPROVAL"}},
+        {"contains": {"const": "NO_AUTOMATIC_EXCLUSION"}},
+        {"contains": {"const": "NO_OUTREACH_SEND"}},
+        {"contains": {"const": "NO_COMMERCIAL_COMMITMENT"}},
+        {"contains": {"const": "NO_CAEM_STATE_MUTATION"}},
+        {"contains": {"const": "NO_ATP_STATE_MUTATION"}},
+        {"contains": {"const": "NO_ESCROW_ACTION"}},
+        {"contains": {"const": "NO_ASSET_ACTION"}},
+        {"contains": {"const": "NO_LEGAL_OR_COMPLIANCE_CLEARANCE"}}
+      ],
+      "items": {
+        "enum": [
+          "NO_SUPPLIER_AWARD", "NO_SUPPLIER_APPROVAL", "NO_AUTOMATIC_EXCLUSION",
+          "NO_OUTREACH_SEND", "NO_COMMERCIAL_COMMITMENT", "NO_CAEM_STATE_MUTATION",
+          "NO_ATP_STATE_MUTATION", "NO_ESCROW_ACTION", "NO_ASSET_ACTION",
+          "NO_LEGAL_OR_COMPLIANCE_CLEARANCE"
+        ]
+      }
+    }
+  }
+}

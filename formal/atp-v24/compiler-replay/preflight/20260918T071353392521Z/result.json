@@ -1,0 +1,268 @@
+{
+  "capturedFiles": [
+    {
+      "bytes": 20951,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/bindings-after.json",
+      "sha256": "ffca2938b0cc1f5b26e329924332aa07313d9dd77b5814d2044ea37aafe1e3e0"
+    },
+    {
+      "bytes": 20951,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/bindings-before.json",
+      "sha256": "ffca2938b0cc1f5b26e329924332aa07313d9dd77b5814d2044ea37aafe1e3e0"
+    },
+    {
+      "bytes": 1897,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/candidate.json",
+      "sha256": "450fa31a48241867ba2727199ea49ce3429899492ee910031cdb9b08ea68e846"
+    },
+    {
+      "bytes": 4338,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/comparison.py.snapshot",
+      "sha256": "0ce050f2c02d91b871d39cbae65dc2d0a3f4f268f830679d44207867be17da63"
+    },
+    {
+      "bytes": 2,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/compiler-version.exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/compiler-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 92,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/compiler-version.stdout",
+      "sha256": "28d286262a366da683788ca4ef59fcb8bc406156d92836b6082b824660314dbf"
+    },
+    {
+      "bytes": 15020760,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/compiler.solc",
+      "sha256": "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f"
+    },
+    {
+      "bytes": 2149,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/execution.json",
+      "sha256": "dcefc467076a424df70d2af9ea78eaef12cb57a63b00e1f73e36fc46fcd8b867"
+    },
+    {
+      "bytes": 464576,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/input.json",
+      "sha256": "f6c312fc1220bb85cb7690b49baf8e3ff51bc910bcc9cfb20058587658ab17ff"
+    },
+    {
+      "bytes": 233,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-environment.bin",
+      "sha256": "765242866cf137d2b3379f7b5c5b7cb29304e7ff56af1783be866e9de56f3bb2"
+    },
+    {
+      "bytes": 21,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-finished-at.txt",
+      "sha256": "03f475e7c9d6dd0a287e2cbed88488a69d64041ae7f141454608474d656d2b0c"
+    },
+    {
+      "bytes": 33,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-gid-map.txt",
+      "sha256": "6a4f47f26e85c1eb08bdf31d899e731f8df6251083ec6458beb97c827a964c52"
+    },
+    {
+      "bytes": 8,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-inherited-sysfs-interfaces.txt",
+      "sha256": "eda5f1094b0ee8cdbc126e482f6ee01f5561cf800a0cb0a7d7c267c71199a455"
+    },
+    {
+      "bytes": 1323,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-limits.txt",
+      "sha256": "e7b7d503d5de7029ce35a91674eba23433325883839ae8ace345fbcf84497368"
+    },
+    {
+      "bytes": 323,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-network-devices.txt",
+      "sha256": "dcee31fcbec3e6c05cc28dd7f68c6ce4dd33ec6c92104c80ecac9d1aac3f79c0"
+    },
+    {
+      "bytes": 3,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-network-interfaces.txt",
+      "sha256": "c6c7524e2111f22a9f7577211232d89a9e68cf5b9ed4a41ba77957c9771380a5"
+    },
+    {
+      "bytes": 17,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-network-namespace.txt",
+      "sha256": "3296b897958d1506dd3ac95212d70d98eacd3f956766690b81c14b1f434a3edc"
+    },
+    {
+      "bytes": 14,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-path.txt",
+      "sha256": "12a8515ff1d8d95dc6f64942ea1a11545949819ca812d1e4bb93e9d7e215822a"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-routes.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2937,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-runner.sh",
+      "sha256": "2094e6a9d223f50facbc25b7161e5d47d758ababeff01660ff6ebcb7063ada15"
+    },
+    {
+      "bytes": 21,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-started-at.txt",
+      "sha256": "0775e7b50627866f2632ea7f75820e13ce64b545ff41a531b8c8d3180e9a8237"
+    },
+    {
+      "bytes": 33,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-uid-map.txt",
+      "sha256": "6a4f47f26e85c1eb08bdf31d899e731f8df6251083ec6458beb97c827a964c52"
+    },
+    {
+      "bytes": 2,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-uid.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 115,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-uname.txt",
+      "sha256": "ca03e5aa244434833d8ccb310f49e83f821c6041a7afdc9f921ca8194b3c9c02"
+    },
+    {
+      "bytes": 4,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-wrapper-pid.txt",
+      "sha256": "b5c1fe3f2fa0ef8280a53620dcb31175d5998a57012e424deda5a79e689ed91a"
+    },
+    {
+      "bytes": 3264715,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/reference-snapshot.json",
+      "sha256": "e99bea75091c453ebd4dd764ff7d815eb8daa91192d50a09195e123ef6496fe3"
+    },
+    {
+      "bytes": 82090,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/retained-static-production-comparison.json",
+      "sha256": "ad0c542d4abb18079269e07b2e69620e38118c9bfe41bb09a53a43e564f8f335"
+    },
+    {
+      "bytes": 19076,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/runner.py.snapshot",
+      "sha256": "d541189dfbe2a542d4ffd7d4cd8b13164fbcc77e5d5ac03cc06975b58a83b897"
+    },
+    {
+      "bytes": 11603,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/sources-after.json",
+      "sha256": "d8641d97613810b0f4aed8de8677e7ef7fc115757a2f983c3d3e19b22dfdd751"
+    },
+    {
+      "bytes": 20969,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/sources-before.json",
+      "sha256": "e10cca412598406d3459e9fa929ec919e1417263b29098557b65104533776ca4"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/wsl.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/wsl.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "compilationStarted": false,
+  "execution": {
+    "capturedInputChanges": [],
+    "capturedInputsSha256": {
+      "candidate.json": "450fa31a48241867ba2727199ea49ce3429899492ee910031cdb9b08ea68e846",
+      "comparison.py.snapshot": "0ce050f2c02d91b871d39cbae65dc2d0a3f4f268f830679d44207867be17da63",
+      "compiler.solc": "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f",
+      "input.json": "f6c312fc1220bb85cb7690b49baf8e3ff51bc910bcc9cfb20058587658ab17ff",
+      "linux-runner.sh": "2094e6a9d223f50facbc25b7161e5d47d758ababeff01660ff6ebcb7063ada15",
+      "reference-snapshot.json": "e99bea75091c453ebd4dd764ff7d815eb8daa91192d50a09195e123ef6496fe3",
+      "runner.py.snapshot": "d541189dfbe2a542d4ffd7d4cd8b13164fbcc77e5d5ac03cc06975b58a83b897"
+    },
+    "command": [
+      "C:\\Users\\proje\\AppData\\Local\\Microsoft\\WindowsApps\\wsl.exe",
+      "--distribution",
+      "Ubuntu",
+      "--user",
+      "orina",
+      "--exec",
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LC_ALL=C",
+      "LANG=C",
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--net",
+      "/bin/bash",
+      "--noprofile",
+      "--norc",
+      "/mnt/c/Sinera/ATP/formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z/linux-runner.sh",
+      "preflight",
+      "/mnt/c/Sinera/ATP/formal/atp-v24/compiler-replay/preflight/20260918T071353392521Z",
+      "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f",
+      "f6c312fc1220bb85cb7690b49baf8e3ff51bc910bcc9cfb20058587658ab17ff",
+      "0.8.24+commit.e11b9ed9",
+      "2621440",
+      "3600",
+      "3600",
+      "10"
+    ],
+    "compilerExitCode": null,
+    "compilerVersionExitCode": 0,
+    "exitCode": 0,
+    "finishedAtUtc": "2026-09-18T07:13:56.132735+00:00",
+    "linuxEnvironmentCleared": true,
+    "namespace": "new user namespace mapped to calling orina user; new network namespace",
+    "pid": 19540,
+    "resourceLimits": {
+      "hardCpuSeconds": 3600,
+      "maxAddressSpaceKiB": 2621440,
+      "timeoutKillGraceSeconds": 10,
+      "wallTimeoutSeconds": 3600
+    },
+    "startedAtUtc": "2026-09-18T07:13:54.737756+00:00",
+    "timeoutWrapperExitCode": null,
+    "windowsEnvironmentNamesPassed": [
+      "PATH",
+      "SYSTEMROOT",
+      "TEMP",
+      "TMP",
+      "WINDIR"
+    ]
+  },
+  "finishedAtUtc": "2026-09-18T07:13:56.631515+00:00",
+  "inputChangesDuringRun": [],
+  "limitations": [
+    "Per-process RLIMIT_AS caps compiler virtual address space at 2.5 GiB; this is not a WSL-wide cgroup or aggregate-RSS limit.",
+    "Exact bytecode comparison includes the entire CBOR trailer and immutable placeholder bytes; nothing is normalized away.",
+    "Only an optional 0x bytecode transport prefix is decoded. JSON objects compare by keys/values; no missing/empty ABI field reconciliation occurs.",
+    "The scheduler flag is explicit caller intent, not an automatic check that unrelated jobs are stopped.",
+    "Successful replay does not establish constructor arguments, immutable deployment substitution, deployed addresses, onchain bytecode or G7."
+  ],
+  "mode": "preflight",
+  "pythonVersion": "3.12.10",
+  "schema": "atp-v24-exact-compiler-replay-v1",
+  "scope": "Exact candidate compiler replay; not compiler correctness, constructor execution or deployed-runtime proof",
+  "selectedModules": [
+    "AtomCore",
+    "IntentValidator",
+    "ProtocolConfigRegistry",
+    "ArbitrationCaseManager",
+    "ArbitrationAwardAuthority",
+    "EscrowVault",
+    "SettlementEngine",
+    "SettlementFeePolicy",
+    "AssetRegistry",
+    "DelegationManager",
+    "SessionExecutor",
+    "SessionExecutorFactory",
+    "ATPReceipt",
+    "ATPMetadataRegistry",
+    "TimeExecutor",
+    "SIN"
+  ],
+  "sourceCount": 67,
+  "startedAtUtc": "2026-09-18T07:13:53.394535+00:00",
+  "status": "PREFLIGHT_PASS_NO_COMPILATION"
+}

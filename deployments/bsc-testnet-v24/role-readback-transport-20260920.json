@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "roleReportSHA256": "c9525229bb24b6847dd7ab26bb52d6cb9a1d77d89951ef1810e71a57f2c648e8",
+  "provider": "PublicNode",
+  "publicEndpoint": "https://bsc-testnet-rpc.publicnode.com",
+  "userAgent": "ATP-Testnet-Readonly-Verification/1.0",
+  "credentialFileRead": false,
+  "environmentOnlyEndpointOverride": true,
+  "sourceUnchanged": true,
+  "commandArguments": [
+    "--inputs",
+    "public-inputs.json",
+    "--manifest",
+    "deployment-manifest.json",
+    "--batch-size",
+    "25",
+    "--chunk-blocks",
+    "1000"
+  ],
+  "historicalCodeAbsenceChecked": true,
+  "alternativeCreateModeUsed": false
+}

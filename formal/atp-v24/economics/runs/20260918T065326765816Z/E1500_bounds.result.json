@@ -1,0 +1,11 @@
+{
+  "id": "E1500_bounds",
+  "description": "Every fee/subtraction/net payout is nonnegative and uint256-bounded",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.016,
+  "timeoutMs": 15000,
+  "querySha256": "2a77c1a7f3e031a0603392e2b1f22c13df795cf310bb40489a354ed344a8f424",
+  "statistics": "(:added-eqs                   8\n :arith-eq-adapter            2\n :arith-bound-propagations-lp 2\n :arith-conflicts             6\n :arith-lower                 10\n :arith-make-feasible         12\n :arith-max-columns           22\n :arith-max-rows              11\n :arith-upper                 16\n :binary-propagations         5\n :conflicts                   6\n :decisions                   5\n :del-clause                  2\n :max-memory                  18.30\n :memory                      17.30\n :mk-bool-var                 22\n :mk-clause                   3\n :mk-clause-binary            6\n :num-allocs                  10829513\n :num-checks                  1\n :propagations                6\n :rlimit-count                12154\n :time                        0.01)",
+  "expectationMet": true
+}

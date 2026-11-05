@@ -1,0 +1,27 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 500
+via_ir = true
+evm_version = "cancun"
+bytecode_hash = "ipfs"
+cbor_metadata = true
+fuzz = { runs = 512 }
+invariant = { runs = 256, depth = 128, fail_on_revert = true }
+
+[fmt]
+line_length = 100
+tab_width = 4
+bracket_spacing = true
+
+[profile.ci]
+fuzz = { runs = 5000 }
+invariant = { runs = 1000, depth = 500, fail_on_revert = true }
+
+[rpc_endpoints]
+bsc_testnet = "${BSC_TESTNET_RPC_URL}"

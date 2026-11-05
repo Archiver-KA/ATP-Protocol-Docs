@@ -1,0 +1,1 @@
+{"exitcode": 0, "test_results": {"fixture.sol:Fixture": [{"name": "check_fixture(uint256)", "exitcode": 0, "num_models": 0, "models": [], "num_paths": [2, 1, 0], "num_bounded_loops": 0}]}}

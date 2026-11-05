@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence.schema.json",
+  "title": "CAEM Evidence Requirement",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "type",
+    "requiredFor",
+    "authorityStatus"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "forAtomRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "type": "string"
+    },
+    "sourceRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "externalAuthorityRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requiredFor": {
+      "enum": [
+        "PLANNING",
+        "ACCEPTANCE_DECISION",
+        "RESOLUTION",
+        "MATERIALIZATION"
+      ]
+    },
+    "authorityStatus": {
+      "enum": [
+        "UNKNOWN",
+        "DECLARED",
+        "VERIFIED"
+      ]
+    },
+    "status": {
+      "enum": [
+        "MISSING",
+        "PRESENT",
+        "DISPUTED",
+        "VERIFIED",
+        "NOT_APPLICABLE"
+      ]
+    }
+  }
+}

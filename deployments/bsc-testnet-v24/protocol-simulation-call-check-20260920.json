@@ -1,0 +1,191 @@
+{
+  "status": "EXACT_30_CONFIGURATION_CALLS_MATCH",
+  "simulationSHA256": "865682b0dfdc01e59fcbf48dbbf5bccddd648b7d24b700293cac30a710fe943c",
+  "publicInputsSHA256": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+  "derivedConfigId": "0x5d1738cc79859b6c854d9b3d2a6edd368393b4b3c323cf879bd55689ad802e07",
+  "derivedCommitteeHash": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+  "derivedAuthorityProfileHash": "0x3497096da942e89a5a83cfcbb05865b116af60625d8ff77ec6ac33f8f8c39220",
+  "checks": [
+    {
+      "nonce": 19,
+      "target": "ProtocolConfigRegistry",
+      "method": "bindAtomCore(address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 20,
+      "target": "AtomCore",
+      "method": "pauseCreation()",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 32,
+      "target": "SettlementFeePolicy",
+      "method": "enableStablecoin(address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 33,
+      "target": "SettlementFeePolicy",
+      "method": "enableStablecoin(address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 34,
+      "target": "EscrowVault",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 35,
+      "target": "AssetRegistry",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 36,
+      "target": "DelegationManager",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 37,
+      "target": "AssetRegistry",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 38,
+      "target": "EscrowVault",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 39,
+      "target": "ProtocolConfigRegistry",
+      "method": "registerConfig((address,address,address,address,address,address,bytes32))",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 40,
+      "target": "ProtocolConfigRegistry",
+      "method": "activateConfig(bytes32)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 41,
+      "target": "ProtocolConfigRegistry",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 42,
+      "target": "ProtocolConfigRegistry",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 43,
+      "target": "SettlementFeePolicy",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 44,
+      "target": "ProtocolConfigRegistry",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 45,
+      "target": "SettlementFeePolicy",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 46,
+      "target": "EscrowVault",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 47,
+      "target": "AssetRegistry",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 48,
+      "target": "DelegationManager",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 49,
+      "target": "SettlementEngine",
+      "method": "grantRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 50,
+      "target": "ProtocolConfigRegistry",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 51,
+      "target": "ProtocolConfigRegistry",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 52,
+      "target": "SettlementFeePolicy",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 53,
+      "target": "AssetRegistry",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 54,
+      "target": "ProtocolConfigRegistry",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 55,
+      "target": "SettlementFeePolicy",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 56,
+      "target": "EscrowVault",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 57,
+      "target": "AssetRegistry",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 58,
+      "target": "DelegationManager",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    },
+    {
+      "nonce": 59,
+      "target": "SettlementEngine",
+      "method": "renounceRole(bytes32,address)",
+      "exactTargetAndCalldata": true
+    }
+  ],
+  "scope": "Offline exact configuration/handoff calldata comparison for the reviewed simulation; no onchain execution claim."
+}

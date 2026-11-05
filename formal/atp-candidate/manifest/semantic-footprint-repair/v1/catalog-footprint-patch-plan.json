@@ -1,0 +1,1016 @@
+{
+    "schema":  "atp-caem-catalog-footprint-patch-plan-v1",
+    "version":  "v1",
+    "target_path":  "formal/atp-candidate/manifest/property-catalog.yaml",
+    "precondition_target_sha256":  "ddaff35acd0ca09b98ce0fec303ac791018b4f687e1db8282a2745cf0dc3e197",
+    "expected_postcondition_target_sha256":  "646b5151cd8de18c11ea32196d2e6325b3203ae48da93c32f78349d2238963af",
+    "application_contract":  "For each operation in catalog order, require one matching property row and baseline_row_sha256, replace old_fragment exactly once with new_fragment, preserve every other byte, then require the postcondition hash. Refuse on any drift.",
+    "operation_count":  53,
+    "addition_count":  203,
+    "removal_count":  1,
+    "baseline_pair_count":  201,
+    "expected_pair_count_after_catalog_and_anchor_repair":  403,
+    "catalog_apply_status":  "NOT_APPLIED_PENDING_INDEPENDENT_REVIEW",
+    "source_map_apply_status":  "NOT_APPLIED_PENDING_203_ADDITION_ANCHORS_AND_1_REMOVAL",
+    "all_full_claims_status":  "OPEN",
+    "operations":  [
+                       {
+                           "property_id":  "CAEM-S1",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "91fd32cd2ab7f3d3f8fb92c96b19fffdc5128024abcb60cf2ddb8fb26419d089",
+                           "old_fragment":  "source_footprint: [src/types/ATPTypes.sol, src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/types/ATPTypes.sol, src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/SettlementEngine.sol, src/settlement/SettlementFeePolicy.sol, src/delegation/DelegationManager.sol, src/delegation/SessionExecutor.sol, src/delegation/SessionExecutorFactory.sol, src/resolution/ResolutionManager.sol, src/receipt/ATPReceipt.sol, src/token/SIN.sol]",
+                           "additions":  [
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/delegation/SessionExecutor.sol",
+                                             "src/delegation/SessionExecutorFactory.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/receipt/ATPReceipt.sol",
+                                             "src/token/SIN.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  9,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-S2",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "9cac41a171310a86d844194956bb14679330d5dea8f206b5c2cfb6916fd7b289",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/types/ATPTypes.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/types/ATPTypes.sol, src/core/IntentValidator.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/SettlementFeePolicy.sol, src/delegation/DelegationManager.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol]",
+                           "additions":  [
+                                             "src/core/IntentValidator.sol",
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  8,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-S5",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "fbe567f3d07041a4628dfa96a9fb960415ece53e9faa2d0d9dcdaaa551b06fda",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/delegation/DelegationManager.sol, src/config/ProtocolConfigRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/delegation/DelegationManager.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/settlement/SettlementFeePolicy.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, src/delegation/SessionExecutor.sol, src/delegation/SessionExecutorFactory.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol]",
+                           "additions":  [
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/delegation/SessionExecutor.sol",
+                                             "src/delegation/SessionExecutorFactory.sol",
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  8,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-C1",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "cac1082bac58c1957e86916ee2278022dcf9d42b39e73ab7d7a1f56f7ff13ccb",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/resolution/ResolutionManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, src/receipt/ATPReceipt.sol]",
+                           "additions":  [
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/receipt/ATPReceipt.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-C2",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "eed66da84638281d94502f3951ce041675926763d6cb3fa98e831b5b09693fe0",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/settlement/SettlementEngine.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/SettlementFeePolicy.sol, src/resolution/ResolutionManager.sol, src/receipt/ATPReceipt.sol]",
+                           "additions":  [
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/receipt/ATPReceipt.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  5,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-C3",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "ece3fe8d09a82d5257fa3558373d83f0747066d210cd59fa642e6690cc3c090b",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/config/ProtocolConfigRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/SettlementFeePolicy.sol]",
+                           "additions":  [
+                                             "src/settlement/SettlementFeePolicy.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-C4",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "ed3238a5571c042656712e5b8c36b94f9ba93117772cf0ac7fb4f16aa8ac5161",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/config/ProtocolConfigRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/SettlementEngine.sol, src/settlement/SettlementFeePolicy.sol, src/resolution/ResolutionManager.sol, src/receipt/ATPReceipt.sol]",
+                           "additions":  [
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/receipt/ATPReceipt.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  4,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-R1",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "006ffd6a7a78a70dbb38184735c371e85e5067102bf427cc7571a43c0d96148f",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/delegation/SessionExecutor.sol, src/settlement/EscrowVault.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/delegation/SessionExecutor.sol, src/settlement/EscrowVault.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol, src/config/ProtocolConfigRegistry.sol, src/delegation/DelegationManager.sol, src/delegation/SessionExecutorFactory.sol, src/receipt/ATPReceipt.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementFeePolicy.sol, src/token/SIN.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol, lib/openzeppelin-contracts/contracts/utils/Pausable.sol, lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol, lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol, lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol, lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol, lib/openzeppelin-contracts/contracts/proxy/Clones.sol]",
+                           "additions":  [
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/delegation/SessionExecutorFactory.sol",
+                                             "src/receipt/ATPReceipt.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/token/SIN.sol",
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+                                             "lib/openzeppelin-contracts/contracts/proxy/Clones.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  15,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-R2",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "ff9b100a9a4c0d2ee634fe0d983ef6c5d0763fac6550b0db10d6a0cdbe1683a7",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/automation/TimeExecutor.sol, src/config/ProtocolConfigRegistry.sol, src/delegation/SessionExecutor.sol, src/delegation/SessionExecutorFactory.sol, src/receipt/ATPReceipt.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementFeePolicy.sol, src/token/SIN.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol, lib/openzeppelin-contracts/contracts/utils/Pausable.sol, lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol, lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol, lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol, lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol, lib/openzeppelin-contracts/contracts/proxy/Clones.sol]",
+                           "additions":  [
+                                             "src/automation/TimeExecutor.sol",
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/delegation/SessionExecutor.sol",
+                                             "src/delegation/SessionExecutorFactory.sol",
+                                             "src/receipt/ATPReceipt.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/token/SIN.sol",
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+                                             "lib/openzeppelin-contracts/contracts/proxy/Clones.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  16,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-R3",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "4781019621826faecd795d7895a0689636b288e4016c21320a5e87bb1d8d94aa",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol, src/receipt/ATPReceipt.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol, src/receipt/ATPReceipt.sol, src/settlement/EscrowVault.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/SettlementFeePolicy.sol, src/resolution/ResolutionManager.sol]",
+                           "additions":  [
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/resolution/ResolutionManager.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  4,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-L1",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "08e288fce0380a9a5411215e44ae67b7234337732c432a4de7b7c03fdf6c5f58",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/resolution/ResolutionManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/resolution/ResolutionManager.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/settlement/SettlementFeePolicy.sol, src/delegation/DelegationManager.sol, src/token/SIN.sol]",
+                           "additions":  [
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/token/SIN.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  7,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ID-02",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "66f63fe60901c5cfc8a22fa3af789d7594f426391cef42d72009041175ff8f16",
+                           "old_fragment":  "source_footprint: [src/core/IntentValidator.sol, src/libraries/ATPHashing.sol, src/types/ATPTypes.sol]",
+                           "new_fragment":  "source_footprint: [src/core/IntentValidator.sol, src/libraries/ATPHashing.sol, src/types/ATPTypes.sol, src/libraries/ATPConstants.sol]",
+                           "additions":  [
+                                             "src/libraries/ATPConstants.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ID-04",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "ef6ee5fe9e7deb7385d66283f12c3024651faf1c4f053017617df54562cfa89d",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/libraries/ATPHashing.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/libraries/ATPHashing.sol, src/core/IntentValidator.sol, src/libraries/ATPConstants.sol]",
+                           "additions":  [
+                                             "src/core/IntentValidator.sol",
+                                             "src/libraries/ATPConstants.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ID-05",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "d2a35502f09bab2a920158204dfbbe71ae0cca09341f363a0f62e9ab2150b4c5",
+                           "old_fragment":  "source_footprint: [src/core/IntentValidator.sol, src/core/AtomCore.sol, src/delegation/SessionExecutor.sol]",
+                           "new_fragment":  "source_footprint: [src/core/IntentValidator.sol, src/core/AtomCore.sol, src/delegation/SessionExecutor.sol, src/delegation/DelegationManager.sol, lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol]",
+                           "additions":  [
+                                             "src/delegation/DelegationManager.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ID-06",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "d996ff39ea5b0fec08606da1b3bd24610519d480625e6c9147585bd6e61c6012",
+                           "old_fragment":  "source_footprint: [src/libraries/ATPHashing.sol, src/asset/AssetRegistry.sol, src/config/ProtocolConfigRegistry.sol, src/delegation/DelegationManager.sol]",
+                           "new_fragment":  "source_footprint: [src/libraries/ATPHashing.sol, src/asset/AssetRegistry.sol, src/config/ProtocolConfigRegistry.sol, src/delegation/DelegationManager.sol, src/core/IntentValidator.sol, src/libraries/ATPConstants.sol]",
+                           "additions":  [
+                                             "src/core/IntentValidator.sol",
+                                             "src/libraries/ATPConstants.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-LIFE-02",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "27905dad411c3b415f8b12e6b103d35aeca71fade73ae8fda8b2c55155b9ab41",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/resolution/ResolutionManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/resolution/ResolutionManager.sol, src/core/IntentValidator.sol, src/delegation/DelegationManager.sol]",
+                           "additions":  [
+                                             "src/core/IntentValidator.sol",
+                                             "src/delegation/DelegationManager.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-LIFE-03",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "0c2339dda030983eea43e758b5fe33b15b33136b2884d1b3db0b4654fd7d0e7d",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/resolution/ResolutionManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/resolution/ResolutionManager.sol, src/core/IntentValidator.sol, src/delegation/DelegationManager.sol]",
+                           "additions":  [
+                                             "src/core/IntentValidator.sol",
+                                             "src/delegation/DelegationManager.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-LIFE-06",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "70039b8a355017df283db194c7777723ea344ede3ec353e40b7e74d8075d08ac",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/config/ProtocolConfigRegistry.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, src/asset/AssetRegistry.sol]",
+                           "additions":  [
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/asset/AssetRegistry.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  4,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-LIFE-07",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "17745e95fa47e3097b4a0bde9f594d5a82d6559058cf9be940fba4cf2fbd62d7",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/core/IntentValidator.sol, src/delegation/DelegationManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/core/IntentValidator.sol, src/delegation/DelegationManager.sol, src/libraries/ATPHashing.sol, src/libraries/ATPConstants.sol]",
+                           "additions":  [
+                                             "src/libraries/ATPHashing.sol",
+                                             "src/libraries/ATPConstants.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-LIFE-09",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "288aa6f9e8038db651087240e06b2506aa127038bfcc56e7842ecc076582015c",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, src/delegation/SessionExecutor.sol]",
+                           "additions":  [
+                                             "src/delegation/SessionExecutor.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-LIFE-10",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "8973332a0a3041bfdc1d83c81569cc41388eefeddf4f4a5ceb97431a2d674d31",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/core/IntentValidator.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/SettlementFeePolicy.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/settlement/SettlementEngine.sol, src/resolution/ResolutionManager.sol, src/delegation/DelegationManager.sol, src/automation/TimeExecutor.sol]",
+                           "additions":  [
+                                             "src/core/IntentValidator.sol",
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/automation/TimeExecutor.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  9,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ATOM-04",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "84f1bba1514f3ca628879ee2c28f76154b1dcecedb5f739da379b677c5d8e3cb",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/config/ProtocolConfigRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/config/ProtocolConfigRegistry.sol, src/resolution/ResolutionManager.sol]",
+                           "additions":  [
+                                             "src/resolution/ResolutionManager.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ATOM-05",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "cfd47b2c0e7cd117a1f6a745eb7f0b4ce67941833f72ee7a7f02782b2572ae3a",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/automation/TimeExecutor.sol, src/config/ProtocolConfigRegistry.sol, src/delegation/DelegationManager.sol, src/delegation/SessionExecutor.sol, src/delegation/SessionExecutorFactory.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementFeePolicy.sol, src/receipt/ATPReceipt.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol, lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol, lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol]",
+                           "additions":  [
+                                             "src/automation/TimeExecutor.sol",
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/delegation/SessionExecutor.sol",
+                                             "src/delegation/SessionExecutorFactory.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/receipt/ATPReceipt.sol",
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  12,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ATOM-06",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "046b90d2c202e4e34ba222fb855589d351fd78c097e1b04c11e273889a730ae8",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/delegation/SessionExecutor.sol, src/settlement/EscrowVault.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/delegation/SessionExecutor.sol, src/settlement/EscrowVault.sol, src/config/ProtocolConfigRegistry.sol, src/delegation/DelegationManager.sol, src/delegation/SessionExecutorFactory.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, src/settlement/SettlementFeePolicy.sol, src/asset/AssetRegistry.sol, src/receipt/ATPReceipt.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol, lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol]",
+                           "additions":  [
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/delegation/SessionExecutorFactory.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "src/receipt/ATPReceipt.sol",
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  11,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-01",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "294c8159921cc5518cb48faf6546a7094968d9f224a159cb60d3414422d7f690",
+                           "old_fragment":  "source_footprint: [src/settlement/EscrowVault.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/EscrowVault.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-04",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "0a79ec7fbcc256876d46eecd37c0d308ab33ff6f76338723fa2a524a3598e1fc",
+                           "old_fragment":  "source_footprint: [src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, lib/openzeppelin-contracts/contracts/utils/math/Math.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-05",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "cdf98308356a877c427806ac271fd691492f70a65257b5506105c247d773f393",
+                           "old_fragment":  "source_footprint: [src/settlement/SettlementEngine.sol, src/settlement/SettlementFeePolicy.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/SettlementEngine.sol, src/settlement/SettlementFeePolicy.sol, src/core/AtomCore.sol]",
+                           "additions":  [
+                                             "src/core/AtomCore.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-06",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "40ec2c9e5ed3fdc9c2b9dc843f6efbc1ce9bced4c763b00015ad5fccf1069c19",
+                           "old_fragment":  "source_footprint: [src/settlement/SettlementEngine.sol, src/settlement/SettlementFeePolicy.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/SettlementEngine.sol, src/settlement/SettlementFeePolicy.sol, lib/openzeppelin-contracts/contracts/utils/math/Math.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-07",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "db61bc6e57cf00789c33093db33f26347879b79ed0f53295f58739a8b91c8b54",
+                           "old_fragment":  "source_footprint: [src/settlement/SettlementFeePolicy.sol, src/libraries/ATPConstants.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/SettlementFeePolicy.sol, src/settlement/SettlementEngine.sol, src/core/AtomCore.sol, src/types/ATPTypes.sol]",
+                           "additions":  [
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/core/AtomCore.sol",
+                                             "src/types/ATPTypes.sol"
+                                         ],
+                           "removals":  [
+                                            "src/libraries/ATPConstants.sol"
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-08",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "097a93dcc15b5749bd1a109ec35d636bd43ab732a07f71969215ecf0f1405c49",
+                           "old_fragment":  "source_footprint: [src/settlement/EscrowVault.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/EscrowVault.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-09",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "543040c8c3cfa604b78cdbe11efe7170ac10778009f7271fc1ed2c4d86965169",
+                           "old_fragment":  "source_footprint: [src/settlement/EscrowVault.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/EscrowVault.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-10",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "bead370dc2b1d927014fc1765e94f0506fb186b2ebf046a3b30c82aa6b255e9c",
+                           "old_fragment":  "source_footprint: [src/settlement/SettlementFeePolicy.sol, src/config/ProtocolConfigRegistry.sol, src/core/AtomCore.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/SettlementFeePolicy.sol, src/config/ProtocolConfigRegistry.sol, src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol]",
+                           "additions":  [
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/EscrowVault.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-PAY-11",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "56d969ca47acf76ad7b4d4a46cc560ebbb76c7e6b82200d75abee591c870f07b",
+                           "old_fragment":  "source_footprint: [src/settlement/EscrowVault.sol, src/settlement/SettlementFeePolicy.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/EscrowVault.sol, src/settlement/SettlementFeePolicy.sol, src/core/AtomCore.sol, src/automation/TimeExecutor.sol, src/config/ProtocolConfigRegistry.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/delegation/SessionExecutor.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, src/receipt/ATPReceipt.sol, lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol]",
+                           "additions":  [
+                                             "src/core/AtomCore.sol",
+                                             "src/automation/TimeExecutor.sol",
+                                             "src/config/ProtocolConfigRegistry.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/delegation/SessionExecutor.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/receipt/ATPReceipt.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  11,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ASSET-03",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "5ec2031038c09c47152458603cfccfe7a09c10655088e235e93e5c5f3f7881b7",
+                           "old_fragment":  "source_footprint: [src/asset/AssetRegistry.sol, src/settlement/SettlementEngine.sol]",
+                           "new_fragment":  "source_footprint: [src/asset/AssetRegistry.sol, src/settlement/SettlementEngine.sol, src/core/AtomCore.sol, src/resolution/ResolutionManager.sol]",
+                           "additions":  [
+                                             "src/core/AtomCore.sol",
+                                             "src/resolution/ResolutionManager.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ASSET-05",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "4c69e7f0fd17243b81b0153553e826aa40c4678a340fd7cc91b71f030ff0eb6b",
+                           "old_fragment":  "source_footprint: [src/asset/AssetRegistry.sol, src/settlement/SettlementEngine.sol]",
+                           "new_fragment":  "source_footprint: [src/asset/AssetRegistry.sol, src/settlement/SettlementEngine.sol, src/core/AtomCore.sol, src/config/ProtocolConfigRegistry.sol]",
+                           "additions":  [
+                                             "src/core/AtomCore.sol",
+                                             "src/config/ProtocolConfigRegistry.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-ASSET-07",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "13726ef545acbf33891cfe29c79be2bf1d77945712802400a9f3aaefff199794",
+                           "old_fragment":  "source_footprint: [src/asset/AssetRegistry.sol, src/core/AtomCore.sol, src/receipt/ATPReceipt.sol]",
+                           "new_fragment":  "source_footprint: [src/asset/AssetRegistry.sol, src/core/AtomCore.sol, src/receipt/ATPReceipt.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol]",
+                           "additions":  [
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/EscrowVault.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  3,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-DEL-02",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "869b1cdf922b04b8bc432876b5a31373a7de3859d7e805ec0199d3e1d093fedb",
+                           "old_fragment":  "source_footprint: [src/delegation/DelegationManager.sol, src/core/AtomCore.sol]",
+                           "new_fragment":  "source_footprint: [src/delegation/DelegationManager.sol, src/core/AtomCore.sol, src/libraries/ATPConstants.sol]",
+                           "additions":  [
+                                             "src/libraries/ATPConstants.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-DEL-09",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "24c958c8fe57b3f53e4e0771900af1d660ea977c777f21601673216a979fac6b",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/delegation/DelegationManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/delegation/DelegationManager.sol, src/libraries/ATPConstants.sol]",
+                           "additions":  [
+                                             "src/libraries/ATPConstants.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-DEL-10",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "ed6b933e079d72a288ffb67a44eb3494dfd531c4564df0fecafbfe46562c300d",
+                           "old_fragment":  "source_footprint: [src/core/AtomCore.sol, src/delegation/DelegationManager.sol]",
+                           "new_fragment":  "source_footprint: [src/core/AtomCore.sol, src/delegation/DelegationManager.sol, src/libraries/ATPConstants.sol]",
+                           "additions":  [
+                                             "src/libraries/ATPConstants.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-DEL-11",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "00263307d9af8263a3cb3e76810a91efdd5bcf652314b3b0640b5e8107cda7b4",
+                           "old_fragment":  "source_footprint: [src/delegation/SessionExecutor.sol, src/core/AtomCore.sol, src/config/ProtocolConfigRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/delegation/SessionExecutor.sol, src/core/AtomCore.sol, src/config/ProtocolConfigRegistry.sol, src/delegation/DelegationManager.sol, src/delegation/SessionExecutorFactory.sol, lib/openzeppelin-contracts/contracts/proxy/Clones.sol]",
+                           "additions":  [
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/delegation/SessionExecutorFactory.sol",
+                                             "lib/openzeppelin-contracts/contracts/proxy/Clones.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  3,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-DEL-12",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "a343b6e238eee85044c72ecd375b33ec8b76c65e762a38872a345051b3efb5fe",
+                           "old_fragment":  "source_footprint: [src/delegation/SessionExecutor.sol]",
+                           "new_fragment":  "source_footprint: [src/delegation/SessionExecutor.sol, lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-CFG-02",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "93734cf03e725e436e8ecc329d0ba61363915a8d4d23967b83be4a0c4c8aa44c",
+                           "old_fragment":  "source_footprint: [src/config/ProtocolConfigRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/config/ProtocolConfigRegistry.sol, src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/settlement/SettlementFeePolicy.sol, src/settlement/SettlementEngine.sol, src/delegation/DelegationManager.sol, src/resolution/ResolutionManager.sol, src/libraries/ATPConstants.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol]",
+                           "additions":  [
+                                             "src/core/AtomCore.sol",
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/libraries/ATPConstants.sol",
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  9,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-CFG-05",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "60829009b921af7c9c9f27e3ca853e89b74efd340ca6508be2ea3b2bf2a7ca4b",
+                           "old_fragment":  "source_footprint: [src/config/ProtocolConfigRegistry.sol, src/core/AtomCore.sol, src/settlement/SettlementEngine.sol]",
+                           "new_fragment":  "source_footprint: [src/config/ProtocolConfigRegistry.sol, src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/settlement/SettlementFeePolicy.sol, src/resolution/ResolutionManager.sol, src/automation/TimeExecutor.sol]",
+                           "additions":  [
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/automation/TimeExecutor.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  5,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-CFG-06",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "d9a15b7b5ffa20920b36bd6c22d91d556cd41879975cec9bd5f9ae7f674906ac",
+                           "old_fragment":  "source_footprint: [src/config/ProtocolConfigRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/config/ProtocolConfigRegistry.sol, src/core/AtomCore.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol]",
+                           "additions":  [
+                                             "src/core/AtomCore.sol",
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  3,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-AUTH-01",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "c4415988d18f6c56d90994a6a84137681a71505f4caa79dc168fa1f22751bc2f",
+                           "old_fragment":  "source_footprint: [src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-AUTH-02",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "ccb791df81122cab647e7ee5615221a34e1ba4bad569c3244809c52a6f47e9dd",
+                           "old_fragment":  "source_footprint: [src/config/ProtocolConfigRegistry.sol, src/core/AtomCore.sol]",
+                           "new_fragment":  "source_footprint: [src/config/ProtocolConfigRegistry.sol, src/core/AtomCore.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol, lib/openzeppelin-contracts/contracts/utils/Pausable.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+                                             "lib/openzeppelin-contracts/contracts/utils/Pausable.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  2,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-AUTH-03",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "31a80bc3938f6c8c024597a00b5d7f906b2ffb558bffbaf0719a4954111700d7",
+                           "old_fragment":  "source_footprint: [src/settlement/SettlementFeePolicy.sol]",
+                           "new_fragment":  "source_footprint: [src/settlement/SettlementFeePolicy.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-AUTH-04",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "1996daac7bc39b617e28396b0a0a6be9356cae922d882755882cc243aeac290b",
+                           "old_fragment":  "source_footprint: [src/resolution/ResolutionManager.sol, src/core/AtomCore.sol, src/settlement/SettlementEngine.sol]",
+                           "new_fragment":  "source_footprint: [src/resolution/ResolutionManager.sol, src/core/AtomCore.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol]",
+                           "additions":  [
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  3,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-AUTH-05",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "8afae70c22db0c065f51d85e25ee17ba21c34b178f18aa5c03ada0cda043cd96",
+                           "old_fragment":  "source_footprint: [script/DeployATP.s.sol, src/config/ProtocolConfigRegistry.sol]",
+                           "new_fragment":  "source_footprint: [script/DeployATP.s.sol, src/config/ProtocolConfigRegistry.sol, src/settlement/EscrowVault.sol, src/asset/AssetRegistry.sol, src/delegation/DelegationManager.sol, src/resolution/ResolutionManager.sol, src/settlement/SettlementEngine.sol, src/settlement/SettlementFeePolicy.sol, lib/openzeppelin-contracts/contracts/access/AccessControl.sol]",
+                           "additions":  [
+                                             "src/settlement/EscrowVault.sol",
+                                             "src/asset/AssetRegistry.sol",
+                                             "src/delegation/DelegationManager.sol",
+                                             "src/resolution/ResolutionManager.sol",
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/SettlementFeePolicy.sol",
+                                             "lib/openzeppelin-contracts/contracts/access/AccessControl.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  7,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-REC-01",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "987a46b46760d92eba3d497a928ba135dc3e54ad91a097c2bb92afdb7a824eec",
+                           "old_fragment":  "source_footprint: [src/receipt/ATPReceipt.sol, src/core/AtomCore.sol]",
+                           "new_fragment":  "source_footprint: [src/receipt/ATPReceipt.sol, src/core/AtomCore.sol, lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-REC-02",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "23e402865f67df9a18c7bceadb0b36a02b2d8d1bcf9d2f72775ffd1d86bee893",
+                           "old_fragment":  "source_footprint: [src/receipt/ATPReceipt.sol, src/core/AtomCore.sol]",
+                           "new_fragment":  "source_footprint: [src/receipt/ATPReceipt.sol, src/core/AtomCore.sol, lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-REC-03",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "ca3f14d893dca555cda5d939c4492e3fbcf29ab7c7c36b8d33580214b0e46b51",
+                           "old_fragment":  "source_footprint: [src/receipt/ATPReceipt.sol]",
+                           "new_fragment":  "source_footprint: [src/receipt/ATPReceipt.sol, lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol]",
+                           "additions":  [
+                                             "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  1,
+                           "full_claim_status":  "OPEN"
+                       },
+                       {
+                           "property_id":  "CAEM-REC-04",
+                           "operation":  "REPLACE_EXACT_SOURCE_FOOTPRINT_FRAGMENT",
+                           "expected_row_occurrences":  1,
+                           "baseline_row_sha256":  "a2dff8cf5502c8ed8af9b35100d769ef2d2eff2d40d2fbda0fb30d34f1bd834d",
+                           "old_fragment":  "source_footprint: [src/receipt/ATPReceipt.sol, src/core/AtomCore.sol, src/asset/AssetRegistry.sol]",
+                           "new_fragment":  "source_footprint: [src/receipt/ATPReceipt.sol, src/core/AtomCore.sol, src/asset/AssetRegistry.sol, src/settlement/SettlementEngine.sol, src/settlement/EscrowVault.sol, lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol]",
+                           "additions":  [
+                                             "src/settlement/SettlementEngine.sol",
+                                             "src/settlement/EscrowVault.sol",
+                                             "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol"
+                                         ],
+                           "removals":  [
+
+                                        ],
+                           "expected_pair_delta":  3,
+                           "full_claim_status":  "OPEN"
+                       }
+                   ]
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "publicEndpoint": "https://bsc-testnet-rpc.publicnode.com",
+    "checks": [
+      {
+        "method": "eth_chainId",
+        "exception": "HTTPError"
+      },
+      {
+        "method": "eth_getCode",
+        "exception": "HTTPError"
+      }
+    ]
+  },
+  {
+    "publicEndpoint": "https://bsc-testnet.publicnode.com",
+    "checks": [
+      {
+        "method": "eth_chainId",
+        "exception": "HTTPError"
+      },
+      {
+        "method": "eth_getCode",
+        "exception": "HTTPError"
+      }
+    ]
+  },
+  {
+    "publicEndpoint": "https://lb.drpc.live/bnb-testnet",
+    "checks": [
+      {
+        "method": "eth_chainId",
+        "exception": "HTTPError"
+      },
+      {
+        "method": "eth_getCode",
+        "exception": "HTTPError"
+      }
+    ]
+  }
+]

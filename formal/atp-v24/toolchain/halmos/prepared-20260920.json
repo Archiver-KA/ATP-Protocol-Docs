@@ -1,0 +1,61 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "sourceBuildsRun": 0,
+  "proofsRun": 0,
+  "requiredHeavySlotAuthorization": true,
+  "runs": [
+    {
+      "runId": "20260920T141636049911Z-composition",
+      "status": "PREPARED_ONLY",
+      "checks": [
+        "check_AwardEligibilityAndEndpointsAtTf",
+        "check_FailedFeeClaimIndependentOfFinality",
+        "check_FirstFinalityBSOrAward",
+        "check_MixedRoutesCloseExactlyAtTn",
+        "check_SecondPayoutRollbackAndSamePackageRetry",
+        "check_StrictExpiryAndFreshPackage"
+      ],
+      "allDeclaredChecksSelected": true,
+      "loopBound": 64,
+      "requiredFiniteCaseCoverage": "PENDING",
+      "harnessSha256": "4d9b9100468105a91bfc8472b6f726dccde3dfcdfe9c7cd2375d726cc1bae328",
+      "artifactCount": 25,
+      "artifactHashesSha256": "d4fe95b401be36cb791cbae6dadeb1bf78d82346fee2175e121d380c0b3dde63",
+      "verifiedReadOnlyAndNetworkIsolation": true,
+      "pythonCachePrefixesStayedEmpty": true,
+      "command": "python formal/atp-v24/toolchain/halmos/source-proof-runner.py --prepared C:\\Sinera\\ATP\\formal\\atp-v24\\toolchain\\halmos\\runs\\20260920T141636049911Z-composition --execute"
+    },
+    {
+      "runId": "20260920T141712110009Z-vault",
+      "status": "PREPARED_ONLY",
+      "checks": [
+        "check_TwoAtomSharedLiabilityIsolation"
+      ],
+      "allDeclaredChecksSelected": false,
+      "loopBound": 2,
+      "requiredFiniteCaseCoverage": "NOT_CLAIMED",
+      "harnessSha256": "039ade305a0c7c2ca5e409fc6077853e9013105625c22ee422c33dfa945c3873",
+      "artifactCount": 25,
+      "artifactHashesSha256": "e2fc82a9bdfc77554f12a49b594e666b04e6fa4fa84d544d8ba2312acbb7531b",
+      "verifiedReadOnlyAndNetworkIsolation": true,
+      "pythonCachePrefixesStayedEmpty": true,
+      "command": "python formal/atp-v24/toolchain/halmos/source-proof-runner.py --prepared C:\\Sinera\\ATP\\formal\\atp-v24\\toolchain\\halmos\\runs\\20260920T141712110009Z-vault --execute"
+    },
+    {
+      "runId": "20260920T141747537044Z-vault",
+      "status": "PREPARED_ONLY",
+      "checks": [
+        "check_WrongEngineCannotSettle"
+      ],
+      "allDeclaredChecksSelected": false,
+      "loopBound": 2,
+      "requiredFiniteCaseCoverage": "NOT_CLAIMED",
+      "harnessSha256": "039ade305a0c7c2ca5e409fc6077853e9013105625c22ee422c33dfa945c3873",
+      "artifactCount": 25,
+      "artifactHashesSha256": "7930a636a79b9b0a16b5eab5da089fb412923d2ee5fbef68904e8ca4c3884ba9",
+      "verifiedReadOnlyAndNetworkIsolation": true,
+      "pythonCachePrefixesStayedEmpty": true,
+      "command": "python formal/atp-v24/toolchain/halmos/source-proof-runner.py --prepared C:\\Sinera\\ATP\\formal\\atp-v24\\toolchain\\halmos\\runs\\20260920T141747537044Z-vault --execute"
+    }
+  ]
+}

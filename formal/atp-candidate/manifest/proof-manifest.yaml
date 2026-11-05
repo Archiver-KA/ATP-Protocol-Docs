@@ -1,0 +1,346 @@
+schema: atp-private-proof-manifest-v2
+candidate: atp-candidate
+generated_at: 2026-08-12
+overall_status: FORMAL_RELEASE_BLOCKED
+permitted_overall_claim: PARTIAL_SCOPED_FORMAL_EVIDENCE_ONLY
+
+manifest_validation:
+  validator: formal/atp-candidate/manifest/validate-proof-manifest.ps1
+  validator_sha256: 06e18ef7ae2e97761120646bd8bec6f74625a42954d5cf843dc9cace820e5f35
+  identifier_validator: formal/atp-candidate/manifest/validate-formal-identifiers.ps1
+  identifier_validator_sha256: c74e63d19a5ec451e21d2ff851c2e3e4c62007328f7b62c501cf9d3e092e94cd
+  result: PASS_HASH_BOUND_ARTIFACTS_AND_BLOCKED_STATUS
+
+privacy:
+  source_upload: forbidden
+  hosted_prover: forbidden
+  proof_network: none
+  bootstrap_network: explicit_artifact_acquisition_only
+
+promotion_policy:
+  full_claim_default: OPEN
+  bounded_or_finite_evidence_never_closes_full_claim: true
+  source_proof_requires_complete_composition_and_independent_review: true
+  bytecode_proof_requires_evm_semantics_and_frozen_compiler_input: true
+  non_assumable_gates: [ASM-REFINEMENT-01, ASM-CUTOFF-01]
+
+claim_register:
+  file: formal/atp-candidate/manifest/property-catalog.yaml
+  mandatory_entries: 83
+  composition_components: 13
+  atomic_claims: 70
+  registered_entries: 83
+  sha256: 646b5151cd8de18c11ea32196d2e6325b3203ae48da93c32f78349d2238963af
+  validator: formal/atp-candidate/manifest/validate-property-catalog.ps1
+  validator_sha256: ddd44dc348731b76385638efcd6b1014e1232d228a624195b0d7fdc978286a34
+  validation: PASS_83_OF_83_403_FOOTPRINT_PAIRS_REPAIR_V1_APPLIED_ALL_FULL_CLAIMS_OPEN
+
+assumption_register:
+  file: formal/atp-candidate/manifest/assumptions.yaml
+  entries: 19
+  sha256: 2c67ce243438424d5c96050823dd5657c9a541876d29f794103891532f60cd15
+  safety_liveness_split: true
+  reverse_dependencies_match_catalog: true
+  status: F0_DRAFT_UNAPPROVED
+
+source_traceability:
+  detailed_anchor_file: formal/atp-candidate/manifest/source-map.csv
+  detailed_anchor_sha256: 1fada91f94d5428ff61d7987dfc875b13313b7579d63d84fb14995d1afb1c2bb
+  complete_path_index: formal/atp-candidate/manifest/source-coverage.csv
+  complete_path_index_sha256: ac792977bba7706e1ee12fce7cecd610abcab1486e1b3b1641ff8d1b3ce30195
+  coverage_generator: formal/atp-candidate/manifest/generate-source-coverage.ps1
+  coverage_generator_sha256: 83b0a7891b73b0305d5e484f7d28d601514e80c87476cb21d641d8409ca84a2a
+  completeness_index: formal/atp-candidate/manifest/source-map-completeness.csv
+  completeness_index_sha256: e03715d21cb84b07df766d96e0499a1351ebe2d7baea2fa8633f43bb3e84ff0e
+  validator: formal/atp-candidate/manifest/validate-source-map.ps1
+  validator_sha256: 7d63e3da1dce76dcce5a0c778d57a5d52e55fc1d86f52e5fe24ada4e74c90532
+  mapped_claims: 83
+  catalog_footprint_pairs: 403
+  syntactic_anchors: 3251
+  status: PASS_SYNTACTIC_FOOTPRINT_REPAIR_FULL_CLAIMS_AND_INDEPENDENT_SEMANTIC_PROOF_REFINEMENT_OPEN
+
+candidate_boundary:
+  production_paths: [src, script, foundry.toml, remappings.txt, lib]
+  vcs_commit: OPEN_WORKSPACE_HAS_NO_GIT_METADATA
+  standard_json_input_hash: 635d6366a787597c68cf6a9b43b08d2681eb462b112f09ee454ffa0d9828c2c4
+  standard_json_output_hash: 0d05e5a40fb6627e1de875d9c7ac816a60fb4accd2ce408e3f97c396ef547742
+  standard_json_status: CAPTURED_REPLAYED_TARGET_CLOSURE_NOT_COMPILER_OR_BYTECODE_PROVED
+  source_manifest_file: formal/atp-candidate/manifest/candidate-source-manifest.sha256
+  source_manifest_entries: 697
+  source_manifest_sha256: ae1ef27932bb3250e48792e4d766874de60d9027b68aabe1ef0b2c610e580329
+  source_manifest_generator: formal/atp-candidate/toolchain/generate-source-manifest.ps1
+  source_manifest_generator_sha256: 5b030a6497373296d61e899d6becb167023d0e996beb908a63ead6c79503b80a
+  toolchain_lock: formal/atp-candidate/manifest/toolchain-lock.json
+  toolchain_lock_sha256: a968fc6a04f32004e020e70ec6e98f7fe1b3cf49936c4b8fc8b3d977c17dfdd5
+
+model_evidence_root:
+  artifact: formal/atp-candidate/model/evidence/evidence-manifest.json
+  sha256: 91a36fc9ee458dec1b94ab58af362f2b47e3d7e03ede5959702f5f435d749f1e
+  validator: formal/atp-candidate/model/validate-evidence-manifest.ps1
+  validator_sha256: 45538b7667f67129cebddbb2498f111abbd9101506e5d8132b7e338629df636b
+  result: PASS_67_HASH_BOUND_ARTIFACTS_REUSED_VALIDATORS
+
+independent_audit:
+  artifact: formal/atp-candidate/INDEPENDENT_FORMAL_GAP_AUDIT_V2.md
+  sha256: f0f690961f695e4711e38cde0e60860018061c6060e2fc3c068ff4e8f5413f5c
+  cutoff: FREEZE_FINAL_V3
+  result: FORMAL_RELEASE_BLOCKED_PARTIAL_SCOPED_FORMAL_EVIDENCE_ONLY
+  binding: ONE_WAY_PROOF_MANIFEST_TO_REPORT_NO_HASH_CYCLE
+
+validator_remediation_review:
+  artifact: formal/atp-candidate/FORMAL_VALIDATOR_REMEDIATION_REVIEW.md
+  sha256: 69c593c71e220c6cd60591bc3657f76ded84be061257aee724a1b18a62dca8bc
+  cutoff: REMEDIATION_FREEZE_FINAL
+  result: TARGETED_REMEDIATION_PASS_FGA2_08_PARTIAL_FORMAL_RELEASE_BLOCKED
+  full_claims: OPEN_83_OF_83
+  binding: ONE_WAY_PROOF_MANIFEST_TO_REPORT_NO_HASH_CYCLE
+
+semantic_footprint_baseline_review:
+  artifact: formal/atp-candidate/manifest/semantic-footprint-review/semantic-footprint-review.json
+  sha256: ece57f62381add430ed65c23bb1440917c15c0dc0fd6182423ea3bf523491d3d
+  checksum: formal/atp-candidate/manifest/semantic-footprint-review/semantic-footprint-review.sha256
+  checksum_sha256: 65c3a85d34e85c8feb65be553a5942d55e655e47ad22be75a143075ecbefe079
+  validator: formal/atp-candidate/manifest/semantic-footprint-review/validate-semantic-footprint-review.ps1
+  validator_sha256: c36bb19aac40427cf3746ea62a7ae15d59fd22efdd7c490de6b52bf415dae115
+  readme: formal/atp-candidate/manifest/semantic-footprint-review/README.md
+  readme_sha256: 476abb1039501559c7adc5550c2ebee4891339bbab86eca6da3158ce8e2950f2
+  result: FROZEN_BASELINE_30_ADEQUATE_51_PARTIAL_2_ABSTRACT_ONLY
+  missing_path_references: 203
+  full_claims: OPEN_83_OF_83
+  validation_mode: HASH_BOUND_BASELINE_SUPERSEDED_BY_APPLIED_REPAIR_NOT_REEXECUTED
+
+semantic_footprint_repair_v1_proposal:
+  artifact: formal/atp-candidate/manifest/semantic-footprint-repair/v1/repair-proposal.json
+  sha256: 5ba39623fd7e179c591ea55900e176ea3b29b364f482b49f8c97a9b8481b272a
+  patch_plan: formal/atp-candidate/manifest/semantic-footprint-repair/v1/catalog-footprint-patch-plan.json
+  patch_plan_sha256: fd90d80ec8d8d6f1504d8093888d7367124c9c811d76364f71a52ba8dcff9849
+  preview: formal/atp-candidate/manifest/semantic-footprint-repair/v1/property-catalog.repaired.preview.yaml
+  preview_sha256: 646b5151cd8de18c11ea32196d2e6325b3203ae48da93c32f78349d2238963af
+  worklist: formal/atp-candidate/manifest/semantic-footprint-repair/v1/source-map-repair-worklist.csv
+  worklist_sha256: 8e0b2e3d885c192af5655e6905578cf6396b7cb7cfd8b190f150ada968824d1a
+  checksum: formal/atp-candidate/manifest/semantic-footprint-repair/v1/repair-artifacts.sha256
+  checksum_sha256: f12784923f88dc57f39e756d8092331e34ef3f67be3474a8ec6f3ef556831b4d
+  validator: formal/atp-candidate/manifest/semantic-footprint-repair/v1/validate-repair.ps1
+  validator_sha256: 23944078ef33dc67ea542bbe80f7ed313545573ecc658b98db17d841842ddb00
+  readme: formal/atp-candidate/manifest/semantic-footprint-repair/v1/README.md
+  readme_sha256: fdefd2465c4605f7d35cbc701fbe55f4e07d400eb1f18ba5b47cd4f17d989a1d
+  result: FROZEN_PROPOSAL_53_CLAIMS_203_ADDITIONS_1_REMOVAL_201_TO_403_PAIRS
+  full_claims: OPEN_83_OF_83
+  validation_mode: HASH_BOUND_HISTORICAL_PROPOSAL_NOT_REEXECUTED_AFTER_APPLICATION
+
+semantic_footprint_repair_v1_independent_audit:
+  artifact: formal/atp-candidate/manifest/semantic-footprint-repair/v1-audit/INDEPENDENT_AUDIT.md
+  sha256: 4db780c6a518674d70fb8427d8e6f06ab5734f722590559bc6b29e35d116fd90
+  critical_review: formal/atp-candidate/manifest/semantic-footprint-repair/v1-audit/critical-addition-review.csv
+  critical_review_sha256: 806fc1e29eedf13ecde9924daa15d566670e3582b77d718069025f754444c3eb
+  inherited_review: formal/atp-candidate/manifest/semantic-footprint-repair/v1-audit/inherited-addition-review.csv
+  inherited_review_sha256: 08c14910b69c63c567e589064d88227b858c66c68f5da9b7111bf0beec98aa9e
+  checksum: formal/atp-candidate/manifest/semantic-footprint-repair/v1-audit/audit-artifacts.sha256
+  checksum_sha256: b4a663d346bd2445010d058d52079e0c58c6ce50b16405494bde63a47455066e
+  validator: formal/atp-candidate/manifest/semantic-footprint-repair/v1-audit/validate-v1-audit.ps1
+  validator_sha256: 01e1d6a05c7b309256fad2dbf3e09bfaf303d71ad92453bf1748b5a952c01a3b
+  result: PASS_PROPOSAL_SCOPE_19_CRITICAL_CLAIMS_147_CRITICAL_REFS_46_INHERITED_ADDITIONS
+  full_claims: OPEN_83_OF_83
+  validation_mode: HASH_BOUND_PRE_APPLICATION_AUDIT_NOT_REEXECUTED_AFTER_APPLICATION
+
+semantic_footprint_repair_v1_applied_review:
+  artifact: formal/atp-candidate/manifest/semantic-footprint-repair/v1-applied-review/applied-artifacts.sha256
+  sha256: 977534d64d00bb64261843e70936d99d6626ce281b03fddb8006e1b20a1d30d7
+  readme: formal/atp-candidate/manifest/semantic-footprint-repair/v1-applied-review/README.md
+  readme_sha256: 43b71dedb95363f4edb89d5a541ce9dff1b66985b3e5305bd06a791b1f7d243b
+  validator: formal/atp-candidate/manifest/semantic-footprint-repair/v1-applied-review/validate-v1-applied.ps1
+  validator_sha256: 8dce29a6c028579b0cd5f28b4462d38cfd05f5fa14ccf079cd1e714fa1a0bf1a
+  result: PASS_SYNTACTIC_REPAIR_83_CLAIMS_403_PAIRS_3251_ANCHORS_STATUSES_OPEN
+  independent_semantic_reproduction: OPEN
+  source_refinement: OPEN
+  full_claims: OPEN_83_OF_83
+
+refinement_inventory:
+  label: CONDITIONAL_PASS_INVENTORY_ONLY
+  result: CONDITIONAL_77_ENTRYPOINTS_15_ARTIFACTS_77_ALPHA_ROWS_44_TRACES_10_OPEN_SCOPE_EXCEPTIONS
+  entrypoints: formal/atp-candidate/refinement/entrypoints.csv
+  entrypoints_sha256: 3aab5b182ada646fe5de4df4ffa035ba98addfa9f3dd9b87f7aa4ee7e265e494
+  alpha_map: formal/atp-candidate/refinement/alpha-map.csv
+  alpha_map_sha256: 6fc2361d8619e2730c2c6bf80973b1d9c1c3bf2a4bd356444f0b595779090a07
+  trace_obligations: formal/atp-candidate/refinement/trace-obligations.csv
+  trace_obligations_sha256: 107bc7d794f49d9679135420d50505b4b8662dbaa39a368be39d91d1a199eae8
+  scope_exceptions: formal/atp-candidate/refinement/claim-scope-exceptions.csv
+  scope_exceptions_sha256: 99efcd8646b0e252a0b4e86a2847c464123fa5dcd9f1e6fa200da74e5edcff25
+  validator: formal/atp-candidate/refinement/validate-refinement-inventory.ps1
+  validator_sha256: fd2b8388a9dec6f9a233a81e5e6f6e7599efd5105bc6a6e7f4e193946af85f09
+  readme: formal/atp-candidate/refinement/README.md
+  readme_sha256: 256c445940a950d7b62a0f358f0b86c36ebcba35b2e80fabe19cf86e4b1a827a
+  independent_audit_residuals: TEN_OPEN_SCOPE_EXCEPTIONS_NO_R1_R2_R3_THEOREM_NO_SUCCESS_REVERT_CALLBACK_BATCH_OR_GENERIC_N_COMPOSITION_PROOF
+  r1_forward_simulation: OPEN
+  r2_revert_stutter: OPEN
+  r3_observation_preservation: OPEN
+  full_claim_gate: OPEN_INVENTORY_IS_NOT_REFINEMENT_PROOF
+
+proof_lanes:
+  - lane: isabelle_generic_finite_set_abstract_slice
+    label: PARAMETRIC_PROVED_ABSTRACT_SLICE
+    result: PASS_CLEAN_BUILD_23_DECLARATIONS_NO_ADMITS_NONVACUOUS
+    artifact: formal/atp-candidate/model/evidence/isabelle/result.json
+    sha256: 3b1d793af92511e009855db64471b7abcccc130fca5fc35dcbc8c5f8263e2b40
+    claim_map: formal/atp-candidate/model/evidence/isabelle/claim-map.csv
+    claim_map_sha256: bc10acc4207b7e1cf83ee4d68fe8189ff06b04dad225b912cc3ecf01d7095883
+    claim_map_validator: formal/atp-candidate/model/evidence/isabelle/validate-claim-map.ps1
+    claim_map_validator_sha256: 96f220a5e20d97b657986da609603a1208ac093ed0a0796ab9ca85ffedc1e4a7
+    full_claim_gate: OPEN_SOLIDITY_REFINEMENT_AND_COMPOSITION
+
+  - lane: mcmas_ctl_atl_multi_atom_slices
+    label: MODEL_CHECKED_SLICE
+    result: PASS_98_OF_98_TRUE_SEVEN_SCENARIOS_SEVEN_MUTANTS_KILLED
+    artifact: formal/atp-candidate/model/evidence/mcmas/normalized-results.json
+    sha256: 7a7b80b113f61642570bff9920f4b10e11e2f23b78f15faec73edfa0449a9b22
+    claim_map: formal/atp-candidate/model/evidence/mcmas/claim-map.csv
+    claim_map_sha256: 76dbee1097fd3fab6465fdebc4229b01d93f4468b33ff2cf3e50a1d3d6d00914
+    claim_map_validator: formal/atp-candidate/model/evidence/mcmas/validate-claim-map.ps1
+    claim_map_validator_sha256: c8aa0492fae6f0d4e62da28318fef4853fb1aba7104cd75543f00482070af24c
+    sensitivity_artifact: formal/atp-candidate/model/evidence/mcmas/sensitivity/normalized-result.json
+    sensitivity_artifact_sha256: c61654b87cccff39bbf94537121eb652cfd75c911505bafe58e82b05894e2f96
+    sensitivity_validator: formal/atp-candidate/model/mcmas/validate-no-fairness-safety.ps1
+    sensitivity_validator_sha256: f75b88e887043777a1687090cd7ae976d61a2a9a215d184a2743ae20f726ebc4
+    full_claim_gate: OPEN_BOUNDED_MODEL_AND_SOURCE_REFINEMENT
+
+  - lane: nusmv_ctl_ltl_single_atom_slice
+    label: MODEL_CHECKED_SLICE
+    result: PASS_13_OF_13_TRUE_DEADLINE_MUTANT_KILLED_CTL_AND_LTL_COUNTEREXAMPLES
+    artifact: formal/atp-candidate/model/evidence/nusmv/normalized-result.json
+    sha256: 6cb8968b3c684f2b0c6f52c77f28535603110e3d3f10e1ef308f070eeabf2a10
+    claim_map: formal/atp-candidate/model/nuxmv/claim-map.csv
+    claim_map_sha256: c505af19f05fd33492184edecda7d43c4772aae00640f198de3ed5826d48dd0b
+    claim_map_validator: formal/atp-candidate/model/nuxmv/validate-claim-map.ps1
+    claim_map_validator_sha256: 02a3b312b9d4d85674a5c42d043c5f9c3f06b985545b52f71281ba836bebbbba
+    checksum: formal/atp-candidate/model/evidence/nusmv/checksums.sha256
+    checksum_sha256: a53741b11a5f408ac612bd80a434af11bebce5f3b59545ae82a93abddf80c461
+    checksum_validator: formal/atp-candidate/model/nuxmv/validate-checksums.ps1
+    checksum_validator_sha256: 80daa6f29e1c0e2a296c303ce40b0694765a4195c79442368859a150ecc97e38
+    engine: NuSMV_2_7_0_LGPL_NOT_NUXMV
+    full_claim_gate: OPEN_BOUNDED_MODEL_AND_SOURCE_REFINEMENT
+
+  - lane: source_linked_foundry_witnesses
+    label: TESTED
+    result: PASS_7_OF_7_WITH_512_FUZZ_EXECUTIONS
+    artifact: formal/atp-candidate/source-link/results/2026-08-10-foundry-1.5.1/normalized-result.json
+    sha256: 4b54cdbe05ea94dbc1a71fc26bd35aed16d61f4a159e70f695c844f52d0d0fe0
+    claim_map: formal/atp-candidate/source-link/claim-to-source.csv
+    claim_map_sha256: db1ce6ceade30a9974717722cdda564e017f2e67b46efcfcfa75873f1232ce73
+    claim_map_validator: formal/atp-candidate/source-link/verify-source-links.ps1
+    claim_map_validator_sha256: b67740f2529d70447653ac054899f55ca73c794ed42e34ef7e77b471c75ec8f5
+    evidence_validator: formal/atp-candidate/source-link/verify-run-evidence.ps1
+    evidence_validator_sha256: 9ad5a97d0c02391764e90c5b5d9741f1d2926c370422c9576c4e1575ac0729a9
+    full_claim_gate: OPEN_NOT_SYMBOLIC_OR_EXHAUSTIVE
+
+  - lane: halmos_production_import_scoped_source_proofs
+    label: SOURCE_CHECKED_SCOPED
+    result: PASS_16_PREDICATES_57_PATHS_NINE_OF_NINE_SELECTED_MUTANTS_KILLED
+    artifact: formal/atp-candidate/source-proof/canonical-evidence.json
+    sha256: 723fa7129b2d7badd441a94a65d20784a5f8164d738d181ded1c6d5bb763d6ba
+    normalized_artifact: formal/atp-candidate/source-proof/canonical-evidence.normalized.json
+    normalized_artifact_sha256: 9ff770dbd57faa812d87bd7fb115bbb22a38bc9ba93ca31d2e052101b67c2c13
+    claim_map: formal/atp-candidate/source-proof/source-claim-map.json
+    claim_map_sha256: 3051ee4df00dadaca66ce95843c931e56a79e72e78f15cac96dd0810b7d73122
+    claim_map_validator: formal/atp-candidate/source-proof/verify-canonical-evidence.ps1
+    claim_map_validator_sha256: 8ff20936529f4e6a0ef040d1b40a735217a978858286821585ae70e8b87e0b08
+    validation_mode: HISTORICAL_HASH_BOUND_PRE_SEMANTIC_FOOTPRINT_REPAIR_NOT_REEXECUTED
+    catalog_compatibility: PREDATES_REPAIR_V1_CURRENT_CATALOG_403_PAIRS
+    full_claim_gate: OPEN_COMPOSITION_ENTRYPOINT_COMPLETENESS_AND_SOURCE_RUNTIME_REFINEMENT
+
+  - lane: halmos_peripheral_module_scoped_source_checks
+    label: SOURCE_CHECKED_SCOPED
+    result: PASS_27_PREDICATES_43_PATHS_SEVEN_OF_SEVEN_SENTINEL_MUTANTS_KILLED
+    artifact: formal/atp-candidate/source-proof-peripheral/canonical-evidence.json
+    sha256: ec856c19055d949696628c893c064224577b9fbbf19c96bb10199199baeca1f9
+    normalized_artifact: formal/atp-candidate/source-proof-peripheral/canonical-evidence.normalized.json
+    normalized_artifact_sha256: 6c962ae385706da93c253c8d650365d2546ee140223bee16782c0c979abdca51
+    claim_map: formal/atp-candidate/source-proof-peripheral/source-claim-map.json
+    claim_map_sha256: 1780de4434f0b2a8a1430e1d1b99b9cea6837392090638c08901a1e78b97fb9f
+    claim_map_validator: formal/atp-candidate/source-proof-peripheral/verify-canonical-evidence.ps1
+    claim_map_validator_sha256: 551f93acee14c0520e252e17e336e82f97420f543ad29e13cfd7e6d9124e6dd7
+    validation_mode: HASH_BOUND_PRIOR_MANUAL_AUDIT_PASS_CURRENT_REPLAY_NOT_RUN
+    current_replay_status: NOT_REPLAYED_DOCKER_DAEMON_UNAVAILABLE
+    full_claim_gate: OPEN_SCOPED_MOCKED_BOUNDED_AND_NOT_COMPOSITION_OR_MUTATION_COMPLETE
+
+  - lane: release_standard_json_compiler_replay
+    label: STANDARD_JSON_CAPTURED_REPLAYED
+    result: PASS_75_SOURCE_TARGET_CLOSURE_SOLC_REPLAY_BYTE_EXACT_BUILD_INFO_OBJECTS_14_OF_14
+    artifact: formal/atp-candidate/release-compiler-input/capture.normalized.json
+    sha256: 07098c7d19e5e58af7cd96fa663db897e4dab343dc3978d622adbd4792498e4a
+    evidence_validator: formal/atp-candidate/release-compiler-input/verify-capture.ps1
+    evidence_validator_sha256: eb227cfdce02c1b33f6f2bb8d35240dce876105ec3e29295564fbdfa53baadfc
+    checksum: formal/atp-candidate/release-compiler-input/capture.normalized.sha256
+    checksum_sha256: 0383c5f212f93e504cab8e7cbea3a692a27d99ca7641228f4df120c6c48f0a01
+    input_sha256: 635d6366a787597c68cf6a9b43b08d2681eb462b112f09ee454ffa0d9828c2c4
+    output_sha256: 0d05e5a40fb6627e1de875d9c7ac816a60fb4accd2ce408e3f97c396ef547742
+    current_out_full_object_matches: 0_OF_14_METADATA_IDENTITY_DIFFERS
+    current_out_runtime_without_cbor_matches: 14_OF_14
+    full_claim_gate: OPEN_NO_COMPILER_CORRECTNESS_FULL_ARTIFACT_IDENTITY_EVM_SEMANTICS_OR_VCS_COMMIT
+
+  - lane: deployed_full_build_standard_json_compiler_replay
+    label: ARTIFACT_INPUT_CAPTURED_REPLAYED
+    result: PASS_98_SOURCES_133_BUILD_INFO_OBJECTS_14_OF_14_CURRENT_OUT_FULL_OBJECT_IDENTITY
+    artifact: formal/atp-candidate/release-compiler-input-deployed/capture.normalized.json
+    sha256: 23fe1340e87e9081cd06cb73ec526f4baed668d9337c1be6949c385cd2bf07ff
+    checksum: formal/atp-candidate/release-compiler-input-deployed/capture.normalized.sha256
+    checksum_sha256: 0c151e5beb23430e848c4852d0017e672c0af060cda03238713f832d7920c8cb
+    replay_validator: formal/atp-candidate/release-compiler-input-deployed/verify-capture.ps1
+    replay_validator_sha256: bcf768a9c8c7a17fd35e1ac001cef8933ff29a1e6b8ce6231a21e35e68bae920
+    evidence_validator: formal/atp-candidate/release-compiler-input-deployed/verify-frozen-no-replay.ps1
+    evidence_validator_sha256: 475f8e17e1c274210feedbce7c85e486affb80d5b47a52c42fe8d95b7c488979
+    build_info_helper: formal/atp-candidate/release-compiler-input-deployed/verify-build-info.py
+    build_info_helper_sha256: e4cbf98c15e9f5154c0c34a72445b56f9ee7cbd7f7c255f5e05225e12bd09a17
+    readme: formal/atp-candidate/release-compiler-input-deployed/README.md
+    readme_sha256: aec3984800beef3ca7f8856bbec401adf16bf9ec8233f055813e0fb4dfe35dd2
+    input_sha256: e8739d4b69c0ba5cb3127a2a229b4169f754c7b72902ea49e5752307c027c3b1
+    output_sha256: e688216e948ffd96b0aba4b26275305b46c26e9dce1fdaac0d3b2c33da0f65d9
+    build_info_sha256: 291dcea181d770d9d616204eba0842acfa2602e3a2c2a400e04a754833268607
+    selected_full_creation_runtime_matches: 14_OF_14
+    current_out_full_creation_runtime_matches: 14_OF_14
+    default_validation: READ_ONLY_FROZEN_NO_REPLAY
+    full_claim_gate: OPEN_NO_COMPILER_CORRECTNESS_EVM_SEMANTICS_SOURCE_PROOF_DEPLOYMENT_PROOF_OR_VCS_COMMIT
+
+  - lane: kontrol_kevm_source_and_bytecode_semantics
+    label: BLOCKED
+    result: HOST_BELOW_16_GIB_RAM_AND_16_GIB_SWAP_GATE
+    full_claim_gate: OPEN
+
+release_linkage:
+  artifact_link:
+    label: ARTIFACT_LINK_TESTED_NOT_BYTECODE_PROVED
+    result: PASS_14_OF_14_NORMALIZED_RUNTIME_TEMPLATES
+    artifact: formal/atp-candidate/release-link/runtime-link.json
+    sha256: 7ff681b6be16d87d979feb037c134fd341741026730bd946692b0f1b764bfc4c
+    validator: formal/atp-candidate/release-link/verify-runtime-link.ps1
+    validator_sha256: 2d65800cd691ff4ef7e8c764451e95c1e382cc4541e7a3492576c1b7f28d9b2e
+    checksum: formal/atp-candidate/release-link/runtime-link.sha256
+    checksum_sha256: f34d4c099adb4cb8cea8c116d567f5d50e75c5972ed0b2d1c1ff59570c4d1032
+    create_input_matches: PASS_13_OF_13_APPLICABLE_ONE_INTERNAL_CREATE_NA
+  deployment_instance:
+    label: DEPLOYMENT_READBACK_TESTED_PAUSED_INSTANCE
+    result: PASS_222_OF_222_FIXED_BLOCK_READBACK_CHECKS
+    artifact: deployments/bsc-testnet/ReadbackATP-BscTestnet.json
+    sha256: f834b3c4f77f5d8b964b87cc76de64a54fe529b266825f73c820ede4f50b4be2
+    validator: deployments/bsc-testnet/ReadbackATP-BscTestnet.ps1
+    validator_sha256: 431cb537d628f4ee05553b9b13947342a09016d64d7c206096d6d35e64f6db0f
+    evidence: deployments/bsc-testnet/ReadbackATP-BscTestnet.evidence.md
+    evidence_sha256: c326bdf20338a8be42c995af8ac9e36ac5db13d272ec4f3c45afdeb0c73b3032
+    creation_receipts: PASS_13_OF_13
+    normalized_runtime_templates: PASS_14_OF_14
+    formal_deployment_verified_gate: OPEN_REQUIRES_PROVED_SOURCE_OR_BYTECODE_ARTIFACT
+
+release_gates:
+  - id: GATE-F0-SEMANTICS
+    status: PASS_SYNTACTIC_FOOTPRINT_REPAIR_INDEPENDENT_SEMANTIC_PROOF_AND_REFINEMENT_OPEN
+  - id: GATE-PRIVACY
+    status: PASS_FOR_RECORDED_PRIVATE_RUNNERS
+  - id: GATE-SUPPLY-CHAIN
+    status: PARTIAL_PASS_RECORDED_TOOLS_PINNED_KONTROL_NOT_INSTALLED
+  - id: GATE-SOURCE-LINK
+    status: OPEN_FULL_ARTIFACT_INPUT_IDENTITY_14_OF_14_BUT_NO_VCS_COMPILER_CORRECTNESS_OR_EVM_PROOF
+  - id: GATE-SOURCE-PROOF
+    status: OPEN_CONDITIONAL_INVENTORY_ONLY_TEN_SCOPE_EXCEPTIONS_AND_R1_R2_R3_PROOFS_INCOMPLETE
+  - id: GATE-BYTECODE-PROOF
+    status: OPEN_NO_EVM_SEMANTIC_PROOF
+  - id: GATE-INDEPENDENT-AUDIT
+    status: IN_PROGRESS

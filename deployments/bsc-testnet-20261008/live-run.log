@@ -1,0 +1,154 @@
+{"transaction": "approve buyer escrow 0x0cfc12f72acf42433949159700e08e20b8937712", "hash": "0x6586f0b130d0de628b3b3b778a5bc431a56566e30af538fcd46d1e66994abaf0", "block": 135494280}
+{"transaction": "approve buyer escrow 0x8800279B4a5528628ef069698169C58B89377809", "hash": "0x6848e485414533466bc56641eaa0fcf5930527ba06a8e0c6d649f20ed2c1ed8e", "block": 135494285}
+{"transaction": "approve buyer escrow 0xbdcA834A71F5BFF1420eb5D1B0491d58a33141E5", "hash": "0x95911be39a8c0a4e775cbfefa86ee633f38fac4508255ee0f14343b52088c653", "block": 135494291}
+{"transaction": "approve delegate SIN escrow", "hash": "0x8bb6a0965b8c9270a6d60eb3b3f36e6f36761e869dba337a1f7a144af89173cf", "block": 135494297}
+{"scenarioGroup": "approve", "status": "PASS"}
+{"transaction": "SIN normal acceptance: create", "hash": "0xde7803ad65934310dfe36d3c895d24fa02eabef43fc7952fe5e8cb867d583750", "block": 135494304}
+{"transaction": "SIN normal acceptance: acceptOriginal", "hash": "0xb804fd1721ac48cda39ff267005a0c97d938c3e3276e3b773edd65b0bb0c1fe6", "block": 135494312}
+{"transaction": "SIN normal acceptance: confirmCompletion", "hash": "0xcc1e58db4860cfc5c0760e3dab88393c3364fe7df2f049de9ca7768665c32e4c", "block": 135494320}
+{"transaction": "USDT normal acceptance: create", "hash": "0x741fa7750b31a86154d245392d680375dcfc017245bcfd2cac7eb6877571ad58", "block": 135494332}
+{"transaction": "USDT normal acceptance: acceptOriginal", "hash": "0xa8442055b6d0cbb9bd5090e5f0bdac39681824de460265966fbf00a68ef9ce5e", "block": 135494337}
+{"transaction": "USDT normal acceptance: confirmCompletion", "hash": "0xa346d1339fd51ca3e61ff3b10fa4b177b66a46d070786baaf29f56d9f358eaf7", "block": 135494343}
+{"transaction": "USDC normal acceptance: create", "hash": "0x827a4991bc071724041ff3213b88f9aaec3547d2b1bbaa403bfed848446ad735", "block": 135494353}
+{"transaction": "USDC normal acceptance: acceptOriginal", "hash": "0xa3a6f165455d87e8485096a296618943849b2a3ae012399797f47a615aecdbc2", "block": 135494359}
+{"transaction": "USDC normal acceptance: confirmCompletion", "hash": "0xd84bce209a566b7de2dfe682e6cd12266e3ae424cf0566144d6e95044a915699", "block": 135494366}
+{"transaction": "pending cancellation by buyer: create", "hash": "0x8ad532a62f6dc19f9289ee06f57ab825cb3ecff1f5dece137e9555bab0ea4b76", "block": 135494382}
+{"transaction": "pending cancellation by buyer: cancelPending", "hash": "0x2041509dd4e77b813556ef548e94d850c17e1034975ff04be4e2d8d29e151866", "block": 135494392}
+{"transaction": "pending cancellation by seller: create", "hash": "0xf2580bbb811923fce4cd686c5e19c872f1eade0a04295121097f899556e0bb45", "block": 135494404}
+{"transaction": "pending cancellation by seller: cancelPending", "hash": "0x9a1e8c35cd3425a50fce081b12ea476bfb266f7a7bc246bab3af118619c86f47", "block": 135494411}
+{"transaction": "revision accepted: create", "hash": "0xf4a1b148a14be32dfcd566e9c5dcfeae95da9204ada80fb4bddbd2347c9de341", "block": 135494424}
+{"transaction": "revision accepted: proposeRevision", "hash": "0x9f446182409cb08d74793be1da4d1f2bbecbc9d431ec45d8f1e464dec16cf6b4", "block": 135494442}
+{"transaction": "revision accepted: acceptRevision", "hash": "0x5ba003d5f54f8eee46593c3e360661dd7960d28580db76c0d5515a1cb6136f75", "block": 135494459}
+{"transaction": "revision accepted: confirmCompletion", "hash": "0xdbcea42b423cba2c9212d140edd4b65bc5502cc24edb51d4ea869f06cf02a513", "block": 135494480}
+{"transaction": "revision cancelled: create", "hash": "0x4a172d77888b6f6ccbbdea59161f016549e2541a09036412766458d281e7be81", "block": 135494496}
+{"transaction": "revision cancelled: proposeRevision", "hash": "0xdb81ac951e3e57e73bb8b6f2c00fbc5dd24a2f4f0ad146b596b6c033752aeab1", "block": 135494508}
+{"transaction": "revision cancelled: cancelPending", "hash": "0x1e20c7454cd0e39cf5f5fce86bacebef9c5fb7fd04820494ac7eae8017bbbb99", "block": 135494514}
+{"scenarioGroup": "lifecycle", "status": "PASS"}
+{"transaction": "pending acceptance timeout: create", "hash": "0x6c29ce0bd56f9f1c5a2c606d5272a5cc21b15570b89d7967807f29cb7038019f", "block": 135494523}
+{"transaction": "pending acceptance timeout: executeTimeout", "hash": "0x5ecfcaf65de729c663a179c7950ee46e5706b7539de4e5d7a15da58aa57b4c9b", "block": 135494572}
+{"transaction": "pending revision timeout: create", "hash": "0x3fc22550644865a81407304b8e1373bfd2f588b62b862ec6c42a4502333f0bd1", "block": 135494583}
+{"transaction": "pending revision timeout: proposeRevision", "hash": "0x416e65acc8ac43e3a0cf89531491cac058f2c0191b9868018b350d3e66952a8b", "block": 135494590}
+{"transaction": "pending revision timeout: executeTimeout", "hash": "0xa7f966c5835e7ab97d4f37a3063b50b180dfa3126ec1e68c49d517167bead99f", "block": 135494640}
+{"transaction": "active TIMEOUT_ONLY batch: create", "hash": "0x62a18ce51ebbee44603dd19289a7fc1e062347daf4d612173b236f79d60db794", "block": 135494653}
+{"transaction": "TimeExecutor batch eligible/finalized/unknown", "hash": "0xb23ae2f4d3d74f172a0eeac0ce9009e0667b5654a891e8567261b380a264a202", "block": 135494717}
+{"scenarioGroup": "timeouts", "status": "PASS"}
+{"transaction": "disposition 1: create asset", "hash": "0x82eb336e6707828f03d53d91fa219c1e187271ff55009af0201d6c31090466f2", "block": 135494737}
+{"transaction": "asset disposition 1: create", "hash": "0xd0cd34b7b46db6670eefdfacf7bafab06057e9257c4c0fc17ed9af836c6af0f2", "block": 135494747}
+{"transaction": "asset disposition 1: confirmCompletion", "hash": "0x5f289a440faf7016a90252aea32234d68f3c000d36720e247193259f94c75544", "block": 135494757}
+{"transaction": "disposition 2: create asset", "hash": "0x497f6487f54f968f909bbb207543d1e78e76dd796b8bdc95ba86f370d27e2f1c", "block": 135494772}
+{"transaction": "asset disposition 2: create", "hash": "0x6a203c5cc6394f0678c717a141d8764b86d734573e43d1ce87ce1c8a71ead954", "block": 135494784}
+{"transaction": "asset disposition 2: confirmCompletion", "hash": "0x9422dd1a51ee57ebfcb996ea95c5592cd299150dca5c9ea287c6130fc9eac4f3", "block": 135494793}
+{"transaction": "disposition 3: create asset", "hash": "0x94e2db2ef5deda56f8e62c30d085ab3db801eb36ba52530c218586be0eb3ea09", "block": 135494844}
+{"transaction": "asset disposition 3: create", "hash": "0x2405e36827775c3bd7b227865a7e917973312df37b40e703e67f8629899bcffe", "block": 135494856}
+{"transaction": "asset disposition 3: confirmCompletion", "hash": "0x74301166df2bff98d4957144f8a772a790f4978b775f21371e366083bf1b8d04", "block": 135494898}
+{"transaction": "disposition 4: create asset", "hash": "0x1cee0e2cb5d4234b9d16a6d77858bfeb2a2ef3d4e84630589253902ca7114c1d", "block": 135494909}
+{"transaction": "asset disposition 4: create", "hash": "0x0f8115a4ce4a79fb6a8aaff664be5ea338afb46981d3139420fd55d3a96937e0", "block": 135494919}
+{"transaction": "asset disposition 4: confirmCompletion", "hash": "0xf208742059ea83306bd2216d8a9c61cc080cb2b63c9d4e8b62f3fbe4f9064119", "block": 135494928}
+{"scenarioGroup": "asset_dispositions", "status": "PASS"}
+{"transaction": "consensus route 1 outcome 1: create", "hash": "0x52f5c209d809b951bcb2833eb192bf0c62de4e36944f1eeb8fd19b4223ee0ae8", "block": 135494942}
+{"transaction": "consensus route 1 outcome 1: openDispute", "hash": "0xf736d29d7fe9a93eec3ff5059ea4762cf15b2a3166f0a4c1c284b1b96c09fd59", "block": 135494950}
+{"transaction": "consensus route 1 outcome 1: bilateral consensus", "hash": "0xa88f0af5e0d1fdb5f27ceadc4bb0ef7678dcbbaa1e956c34c881666bfb8efe7d", "block": 135494958}
+{"transaction": "consensus route 1 outcome 2: create", "hash": "0x9cbf30725e8f39a07f38d8bb2e1003eaa4c8d860d19f0ae6c066e88d18b4c2db", "block": 135494975}
+{"transaction": "consensus route 1 outcome 2: openDispute", "hash": "0xaf48b818af54446f78a0a5d96a1738c9d9c1a4398dbf872fd24e52a352c99cc1", "block": 135494984}
+{"transaction": "consensus route 1 outcome 2: bilateral consensus", "hash": "0x83b3cbe3cce9f55470fcbe719cfd1e8a5341b5bddf9ade60680f2070b8cd4f26", "block": 135495000}
+{"transaction": "consensus route 1 outcome 3: create", "hash": "0x78e37dac0134ea5148b98eee8a7a4589568da371e69d941895971b8a57cba8fa", "block": 135495013}
+{"transaction": "consensus route 1 outcome 3: openDispute", "hash": "0x10bdd242637373730ac483d232a423fc41693cf320fd1fe1064a40b6e5234692", "block": 135495021}
+{"transaction": "consensus route 1 outcome 3: bilateral consensus", "hash": "0x053f3f8cf70799f26c500b7a3d5542d631a8533054e0cc53aa6650869e723130", "block": 135495028}
+{"transaction": "consensus route 2 outcome 1: create", "hash": "0xf86b141c7258d11e1254f6c1cf84d3b26d707127a799afaab3f53eba56127d9a", "block": 135495042}
+{"transaction": "consensus route 2 outcome 1: openDispute", "hash": "0x21e6939f7ea7634550a969d0011c1a26433d012d1df1facc882a54e039839a73", "block": 135495048}
+{"transaction": "consensus route 2 outcome 1: authority consensus", "hash": "0x7834732489a9b5e7f82b9a493be8a2cdd7f4a40663148796139f98772f4c8d9f", "block": 135495059}
+{"transaction": "consensus route 2 outcome 2: create", "hash": "0xf258346745a84db48c887bf3a143e07c191e433930960814b5c5faf42ecaa708", "block": 135495074}
+{"transaction": "consensus route 2 outcome 2: openDispute", "hash": "0x8899caeed70af2e75c638045d3ccd1141133b5ddf0684b4b1813f53f15f42f5c", "block": 135495082}
+{"transaction": "consensus route 2 outcome 2: authority consensus", "hash": "0x702da45d9dbf088277eb099095588bc3b61b51cc602954e65f6e9dc978d059c9", "block": 135495092}
+{"transaction": "consensus route 2 outcome 3: create", "hash": "0x918c4b369e998598875be002732b65cf6aa1d157dfe488ce0a4dbd58d3af3b31", "block": 135495105}
+{"transaction": "consensus route 2 outcome 3: openDispute", "hash": "0x2139d83a1993120e79c0c26eabbcfffea4da29db7b3a14b111cd988276f85efd", "block": 135495111}
+{"transaction": "consensus route 2 outcome 3: authority consensus", "hash": "0x4cc5a9ead4e523349fc3d144147d4f6072b6f65c520cc762a315d85355baf00c", "block": 135495119}
+{"transaction": "consensus route 3 outcome 1: create", "hash": "0xe1af35147b5719ae5760e1f45bf095b3479d14c07bee51b3977863fe2ea27bf5", "block": 135495132}
+{"transaction": "consensus route 3 outcome 1: openDispute", "hash": "0x4aae2e149fa85a8e3dfc1a418ecbf0292a568ae701c609eb089f8767790bc8f3", "block": 135495139}
+{"transaction": "consensus route 3 outcome 1: authority consensus", "hash": "0xef583f306edffa6b6e67f29907ada8f96433e8d9dcfd8dd78709da8fdcb5c8b2", "block": 135495149}
+{"transaction": "consensus route 3 outcome 2: create", "hash": "0x00cb52979365f8844dc8683a38e9aa1d32b1a1b226c55f1d859943d0ab7bacfc", "block": 135495161}
+{"transaction": "consensus route 3 outcome 2: openDispute", "hash": "0xb83a6b319bc1f49f1c6634638e75fe3172c1c38857b55808b861e0b358ec291c", "block": 135495189}
+{"transaction": "consensus route 3 outcome 2: authority consensus", "hash": "0x51eda7869d858148f5614805e6ff5cd012dafd468a1e1aee7788e5621bd91770", "block": 135495199}
+{"transaction": "consensus route 3 outcome 3: create", "hash": "0x6fbf7d67e89212c079056f32ce9af944fd9ad0c4b7080d4ec034abae0748b121", "block": 135495213}
+{"transaction": "consensus route 3 outcome 3: openDispute", "hash": "0x49c83d0b39793865574007823d84c6f24ad22468f334d24e0d6dc934ab55fb55", "block": 135495220}
+{"transaction": "consensus route 3 outcome 3: authority consensus", "hash": "0x27be2753eab19648fc9f83d127fc947225ba73dd204e6d69b62cad25852317fb", "block": 135495229}
+{"scenarioGroup": "disputes", "status": "PASS"}
+{"transaction": "arbitration advance filing and bilateral refund: create", "hash": "0x46777e886f59a317628fee5e74bee52a8246e3f948d4bad48461392b4a84deeb", "block": 135495244}
+{"transaction": "arbitration advance filing and bilateral refund: openDispute", "hash": "0x93c38e8f75ab7944f12ff092e56a8b0132c93e271354c78f715adeda3b33e709", "block": 135495294}
+{"transaction": "TimeExecutor advances dispute without finalizing", "hash": "0x5b47c1e0d708380893dc489df34f24da96b7bb06b36f12751e890f839155cecb", "block": 135495355}
+{"transaction": "arbitration buyer filing", "hash": "0xab4bffa3566348b5b38527696eca7bec034d13e40b18738b427571e5c3197fc6", "block": 135495366}
+{"transaction": "arbitration seller filing", "hash": "0x71b4ad5570d1b0a176f61f9162813218b95bdde93382efcbc82542a4a0ef9619", "block": 135495369}
+{"transaction": "case authority attests filing", "hash": "0x23f5845849263686723844ce4250d5f8ec28337c84bced11dc0c63f19281f3ad", "block": 135495376}
+{"transaction": "arbitration advance filing and bilateral refund: bilateral consensus", "hash": "0xd809d3f2912ecadf911072f7755ea575b78ec9bbdc056def0afde9b9ffc450dd", "block": 135495383}
+{"scenarioGroup": "arbitration", "status": "PASS"}
+{"transaction": "seller delegation session action mask 6", "hash": "0xd1e3290216dd278a67a4bf0b7299bbcab4788f6b250fff3fd8964ef7dc46be8d", "block": 135495397}
+{"transaction": "buyer delegation session action mask 25", "hash": "0xa6998500f8ad6e52b577f8d98867f98eedc09d02f064715a107a1a93e70e3c90", "block": 135495404}
+{"transaction": "delegated seller acceptance and buyer completion: create", "hash": "0xe3ef303688d84cdfe8ee759b892be3f02018f539d00bbdbdcb55254f824f18d0", "block": 135495413}
+{"transaction": "delegated seller acceptance and buyer completion: acceptOriginalWithSession", "hash": "0x5b0aa9aa4415c1e838d1c91a51e760a6ddc0f45a761d557d342667aa3c38413e", "block": 135495421}
+{"transaction": "delegated seller acceptance and buyer completion: confirmCompletionWithSession", "hash": "0x0a0c961549f166928c44c58f58211088cd9e39b1193e49d44ad3ef0f6d89cd78", "block": 135495427}
+{"transaction": "delegated seller revision and buyer reacceptance: create", "hash": "0xb76d1160de10642cea95f9ee6a3452c20c6d42413c4748b84ae90a9b575836cd", "block": 135495440}
+{"transaction": "delegated seller revision and buyer reacceptance: proposeRevisionWithSession", "hash": "0x0749dd43c1dbea6f5e0747e5e4784fa60109bc99570a84ec3a43c29e10c4297b", "block": 135495448}
+{"transaction": "delegated seller revision and buyer reacceptance: acceptRevisionWithSession", "hash": "0x191ca569e090d2d1a09d985680b63d3f2fdad6b028d5c2609a2da8c75035a5b4", "block": 135495454}
+{"transaction": "delegated seller revision and buyer reacceptance: confirmCompletionWithSession", "hash": "0x3ce8e35138a09fa79de96057ff65fcfd791f552f6c24c2186ab2c9d434c96f0b", "block": 135495460}
+{"transaction": "revoked delegate fallback to root: create", "hash": "0x769622f4201cd31ad4f3ac29415fd4679315a3be9e5217d9094b95e3751b69fc", "block": 135495474}
+{"transaction": "buyer revokes live delegate session", "hash": "0x82858a90dc06392a403e998d5de925d67b839734418f94480fac11002e800e29", "block": 135495481}
+{"transaction": "revoked delegate fallback to root: confirmCompletion", "hash": "0xf37ec36d3205ab06d96e9502f1d179cb395ac3529c792a3c52482377c17fa66e", "block": 135495489}
+{"transaction": "seller revokes live delegate session", "hash": "0x7ce464fe5636fc161505a1f90f1c0b113d90638168c21bd83da9fca4c1b96ab4", "block": 135495505}
+{"scenarioGroup": "delegation", "status": "PASS"}
+{"transaction": "buyer delegation session action mask 1", "hash": "0x594a6c1c65243c360339d344d74209614de14e4f54bcf1d6e198e895d3bf5c7f", "block": 135495512}
+{"transaction": "deploy deterministic buyer session executor", "hash": "0xd0b65aa6925f1efb69dc56f12f123883c971d8e2c98328aba814b9b26d7d07a7", "block": 135495519}
+{"transaction": "fund executor working capital", "hash": "0xa498eff16d331e0d4fd53d0110ae26851d1781ab608b638429d2026704a532cd", "block": 135495531}
+{"transaction": "SessionExecutor payer cancellation and capital sweep: executor create", "hash": "0xb97502c0c5a6d56c234d0be820e459ee2d23ad35e94e004cf6fab9b6b158b5db", "block": 135495539}
+{"transaction": "SessionExecutor payer cancellation and capital sweep: cancelPending", "hash": "0x0c98735fc230b2aa5b2a80d654fd17a98644050a282c5b80610d3779a497075d", "block": 135495550}
+{"transaction": "buyer sweeps unused executor capital", "hash": "0x8ce700226b72af56eaceb460ed2eaf65cd387073c403bcd374d9673785c0f70e", "block": 135495561}
+{"transaction": "buyer revokes executor session after test", "hash": "0xe99ab5d50d6a2fa97563ec039bcabd5e7381dd38104965016e65942e36ece6ad", "block": 135495569}
+{"scenarioGroup": "executor", "status": "PASS"}
+{"transaction": "relay SIN EIP-2612 permit for existing escrow allowance", "hash": "0x9dec45d6c36bf78bbb69c410010e8ca787fb1edf49b0d389b0c8c4a0157d2aea", "block": 135495577}
+{"scenarioGroup": "permit", "status": "PASS"}
+{"transaction": "claim receipt route 1", "hash": "0xc10e9a8dab01346091687d287b6d12d0d7858550519f80a8622457983ef5329c", "block": 135495584}
+{"transaction": "claim receipt route 2", "hash": "0x471a95782e3a72163cc9abd685423074ff2293bf58367e587c1924e9db90b544", "block": 135495590}
+{"transaction": "claim receipt route 3", "hash": "0x49d140395f9b7c5ca974ac4e86a40d3191882d28e7f0c746348c746798261797", "block": 135495597}
+{"transaction": "claim receipt route 4", "hash": "0x3269e3bac741a47f0458747b2d8b0a36e496a2f82db4b31b3e78cfc736f39d20", "block": 135495604}
+{"transaction": "claim receipt route 5", "hash": "0xa9c87f6695f98e1b2efae2c9a4f071cb6e5e134ccd943f4d68f6efd03191559b", "block": 135495609}
+{"transaction": "claim receipt route 6", "hash": "0xcdae853208b44b62f3c73df2559c809a4bd12d9c11ae9ac7a82b59e5413ae4fc", "block": 135495616}
+{"transaction": "claim receipt route 7", "hash": "0x0eedf231d7efd13e533351b443a620cae17a5585bf98b18e76ef0f045dd1b674", "block": 135495624}
+{"transaction": "claim receipt route 8", "hash": "0xb50bd7e179645831566b96fb9e3e445ac956a710de7303985a81551aee60f9f6", "block": 135495630}
+{"transaction": "buyer metadata revision 1", "hash": "0x1933b8500e941ba7449bd898ebf4e8b082f1111ed98b56937171cf3ce7219271", "block": 135495639}
+{"transaction": "buyer metadata revision 2", "hash": "0x4397767c483ac1e33b068d44a71f9800c49ffb414f3c49eef8cb994d753d479d", "block": 135495645}
+{"scenarioGroup": "receipts_metadata", "status": "PASS"}
+{"transaction": "SIN normal acceptance: claim fee 0", "hash": "0x39984025e3d94e05267490779fb4eb00ff069fdf1aae4ded4840bb691d0cf7a4", "block": 135495653}
+{"transaction": "SIN normal acceptance: claim fee 1", "hash": "0x5cb48a5856b83c87c84146ba77acafdb4a03db24335c5578c936b6bb8dd07411", "block": 135495659}
+{"transaction": "USDT normal acceptance: claim fee 0", "hash": "0x658d30fbf6be6d0cbedf94554594425f5e9de55a50398eae76b6a8c69c4fe9b9", "block": 135495667}
+{"transaction": "USDT normal acceptance: claim fee 1", "hash": "0x7af8bda3c4ef2dd9213f337cc3309b758f54817de49906ee6be781568f9dce88", "block": 135495674}
+{"transaction": "USDC normal acceptance: claim fee 0", "hash": "0x4cff4dd322441cc7cf8ea6c82accf218ae4d40bb1c57200f547489e5dcee3f4d", "block": 135495682}
+{"transaction": "USDC normal acceptance: claim fee 1", "hash": "0x16c8a5228c0fad815c8b7b74ede7649ca68d3f5a3fb2dc8580d2016d13aceb36", "block": 135495690}
+{"transaction": "revision accepted: claim fee 0", "hash": "0x8511cf1a20b2454997fe55032742f85a4692363f0c329436f3e493fe6c3758a9", "block": 135495697}
+{"transaction": "revision accepted: claim fee 1", "hash": "0x3da05111452a61982fc7e145588acae48b91c14e0b74e8e737ffd968215e506d", "block": 135495703}
+{"transaction": "active TIMEOUT_ONLY batch: claim fee 0", "hash": "0x244bbd68e6acacfeacc1638d9ee927fa9f3b0c0fd1827476cb51e8ad73579d53", "block": 135495712}
+{"transaction": "active TIMEOUT_ONLY batch: claim fee 1", "hash": "0x56894c00e7868d64a2233f06689cd977e61277dfdcb8e20ebceef819c68de580", "block": 135495719}
+{"transaction": "asset disposition 1: claim fee 0", "hash": "0xc2e2e8f8f1ad73909ebd251693bf27a24947db0b3e67f30cdeda0f8df79af707", "block": 135495727}
+{"transaction": "asset disposition 1: claim fee 1", "hash": "0xd9bc6194c343f50325e08cf4ec34ecb8a87e439f14ce15aa2e73c9bcc81876e7", "block": 135495734}
+{"transaction": "asset disposition 2: claim fee 0", "hash": "0x29ca424b8b875d9e263384f177c56cdd2c7dedcd823edafeebc2a3c0446c4f92", "block": 135495742}
+{"transaction": "asset disposition 2: claim fee 1", "hash": "0xe2ae60cc3be25fff5d1d5c74018fb45fd2d6e2b18cd428bea7f8e306c4250713", "block": 135495749}
+{"transaction": "asset disposition 3: claim fee 0", "hash": "0x56f1c38927edd375b62ca987cd038472b59e0efa2f57e0fbb866d713f187ea95", "block": 135495754}
+{"transaction": "asset disposition 3: claim fee 1", "hash": "0xc2abae427dba083311449b523edb797668814037e2520401ddcba46025e6bce0", "block": 135495759}
+{"transaction": "asset disposition 4: claim fee 0", "hash": "0x479a00f928de817c8e4955e99106d310b6a4a87e097955d426f2423b8a6eec4c", "block": 135495765}
+{"transaction": "asset disposition 4: claim fee 1", "hash": "0xab0b3feee6d58f1cf8e2ca4dcaa8973f580569e20d764fbfd481a77d96c94731", "block": 135495772}
+{"transaction": "consensus route 1 outcome 1: claim fee 2", "hash": "0x64679330d8834ad0aae5c61eac654228b704f57d64ca95264748fd602da67c3a", "block": 135495780}
+{"transaction": "consensus route 1 outcome 2: claim fee 2", "hash": "0x8df686f736824d8312a4dc4b15a56557d0641218d459a66e6ec29db20fbfd6e0", "block": 135495788}
+{"transaction": "consensus route 1 outcome 3: claim fee 2", "hash": "0x254ca1de99ed3af6ebb708b3da389e8e94f1e745ff34ab7ea6754640a0c27faf", "block": 135495796}
+{"transaction": "consensus route 2 outcome 1: claim fee 2", "hash": "0xf0bbb7f27dbea4b405dd6199a395e7bb968d4e765e191cc8e741328cf96c56f4", "block": 135495803}
+{"transaction": "consensus route 2 outcome 2: claim fee 2", "hash": "0x37ebef8fbdba8fbfa613b72a3f3df3996a2fdf06485d947e9b11d455fb923890", "block": 135495812}
+{"transaction": "consensus route 2 outcome 3: claim fee 2", "hash": "0x5ffcb2e0b0988902cdcc6bf37b3b8601a89a754b04aaa49d0291488f138cfca5", "block": 135495819}
+{"transaction": "consensus route 3 outcome 1: claim fee 2", "hash": "0x8f1743ffef013a037d24dd0639110d81eacd2510177c68d7960fed212d9cf825", "block": 135495826}
+{"transaction": "consensus route 3 outcome 2: claim fee 2", "hash": "0xc7879c8f5edfa9fea8015666baac7059b5382b4de57812b55395624ffdfaa11b", "block": 135495832}
+{"transaction": "consensus route 3 outcome 3: claim fee 2", "hash": "0x5a3a91878a49c2597e80e1f0b9460a5d473595b3a0f7f0b2ef84b1c4b19d600a", "block": 135495840}
+{"transaction": "arbitration advance filing and bilateral refund: claim fee 2", "hash": "0xbc3168112c76b49d7f9c35963c6efda06a5ba67b692be227d37186030408f168", "block": 135495847}
+{"transaction": "delegated seller acceptance and buyer completion: claim fee 0", "hash": "0x13d42cff6edfe31fee00ca9c09e23d934b3ba2a7359fa3b223b8c6d9d9380ecf", "block": 135495855}
+{"transaction": "delegated seller acceptance and buyer completion: claim fee 1", "hash": "0xcc08ce66ba04c1d04f9bdc1f5635fb0250bc4734a3247c720a70ad646c419efe", "block": 135495863}
+{"transaction": "delegated seller revision and buyer reacceptance: claim fee 0", "hash": "0xa5e4e898c09d79e1e89591219af10c82bc8d3495e2e8ee14f090fdd18a6e7064", "block": 135495871}
+{"transaction": "delegated seller revision and buyer reacceptance: claim fee 1", "hash": "0xe96218df5d216156306864ed3177313a626ff49e6101f828631f8be380c60b10", "block": 135495879}
+{"transaction": "revoked delegate fallback to root: claim fee 0", "hash": "0x0ae3be790a1f6d8d5cb0e96a45270ba719bf0515889fa4f899c75ae4d9382f96", "block": 135495887}
+{"transaction": "revoked delegate fallback to root: claim fee 1", "hash": "0x08c1ad0098bfbaf93a923eb30c03667cb2790c85c6fcdebe1dac21c15a97827c", "block": 135495895}
+{"scenarioGroup": "claim_fees", "status": "PASS"}
+{"scenarioGroup": "final_checks", "status": "PASS"}

@@ -1,0 +1,30 @@
+{
+  "status": "DIAGNOSTICS_RESOLVED_EXCEPT_HISTORICAL_CODE_READ",
+  "failuresPreserved": [
+    "protocol-runtime-check-20260920.json",
+    "protocol-state-check-20260920-retry1-failure.json",
+    "protocol-role-history-20260920-retry1-failure.json"
+  ],
+  "additionalObservedAttempts": [
+    {
+      "attempt": "initial parallel state/role run",
+      "result": "Both stopped with no success evidence; narrow follow-up diagnosed each."
+    },
+    {
+      "attempt": "sequential state retry2 after stdin fix",
+      "result": "Stopped on eth_call RPC response; no success evidence. Snapshot pruned during sequential reads."
+    }
+  ],
+  "diagnoses": {
+    "runtime": "Explicit SIN EIP712 immutables missing from verification map; fixed without runtime normalization.",
+    "stateHashing": "Full Core bytecode exceeded Windows command-line limit; exact keccak input moved to stdin.",
+    "stateReads": "505 checks succeed in pinned-block batched mode; failed sequential attempts are not PASS.",
+    "roleHistory": "Historical predeployment eth_getCode returns missing trie node. Explicit canonical-CREATE freshness verification is being prepared."
+  },
+  "resolvedEvidence": [
+    "protocol-runtime-check-20260920-retry1.json",
+    "protocol-state-check-20260920-batch1.json"
+  ],
+  "productionSourceChanged": false,
+  "deploymentRetried": false
+}

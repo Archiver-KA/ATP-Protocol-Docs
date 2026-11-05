@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (final_route = ROUTE_AWARD & last_rejected_action = CONSENSUS_REJECTED))  is true

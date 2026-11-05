@@ -1,0 +1,666 @@
+{
+  "status": "LOCAL_DOCUMENT_REVISION_COMPLETE",
+  "documentRevision": "atp-2.4-testnet-20261008",
+  "upstreamPublished": false,
+  "contractsChanged": false,
+  "onchainChanges": false,
+  "backup": "C:\\Sinera\\ATP\\reports\\caem-domain-modeling-20261008\\source-before-update.zip",
+  "originalFileCount": 245,
+  "currentFileCount": 247,
+  "changedFileCount": 82,
+  "packageCount": 15,
+  "packages": [
+    {
+      "name": "caem-atomizer",
+      "upstreamVersion": "0.2.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 30,
+      "checksumManifestSHA256": "a618313fe3ccd71c5e5d2bbfdf362b8c55a2167eaa3df184cb2765e4d621e3c7",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-b2b-engagement",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-b2b-engagement",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "a9be36f4bbacdceee27637979c29665774e7b07ecc5e7279b753f057c0ab8789",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-commercial-offer-analyzer",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-commercial-offer-analyzer",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "1e7ea91bcde7400a8bad1df12931df34ab878890f089496b8f2c649c14e6cff8",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-counterparty-research",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-counterparty-research",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "219f97812f567792b9cb45f3da15c0a294a92a397ff57f00a77ffaa584c2891b",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-cross-skill-conformance",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 16,
+      "checksumManifestSHA256": "77d7da13065c634bbb1970f0984f9430ac95ac6237b8a269477a8af9d15ca507",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-dispute-assurance",
+      "upstreamVersion": "0.1.1",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 24,
+      "checksumManifestSHA256": "d79a00d1b5436bbd5ee5adb5aab7221064d11f8f1be0112e70ec216dc12b2399",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-form-planner",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-form-planner",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 15,
+      "checksumManifestSHA256": "4f528a0e18e8a86eb94dd9277deffb707dae417e6df1ad5ca490e64a07fa7ab4",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-logistics-observer",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-logistics-observer",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "f2f46218ee302d95cf848c0fd77ba698975a380207bde6ddc7f92510eae860e8",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-market-intelligence",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-market-intelligence",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 11,
+      "checksumManifestSHA256": "b3331ed8d0aa3951064c8b0d5165ca7ef41b513765dc46c40e6b704990702180",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-negotiation-planner",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-negotiation-planner",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "7fece51fa188338e177b56c9d445cd705fef21197b8f8aba9780b2823f2f74ba",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-procurement-optimizer",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-procurement-optimizer",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "de7052f10c362ef4f4cb68a9b476cf93bad05d36790d348bb90b87665a418cbf",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-sales-planning",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sales-planning",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "6868c649ddb06fea8277848c5920bd8c4319e850165b9a83711a915521864b1c",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-sourcing-strategy",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sourcing-strategy",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "3c60add9f8599249115c18ddadd7aa12d2092489a409d651c68fac270e4fe4bb",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-supply-risk-analytics",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-supply-risk-analytics",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 13,
+      "checksumManifestSHA256": "26b5d60740da2978a20b097a97797213baab377b8105634ca4990952008e5264",
+      "checksumsVerified": true
+    },
+    {
+      "name": "caem-commercial-shared",
+      "upstreamVersion": "0.1.0",
+      "root": "C:\\Sinera\\SINERA-DOC\\caem-commercial-shared",
+      "documentRevision": "atp-2.4-testnet-20261008",
+      "atpVersion": "2.4.0",
+      "fileCount": 19,
+      "checksumManifestSHA256": "253bacd94b40329710d9ae61a32a9dfc751be2b0c1185fb965496dfb064c712d",
+      "checksumsVerified": true
+    }
+  ],
+  "changes": [
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "d366e902e4ce9c0279f54e5438c43f07af1db1862c9562562daf74f78db5808a",
+      "afterSHA256": "2ee41c01111ea089f7d3c8c7d58ae4444cbe28fc48221c2dee71738391c71d15"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "343e17e29c73057d3050565262a620ede76970408e6e588e9eb27acede780a92",
+      "afterSHA256": "a618313fe3ccd71c5e5d2bbfdf362b8c55a2167eaa3df184cb2765e4d621e3c7"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "ce9bb4da5fce1e0a925e7ac494f8e71c55f8076d1c8a50fe26432ac057bb3d42",
+      "afterSHA256": "3e48c5f92184c0fcb3485596e65cc0ed75a12bc4a72a3917774f3b7f7fa2ed69"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "966cc165aad7b7b271debc7618139898db71d1db0f8f157200eb9b7290880f7e",
+      "afterSHA256": "6243123b881ae2a29e60197ab3f9ddd4398040faf5328f5f5e99329d1eca2381"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\01_product_procurement.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "fe93c15711a64dffda8853cd575e7fe7f95fea3290dcab3305e0c03886dfeb93",
+      "afterSHA256": "41c2b95589978c1c4b346c5a0c0bfd63e72f4258428bccc31e7f4a85da3f570f"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\02_api.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "334392d88d5e12ee9720dd8b78670ee8cd651656c9ece8fd9f1ed3bbd11cc4a2",
+      "afterSHA256": "eb6079ff774e2ceeb49fe08293394d6802482ef99af057af8eecdb1e5dd353eb"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\03_services.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "624e3d3ce74336aab8564d8e41498822c43c298a3f7f38f345a27d4fc1a8a111",
+      "afterSHA256": "23bcf95e123943a3e69ed61683cde4887edd03750a6cfac304e6a0494cbd844c"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\04_compute.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "b77e6a5c06850fda8f594c31efa6da4d411e0197edaed7dbfb74fa76a47e25e4",
+      "afterSHA256": "5c3ec6c1a8a7238a306476dad8772b229b7a8f350757a52995cbd91083b38ba0"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\05_construction.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "35d596f28e942cac9b86a4d196ec7565fc1ed7b70703893f736d96327316b81f",
+      "afterSHA256": "62ca1f20b1c0e3eeb9286ee67509738584d7a0b987ef51c6d9069b18ac6747c5"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\06_insurance.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "42ebd612951d91209222af369f5db01721cd899fb42e47cdd3d5c9f8608aca4f",
+      "afterSHA256": "b514c53e6422456f1f06f3d674b863018142cc474425e07a9c272a40ecee9971"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\07_rwa.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "c8f7f79af323901e5227ad3eaa19d08c03d9701d6186793c82e2083efad3f702",
+      "afterSHA256": "6afa4608fe74721bacfc5695fc2c8981453441074d67044f9d16442ffca7ec97"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\08_subscription_saas.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "5dced7cc27a247d2f3017c94a0ddbf8edfae72c0c24b04a3c1b762db1508c3c4",
+      "afterSHA256": "a0e0422b4bee3df081d9131e68e3c1325726779822a68fe07affa5243f9f112c"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\09_msa_sow.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "b32ff04f99b825ad6420de029e775de673b760ef7651866707c5517d6143e614",
+      "afterSHA256": "217bb2373150a3f7b7429d91587d41bb19494de7f0e96a96a524a5936226e690"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\10_framework_calloff.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "df87c68372de50e22d06ea6fac88476fb23c3a8a55a1faade6ec749c809e4a9b",
+      "afterSHA256": "af3619ccf3a665f3295ba00e6d54861247f59c1e4d9f590c4c44f980232c21f1"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\11_lease_rental.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "8d33bcef685f8e1b1bf1371cc63850fdefd5eb2745c17e9d990fce224028f371",
+      "afterSHA256": "da1afd9ba8196df38d69721b3e65eb0d9abedf6608271b5a9db8aeea9d8f90fb"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-atomizer\\references\\12_employment_confidentiality.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "6c23dd73efe0e906eeacac62770ad17f22cdef48ebaed9cab33e3c8438c0be8b",
+      "afterSHA256": "e9cdfaf956758788e918fdfdb2f7574f4afc48d5167bf0395d257b4ee0decd11"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-b2b-engagement\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "66894f3ff33fb8d4749823fa03a3da19e7c13490ecc3a4d3bab6000c0f5742fa",
+      "afterSHA256": "1c59e97ebbee3bc8316e87d98da7f5e123c1324a365240fd51a253aedb468f44"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-b2b-engagement\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "ed2cc030db779a8fae8837c1f1c4660828993fb6e30fa3b975fafeb1df5fd724",
+      "afterSHA256": "a9be36f4bbacdceee27637979c29665774e7b07ecc5e7279b753f057c0ab8789"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-b2b-engagement\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "2f5aa84895941180a61dfb5fbb41bc002f06bd353297cd84ea0c6554a8f8f0b8",
+      "afterSHA256": "ed3925a89b9d89fa44e4c886c4116cd230f31eb283674d8149382e42f00cc864"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-b2b-engagement\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "9c5c58ce045e4ae5c715ae358903810826a652645bb35bd168fc46b4f3f63ed7",
+      "afterSHA256": "0f34b82d21d639cfb1d31f0a68bf35d74ec2a2a21786d6ae9d327fdd819d13b3"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-commercial-offer-analyzer\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "c9bea6f3a9d9b7d275aa3170e5504ef88daf77074384cabc4e4abb2da6b9e8c2",
+      "afterSHA256": "f5312044026a5ca5f2c6336a453a590fa2ffa42d4ee2b997fef837d1e8850b02"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-commercial-offer-analyzer\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "b9345a199f72762a402f60314afff620ecd5a812614ad005d72166f67e7ed5d6",
+      "afterSHA256": "1e7ea91bcde7400a8bad1df12931df34ab878890f089496b8f2c649c14e6cff8"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-commercial-offer-analyzer\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "94b18db22d3f6efbcc9341558823bf762f7f10a8df56c628f0bf722934641d63",
+      "afterSHA256": "58c7a3cfd43b961679e865672dcc11df3f391e138b8de9ffef6310dd341c094f"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-commercial-offer-analyzer\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "d2528063f3fd8637d4dbebd64327003316e34040ea361d659b26910b74bfdf13",
+      "afterSHA256": "62445da573d3d3e43ee99f13e434f2b8bcf9591e924c91c4bb7a0b9301231ef6"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-counterparty-research\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "6a9b6c024efe713a1fd919f2df310e5874c7d8e4550708c437405b54dd2cbbcb",
+      "afterSHA256": "a09cb859a28f0011907868de6e3db3d41b9f71e2a0acddc2cfb87a7f137b220a"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-counterparty-research\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "db171613ab102b641b7fedd5c5acf5b013e16356b4ea644d6bd16ae11a69ab21",
+      "afterSHA256": "219f97812f567792b9cb45f3da15c0a294a92a397ff57f00a77ffaa584c2891b"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-counterparty-research\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "b3ea524e8120ed1ac17ba5a31b6c11f67297bfb2cadcd6d5a599091aad3b5d25",
+      "afterSHA256": "e5cd0658c7df732dd473721039816a16406a50d3017172fb8e4d4dc67c298042"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-counterparty-research\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "57e3c4dc3ad10c55bbea95dea94147e516f2af96dfd24184888987999efc8055",
+      "afterSHA256": "4f1cb4cafd7310a60754b39c894e5ed1bf12b9d5b3830b38a8d01add6c1e9876"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\CONFORMANCE.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "203b551fd19138ccc7471e769911c8351a64bbb464b66ee3243a4176cb8aa51d",
+      "afterSHA256": "9868377094694015a16375d1309081b3cfbde62491da1fa75495fa9b058a4238"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "1cfc7ffae0ee09f0ef27afe1db178b03ea0ad7e299cc54fad9246a59f0ebbb5f",
+      "afterSHA256": "7eb22aa59009a972041172955a15b4530b2f862743a4e3f32d8eff9718f8b51a"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "79acad32e0943b2bb493ff9edae1e31d49cf79ab010f62f0eb5fc6bc16bc0145",
+      "afterSHA256": "77d7da13065c634bbb1970f0984f9430ac95ac6237b8a269477a8af9d15ca507"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\assets\\schemas\\conformance-report.schema.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "c3d62d997084452ca040448863f67d4ff7704351258d0ba400725e082ffd9a32",
+      "afterSHA256": "0fb5837f613817d4451983ee96e5ae19aebdd5e3b73c01f8ce716f2f25ef2129"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "08c64ceedf687e0c9cff41211fc53edc3f0c130edac83d67746b4ae81fadc185",
+      "afterSHA256": "9da27ad702631151ece1cc160bbbc1ec6cd7b1ff1b88dfb8b5cc5de8e95badee"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\references\\03_source_of_truth_uniqueness.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "6907890cabfd980277e9df8c6017dd27f249f1f8549ea706c0f0a936dc96012a",
+      "afterSHA256": "74f04b5fbbf12cfe4bc2b9748a055cdc8f13e843f79d850186c49dc57f6bc9f9"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\references\\04_runtime_boundary.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "5a6b0c6685706eb78c957b6843d8338c114a388b0ea21e4890cb2ee6cfffec35",
+      "afterSHA256": "9731fbb4b0d469ac19bfa8b1dff56a44c91a1c965f7864f6f9e1dc69199b2d83"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\reports\\local-atp-2.4-report.json",
+      "kind": "ADDED",
+      "beforeSHA256": null,
+      "afterSHA256": "1fd0eafcafe4062ab1ffa429d1c68750b7b534b4c422658a73ec6ab313b99953"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-cross-skill-conformance\\scripts\\validate_conformance.py",
+      "kind": "MODIFIED",
+      "beforeSHA256": "694901047b518eccd56811c9c8ef62a3651bdcf16d351d8acca642b40aec2557",
+      "afterSHA256": "a755a4edec7a380bf91f9e738ed4a3d1323840c265c4b1dcd55e11173c94d563"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance\\COMMERCIAL_ASSURANCE_RESEARCH_DISTILLATION_v0.1.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "e06d277e60a3c641490d99625a97ce54921c60a9076936feeca96c9a1731b028",
+      "afterSHA256": "aebe0769255de20070db02fca0f69d5eaa998b9b2cd18164f4d0f1c5a89091ee"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "18f11db7041ca579dacd0743e57a2dc563d83854d043e5ea5e11ba321367154a",
+      "afterSHA256": "56847c6a1898740b041e9caa078215fa525331d133b4677d767bd7071cfc6341"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "c3ff3737a7131d7e5aef68d78d9eb49a4fb8eadc619093bf09127de6d130e913",
+      "afterSHA256": "d79a00d1b5436bbd5ee5adb5aab7221064d11f8f1be0112e70ec216dc12b2399"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "73c1117c64c2d671a55854ca717075376b8f4f99a0690b6a9e22b2ede09a4953",
+      "afterSHA256": "2e4fb9e45960ff546469b789a7763fcadd7ac526df92233bf6ab38dd87be2bad"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "9381b17b78051148097ccb1ad16398e3cafe8d3bd34aa9f579ea0abf556a4e8f",
+      "afterSHA256": "62fa47e735a5435723107da7b9842b54cee6d45e4ecc65c715a392591517432d"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance\\references\\01_atp_caem_boundaries.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "0471c39bbf79acfd2f2d7837fa3c148a1f0330b22b5c77f3e037f4838cde6ff3",
+      "afterSHA256": "b02e65c4b2cb484bb0467e5dd8f9e4cace42408f35a3e6b08923902a2ec689f3"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance\\references\\09_counterparty_authorization_verification.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "0930cc78aec2ff57c1e1e217e33d0ec49c0173b19b034dd94743a1da58699f2d",
+      "afterSHA256": "b1d9b912c165fc45fc4007d9ec020f62dd6ab095e78b0386367e57db296f83be"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-form-planner\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "01543776a5b51c99eacba7f5d5429ca074a8ad2e337c0faf86bfbb4872359c62",
+      "afterSHA256": "3437a0b248611defe86ba14f2ea9334d2c55554f82882cc2469c008e9e3c3015"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-form-planner\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "f2154ab665373a23276dd5d58e660b6bdda934627526d14ae351278149d2e1e1",
+      "afterSHA256": "4f528a0e18e8a86eb94dd9277deffb707dae417e6df1ad5ca490e64a07fa7ab4"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-form-planner\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "4e8ff1af0d14717f931f531f2662898d8eddc94bb63d7a1fcc00908aaecc071c",
+      "afterSHA256": "d66f97be2a62bf7f3662aee2625b932dc6c42a3ed9f40bd60dafc3f141f1b55b"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-form-planner\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "3156b316afd818d13f1d16e9883a0e9db50e281568432de38e3c90381c03cd2e",
+      "afterSHA256": "029863710f1df4f57452d1fa9fbdf58583efada6ede77423ab0d3df6b2c50d68"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-logistics-observer\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "cc4266e12c8761180d49bf6d49c6a26955f09e749582b94369cb0dac464fb6cf",
+      "afterSHA256": "ea1e8bcfc5514e720ced2bb7a462e2af54269fd9c46a723c55bd30f8b9d0718e"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-logistics-observer\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "6b90979a3e47eadbc8f630f2a2d74b1ba69d846cc82eeed2cb24eb7ca47fd0b8",
+      "afterSHA256": "f2f46218ee302d95cf848c0fd77ba698975a380207bde6ddc7f92510eae860e8"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-logistics-observer\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "aa549d32dd564c35518ad0a6f92a3952c328abf0ee0ecc8f4666bafdf068bdf7",
+      "afterSHA256": "1a8703a73971b3825f567d00a82eea5479496a2e9688edf5317bc5fe12b835bf"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-logistics-observer\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "3e6575178e67d4a4a7464f9aaa7d430b1f5437747a39f42cca4699f61fdd69b1",
+      "afterSHA256": "1a512282619bf19fd46e70ce9f1abba5bd6518e0c81351f2a4402fd760d63bb2"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-market-intelligence\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "d06e5215ca895c815578312ac28be3184167a88ef7293390c3117cad737270b3",
+      "afterSHA256": "7324109c98e9e57b0440b7e01567606b48e5e263a3454318d1bd16ce3e9ea34a"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-market-intelligence\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "913e9e815abc3ba32adc08f4a26d3d40d582cea2d5f611978574067b1ff8ec60",
+      "afterSHA256": "b3331ed8d0aa3951064c8b0d5165ca7ef41b513765dc46c40e6b704990702180"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-market-intelligence\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "543bba2ac016999cd2c8c9cb82696125356b66f27c227bdf8914810874fe17d1",
+      "afterSHA256": "989b8152c162788fa82ca85fa10cd497bc4dec246030f0eff6ab0b3f81b8bb18"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-market-intelligence\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "42bae839323e46266136aabdf5373863eb7b44932887c04dcb67a9da1775c81f",
+      "afterSHA256": "3f1980fc3167aca5281ce3da84be472bf5c9bb8ed968fb412cf4e9a77e9f239d"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-negotiation-planner\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "fca6ae7ee0effc03f5b867a79cfce73c3b492c60a9248b6b8b7d7951d5eafcdd",
+      "afterSHA256": "d9e4ad2ce85ffc30cbb5443be092f605e874cbd4546742748385b3d3f0021a69"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-negotiation-planner\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "8127e299abb4c201f1330be3804127dec802ad8ae2354dc15acc7d539ea81ced",
+      "afterSHA256": "7fece51fa188338e177b56c9d445cd705fef21197b8f8aba9780b2823f2f74ba"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-negotiation-planner\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "74567b87fa6f08de6ff009a08b90d52517919a393d6539754bba7844294f200a",
+      "afterSHA256": "66929481da4878f46d7cfc27c9b37b025812afb48fe47047b56cafa4d014736f"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-negotiation-planner\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "cf9c51f5be172c74e9e3ccbe781bb64170068c5ab2ec798f9f6684189f930c40",
+      "afterSHA256": "9c6bd91cee6c7d3558c885662f544dde2df1b24b6f7511e55f3f6f58fdfa35da"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-procurement-optimizer\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "5e4c90b63db4e7b928ef0195070d540c4c25de8d49e6aac298b88f2b79d2b312",
+      "afterSHA256": "dd981c4d9878478547059e7a1ba80b7d0d6d4c75549fd84eaaabfea799db9d13"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-procurement-optimizer\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "05582f02af201cdef0ee81821c3070afc2420ee1bd0f33102deb1f04c0a29b21",
+      "afterSHA256": "de7052f10c362ef4f4cb68a9b476cf93bad05d36790d348bb90b87665a418cbf"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-procurement-optimizer\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "34e3a6387d9b3914ecf9d87f05e4d6397a56293c5efd8a2284c7db875a8a3cfc",
+      "afterSHA256": "d9e24fb8284694d9546200ca72dd25b36926594d77f8396c57bd4b02f0ff0982"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-procurement-optimizer\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "7004811dd75a3cc15b94d4a0f17faede80bae5c5c95c03e0de6c7622c6b6b2bf",
+      "afterSHA256": "84f74e3085a75e53beaee8e1abe9e58cc45402eaffc4049122f0e5058226d183"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sales-planning\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "0416e0a75db126e6f15f818a0d3f332484462b5fe998d7b02359c306e8e8a312",
+      "afterSHA256": "95f68cccf669eb14671fe2ad37cd99d167b3cb5e74e69d6081be28e3ca2a9088"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sales-planning\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "264b6e8aa6898f81e14f58db649d467fea8da742df30005b08e24b675d7f64c9",
+      "afterSHA256": "6868c649ddb06fea8277848c5920bd8c4319e850165b9a83711a915521864b1c"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sales-planning\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "0b0597fda7148ebd7d011b26afdb497c5f1dbb3669197444f01945afa071f8b8",
+      "afterSHA256": "85968c3c9d897f3d115a629ac5f99d42c68968686d1797aebebe024c93bc0899"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sales-planning\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "168afbb032786732c4ac37b0db2ab8f329b5e9d9250a2d4d61292b46eb086ed3",
+      "afterSHA256": "7813b8caf7cbeef530985e0d2637cfcbd9148e9d8633ca9c759feb1ab3ba0863"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sales-planning\\references\\02_supply_promise_and_allocation_boundary.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "0a9ffe288c1733b1c264d0398f5fb8d4655d3a2235e109bcea0b46a8f2df3783",
+      "afterSHA256": "236bedb86e00a38dbbed60036b2c4c58e5af3511c2f50b810d94be2b8b578d1c"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sales-planning\\references\\04_cross_skill_flow_and_authority.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "aaaa657309c5396423e18f8e149dd4c381ae928734a26045600cf90c93c8821e",
+      "afterSHA256": "b4668cb2ed25283c5212619b18b254fa3a053c050708832308bc7bd31cc81606"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sourcing-strategy\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "e9ac5cf688284cb115820107460b1baabc2ee0123032bbfafa9e27c395708ab5",
+      "afterSHA256": "ffdca2ffdff9999bb808ae9bf7e40ca5e7daf964cf8b3360a89e389cf4027686"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sourcing-strategy\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "dfde1e71e19e0e33a5522ef711626b24a8bbf006fbf4ce3ac27a30df26dd61be",
+      "afterSHA256": "3c60add9f8599249115c18ddadd7aa12d2092489a409d651c68fac270e4fe4bb"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sourcing-strategy\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "e7310224acfad4547cb88d161e3115c6bc7d2ef42678f8de8aef7f3b5da05886",
+      "afterSHA256": "52f5ef9c15e1282c56bfcd52f0df97e79e5dadf10962b5d540ae272cf27e17f9"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sourcing-strategy\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "c990a7a95c34c198abc6d7d71f72c57d9a9682c6cd8ecdf093ae387e6020b1c9",
+      "afterSHA256": "b7b0523a8345be0a97752da96e81c134f60c414947cb8c00e673530505efc2a3"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-supply-risk-analytics\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "7e7019fe0ce52e702f23c08609a10ee13688cf46fcabd033f95d3596d37360d8",
+      "afterSHA256": "8cad8833653588133d98b85df77c9fa3b7dbf3f86dc0177ae66f830791909fb3"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-supply-risk-analytics\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "f46d01e52772e618165262bb7953f33ece06faab374abb418c144191df382d28",
+      "afterSHA256": "26b5d60740da2978a20b097a97797213baab377b8105634ca4990952008e5264"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-supply-risk-analytics\\SKILL.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "9e273b41f0fb966d27e4a60574f30e8838bb295ae9b1674b57f590b43bfba73e",
+      "afterSHA256": "05c5c2a878c2d75937d4b441642157b385af4c5390728f534dd90d5f1626e4da"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-supply-risk-analytics\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "8b6b8bb6b3513ea96976078dcc6c2e273df489041b68bf05476b4698b15a8bf6",
+      "afterSHA256": "060176af47ba0bef4938e0cdcd812787ca0149de4d02ae39846f881a7a019809"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\caem-commercial-shared\\README.md",
+      "kind": "MODIFIED",
+      "beforeSHA256": "547ce9670151ffcee95d6f5afad8db31673eb903200a3c38622fc0482401c4ce",
+      "afterSHA256": "865c94ee0e173b956c96fefe69f5648bd0dce4c3a0c705037cb3e7beb57cdd03"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\caem-commercial-shared\\SHA256SUMS.txt",
+      "kind": "MODIFIED",
+      "beforeSHA256": "c911af083ba42e0a9eb765e8e5cc97b5d0537ebb3b8aef818f7af6c4f1c2249f",
+      "afterSHA256": "253bacd94b40329710d9ae61a32a9dfc751be2b0c1185fb965496dfb064c712d"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\caem-commercial-shared\\manifest.json",
+      "kind": "MODIFIED",
+      "beforeSHA256": "298df54f83e2db9164e0fc829a7f11a21166f4faaff0e01552f0f0c4f07af03d",
+      "afterSHA256": "4600211d7921b4bd3d1f1d65d923e08f0c2f757ee3b42597e6d831c9f17d40c7"
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\caem-commercial-shared\\runtime\\ATP_2_4_RUNTIME_BINDING.md",
+      "kind": "ADDED",
+      "beforeSHA256": null,
+      "afterSHA256": "a1397e5122e88592315fcb5cf6750210b4c16dc81d2c24f5d097437aa7ca2242"
+    }
+  ],
+  "historicalArtifactsPreservedByteForByte": [
+    "Skill/caem-cross-skill-conformance/reports/baseline-report.json",
+    "Skill/caem-cross-skill-conformance/registry/package-registry.json",
+    "Skill/caem-cross-skill-conformance/registry/supply-risk-canonicalization-diff.json",
+    "Skill/caem-cross-skill-conformance/reports/supply-risk-canonicalization-proposal-v0.1.md"
+  ],
+  "sourceInventoryBeforeSHA256": "df9c378f86609e3a2fa9acc8b1e335004df54e8cc366e627d3a72c75920c316b",
+  "backupSHA256": "8b79ac4165bbe4e74df57c4277889d557b5b397a85730ac5a7f2b7a9c731d6ba"
+}

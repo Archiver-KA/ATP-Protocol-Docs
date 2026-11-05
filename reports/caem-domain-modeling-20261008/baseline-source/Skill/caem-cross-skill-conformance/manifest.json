@@ -1,0 +1,17 @@
+{
+  "name": "caem-cross-skill-conformance",
+  "version": "0.1.0",
+  "packageClass": "STATIC_CONFORMANCE_TEST_SUITE",
+  "caemIrVersion": "0.2",
+  "atpVersion": "1.0.0",
+  "status": "candidate",
+  "references": 4,
+  "schemas": 2,
+  "fixtures": 36,
+  "trackedPackageNames": 12,
+  "authorityEffect": "NONE",
+  "runtimeVerified": false,
+  "baselineStatus": "BLOCKED",
+  "knownBlockers": 1,
+  "knownWarnings": 1
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VerificationCheck",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checkId", "subjectRef", "checkType", "question", "sourceRefs", "result", "unknowns", "assumptions", "limitations", "authorityEffect", "protocolEffect"],
+  "properties": {
+    "checkId": {"type": "string", "minLength": 1},
+    "subjectRef": {"type": "string", "minLength": 1},
+    "checkType": {
+      "enum": [
+        "ENTITY_IDENTITY", "REGISTRY_STATUS", "DOMAIN_ASSOCIATION", "CONTACT_ASSOCIATION",
+        "REPRESENTATIVE_ROLE", "FACILITY_ASSOCIATION", "MANUFACTURING_CAPABILITY",
+        "CERTIFICATION_STATUS", "EXPORT_ACTIVITY", "FINANCIAL_SIGNAL", "LITIGATION_SIGNAL",
+        "COMPLIANCE_SIGNAL", "SANCTIONS_SCREENING_SIGNAL", "DATA_QUALITY", "OTHER"
+      ]
+    },
+    "question": {"type": "string", "minLength": 1},
+    "sourceRefs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "result": {"enum": ["CONFIRMED", "PARTIAL", "CONTRADICTED", "UNVERIFIED", "NOT_FOUND", "NOT_APPLICABLE", "REQUIRES_SPECIALIST"]},
+    "observedAt": {"type": ["string", "null"], "format": "date-time"},
+    "validAt": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "escalation": {
+      "enum": [
+        "NONE", "REQUIRES_HUMAN_IDENTITY_REVIEW", "REQUIRES_SITE_AUDIT", "REQUIRES_TECHNICAL_AUDIT",
+        "REQUIRES_FINANCIAL_REVIEW", "REQUIRES_COMPLIANCE_REVIEW", "REQUIRES_LEGAL_REVIEW",
+        "REQUIRES_CURRENT_SOURCE_REFRESH"
+      ]
+    },
+    "authorityEffect": {"const": "NONE"},
+    "protocolEffect": {"const": "NONE"}
+  }
+}

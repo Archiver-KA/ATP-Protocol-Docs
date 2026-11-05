@@ -1,0 +1,1 @@
+-- specification AG (core = DISPUTED) = (phase = NEGOTIATION | phase = ARBITRATION)  is true

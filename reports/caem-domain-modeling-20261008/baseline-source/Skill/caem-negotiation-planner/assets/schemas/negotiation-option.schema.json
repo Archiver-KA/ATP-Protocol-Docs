@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NegotiationOption",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "optionId", "counterpartyRef", "approach", "candidateTerms", "rationale",
+    "requestedReciprocity", "constraintChecks", "sourceRefs", "unknowns", "assumptions",
+    "sendAuthority", "commitmentAuthority", "authorityEffect"
+  ],
+  "properties": {
+    "optionId": {"type": "string", "minLength": 1},
+    "counterpartyRef": {"type": "string", "minLength": 1},
+    "approach": {"enum": ["COLLABORATIVE", "FIRM_BOUNDARY", "TERM_SWAP", "PACKAGE_OFFER", "CONDITIONAL_CONCESSION", "INFORMATION_REQUEST_FIRST", "NO_COUNTER_OFFER_YET"]},
+    "candidateOfferRef": {"type": ["string", "null"]},
+    "candidateTerms": {"type": "object"},
+    "rationale": {"type": "string"},
+    "requestedReciprocity": {"type": "array", "items": {"type": "string"}},
+    "constraintChecks": {"type": "array", "items": {"type": "object"}},
+    "sourceRefs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "sendAuthority": {"const": "NONE"},
+    "commitmentAuthority": {"const": "NONE"},
+    "authorityEffect": {"const": "NONE"}
+  }
+}

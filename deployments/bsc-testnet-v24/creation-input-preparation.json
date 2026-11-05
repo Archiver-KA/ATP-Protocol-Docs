@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "timeUTC": "2026-09-20T15:03:56.455499+00:00",
+  "status": "PREPARED_LOCAL_CONTROLS_AND_HELPER_OFFLINE_LINKAGE_PASS",
+  "files": {
+    "check_creation_inputs.py": "40376a709c850e24d954a0d4349189e564f40bb08fdc0c51007e1d4b0766405c",
+    "test_check_creation_inputs.py": "47a8562e177041631e7735e702245a10fdd2ba5029c2e1e635e72c0abb762a36",
+    "CREATION_INPUT_LINKAGE.md": "479527c44b94c4c5f3c24d03809ab21aeb30862532517f7ad50063f85c8c5212",
+    "helper-creation-input-check-20260920.json": "4cf1102ac784211ffbe690e17ece3ffd8be3dd7f5d1407f359f3aa49b495c8ab",
+    "verify_runtime_linkage.py": "7bb8ba6eb5226fc20d1c70fff47b8585708409c2ae256d261a08d740847bac17",
+    "verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f"
+  },
+  "authorControls": {
+    "command": "python -B deployments/bsc-testnet-v24/test_check_creation_inputs.py",
+    "testsRun": 11,
+    "failures": 0,
+    "errors": 0,
+    "elapsedSeconds": 15.888,
+    "evidenceKind": "author observation of completed tool process, not an archived unittest transcript"
+  },
+  "actualHelperEvidence": "helper-creation-input-check-20260920.json",
+  "operationsPerformed": [
+    "Python fixture checks",
+    "read-only full compiler artifact/source comparisons",
+    "environment-scrubbed local Keccak encoding"
+  ],
+  "notPerformed": [
+    "compiler or EVM execution",
+    "RPC",
+    "secret loading",
+    "signing or broadcast",
+    "independent chain provenance verification"
+  ],
+  "scope": "Protocol fifteen outer CREATE constructor map prepared and fixture-tested; actual protocol simulation artifact gate not yet executed by this worker."
+}

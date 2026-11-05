@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": 356,
+  "localReportLinks": 27,
+  "modelProbeHashesMatch": true,
+  "staticSchemaHashesMatch": true,
+  "finalDocumentHashesMatch": true,
+  "sourceSnapshotStable": true,
+  "transactionsBroadcast": 0,
+  "corePaused": false,
+  "block": 135502318,
+  "changedDocumentFiles": 82
+}

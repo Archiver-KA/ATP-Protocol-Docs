@@ -1,0 +1,11 @@
+{
+  "id": "C06_deposit_preserves_accounting",
+  "description": "Exact-token admitted deposit preserves aggregate liabilities",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.015,
+  "timeoutMs": 15000,
+  "querySha256": "7f2ced49556d4a1fdf7a68decb76baa9702b08176c53da138cdbb0061c9b7a5a",
+  "statistics": "(:arith-conflicts     1\n :arith-lower         2\n :arith-make-feasible 1\n :arith-max-columns   12\n :arith-max-rows      4\n :arith-upper         5\n :conflicts           1\n :max-memory          18.41\n :memory              18.01\n :mk-bool-var         7\n :num-allocs          67194316\n :num-checks          1\n :rlimit-count        28189\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     2\n :time                0.01)",
+  "expectationMet": true
+}

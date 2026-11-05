@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "observerSha256": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+  "pinnedHalmosModules": {
+    "__main__.py": "49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876",
+    "sevm.py": "89c29b200c4e94ef4321243d6eb801d1c4b36ca9504f1d822cfd0bcbd5e0edc4",
+    "solve.py": "bf481deb6a8d82c35cec80354162556c4eb025fa42bf92bfa15d7b7a567f175a"
+  },
+  "halmosVersion": "0.3.3",
+  "scope": "SAT under the pinned Halmos symbolic model; not a concrete EVM replay",
+  "stateOrAssertionSemanticsModified": false,
+  "maxConcurrentExternalSolvers": 1,
+  "timeoutSeconds": 30,
+  "solverMemoryMiB": 1024,
+  "errors": [],
+  "checks": {
+    "check_ApprovingOutsiderRejected(bytes32,uint8)": {
+      "endpointCounts": {
+        "normalCandidates": 3,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "a37aa842"
+          },
+          "originalSmt": "check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.original.smt2",
+          "originalSha256": "8faf6e8fe0e3fa5f7beeaa9960f93c9a033f73b72170f893133ebe295a12b583",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.smt2": "8433661bbf02141d54b10520b311b79459b3a564d78a14a87d8c8427416bf07a",
+              "check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.smt2": "33f1fd054a4340712a6895cf1974a3adb54247eccfb703ed9f4e6e1ccff5ae1c",
+              "check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.stdout.txt": "0c15cda3442aad17d87353f105ee1de415d0607535fbb4203306e7b2f1d8e654",
+              "check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_ApprovingOutsiderRejected",
+        "signature": "check_ApprovingOutsiderRejected(bytes32,uint8)",
+        "selector": "a37aa842",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_ArbitraryCallerHasNoImplicitVote(bytes32,address)": {
+      "endpointCounts": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "055ee205"
+          },
+          "originalSmt": "check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.original.smt2",
+          "originalSha256": "bc94778979ceca10c65dfc5d372c1d36b5721df3d670522aab48f4f7b8973826",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.smt2": "4ab4c6327331fca8df8a7739a41a2fe62dd497651ddda8986a95e4c4efcb6b6f",
+              "check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.smt2": "c45202f4d1ab6e2a614e90d62bbe1390daad35da3b28703f9ffde659b895ce7a",
+              "check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.stdout.txt": "d0725c081242742fab88466454df8229172740c99e244f5aaa8da6377328b7f6",
+              "check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_ArbitraryCallerHasNoImplicitVote",
+        "signature": "check_ArbitraryCallerHasNoImplicitVote(bytes32,address)",
+        "selector": "055ee205",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_DigestBinding(bytes32,bytes32)": {
+      "endpointCounts": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      },
+      "errorTerminalTypes": {},
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "547f62b3"
+          },
+          "originalSmt": "check_DigestBinding_bytes32_bytes32_/path-00000.original.smt2",
+          "originalSha256": "b626ea5dbfcd63c3f6141b87e80c9fdc3fd64c4ff93eda61c67206eabd0c0d74",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_DigestBinding_bytes32_bytes32_/path-00000.check.smt2": "acf4616f6dc9a3f70dad8527ed1656273ca691dd14e1400f22eb1ab3b598b705",
+              "check_DigestBinding_bytes32_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_DigestBinding_bytes32_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_DigestBinding_bytes32_bytes32_/path-00000.model.smt2": "32b984ae6198ba94709d4bf85f0e7bae5924177896fb72159a758a16c4300f73",
+              "check_DigestBinding_bytes32_bytes32_/path-00000.model.stdout.txt": "bd58ac8b25ee0dbb3ca5710f964ab11b2f6f4ea4c3071ac26db939c0bfa74af1",
+              "check_DigestBinding_bytes32_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_DigestBinding",
+        "signature": "check_DigestBinding(bytes32,bytes32)",
+        "selector": "547f62b3",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_DistinctMemberPairAndReverse(bytes32,uint8)": {
+      "endpointCounts": {
+        "normalCandidates": 3,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "ad446753"
+          },
+          "originalSmt": "check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.original.smt2",
+          "originalSha256": "2a42a6483a9d39ada461073805bc3b2b8df66827d19d0ba22055a63ed224d81f",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.smt2": "6d6bbe13f01d4b4595290ad0562a1fd1a199d0da0bdf2d93c75e94a7aab841b8",
+              "check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.smt2": "ebb169c4cba73c409f45e13aafe1873accbaab957937da65692752fe1287bc34",
+              "check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.stdout.txt": "ec403753656cffd2837346de505e90725cdb51cdc60ede5a7d099216cd22857e",
+              "check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_DistinctMemberPairAndReverse",
+        "signature": "check_DistinctMemberPairAndReverse(bytes32,uint8)",
+        "selector": "ad446753",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_DuplicateMemberRejected(bytes32,uint8)": {
+      "endpointCounts": {
+        "normalCandidates": 3,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "4716a567"
+          },
+          "originalSmt": "check_DuplicateMemberRejected_bytes32_uint8_/path-00000.original.smt2",
+          "originalSha256": "dc70201743658e036695274f4fad5ff958f9e171be3a9042970125f7fed1fdd8",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.smt2": "14fe7427a004aff39280cbcd4cf690395395f96259f6b8f7cb56dd1d8d119a83",
+              "check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.smt2": "09b310e0e98192a9e4bd8fc89076496d06eae20be1db56b455052cdd190055d1",
+              "check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.stdout.txt": "150d725d3e7ba289f41aad992ba9f6a5e850588d66b564842493beb87b92d6fd",
+              "check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_DuplicateMemberRejected",
+        "signature": "check_DuplicateMemberRejected(bytes32,uint8)",
+        "selector": "4716a567",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_MemberSignatureBinding(bytes32,bytes32)": {
+      "endpointCounts": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      },
+      "errorTerminalTypes": {},
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "8cafc0d5"
+          },
+          "originalSmt": "check_MemberSignatureBinding_bytes32_bytes32_/path-00000.original.smt2",
+          "originalSha256": "009d312307afd67b88ea8b430ff128f29ddacddd5736484126404f85373124e4",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.smt2": "dd9270abf6251169d5bb0cb54b9ff0133fae5c54a70e475f5bc18410cd864b7a",
+              "check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.smt2": "574b8310aae757459bd5dd5d7407629fbca40615e6f2a21f0d3d27251187a7be",
+              "check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.stdout.txt": "d50866d69a848fc332d34f80e17f2865ed40cfdd7784681b4e222fb6ed5d6c33",
+              "check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_MemberSignatureBinding",
+        "signature": "check_MemberSignatureBinding(bytes32,bytes32)",
+        "selector": "8cafc0d5",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_MissingSecondSignatureRejected(bytes32)": {
+      "endpointCounts": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      },
+      "errorTerminalTypes": {},
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "db4f6732"
+          },
+          "originalSmt": "check_MissingSecondSignatureRejected_bytes32_/path-00000.original.smt2",
+          "originalSha256": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_MissingSecondSignatureRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+              "check_MissingSecondSignatureRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_MissingSecondSignatureRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_MissingSecondSignatureRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+              "check_MissingSecondSignatureRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+              "check_MissingSecondSignatureRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_MissingSecondSignatureRejected",
+        "signature": "check_MissingSecondSignatureRejected(bytes32)",
+        "selector": "db4f6732",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_RevertingMemberFailsClosed(bytes32,bool)": {
+      "endpointCounts": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "a4b57bd1"
+          },
+          "originalSmt": "check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.original.smt2",
+          "originalSha256": "69853526cb50bc4ccffd5588a425d9319858bfce7d4ae88538094116ded03701",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.smt2": "f8b3b6303373ce0227166026cfa34899cdcb725171b6df9cda5c72e6b795c44c",
+              "check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.smt2": "fdb589080caeb4ca70d479f8ee6965d56b9f68178833ed794795c549394e3999",
+              "check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "f9ee63ccf81eb23c5216e0b325f7883af063061b16700519e0c2968c60ca7d60",
+              "check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_RevertingMemberFailsClosed",
+        "signature": "check_RevertingMemberFailsClosed(bytes32,bool)",
+        "selector": "a4b57bd1",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_SingleTupleProofRejected(bytes32)": {
+      "endpointCounts": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      },
+      "errorTerminalTypes": {},
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "d2d903d3"
+          },
+          "originalSmt": "check_SingleTupleProofRejected_bytes32_/path-00000.original.smt2",
+          "originalSha256": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_SingleTupleProofRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+              "check_SingleTupleProofRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_SingleTupleProofRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_SingleTupleProofRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+              "check_SingleTupleProofRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+              "check_SingleTupleProofRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_SingleTupleProofRejected",
+        "signature": "check_SingleTupleProofRejected(bytes32)",
+        "selector": "d2d903d3",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_SwappedSignatureTokensRejected(bytes32)": {
+      "endpointCounts": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      },
+      "errorTerminalTypes": {},
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "40d210f0"
+          },
+          "originalSmt": "check_SwappedSignatureTokensRejected_bytes32_/path-00000.original.smt2",
+          "originalSha256": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+              "check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+              "check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+              "check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_SwappedSignatureTokensRejected",
+        "signature": "check_SwappedSignatureTokensRejected(bytes32)",
+        "selector": "40d210f0",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_TrailingByteRejected(bytes32,uint8)": {
+      "endpointCounts": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 1,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 1,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "10b6e58f"
+          },
+          "originalSmt": "check_TrailingByteRejected_bytes32_uint8_/path-00001.original.smt2",
+          "originalSha256": "a4d805cf8aef83bbb560342b7bf2091dcdfac24af76f41616be8e377b392364d",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_TrailingByteRejected_bytes32_uint8_/path-00001.check.smt2": "93484e014fec3352f9f6d9bc5f85398e8ddf5eadee62029b41e183e6cda8a6bd",
+              "check_TrailingByteRejected_bytes32_uint8_/path-00001.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_TrailingByteRejected_bytes32_uint8_/path-00001.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_TrailingByteRejected_bytes32_uint8_/path-00001.model.smt2": "bce1e9a10dee5c67e8f949bd2d00c8eee7f84d74b509bc671d13bdb92721d70e",
+              "check_TrailingByteRejected_bytes32_uint8_/path-00001.model.stdout.txt": "fb9d0fbb788482d11c46c490aa7985b5ff71ca6d6e7f324056b3d40ea0a10b3f",
+              "check_TrailingByteRejected_bytes32_uint8_/path-00001.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_TrailingByteRejected",
+        "signature": "check_TrailingByteRejected(bytes32,uint8)",
+        "selector": "10b6e58f",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_TruncatedMagicFailsClosed(bytes32,bool)": {
+      "endpointCounts": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "6e14fa86"
+          },
+          "originalSmt": "check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.original.smt2",
+          "originalSha256": "0ae8e9281704c8d64ccf02e1cd64b80517994c18158e3ccaf681f2d96bd4e89d",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.smt2": "83a34883f5ddca5f8ce4bde0bd0d9b95e20c288f6a7ebbb2bcb1715d3ed86cd1",
+              "check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.smt2": "ddf8e2a316a20f89c573b2657644236efe193de0b0d100e4ce05bf59b3c62a5d",
+              "check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "20c77fc65d52f2b6cf1951fc5234235c05a8f9e7f1661e2eb287fffe92826f2f",
+              "check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_TruncatedMagicFailsClosed",
+        "signature": "check_TruncatedMagicFailsClosed(bytes32,bool)",
+        "selector": "6e14fa86",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    },
+    "check_WrongMagicFailsClosed(bytes32,bool)": {
+      "endpointCounts": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "6611de10"
+          },
+          "originalSmt": "check_WrongMagicFailsClosed_bytes32_bool_/path-00000.original.smt2",
+          "originalSha256": "a2acc7335857df161f001937fa71e608ce70722e1d84dff2b3544039230e5e93",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.smt2": "5fef8a3074dcece9e05155bb8a3897cee8968f3eeb86a872357caec832cb5a9d",
+              "check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award/work/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.smt2": "7fb8ef58fa76e00559d261dd12845d4fe5043633c13709bf26d2e69d232b7df6",
+              "check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "cd8e0b6005066d9fa1ee2e41993e20fa14a29629576a309ff095ff56faa9aa6e",
+              "check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "ArbitrationAwardAuthoritySourceProof",
+        "functionName": "check_WrongMagicFailsClosed",
+        "signature": "check_WrongMagicFailsClosed(bytes32,bool)",
+        "selector": "6611de10",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    }
+  }
+}

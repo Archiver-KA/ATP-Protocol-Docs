@@ -1,0 +1,5 @@
+help show_property
+help check_ctlspec
+help check_fsm
+help print_reachable_states
+quit

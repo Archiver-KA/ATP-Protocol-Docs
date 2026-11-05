@@ -1,0 +1,22 @@
+﻿[
+    {
+        "path":  "capture_review.py",
+        "sha256":  "363d9d91819d8c9e3d5aa5fe4f22724fb943f03742ab8fc156574653096dbb30",
+        "bytes":  5027
+    },
+    {
+        "path":  "halmos-source-excerpts.txt",
+        "sha256":  "28220f0cccb9320c999b79f5fabd8297218ce7694f562cd9a9ea168b27aa39c9",
+        "bytes":  33611
+    },
+    {
+        "path":  "inputs.json",
+        "sha256":  "a8f6794c14b9cab98c65a5e9d3ff05e1d7fe611cb7867dac596377a1b68d72b2",
+        "bytes":  8263
+    },
+    {
+        "path":  "REVIEW.md",
+        "sha256":  "3f21cfe17cfb2fc4d2f8caa8088f05bce0d925ebfa838a02f860abac47ed0a46",
+        "bytes":  8353
+    }
+]

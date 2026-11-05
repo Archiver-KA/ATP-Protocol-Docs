@@ -1,0 +1,11 @@
+trace_kind,claim_id,source,reason,status
+ADAPTER_SESSION_CREATE,CAEM-DEL-03,src/delegation/SessionExecutor.sol,repaired catalog still omits the executor production source required by this delegated spend and create path,OPEN_EXCEPTION
+ADAPTER_SESSION_CREATE,CAEM-R3,src/delegation/SessionExecutor.sol,repaired R3 footprint omits the executor whose forwarded create preserves the config observation,OPEN_EXCEPTION
+ADAPTER_TIMEOUT,CAEM-LIFE-03,src/automation/TimeExecutor.sol,repaired deadline partition footprint omits the permissionless timeout adapter,OPEN_EXCEPTION
+ADAPTER_TIMEOUT,CAEM-R3,src/automation/TimeExecutor.sol,repaired R3 footprint omits the timeout adapter entry path,OPEN_EXCEPTION
+ADAPTER_TIMEOUT_BATCH,CAEM-C3,src/automation/TimeExecutor.sol,repaired serializability footprint omits ordered per item timeout batch execution,OPEN_EXCEPTION
+ADAPTER_TIMEOUT_BATCH,CAEM-R3,src/automation/TimeExecutor.sol,repaired R3 footprint omits ordered timeout batch observations,OPEN_EXCEPTION
+ATOM_ACCEPT,CAEM-ASSET-02,src/core/AtomCore.sol,repaired reserve correctness footprint omits the lifecycle caller that selects and commits the reserve,OPEN_EXCEPTION
+ATOM_CREATE_AND_ESCROW,CAEM-PAY-01,src/core/AtomCore.sol,repaired exact deposit footprint omits the lifecycle coordinator and payer intent path,OPEN_EXCEPTION
+ATOM_REVISION_ACCEPT,CAEM-ASSET-02,src/core/AtomCore.sol,repaired reserve correctness footprint omits revision acceptance that commits the reserve,OPEN_EXCEPTION
+RESOLUTION_CONSUME,CAEM-S3,src/resolution/ResolutionManager.sol,repaired terminal immutability footprint omits one shot decision consumption state,OPEN_EXCEPTION

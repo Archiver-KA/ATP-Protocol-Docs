@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (last_rejected_action = DIRECT_REJECTED & core = DISPUTED))  is true

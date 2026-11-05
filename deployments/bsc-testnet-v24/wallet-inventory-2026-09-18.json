@@ -1,0 +1,47 @@
+{
+  "observedAtUtc": "2026-09-18T06:40:01.866508+00:00",
+  "chainId": 97,
+  "finalizedBlock": {
+    "number": 131704283,
+    "hash": "0x6c86f2d83896991ac8b1e288317aac0b148ad4f4a18fd7976681cc6e10228e35",
+    "timestamp": 1789713592
+  },
+  "scope": "Read-only wallet inventory; no transactions or proof of authority control",
+  "wallets": [
+    {
+      "address": "0x282Be18838D7079C215F49749a9606d77e00888b",
+      "balanceWei": 306451777360000000,
+      "codeBytes": 0
+    },
+    {
+      "address": "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+      "balanceWei": 476806185645000000,
+      "codeBytes": 0
+    },
+    {
+      "address": "0x181900C2a330207f8F2b1659D08bb589a474A17F",
+      "balanceWei": 49259111610000000,
+      "codeBytes": 0
+    },
+    {
+      "address": "0x5452CE749EDA1bE82132743AA224e7C86023A7F4",
+      "balanceWei": 0,
+      "codeBytes": 5281
+    },
+    {
+      "address": "0x554c4F489846e293bA251fb8B863FE1241306138",
+      "balanceWei": 0,
+      "codeBytes": 0
+    },
+    {
+      "address": "0x1528378116b3D025761aB81AFF5F315c1905340A",
+      "balanceWei": 0,
+      "codeBytes": 0
+    },
+    {
+      "address": "0x404118A64Fa63409aC355E98d321a16eD0D5D21F",
+      "balanceWei": 0,
+      "codeBytes": 0
+    }
+  ]
+}

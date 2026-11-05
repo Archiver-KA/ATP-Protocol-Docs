@@ -1,0 +1,21 @@
+{
+  "name": "caem-logistics-observer",
+  "version": "0.1.0",
+  "caemIrVersion": "0.2",
+  "atpVersion": "1.0.0",
+  "shared": "caem-commercial-shared@0.1.0",
+  "caemAtomizer": "caem-atomizer@0.2.0",
+  "procurementOptimizer": "caem-procurement-optimizer@0.1.0",
+  "status": "research-derived",
+  "references": 5,
+  "schemas": 3,
+  "fixtures": 20,
+  "authorityEffect": "NONE",
+  "researchInputs": [
+    "fleetbase/fleetbase: README.md (modular logistics OS; order tracking; REST API/socket/webhooks)",
+    "Sinera: caem-commercial-shared@0.1.0 OperationalObservation",
+    "Sinera: Product & Procurement Profile",
+    "Sinera: caem-dispute-assurance evidence boundaries",
+    "Sinera: commercial-skill-boundaries.md"
+  ]
+}

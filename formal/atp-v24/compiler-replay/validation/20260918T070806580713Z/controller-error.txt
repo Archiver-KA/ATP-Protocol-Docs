@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Sinera\ATP\formal\atp-v24\compiler-replay\replay.py", line 253, in main
+    context = validate_inputs()
+              ^^^^^^^^^^^^^^^^^
+  File "C:\Sinera\ATP\formal\atp-v24\compiler-replay\replay.py", line 119, in validate_inputs
+    comparison = compare_fields(compiler_fields(static), production_fields(artifact))
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Sinera\ATP\formal\atp-v24\compiler-replay\comparison.py", line 43, in compiler_fields
+    "immutableReferences": runtime["immutableReferences"], "methodIdentifiers": evm["methodIdentifiers"],
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'immutableReferences'

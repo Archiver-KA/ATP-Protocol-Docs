@@ -1,0 +1,102 @@
+{
+  "packages": [
+    {
+      "package": "caem-market-intelligence",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-counterparty-research",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-sourcing-strategy",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-negotiation-planner",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-commercial-offer-analyzer",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-procurement-optimizer",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-logistics-observer",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-supply-risk-analytics",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-b2b-engagement",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-sales-planning",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    },
+    {
+      "package": "caem-dispute-assurance",
+      "versionPreserved": true,
+      "atpPin": "2.4.0",
+      "revision": "atp-2.4-testnet-20261008",
+      "runtimeBindingExists": true,
+      "schemaValidatorFixtureChanged": []
+    }
+  ],
+  "historicalFiles": [
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-dispute-assurance\\COMMERCIAL_ASSURANCE_RESEARCH_DISTILLATION_v0.1.md",
+      "originalBytesPreservedAsSuffix": true
+    },
+    {
+      "path": "C:\\Sinera\\SINERA-DOC\\Skill\\caem-sales-planning\\references\\02_supply_promise_and_allocation_boundary.md",
+      "originalBytesPreservedAsSuffix": true
+    }
+  ]
+}

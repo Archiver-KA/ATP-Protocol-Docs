@@ -1,0 +1,19 @@
+[profile.default]
+src = "_empty_src"
+test = "formal/atp-v24/source-proof-vault-replay"
+script = "_empty_script"
+out = "../out"
+cache_path = "../cache"
+libs = ["lib"]
+solc = "C:/Users/proje/AppData/Roaming/svm/0.8.24/solc-0.8.24"
+offline = true
+ffi = false
+fs_permissions = []
+optimizer = true
+optimizer_runs = 500
+via_ir = true
+evm_version = "cancun"
+bytecode_hash = "ipfs"
+cbor_metadata = true
+build_info = true
+auto_detect_remappings = false

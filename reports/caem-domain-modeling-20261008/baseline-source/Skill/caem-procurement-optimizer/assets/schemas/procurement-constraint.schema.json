@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProcurementConstraint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "constraintId",
+    "constraintClass",
+    "dimension",
+    "operator",
+    "value",
+    "sourceRefs",
+    "validAt",
+    "authorityEffect"
+  ],
+  "properties": {
+    "constraintId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "constraintClass": {
+      "enum": [
+        "HARD",
+        "SOFT",
+        "SCENARIO",
+        "UNKNOWN"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "DEMAND",
+        "CAPACITY",
+        "MOQ",
+        "PACK_MULTIPLE",
+        "SUPPLIER_SHARE",
+        "BUDGET",
+        "PRICE",
+        "FIXED_COST",
+        "FREIGHT",
+        "LEAD_TIME",
+        "DELIVERY_WINDOW",
+        "QUALITY",
+        "RISK",
+        "NUMBER_OF_SUPPLIERS",
+        "OTHER"
+      ]
+    },
+    "operator": {
+      "enum": [
+        "EQ",
+        "GTE",
+        "LTE",
+        "GT",
+        "LT",
+        "IN",
+        "MULTIPLE_OF",
+        "UNKNOWN"
+      ]
+    },
+    "value": {},
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supplierRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "validAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "weight": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "penaltyModel": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

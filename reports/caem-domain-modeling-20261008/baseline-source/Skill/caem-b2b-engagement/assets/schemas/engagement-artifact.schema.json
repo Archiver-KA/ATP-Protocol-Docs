@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EngagementArtifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactId",
+    "artifactType",
+    "channel",
+    "audienceRefs",
+    "language",
+    "subjectCandidates",
+    "bodyDrafts",
+    "claimRefs",
+    "sourceRefs",
+    "unknowns",
+    "assumptions",
+    "requiresApproval",
+    "sendAuthority",
+    "representationAuthority",
+    "commitmentAuthority",
+    "acceptanceAuthority",
+    "authorityEffect"
+  ],
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifactType": {
+      "enum": [
+        "COLD_OUTREACH_DRAFT",
+        "FOLLOW_UP_DRAFT",
+        "RFI_DRAFT",
+        "RFQ_CLARIFICATION_DRAFT",
+        "OFFER_CLARIFICATION_DRAFT",
+        "NEGOTIATION_MESSAGE_DRAFT",
+        "DOCUMENT_REQUEST_DRAFT",
+        "MEETING_INVITE_DRAFT",
+        "MEETING_AGENDA_DRAFT",
+        "LOGISTICS_CLARIFICATION_DRAFT",
+        "RISK_CLARIFICATION_DRAFT",
+        "BREAKUP_DRAFT",
+        "INTERNAL_CALL_SCRIPT",
+        "OTHER"
+      ]
+    },
+    "channel": {
+      "enum": [
+        "EMAIL",
+        "LINKEDIN",
+        "MESSAGING_APP",
+        "PHONE_SCRIPT",
+        "MEETING_AGENDA",
+        "OTHER"
+      ]
+    },
+    "audienceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "senderIdentityRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectCandidates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bodyDrafts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "claimRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "candidateTermRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "attachmentRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requiresApproval": {
+      "const": true
+    },
+    "sendAuthority": {
+      "const": "NONE"
+    },
+    "representationAuthority": {
+      "const": "NONE"
+    },
+    "commitmentAuthority": {
+      "const": "NONE"
+    },
+    "acceptanceAuthority": {
+      "const": "NONE"
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

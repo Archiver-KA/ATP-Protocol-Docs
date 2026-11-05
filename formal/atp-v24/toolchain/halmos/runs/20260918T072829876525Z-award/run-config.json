@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runId": "20260918T072829876525Z-award",
+  "lane": "award",
+  "harness": "formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol",
+  "contract": "ArbitrationAwardAuthoritySourceProof",
+  "expectedChecks": [
+    "check_ApprovingOutsiderRejected",
+    "check_ArbitraryCallerHasNoImplicitVote",
+    "check_DigestBinding",
+    "check_DistinctMemberPairAndReverse",
+    "check_DuplicateMemberRejected",
+    "check_MemberSignatureBinding",
+    "check_MissingSecondSignatureRejected",
+    "check_RevertingMemberFailsClosed",
+    "check_SingleTupleProofRejected",
+    "check_SwappedSignatureTokensRejected",
+    "check_TrailingByteRejected",
+    "check_TruncatedMagicFailsClosed",
+    "check_WrongMagicFailsClosed"
+  ],
+  "archiveSha256": "c8626f2dd7d43b770a851d6fc426731c8bc082fde99e78ae7dbf04f1567b56f7",
+  "inputFileCount": 363,
+  "linuxRunDir": "/home/orina/.local/share/atp-halmos-v24/runs/20260918T072829876525Z-award",
+  "limits": {
+    "wallSeconds": 3600,
+    "addressSpaceMiBPerProcess": 3072,
+    "solverMemoryMiB": 1024,
+    "solverThreads": 1,
+    "cpuCount": 2,
+    "branchingTimeoutSeconds": 2,
+    "assertionTimeoutSeconds": 120,
+    "loopBound": 2,
+    "normalWitnessTimeoutSeconds": 30
+  },
+  "scope": "Selected production-import source checks only; no whole-protocol claim",
+  "network": "fresh namespace, no interfaces except down loopback",
+  "sourceMount": "read-only bind mount in private mount namespace"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "E500_M_double_ordinary_fee",
+  "description": "Counterexample if an extra ordinary fee is subtracted in dispute",
+  "expected": "sat",
+  "result": "sat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "4b757380ffbae1a3f95c7823158c8529a13a42bb20702f60c5f505f0154dbe94",
+  "statistics": "(:added-eqs           4\n :arith-eq-adapter    1\n :arith-lower         3\n :arith-make-feasible 3\n :arith-max-columns   12\n :arith-max-rows      3\n :arith-upper         6\n :binary-propagations 1\n :decisions           1\n :final-checks        1\n :max-memory          18.30\n :memory              17.31\n :mk-bool-var         11\n :mk-clause           4\n :mk-clause-binary    2\n :num-allocs          9437609\n :num-checks          1\n :propagations        3\n :rlimit-count        10286\n :time                0.00)",
+  "witness": {
+    "seller_gross": "100",
+    "escrow_value": "100"
+  },
+  "expectationMet": true
+}

@@ -1,0 +1,24 @@
+{
+  "name": "caem-b2b-engagement",
+  "version": "0.1.0",
+  "caemIrVersion": "0.2",
+  "atpVersion": "1.0.0",
+  "shared": "caem-commercial-shared@0.1.0",
+  "counterpartyResearch": "caem-counterparty-research@0.1.0",
+  "sourcingStrategy": "caem-sourcing-strategy@0.1.0",
+  "negotiationPlanner": "caem-negotiation-planner@0.1.0",
+  "commercialOfferAnalyzer": "caem-commercial-offer-analyzer@0.1.0",
+  "supplyRiskAnalytics": "caem-supply-risk-analytics@0.1.0",
+  "status": "research-derived",
+  "references": 5,
+  "schemas": 3,
+  "fixtures": 20,
+  "authorityEffect": "NONE",
+  "researchInputs": [
+    "chefroger/smart-trade-ai: skills/b2b-cold-outreach/SKILL.md",
+    "chefroger/smart-trade-ai: skills/b2b-sales-pipeline/SKILL.md",
+    "Sinera: caem-counterparty-research@0.1.0",
+    "Sinera: caem-negotiation-planner@0.1.0",
+    "Sinera: caem-commercial-offer-analyzer@0.1.0"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "atp-v24-award-concrete-replay-review-v1",
+  "createdAtUtc": "2026-09-18T07:39:01.232860+00:00",
+  "status": "PRE_EXECUTION_READ_ONLY_REVIEW",
+  "compilerInvocations": 0,
+  "testInvocations": 0,
+  "proofInvocations": 0,
+  "executionResultsReviewed": false,
+  "originalHarnessMatchesPriorBindings": true,
+  "sourceInspectionFindings": [],
+  "scopeCaution": "Three concrete fixtures, not complete reconstruction of the original SMT assignment",
+  "inputs": {
+    "formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol": "531268db6a1144c62e5950f6c555bb0cce77c4ca44d3a187cab912cdc9b81bbc",
+    "formal/atp-v24/source-proof-award/preparation.json": "b992d3e70a6e6b1b78142e0bd28ca2ebd81d1f48c198cdf521d423c987a3e067",
+    "formal/atp-v24/reviews/award-harness/inputs.json": "a8f6794c14b9cab98c65a5e9d3ff05e1d7fe611cb7867dac596377a1b68d72b2",
+    "formal/atp-v24/source-proof-award-replay/ArbitrationAwardAuthorityConcreteReplay.t.sol": "65151be48c9117620aab085f51f27ff78692fa8ac428ad376d33b9083b42aa8c",
+    "formal/atp-v24/source-proof-award-replay/run_replay.py": "d13cd73538159e351afb617e798f0450f6aa134546558b8aaa2f66199b6c2816",
+    "formal/atp-v24/source-proof-award-replay/README.md": "ebf682b37bd49946b301af2d8d16399783b6e50ce44b3a94783db660e473b737",
+    "src/resolution/ArbitrationAwardAuthority.sol": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol": "9b6a003f5231c7c0ce500d8eb157e2154c1a0e040ac8a99e9c0c3c15d1d1e40f",
+    "foundry.toml": "9e57854a2d6f1c0786c4ec7f33f25b71d202c76b6861105fea59f94974b0d43d",
+    "remappings.txt": "3267041a7230d0c3d6598a0a298c604c1ecd539dd331c548f69ea363252ad693"
+  },
+  "reviewSha256": "4ee67a4aa26228b250010911f75d8ec75eba7725aba242f3159661aafcb43f2f",
+  "bindingScriptSha256": "375d991f6e74ae30633cb4327ac3fae59beb78b70ed0e67e7802dd1d2402b592"
+}

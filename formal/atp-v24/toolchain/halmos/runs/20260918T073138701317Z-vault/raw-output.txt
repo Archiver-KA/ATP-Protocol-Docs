@@ -1,0 +1,137 @@
+Compiling 34 files with Solc 0.8.24
+Solc 0.8.24 finished in 37.85s
+Compiler run successful!
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:199:14
+    |
+199 |     function check_DepositRequiresExactCore(uint256 amount) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkDepositRequiresExactCore`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:218:14
+    |
+218 |     function check_CoreDepositStillNeedsAdmissionRole(uint256 amount) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkCoreDepositStillNeedsAdmissionRole`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:234:14
+    |
+234 |     function check_ExactEngineSettlesAfterRoleRevocation(uint256 amount, uint256 fee) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkExactEngineSettlesAfterRoleRevocation`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:250:14
+    |
+250 |     function check_WrongEngineCannotSettle(uint256 amount) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkWrongEngineCannotSettle`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:268:14
+    |
+268 |     function check_PrincipalAndThreeFeeLegsConserve(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkPrincipalAndThreeFeeLegsConserve`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:318:14
+    |
+318 |     function check_PermissionlessClaimHasFixedRecipient(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkPermissionlessClaimHasFixedRecipient`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:350:14
+    |
+350 |     function check_FailedClaimPreservesLiabilityAndPrincipal(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkFailedClaimPreservesLiabilityAndPrincipal`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:380:14
+    |
+380 |     function check_FeeClaimAtMostOnce(uint256 amount, uint256 fee, uint8 kindSeed) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkFeeClaimAtMostOnce`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:402:14
+    |
+402 |     function check_MandatoryPayoutFailureIsStutter(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkMandatoryPayoutFailureIsStutter`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:434:14
+    |
+434 |     function check_OverdistributionRejected(uint256 amount) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkOverdistributionRejected`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:447:14
+    |
+447 |     function check_HeldFeeIsNotWithdrawableExcess(uint256 amount, uint256 fee) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkHeldFeeIsNotWithdrawableExcess`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:464:14
+    |
+464 |     function check_TwoAtomSharedLiabilityIsolation(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkTwoAtomSharedLiabilityIsolation`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:693:37
+    |
+693 |         return reason.length >= 4 ? bytes4(reason) : bytes4(0);
+    |                                     ^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'bytes4' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+
+Running 12 tests for formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:EscrowVaultV24SourceProof
+setup: 0.12s (decode: 0.00s, run: 0.12s)
+[32m[PASS][0m check_CoreDepositStillNeedsAdmissionRole(uint256) (paths: 1, time: 1.16s (paths: 1.16s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_DepositRequiresExactCore(uint256) (paths: 1, time: 0.62s (paths: 0.62s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_ExactEngineSettlesAfterRoleRevocation(uint256,uint256) (paths: 2, time: 3.81s (paths: 3.81s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_FailedClaimPreservesLiabilityAndPrincipal(uint256,uint256,uint8) (paths: 7, time: 54.52s (paths: 54.52s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_FeeClaimAtMostOnce(uint256,uint256,uint8) (paths: 7, time: 37.71s (paths: 37.71s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_HeldFeeIsNotWithdrawableExcess(uint256,uint256) (paths: 2, time: 4.39s (paths: 4.39s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_MandatoryPayoutFailureIsStutter(uint256,uint256,uint256) (paths: 4, time: 40.67s (paths: 17.87s, models: 22.80s), bounds: [])
+[32m[PASS][0m check_OverdistributionRejected(uint256) (paths: 2, time: 1.01s (paths: 1.01s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_PermissionlessClaimHasFixedRecipient(uint256,uint256,uint8,address) (paths: 20, time: 52.72s (paths: 52.72s, models: 0.00s), bounds: [])
+[33m[TIMEOUT][0m check_PrincipalAndThreeFeeLegsConserve(uint256,uint256,uint256,uint256,uint256) (paths: 181, time: 2046.37s (paths: 862.15s, models: 1184.23s), bounds: [])
+[36mTimeout queries saved in: /home/orina/.local/share/atp-halmos-v24/runs/20260918T073138701317Z-vault/work/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout[0m
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          

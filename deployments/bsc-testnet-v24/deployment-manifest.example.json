@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0",
+  "chainId": 97,
+  "deploymentFromBlock": null,
+  "deploymentToBlock": null,
+  "configId": null,
+  "modules": {
+    "SIN": null,
+    "IntentValidator": null,
+    "ProtocolConfigRegistry": null,
+    "AtomCore": null,
+    "SettlementFeePolicy": null,
+    "EscrowVault": null,
+    "AssetRegistry": null,
+    "DelegationManager": null,
+    "ArbitrationCaseManager": null,
+    "ArbitrationAwardAuthority": null,
+    "SettlementEngine": null,
+    "TimeExecutor": null,
+    "ATPReceipt": null,
+    "ATPMetadataRegistry": null,
+    "SessionExecutorFactory": null,
+    "SessionExecutor": null
+  }
+}

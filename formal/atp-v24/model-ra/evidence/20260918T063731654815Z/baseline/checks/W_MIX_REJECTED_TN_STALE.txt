@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF ((last_rejected_action = CONSENSUS_REJECTED & last_clock = 2) & last_phase = NEGOTIATION))  is true

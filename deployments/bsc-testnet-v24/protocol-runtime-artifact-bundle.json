@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "helper": {
+    "artifact": "artifacts/helpers/BscTestnetAuthorityWallet.json",
+    "artifactSHA256": "3363e916f61c71d36983d716df8418dd22d58e725b0fe128bd5080ba368c9cf7",
+    "buildInfo": "artifacts/helpers/build-info.json",
+    "buildInfoSHA256": "3b1020d8c0c1ddcf61e920ae15e5678a0e74805ea094c2fe12d8bd6e1524c168"
+  },
+  "modules": {
+    "SIN": {
+      "artifact": "artifacts/protocol-simulation/SIN.json",
+      "artifactSHA256": "9b58f0583f568825fcac389f770a31373e3be0e68e24f138fa3190d010833f7a",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "IntentValidator": {
+      "artifact": "artifacts/protocol-simulation/IntentValidator.json",
+      "artifactSHA256": "35c88901cb76deadbe524346d3e0fd17d090a360f4042c8255368d8c6f981f0b",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "ProtocolConfigRegistry": {
+      "artifact": "artifacts/protocol-simulation/ProtocolConfigRegistry.json",
+      "artifactSHA256": "2aa016c5932dab26fab16d2ad007c9317e945a34cffd70f07bf1bbf9737aae0b",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "AtomCore": {
+      "artifact": "artifacts/protocol-simulation/AtomCore.json",
+      "artifactSHA256": "769e524f457745cad5a2faa28ec3353ba407b8296d9ac4ce85e8942d520b3238",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "SettlementFeePolicy": {
+      "artifact": "artifacts/protocol-simulation/SettlementFeePolicy.json",
+      "artifactSHA256": "8b816476294929f01d0f5d1e4412e5cac79f76adf5deccd220895e8f6d7d728a",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "EscrowVault": {
+      "artifact": "artifacts/protocol-simulation/EscrowVault.json",
+      "artifactSHA256": "5f5d63382892d3a6c5fc820fd2cad6e1cb37b4fa6a3ceb8d61b46225cb5f1462",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "AssetRegistry": {
+      "artifact": "artifacts/protocol-simulation/AssetRegistry.json",
+      "artifactSHA256": "db9275e1bd88ed4388e1e1eb545db029c646a27ebe963f456b77499cedb63250",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "DelegationManager": {
+      "artifact": "artifacts/protocol-simulation/DelegationManager.json",
+      "artifactSHA256": "250ab4a29aaea6a3496fc946006162d735259b79d77b96514f55710a1ce52ad8",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "ArbitrationCaseManager": {
+      "artifact": "artifacts/protocol-simulation/ArbitrationCaseManager.json",
+      "artifactSHA256": "fefa2245d26f7944aef26d6a63135832a35326ddaf4f3d9152cf6833a6a3c9e2",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "ArbitrationAwardAuthority": {
+      "artifact": "artifacts/protocol-simulation/ArbitrationAwardAuthority.json",
+      "artifactSHA256": "b3c16a64102df431b1c2880714f28c1f1359c8efd451365f9be9a8bf201faa3a",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "SettlementEngine": {
+      "artifact": "artifacts/protocol-simulation/SettlementEngine.json",
+      "artifactSHA256": "0d571da2e8cc51a59b543d7aede319290a4906910def3e946275fadd82e19759",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "TimeExecutor": {
+      "artifact": "artifacts/protocol-simulation/TimeExecutor.json",
+      "artifactSHA256": "2701c36e7b41bae621b16209e56178054d22e76597582ddbc2faee0beb85ce7f",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "ATPReceipt": {
+      "artifact": "artifacts/protocol-simulation/ATPReceipt.json",
+      "artifactSHA256": "8d1ff089d4966bbf5f82488de110e238dcf4f0e1b553cd2cda13d9a75e0090a3",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "ATPMetadataRegistry": {
+      "artifact": "artifacts/protocol-simulation/ATPMetadataRegistry.json",
+      "artifactSHA256": "4ada4511186162c6f3d4c9a8f6b50e2d63cd4c8aaadc22e73342a6e4da37af84",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "SessionExecutorFactory": {
+      "artifact": "artifacts/protocol-simulation/SessionExecutorFactory.json",
+      "artifactSHA256": "1838b15d5f2b258ba1ed32a0309ebfbf25e3429f232b7258644c9a9acf899226",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    },
+    "SessionExecutor": {
+      "artifact": "artifacts/protocol-simulation/SessionExecutor.json",
+      "artifactSHA256": "e4b9fa749e5e029b3a7aad6d8f09e2fb1ff14421b7f010b26623bd2ebabbf2dd",
+      "buildInfo": "artifacts/protocol-simulation/build-info.json",
+      "buildInfoSHA256": "d77439a6dabca8ff78e4bbe1982377641fcacd7aac5774d41115a23e21d416a9"
+    }
+  }
+}

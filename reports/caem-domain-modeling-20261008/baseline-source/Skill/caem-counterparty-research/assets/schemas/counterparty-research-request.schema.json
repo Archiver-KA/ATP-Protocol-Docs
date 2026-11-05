@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CounterpartyResearchRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requestId", "entityHints", "researchPurpose", "requiredChecks", "authorityEffect"],
+  "properties": {
+    "requestId": {"type": "string", "minLength": 1},
+    "entityHints": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "marketPackageRef": {"type": ["string", "null"]},
+    "researchPurpose": {"type": "string", "minLength": 1},
+    "jurisdictionHints": {"type": "array", "items": {"type": "string"}},
+    "productOrServiceScope": {"type": "array", "items": {"type": "string"}},
+    "materialRequirements": {"type": "array", "items": {"type": "string"}},
+    "requiredChecks": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "sourceConstraints": {"type": "array", "items": {"type": "string"}},
+    "privacyConstraints": {"type": "array", "items": {"type": "string"}},
+    "authorityEffect": {"const": "NONE"}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "forge": {
+    "path": "C:\\Tool\\foundry\\forge.exe",
+    "sha256": "63b398400253a875c7b07c30e10e4f3051b1fae274e19fc94fb61fb6f1086e96",
+    "bytes": 58202624
+  },
+  "solc": {
+    "path": "C:\\Users\\proje\\AppData\\Roaming\\svm\\0.8.24\\solc-0.8.24",
+    "sha256": "580ee56b61bbcaad953117e1e4a0874d90e6af5cb4ce4359571d7da25f6620e9",
+    "bytes": 9398784
+  }
+}

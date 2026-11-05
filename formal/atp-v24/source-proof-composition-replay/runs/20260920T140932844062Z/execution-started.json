@@ -1,0 +1,23 @@
+{
+  "startedAtUtc": "2026-09-20T14:09:52.743282+00:00",
+  "command": [
+    "C:\\Tool\\foundry\\forge.exe",
+    "test",
+    "--root",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\source-proof-composition-replay\\runs\\20260920T140932844062Z\\workspace",
+    "--config-path",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\source-proof-composition-replay\\runs\\20260920T140932844062Z\\workspace\\foundry.toml",
+    "--offline",
+    "--threads",
+    "1",
+    "--json",
+    "--match-contract",
+    "^DisputeCompositionV24ConcreteReplay$",
+    "--match-test",
+    "^(test_FirstFinality_BuyerSellerFirst|test_FirstFinality_AwardFirst|test_SecondPayoutRollback_BuyerSeller|test_SecondPayoutRollback_Award|test_FailedFeeClaim_BuyerSeller_FixedKeeper|test_FailedFeeClaim_Award_FixedKeeper|test_MixedRoute_SineraBuyer_BeforeTn|test_MixedRoute_SineraBuyer_AtTn|test_MixedRoute_SineraBuyer_AfterTn|test_MixedRoute_SineraSeller_BeforeTn|test_MixedRoute_SineraSeller_AtTn|test_MixedRoute_SineraSeller_AfterTn|test_Award_BeforeTf_Refund|test_Award_BeforeTf_Split|test_Award_BeforeTf_Release|test_Award_AtTf_Refund|test_Award_AtTf_Split|test_Award_AtTf_Release|test_Award_AfterTf_Refund|test_Award_AfterTf_Split|test_Award_AfterTf_Release|test_Expiry_BuyerSeller_BeforeExpiry|test_Expiry_BuyerSeller_AtExpiry|test_Expiry_Award_BeforeExpiry|test_Expiry_Award_AtExpiry)(\\(\\))?$"
+  ],
+  "pid": 17692,
+  "ownedJobAssignedBeforeResume": true,
+  "killDescendantsOnJobClose": true,
+  "timeoutSeconds": 1200
+}

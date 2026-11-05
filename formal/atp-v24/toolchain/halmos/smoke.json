@@ -1,0 +1,165 @@
+{
+  "generatedAt": "2026-09-18T06:59:33.908159+00:00",
+  "status": "PASS_VERSION_HELP_AND_NETWORK_NAMESPACE_ONLY",
+  "linuxInstallPath": "/home/orina/.local/share/atp-halmos-v24",
+  "sourceBuildsRun": 0,
+  "proofsRun": 0,
+  "runs": [
+    {
+      "name": "halmos-version",
+      "command": [
+        "bash",
+        "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/run-offline.sh",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "halmos 0.3.3\n",
+      "stderr": ""
+    },
+    {
+      "name": "halmos-help",
+      "command": [
+        "bash",
+        "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/run-offline.sh",
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "<see halmos-help.txt>",
+      "stderr": ""
+    },
+    {
+      "name": "python-version",
+      "command": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--net",
+        "--",
+        "env",
+        "-i",
+        "PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "PYTHONNOUSERSITE=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHON_DOTENV_DISABLED=1",
+        "/home/orina/.local/share/atp-halmos-v24/venv/bin/python",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Python 3.12.13\n",
+      "stderr": ""
+    },
+    {
+      "name": "z3-version",
+      "command": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--net",
+        "--",
+        "env",
+        "-i",
+        "PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "PYTHONNOUSERSITE=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHON_DOTENV_DISABLED=1",
+        "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Z3 version 4.12.6 - 64 bit\n",
+      "stderr": ""
+    },
+    {
+      "name": "forge-version",
+      "command": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--net",
+        "--",
+        "env",
+        "-i",
+        "PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "PYTHONNOUSERSITE=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHON_DOTENV_DISABLED=1",
+        "/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools/forge",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "forge Version: 1.5.1-v1.5.1\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\nBuild Timestamp: 2025-12-19T14:07:55.455914129Z (1766153275)\nBuild Profile: maxperf\n",
+      "stderr": ""
+    },
+    {
+      "name": "solc-version",
+      "command": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--net",
+        "--",
+        "env",
+        "-i",
+        "PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "PYTHONNOUSERSITE=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHON_DOTENV_DISABLED=1",
+        "/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools/solc-0.8.24",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "solc, the solidity compiler commandline interface\nVersion: 0.8.24+commit.e11b9ed9.Linux.g++\n",
+      "stderr": ""
+    },
+    {
+      "name": "isolated-links",
+      "command": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--net",
+        "--",
+        "env",
+        "-i",
+        "PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "PYTHONNOUSERSITE=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHON_DOTENV_DISABLED=1",
+        "/usr/sbin/ip",
+        "-j",
+        "link"
+      ],
+      "exitCode": 0,
+      "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\"],\"mtu\":65536,\"qdisc\":\"noop\",\"operstate\":\"DOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\"}]\n",
+      "stderr": ""
+    },
+    {
+      "name": "isolated-routes",
+      "command": [
+        "unshare",
+        "--user",
+        "--map-root-user",
+        "--net",
+        "--",
+        "env",
+        "-i",
+        "PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/mnt/c/Sinera/ATP/.audit-tools/halmos-v24-tools:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "PYTHONNOUSERSITE=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHON_DOTENV_DISABLED=1",
+        "/usr/sbin/ip",
+        "-j",
+        "route"
+      ],
+      "exitCode": 0,
+      "stdout": "[]\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,828 @@
+{
+  "scope": "Read-only independent binding/derivation checks, not an independent symbolic replay",
+  "run": "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award",
+  "archiveHashMatches": true,
+  "archiveMembersSafe": true,
+  "archiveMatchesManifest": true,
+  "archiveRepositorySourceSetMatches": true,
+  "capturedRepositoryHashMismatches": [],
+  "expectedChecksMatchCapturedHarness": true,
+  "generatedFoundryConfigMatchesCapturedRunner": true,
+  "executedRunnerFiles": {
+    "source-proof-runner.py": {
+      "sha256": "0a3f970ee06ad6533c0ee7e8ab4ca2d37528e54d5285a3021b091b388de30127",
+      "matchesBaseline": true
+    },
+    "source-proof-worker.py": {
+      "sha256": "35acbed243dbcd283c147cb5c64bf8957d6f696c2673fca91c1420539e08ef69",
+      "matchesBaseline": true
+    },
+    "source-proof-observer.py": {
+      "sha256": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+      "matchesBaseline": true
+    },
+    "source-proof-entry.sh": {
+      "sha256": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f",
+      "matchesBaseline": true
+    }
+  },
+  "recordedWorkerStatus": "INCOMPLETE_OR_FAILED",
+  "independentAssertionDisposition": {
+    "status": "INCOMPLETE_OR_FAILED",
+    "problems": [
+      "process exit 1",
+      "Halmos exitcode 1",
+      "check_TrailingByteRejected(bytes32,uint8): non-PASS, missing model information or counterexample",
+      "raw output contains incomplete/unsupported/error markers"
+    ],
+    "rawIncompleteMarkers": [
+      "\u001b[31m[FAIL]\u001b[0m check_TrailingByteRejected(bytes32,uint8) (paths: 3, time: 0.19s (paths: 0.19s, models: 0.00s), bounds: [])"
+    ],
+    "checks": [
+      {
+        "name": "check_ApprovingOutsiderRejected(bytes32,uint8)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          4,
+          3,
+          0
+        ],
+        "time": [
+          0.26646016200001554,
+          0.26644146199998886,
+          1.3499999994337486e-05
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_ArbitraryCallerHasNoImplicitVote(bytes32,address)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          2,
+          1,
+          0
+        ],
+        "time": [
+          0.318028054999985,
+          0.3179794549999997,
+          3.7800000001197986e-05
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_DigestBinding(bytes32,bytes32)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          1,
+          1,
+          0
+        ],
+        "time": [
+          0.1704026750000196,
+          0.1703729750000207,
+          1.1700000015935075e-05
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_DistinctMemberPairAndReverse(bytes32,uint8)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          4,
+          3,
+          0
+        ],
+        "time": [
+          0.2672863620000214,
+          0.2672739619999902,
+          7.399999987001138e-06
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_DuplicateMemberRejected(bytes32,uint8)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          4,
+          3,
+          0
+        ],
+        "time": [
+          0.1518758790000163,
+          0.15184817900001235,
+          2.2999999998774e-05
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_MemberSignatureBinding(bytes32,bytes32)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          1,
+          1,
+          0
+        ],
+        "time": [
+          0.19661797200001274,
+          0.19659897200000387,
+          1.3600000016822378e-05
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_MissingSecondSignatureRejected(bytes32)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          1,
+          1,
+          0
+        ],
+        "time": [
+          0.09969018500001425,
+          0.09967558499999996,
+          9.299999987888441e-06
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_RevertingMemberFailsClosed(bytes32,bool)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          3,
+          2,
+          0
+        ],
+        "time": [
+          0.22792906800000878,
+          0.22791666800000598,
+          7.89999998573876e-06
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_SingleTupleProofRejected(bytes32)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          1,
+          1,
+          0
+        ],
+        "time": [
+          0.08792698700000301,
+          0.08790618700001573,
+          1.500000001897206e-05
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_SwappedSignatureTokensRejected(bytes32)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          1,
+          1,
+          0
+        ],
+        "time": [
+          0.15238277800000333,
+          0.15235367800002564,
+          2.1300000014434772e-05
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_TrailingByteRejected(bytes32,uint8)",
+        "exitcode": 1,
+        "num_models": 1,
+        "models": [
+          {
+            "model": {
+              "p_suffix_uint8_9803a9f_00": {
+                "full_name": "p_suffix_uint8_9803a9f_00",
+                "variable_name": "suffix",
+                "solidity_type": "uint8",
+                "smt_type": "BitVec 256",
+                "size_bits": 256,
+                "value": 0
+              }
+            },
+            "is_valid": true
+          }
+        ],
+        "num_paths": [
+          3,
+          1,
+          0
+        ],
+        "time": [
+          0.19274527199999625,
+          0.19253037199999312,
+          0.000209600000005139
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_TruncatedMagicFailsClosed(bytes32,bool)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          3,
+          2,
+          0
+        ],
+        "time": [
+          0.2713191619999975,
+          0.27129556200000593,
+          1.720000000204891e-05
+        ],
+        "num_bounded_loops": 0
+      },
+      {
+        "name": "check_WrongMagicFailsClosed(bytes32,bool)",
+        "exitcode": 0,
+        "num_models": 0,
+        "models": [],
+        "num_paths": [
+          3,
+          2,
+          0
+        ],
+        "time": [
+          0.22400596800000017,
+          0.22399026799999433,
+          9.499999976014806e-06
+        ],
+        "num_bounded_loops": 0
+      }
+    ],
+    "pathCounts": {
+      "check_ApprovingOutsiderRejected(bytes32,uint8)": {
+        "total": 4,
+        "normal": 3,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 1
+      },
+      "check_ArbitraryCallerHasNoImplicitVote(bytes32,address)": {
+        "total": 2,
+        "normal": 1,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 1
+      },
+      "check_DigestBinding(bytes32,bytes32)": {
+        "total": 1,
+        "normal": 1,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 0
+      },
+      "check_DistinctMemberPairAndReverse(bytes32,uint8)": {
+        "total": 4,
+        "normal": 3,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 1
+      },
+      "check_DuplicateMemberRejected(bytes32,uint8)": {
+        "total": 4,
+        "normal": 3,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 1
+      },
+      "check_MemberSignatureBinding(bytes32,bytes32)": {
+        "total": 1,
+        "normal": 1,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 0
+      },
+      "check_MissingSecondSignatureRejected(bytes32)": {
+        "total": 1,
+        "normal": 1,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 0
+      },
+      "check_RevertingMemberFailsClosed(bytes32,bool)": {
+        "total": 3,
+        "normal": 2,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 1
+      },
+      "check_SingleTupleProofRejected(bytes32)": {
+        "total": 1,
+        "normal": 1,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 0
+      },
+      "check_SwappedSignatureTokensRejected(bytes32)": {
+        "total": 1,
+        "normal": 1,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 0
+      },
+      "check_TrailingByteRejected(bytes32,uint8)": {
+        "total": 3,
+        "normal": 1,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 2
+      },
+      "check_TruncatedMagicFailsClosed(bytes32,bool)": {
+        "total": 3,
+        "normal": 2,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 1
+      },
+      "check_WrongMagicFailsClosed(bytes32,bool)": {
+        "total": 3,
+        "normal": 2,
+        "blocked": 0,
+        "nonNormalNonBlockedCandidates": 1
+      }
+    },
+    "remainderIsNotExactRevertCount": true,
+    "scope": "Selected production-import source checks only; no whole-protocol claim",
+    "wholeProtocolProved": false,
+    "deployedBytecodeProved": false
+  },
+  "witnessQueries": [
+    {
+      "signature": "check_ApprovingOutsiderRejected(bytes32,uint8)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_ArbitraryCallerHasNoImplicitVote(bytes32,address)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_DigestBinding(bytes32,bytes32)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_DistinctMemberPairAndReverse(bytes32,uint8)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_DuplicateMemberRejected(bytes32,uint8)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_MemberSignatureBinding(bytes32,bytes32)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_MissingSecondSignatureRejected(bytes32)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_RevertingMemberFailsClosed(bytes32,bool)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_SingleTupleProofRejected(bytes32)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_SwappedSignatureTokensRejected(bytes32)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_TrailingByteRejected(bytes32,uint8)",
+      "pathIndex": 1,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_TruncatedMagicFailsClosed(bytes32,bool)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    },
+    {
+      "signature": "check_WrongMagicFailsClosed(bytes32,bool)",
+      "pathIndex": 0,
+      "originalHashMatches": true,
+      "queries": {
+        "satisfiability": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        },
+        "model": {
+          "status": "SAT",
+          "hashBindingsMatch": true,
+          "exactPinnedRefinementOfOriginal": true,
+          "unrefinedEvmArithmeticRemaining": false
+        }
+      }
+    }
+  ],
+  "bindingsBefore": {
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/run-config.json": "27d3eb93031f9c46ea491566dbf24b2d6c0ddba724e588a4330fc26a7558b29e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/repo-bindings.json": "9e478d486e6d7daf5d2328d3ccc7cc95b140721aa3324354c11f375ce534c2ea",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/input-manifest.json": "bb96a7cece4c63bb022ee440096b5923a202e6345fbd393f704d729d84c6b497",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/input.tar": "c8626f2dd7d43b770a851d6fc426731c8bc082fde99e78ae7dbf04f1567b56f7",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/runner-source/source-proof-runner.py": "0a3f970ee06ad6533c0ee7e8ab4ca2d37528e54d5285a3021b091b388de30127",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/runner-source/source-proof-worker.py": "35acbed243dbcd283c147cb5c64bf8957d6f696c2673fca91c1420539e08ef69",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/runner-source/source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/runner-source/source-proof-entry.sh": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/result.json": "69e652bdfcb66a3c20a021c0499f969bf62e9ed1ca6a4d4736080397628258f3",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/worker-status.json": "dd93823364b61cb934ed2403492a51d5622c066e4aa9434d4c2773eb49e89125",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/raw-output.txt": "38f4b10d1b50ffc95f6dc220afdf4bdb5457d51f911c67d748585df7b42f1db3",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/report.json": "b0d3f302193867dd0ed887ded714fdb2f0fe1d18d67fa542b4eb7009a762955b",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.original.smt2": "8faf6e8fe0e3fa5f7beeaa9960f93c9a033f73b72170f893133ebe295a12b583",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.smt2": "8433661bbf02141d54b10520b311b79459b3a564d78a14a87d8c8427416bf07a",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.smt2": "33f1fd054a4340712a6895cf1974a3adb54247eccfb703ed9f4e6e1ccff5ae1c",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.stdout.txt": "0c15cda3442aad17d87353f105ee1de415d0607535fbb4203306e7b2f1d8e654",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.original.smt2": "bc94778979ceca10c65dfc5d372c1d36b5721df3d670522aab48f4f7b8973826",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.smt2": "4ab4c6327331fca8df8a7739a41a2fe62dd497651ddda8986a95e4c4efcb6b6f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.smt2": "c45202f4d1ab6e2a614e90d62bbe1390daad35da3b28703f9ffde659b895ce7a",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.stdout.txt": "d0725c081242742fab88466454df8229172740c99e244f5aaa8da6377328b7f6",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.original.smt2": "b626ea5dbfcd63c3f6141b87e80c9fdc3fd64c4ff93eda61c67206eabd0c0d74",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.check.smt2": "acf4616f6dc9a3f70dad8527ed1656273ca691dd14e1400f22eb1ab3b598b705",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.model.smt2": "32b984ae6198ba94709d4bf85f0e7bae5924177896fb72159a758a16c4300f73",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.model.stdout.txt": "bd58ac8b25ee0dbb3ca5710f964ab11b2f6f4ea4c3071ac26db939c0bfa74af1",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.original.smt2": "2a42a6483a9d39ada461073805bc3b2b8df66827d19d0ba22055a63ed224d81f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.smt2": "6d6bbe13f01d4b4595290ad0562a1fd1a199d0da0bdf2d93c75e94a7aab841b8",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.smt2": "ebb169c4cba73c409f45e13aafe1873accbaab957937da65692752fe1287bc34",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.stdout.txt": "ec403753656cffd2837346de505e90725cdb51cdc60ede5a7d099216cd22857e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.original.smt2": "dc70201743658e036695274f4fad5ff958f9e171be3a9042970125f7fed1fdd8",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.smt2": "14fe7427a004aff39280cbcd4cf690395395f96259f6b8f7cb56dd1d8d119a83",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.smt2": "09b310e0e98192a9e4bd8fc89076496d06eae20be1db56b455052cdd190055d1",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.stdout.txt": "150d725d3e7ba289f41aad992ba9f6a5e850588d66b564842493beb87b92d6fd",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.original.smt2": "009d312307afd67b88ea8b430ff128f29ddacddd5736484126404f85373124e4",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.smt2": "dd9270abf6251169d5bb0cb54b9ff0133fae5c54a70e475f5bc18410cd864b7a",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.smt2": "574b8310aae757459bd5dd5d7407629fbca40615e6f2a21f0d3d27251187a7be",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.stdout.txt": "d50866d69a848fc332d34f80e17f2865ed40cfdd7784681b4e222fb6ed5d6c33",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.original.smt2": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.original.smt2": "69853526cb50bc4ccffd5588a425d9319858bfce7d4ae88538094116ded03701",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.smt2": "f8b3b6303373ce0227166026cfa34899cdcb725171b6df9cda5c72e6b795c44c",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.smt2": "fdb589080caeb4ca70d479f8ee6965d56b9f68178833ed794795c549394e3999",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "f9ee63ccf81eb23c5216e0b325f7883af063061b16700519e0c2968c60ca7d60",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.original.smt2": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.original.smt2": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.original.smt2": "a4d805cf8aef83bbb560342b7bf2091dcdfac24af76f41616be8e377b392364d",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.check.smt2": "93484e014fec3352f9f6d9bc5f85398e8ddf5eadee62029b41e183e6cda8a6bd",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.model.smt2": "bce1e9a10dee5c67e8f949bd2d00c8eee7f84d74b509bc671d13bdb92721d70e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.model.stdout.txt": "fb9d0fbb788482d11c46c490aa7985b5ff71ca6d6e7f324056b3d40ea0a10b3f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.original.smt2": "0ae8e9281704c8d64ccf02e1cd64b80517994c18158e3ccaf681f2d96bd4e89d",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.smt2": "83a34883f5ddca5f8ce4bde0bd0d9b95e20c288f6a7ebbb2bcb1715d3ed86cd1",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.smt2": "ddf8e2a316a20f89c573b2657644236efe193de0b0d100e4ce05bf59b3c62a5d",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "20c77fc65d52f2b6cf1951fc5234235c05a8f9e7f1661e2eb287fffe92826f2f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.original.smt2": "a2acc7335857df161f001937fa71e608ce70722e1d84dff2b3544039230e5e93",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.smt2": "5fef8a3074dcece9e05155bb8a3897cee8968f3eeb86a872357caec832cb5a9d",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.smt2": "7fb8ef58fa76e00559d261dd12845d4fe5043633c13709bf26d2e69d232b7df6",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "cd8e0b6005066d9fa1ee2e41993e20fa14a29629576a309ff095ff56faa9aa6e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "bindingsAfter": {
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/run-config.json": "27d3eb93031f9c46ea491566dbf24b2d6c0ddba724e588a4330fc26a7558b29e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/repo-bindings.json": "9e478d486e6d7daf5d2328d3ccc7cc95b140721aa3324354c11f375ce534c2ea",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/input-manifest.json": "bb96a7cece4c63bb022ee440096b5923a202e6345fbd393f704d729d84c6b497",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/input.tar": "c8626f2dd7d43b770a851d6fc426731c8bc082fde99e78ae7dbf04f1567b56f7",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/runner-source/source-proof-runner.py": "0a3f970ee06ad6533c0ee7e8ab4ca2d37528e54d5285a3021b091b388de30127",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/runner-source/source-proof-worker.py": "35acbed243dbcd283c147cb5c64bf8957d6f696c2673fca91c1420539e08ef69",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/runner-source/source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/runner-source/source-proof-entry.sh": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/result.json": "69e652bdfcb66a3c20a021c0499f969bf62e9ed1ca6a4d4736080397628258f3",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/worker-status.json": "dd93823364b61cb934ed2403492a51d5622c066e4aa9434d4c2773eb49e89125",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/raw-output.txt": "38f4b10d1b50ffc95f6dc220afdf4bdb5457d51f911c67d748585df7b42f1db3",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/report.json": "b0d3f302193867dd0ed887ded714fdb2f0fe1d18d67fa542b4eb7009a762955b",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.original.smt2": "8faf6e8fe0e3fa5f7beeaa9960f93c9a033f73b72170f893133ebe295a12b583",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.smt2": "8433661bbf02141d54b10520b311b79459b3a564d78a14a87d8c8427416bf07a",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.smt2": "33f1fd054a4340712a6895cf1974a3adb54247eccfb703ed9f4e6e1ccff5ae1c",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.stdout.txt": "0c15cda3442aad17d87353f105ee1de415d0607535fbb4203306e7b2f1d8e654",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ApprovingOutsiderRejected_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.original.smt2": "bc94778979ceca10c65dfc5d372c1d36b5721df3d670522aab48f4f7b8973826",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.smt2": "4ab4c6327331fca8df8a7739a41a2fe62dd497651ddda8986a95e4c4efcb6b6f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.smt2": "c45202f4d1ab6e2a614e90d62bbe1390daad35da3b28703f9ffde659b895ce7a",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.stdout.txt": "d0725c081242742fab88466454df8229172740c99e244f5aaa8da6377328b7f6",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_ArbitraryCallerHasNoImplicitVote_bytes32_address_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.original.smt2": "b626ea5dbfcd63c3f6141b87e80c9fdc3fd64c4ff93eda61c67206eabd0c0d74",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.check.smt2": "acf4616f6dc9a3f70dad8527ed1656273ca691dd14e1400f22eb1ab3b598b705",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.model.smt2": "32b984ae6198ba94709d4bf85f0e7bae5924177896fb72159a758a16c4300f73",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.model.stdout.txt": "bd58ac8b25ee0dbb3ca5710f964ab11b2f6f4ea4c3071ac26db939c0bfa74af1",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DigestBinding_bytes32_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.original.smt2": "2a42a6483a9d39ada461073805bc3b2b8df66827d19d0ba22055a63ed224d81f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.smt2": "6d6bbe13f01d4b4595290ad0562a1fd1a199d0da0bdf2d93c75e94a7aab841b8",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.smt2": "ebb169c4cba73c409f45e13aafe1873accbaab957937da65692752fe1287bc34",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.stdout.txt": "ec403753656cffd2837346de505e90725cdb51cdc60ede5a7d099216cd22857e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DistinctMemberPairAndReverse_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.original.smt2": "dc70201743658e036695274f4fad5ff958f9e171be3a9042970125f7fed1fdd8",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.smt2": "14fe7427a004aff39280cbcd4cf690395395f96259f6b8f7cb56dd1d8d119a83",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.smt2": "09b310e0e98192a9e4bd8fc89076496d06eae20be1db56b455052cdd190055d1",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.stdout.txt": "150d725d3e7ba289f41aad992ba9f6a5e850588d66b564842493beb87b92d6fd",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_DuplicateMemberRejected_bytes32_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.original.smt2": "009d312307afd67b88ea8b430ff128f29ddacddd5736484126404f85373124e4",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.smt2": "dd9270abf6251169d5bb0cb54b9ff0133fae5c54a70e475f5bc18410cd864b7a",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.smt2": "574b8310aae757459bd5dd5d7407629fbca40615e6f2a21f0d3d27251187a7be",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.stdout.txt": "d50866d69a848fc332d34f80e17f2865ed40cfdd7784681b4e222fb6ed5d6c33",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MemberSignatureBinding_bytes32_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.original.smt2": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_MissingSecondSignatureRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.original.smt2": "69853526cb50bc4ccffd5588a425d9319858bfce7d4ae88538094116ded03701",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.smt2": "f8b3b6303373ce0227166026cfa34899cdcb725171b6df9cda5c72e6b795c44c",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.smt2": "fdb589080caeb4ca70d479f8ee6965d56b9f68178833ed794795c549394e3999",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "f9ee63ccf81eb23c5216e0b325f7883af063061b16700519e0c2968c60ca7d60",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_RevertingMemberFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.original.smt2": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SingleTupleProofRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.original.smt2": "a74193628900b5acfae6298af3c10ec92a8b4aa0f7c3c1eceb278a4b63666025",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.smt2": "8feff25eff4be91d6d06bc2a2ef1e277746568388804b4292f4dea4a55b48b78",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.smt2": "a2bb1784ab16496d61c063dd54c0de0db8d6b5b635819c62df16fd68645036e4",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.stdout.txt": "f625bc1d4db7274a674b96ba162d6ddbce6bcda6e0f39ee2051e57e9de1788f9",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_SwappedSignatureTokensRejected_bytes32_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.original.smt2": "a4d805cf8aef83bbb560342b7bf2091dcdfac24af76f41616be8e377b392364d",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.check.smt2": "93484e014fec3352f9f6d9bc5f85398e8ddf5eadee62029b41e183e6cda8a6bd",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.model.smt2": "bce1e9a10dee5c67e8f949bd2d00c8eee7f84d74b509bc671d13bdb92721d70e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.model.stdout.txt": "fb9d0fbb788482d11c46c490aa7985b5ff71ca6d6e7f324056b3d40ea0a10b3f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TrailingByteRejected_bytes32_uint8_/path-00001.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.original.smt2": "0ae8e9281704c8d64ccf02e1cd64b80517994c18158e3ccaf681f2d96bd4e89d",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.smt2": "83a34883f5ddca5f8ce4bde0bd0d9b95e20c288f6a7ebbb2bcb1715d3ed86cd1",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.smt2": "ddf8e2a316a20f89c573b2657644236efe193de0b0d100e4ce05bf59b3c62a5d",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "20c77fc65d52f2b6cf1951fc5234235c05a8f9e7f1661e2eb287fffe92826f2f",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_TruncatedMagicFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.original.smt2": "a2acc7335857df161f001937fa71e608ce70722e1d84dff2b3544039230e5e93",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.smt2": "5fef8a3074dcece9e05155bb8a3897cee8968f3eeb86a872357caec832cb5a9d",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.smt2": "7fb8ef58fa76e00559d261dd12845d4fe5043633c13709bf26d2e69d232b7df6",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.stdout.txt": "cd8e0b6005066d9fa1ee2e41993e20fa14a29629576a309ff095ff56faa9aa6e",
+    "formal/atp-v24/toolchain/halmos/runs/20260918T072829876525Z-award/witnesses/check_WrongMagicFailsClosed_bytes32_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "bindingsUnchanged": true,
+  "reviewRunner": {
+    "path": "formal/atp-v24/reviews/halmos-observer/inspect_cached_run.py",
+    "sha256": "a268a0fc579d74f502c180f722c79504531540561bf9ad43122e9be3e9089ebb"
+  },
+  "allBindingAndDerivationChecksMatch": true
+}

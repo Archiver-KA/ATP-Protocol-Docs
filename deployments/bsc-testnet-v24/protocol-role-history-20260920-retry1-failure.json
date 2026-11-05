@@ -1,0 +1,8 @@
+{
+  "status": "INCOMPLETE_OR_FAILED",
+  "exceptionType": "VerificationError",
+  "error": "Read-only RPC response failed: eth_getCode",
+  "lastRead": {
+    "method": "eth_getCode"
+  }
+}

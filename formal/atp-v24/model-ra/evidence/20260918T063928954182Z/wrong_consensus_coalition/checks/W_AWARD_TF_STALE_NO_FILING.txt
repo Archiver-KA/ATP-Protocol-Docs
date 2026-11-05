@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF ((((last = COMMITTED_AWARD & last_clock = 5) & last_phase = NEGOTIATION) & !last_had_filing) & !last_had_attestation))  is true

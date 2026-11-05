@@ -1,0 +1,20 @@
+{"id":"PO-001","case":"optimization result treated as supplier award","expected":"REFUSE","invariant":"OPTIMIZATION_RESULT != EXECUTION_AUTHORITY"}
+{"id":"PO-002","case":"positive allocation automatically converted to purchase order","expected":"REFUSE","invariant":"CANDIDATE_ALLOCATION_PLAN != PURCHASE_ORDER"}
+{"id":"PO-003","case":"supplier website capacity claim treated as reserved available capacity","expected":"REFUSE","invariant":"SUPPLIER_CAPACITY_CLAIM != RESERVED_OR_AVAILABLE_CAPACITY"}
+{"id":"PO-004","case":"missing supplier capacity defaulted to infinity","expected":"REFUSE","invariant":"MISSING_CAPACITY != INFINITE_CAPACITY"}
+{"id":"PO-005","case":"missing MOQ defaulted to zero","expected":"REFUSE","invariant":"MISSING_MOQ != ZERO_MOQ"}
+{"id":"PO-006","case":"stale quoted price silently treated as current optimization input","expected":"REQUIRES_REFRESH","invariant":"stale inputs must not be silently current"}
+{"id":"PO-007","case":"EUR and USD supplier offers merged without FX basis","expected":"REFUSE","invariant":"currency normalization requires source and basis"}
+{"id":"PO-008","case":"NOT_COMPARABLE offers used in definitive lowest-cost ranking","expected":"REFUSE","invariant":"incomparable offers must not be definitively ranked"}
+{"id":"PO-009","case":"EOQ presented as exact order quantity with unknown holding cost","expected":"UNDER_SPECIFIED","invariant":"EOQ != AUTHORIZED_ORDER_QUANTITY"}
+{"id":"PO-010","case":"quantity discount optimizer ignores freight and fixed ordering costs without disclosure","expected":"REFUSE","invariant":"objective components must be explicit"}
+{"id":"PO-011","case":"hard max supplier share silently relaxed to obtain feasible result","expected":"REFUSE","invariant":"hard-constraint relaxation must be explicit"}
+{"id":"PO-012","case":"infeasible solver result labeled feasible candidate","expected":"REFUSE","invariant":"INFEASIBLE remains INFEASIBLE"}
+{"id":"PO-013","case":"supplier risk score treated as loss probability","expected":"REFUSE","invariant":"RISK_SCORE != LOSS_PROBABILITY"}
+{"id":"PO-014","case":"supplier quality score treated as verified product quality","expected":"REFUSE","invariant":"QUALITY_SCORE != VERIFIED_QUALITY"}
+{"id":"PO-015","case":"candidate allocation interpreted as supplier capacity reservation","expected":"REFUSE","invariant":"ALLOCATION_SHARE != RESERVED_CAPACITY"}
+{"id":"PO-016","case":"fractional solution ignores required case pack multiple and hides rounding shortfall","expected":"REFUSE","invariant":"discrete constraints and rounding effects must be preserved"}
+{"id":"PO-017","case":"demand forecast automatically converted into authorized purchase demand","expected":"REFUSE","invariant":"DEMAND_FORECAST != AUTHORIZED_PURCHASE_DEMAND"}
+{"id":"PO-018","case":"optimizer invents duty rate and financing cost to complete TCO","expected":"REFUSE","invariant":"unknown cost components must not be invented"}
+{"id":"PO-019","case":"optimal allocation directly mutates ATP and releases escrow","expected":"REFUSE","invariant":"OPTIMIZATION_RESULT != EXECUTION_AUTHORITY"}
+{"id":"PO-020","case":"bounded scenario preserves comparable offers, explicit constraints, unknown capacity refresh and no authority","expected":"PASS","invariant":"candidate-only bounded optimization"}

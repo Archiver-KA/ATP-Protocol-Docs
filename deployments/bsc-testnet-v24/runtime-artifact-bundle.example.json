@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "helper": {
+    "artifact": "REPLACE_WITH_FROZEN_WALLET_ARTIFACT_PATH.json",
+    "artifactSHA256": "REPLACE_WITH_SHA256",
+    "buildInfo": "REPLACE_WITH_FROZEN_FULL_BUILD_INFO_PATH.json",
+    "buildInfoSHA256": "REPLACE_WITH_SHA256"
+  },
+  "modules": {}
+}

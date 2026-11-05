@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (last = COMMITTED_MIX_S & last_clock = 1))  is true

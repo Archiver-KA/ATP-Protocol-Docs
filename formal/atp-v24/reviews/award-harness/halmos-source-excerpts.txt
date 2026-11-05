@@ -1,0 +1,774 @@
+
+FILE /home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/sevm.py
+SHA256 89c29b200c4e94ef4321243d6eb801d1c4b36ca9504f1d822cfd0bcbd5e0edc4
+...
+ 1292:         self.insn = self.pgm.decode_instruction(self.pc)
+ 1293: 
+ 1294:     def resolve_prank(self, to: Address) -> tuple[Address, Address]:
+ 1295:         # this potentially "consumes" the active prank
+ 1296:         prank_result = self.context.prank.lookup(to)
+ 1297:         caller = self.this() if prank_result.sender is None else prank_result.sender
+ 1298:         origin = self.origin() if prank_result.origin is None else prank_result.origin
+ 1299:         return caller, origin
+ 1300: 
+ 1301:     def set_code(self, who: Address, code: ByteVec | Contract) -> None:
+ 1302:         """
+ 1303:         Sets the code at a given address.
+ 1304:         """
+ 1305:         assert_bv(who)
+ 1306:         assert_address(who)
+ 1307:         self.code[who] = code if isinstance(code, Contract) else Contract(code)
+ 1308: 
+ 1309:     def __str__(self) -> str:
+ 1310:         return self.dump()
+ 1311: 
+ 1312:     def dump(self, print_mem=False) -> str:
+ 1313:         output = self.context.output.data
+ 1314:         return hexify(
+ 1315:             "".join(
+ 1316:                 [
+ 1317:                     f"PC: {self.this()} {self.pc} {mnemonic(self.current_opcode())}\n",
+ 1318:                     self.st.dump(print_mem=print_mem),
+ 1319:                     f"\nBalance: {self.balance}\n",
+ 1320:                     "Storage:\n",
+ 1321:                     "".join(
+ 1322:                         map(
+ 1323:                             lambda x: f"- {x}: {self.storage[x]}\n",
+ 1324:                             self.storage,
+ 1325:                         )
+ 1326:                     ),
+ 1327:                     "Transient Storage:\n",
+ 1328:                     "".join(
+ 1329:                         map(
+ 1330:                             lambda x: f"- {x}: {self.transient_storage[x]}\n",
+ 1331:                             self.transient_storage,
+ 1332:                         )
+ 1333:                     ),
+ 1334:                     f"Path:\n{self.path}",
+ 1335:                     "Aliases:\n",
+ 1336:                     "".join([f"- {k}: {v}\n" for k, v in self.alias.items()]),
+ 1337:                     f"Output: {output.hex() if isinstance(output, bytes) else output}\n",
+ 1338:                     "Balance updates:\n",
+ 1339:                     "".join(
+...
+ 1465:         self.st.push_any(sha3_image)
+ 1466: 
+ 1467:     def sha3_hash(self, data: Bytes) -> bytes | None:
+ 1468:         """return concrete bytes if the hash can be evaluated, otherwise None"""
+ 1469: 
+ 1470:         size = byte_length(data)
+ 1471: 
+ 1472:         if size == 0:
+ 1473:             return EMPTY_KECCAK.to_bytes(32, byteorder="big")
+ 1474: 
+ 1475:         if isinstance(data, bytes):
+ 1476:             return keccak(data)
+ 1477: 
+ 1478:         if is_bv_value(data):
+ 1479:             return keccak(bv_value_to_bytes(data))
+ 1480: 
+ 1481:         if isinstance(data, int):
+ 1482:             # the problem here is that we're not sure about the bit-width of the int
+ 1483:             # this is not supposed to happen, so just log and move on
+ 1484:             debug(f"eval_sha3 received unexpected int value ({data})")
+ 1485: 
+ 1486:         return None
+ 1487: 
+ 1488:     def sha3_expr(self, data: Bytes) -> Word:
+ 1489:         """return a symbolic sha3 expression, e.g. f_sha3_256(data)"""
+ 1490: 
+ 1491:         bitsize = byte_length(data) * 8
+ 1492:         if bitsize == 0:
+ 1493:             return f_sha3_empty
+ 1494: 
+ 1495:         if isinstance(data, bytes):
+ 1496:             data = bytes_to_bv_value(data)
+ 1497: 
+ 1498:         fname = f_sha3_name(bitsize)
+ 1499:         f_sha3 = Function(fname, BitVecSorts[bitsize], BitVecSort256)
+ 1500:         return f_sha3(data)
+ 1501: 
+ 1502:     def sha3_data(self, data: Bytes) -> Word:
+ 1503:         sha3_expr = self.sha3_expr(data)
+ 1504:         sha3_hash = self.sha3_hash(data)
+ 1505:         sha3_hash_bv = bytes_to_bv_value(sha3_hash) if sha3_hash is not None else None
+ 1506: 
+ 1507:         if sha3_hash is not None:
+ 1508:             # NOTE: skip tracking hashes with large preimages, which are likely creation bytecode,
+ 1509:             # to reduce the overhead in SMT query generation and solving.
+ 1510:             if byte_length(data) > 128:  # 1024 bits
+ 1511:                 return sha3_hash_bv
+ 1512: 
+ 1513:             self.path.append(sha3_expr == sha3_hash_bv)
+ 1514: 
+ 1515:             # ensure the hash value is within the safe range assumed below
+ 1516:             sha3_hash_int = int.from_bytes(sha3_hash, "big")
+ 1517:             if sha3_hash_int == 0 or sha3_hash_int > 2**256 - 2**64:
+ 1518:                 error_msg = f"hash value outside expected range: {sha3_hash.hex()}"
+ 1519:                 raise HalmosException(error_msg)
+ 1520: 
+ 1521:         else:
+ 1522:             # assume hash values are non-zero and sufficiently small to prevent overflow when adding reasonable offsets
+ 1523:             self.path.append(sha3_expr != ZERO)
+ 1524:             self.path.append(ULE(sha3_expr, 2**256 - 2**64))
+ 1525: 
+ 1526:         # assume no hash collision
+ 1527:         self.assume_sha3_distinct(sha3_expr)
+ 1528: 
+ 1529:         # associate the original hash expression with the hash value for storage slot decoding later
+ 1530:         self.sha3s.register(sha3_expr, sha3_hash)
+ 1531: 
+ 1532:         # handle create2 hash
+ 1533:         size = byte_length(data)
+ 1534:         if size == 85:
+ 1535:             first_byte = unbox_int(ByteVec(data).get_byte(0))
+ 1536:             if isinstance(first_byte, int) and first_byte == 0xFF:
+ 1537:                 return con(create2_magic_address + self.sha3s.get_id(sha3_expr))
+ 1538: 
+ 1539:         # return the concrete hash value if available, otherwise return the hash expression
+ 1540:         return sha3_hash_bv if sha3_hash is not None else sha3_expr
+ 1541: 
+ 1542:     def assume_sha3_distinct(self, sha3_expr: BitVecRef) -> None:
+ 1543:         # skip if already exist
+ 1544:         if sha3_expr in self.sha3s:
+ 1545:             return
+ 1546: 
+ 1547:         # add a local axiom for hash injectivity
+ 1548:         #
+ 1549:         # an injectivity axiom for f_sha3_[size](data) can be formulated as:
+ 1550:         # - there exists f_inv_sha3 such that: f_inv_sha3(f_sha3_[size](data)) == (data, size)
+ 1551:         #
+ 1552:         # to avoid using a tuple as the return data type, the above can be re-formulated using seperate functions such that:
+ 1553:         # - f_inv_sha3_data(f_sha3_[size](data)) == data
+ 1554:         # - f_inv_sha3_size(f_sha3_[size](data)) == size
+ 1555:         #
+ 1556:         # this approach results in O(n) constraints, where each constraint is independent from other hashes.
+ 1557: 
+ 1558:         # injectivity is assumed for the lower 160-bit part, which is used for ethereum addresses
+ 1559:         sha3_expr_core = Extract(159, 0, sha3_expr)
+ 1560: 
+ 1561:         if eq(sha3_expr, f_sha3_empty):
+ 1562:             self.path.append(f_inv_sha3_size(sha3_expr_core) == ZERO)
+ 1563: 
+ 1564:         else:
+ 1565:             # sha3_expr is expected to be in the format: `sha3_<input_size>(input_data)`
+ 1566:             input_data = sha3_expr.arg(0)
+ 1567:             input_size = input_data.size()
+ 1568: 
+ 1569:             f_inv_name = f_inv_sha3_name(input_size)
+ 1570:             f_inv_sha3 = Function(f_inv_name, BitVecSort160, BitVecSorts[input_size])
+ 1571:             self.path.append(f_inv_sha3(sha3_expr_core) == input_data)
+ 1572: 
+ 1573:             self.path.append(f_inv_sha3_size(sha3_expr_core) == con(input_size))
+ 1574: 
+ 1575:     def new_gas_id(self) -> int:
+ 1576:         self.cnts["gas"] += 1
+ 1577:         return self.cnts["gas"]
+ 1578: 
+ 1579:     def new_address(self) -> Address:
+ 1580:         self.cnts["address"] += 1
+ 1581:         return con_addr(magic_address + new_address_offset + self.cnts["address"])
+ 1582: 
+ 1583:     def new_symbol_id(self) -> int:
+ 1584:         self.cnts["symbol"] += 1
+ 1585:         return self.cnts["symbol"]
+ 1586: 
+ 1587:     def new_call_id(self) -> int:
+ 1588:         self.cnts["call"] += 1
+ 1589:         return self.cnts["call"]
+ 1590: 
+ 1591:     def returndata(self) -> ByteVec | None:
+ 1592:         """
+ 1593:         Return data from the last executed sub-context or the empty bytes sequence
+ 1594:         """
+ 1595: 
+ 1596:         last_subcall = self.context.last_subcall()
+ 1597:         if not last_subcall:
+ 1598:             return EMPTY_BYTES
+ 1599: 
+ 1600:         output = last_subcall.output
+ 1601:         if last_subcall.message.is_create() and not output.error:
+ 1602:             return EMPTY_BYTES
+ 1603: 
+ 1604:         return output.data
+
+FILE /home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/cheatcodes.py
+SHA256 e843a3a13afc5a004d5e354e4de63ee7d53b55e19339151c0e8e5bde63a3a019
+...
+  157: 
+  158: @dataclass
+  159: class Prank:
+  160:     """
+  161:     A mutable object to store the current prank context.
+  162: 
+  163:     Because it's mutable, it must be copied across contexts.
+  164: 
+  165:     Can test for the existence of an active prank with `if prank: ...`
+  166: 
+  167:     A prank is active if either sender or origin is set.
+  168: 
+  169:     - prank(address) sets sender
+  170:     - prank(address, address) sets both sender and origin
+  171:     """
+  172: 
+  173:     active: PrankResult = NO_PRANK  # active prank context
+  174:     keep: bool = False  # start / stop prank
+  175: 
+  176:     def __bool__(self) -> bool:
+  177:         """
+  178:         True iff either sender or origin is set.
+  179:         """
+  180:         return bool(self.active)
+  181: 
+  182:     def __str__(self) -> str:
+  183:         if not self:
+  184:             return "no active prank"
+  185: 
+  186:         fn_name = "startPrank" if self.keep else "prank"
+  187:         return f"{fn_name}({str(self.active)})"
+  188: 
+  189:     def lookup(self, to: BV) -> PrankResult:
+  190:         """
+  191:         If `to` is an eligible prank destination, return the active prank context.
+  192: 
+  193:         If `keep` is False, this resets the prank context.
+  194:         """
+  195: 
+  196:         assert_address(to)
+  197:         if self and to not in [halmos_cheat_code.address, hevm_cheat_code.address]:
+  198:             result = self.active
+  199:             if not self.keep:
+  200:                 self.stopPrank()
+  201:             return result
+  202: 
+  203:         return NO_PRANK
+  204: 
+  205:     def prank(
+  206:         self, sender: Address, origin: Address | None = None, _keep: bool = False
+  207:     ) -> bool:
+  208:         assert_address(sender)
+  209:         if self.active:
+  210:             return False
+  211: 
+  212:         self.active = PrankResult(sender=sender, origin=origin)
+  213:         self.keep = _keep
+  214:         return True
+  215: 
+  216:     def startPrank(self, sender: Address, origin: Address | None = None) -> bool:
+  217:         return self.prank(sender, origin, _keep=True)
+  218: 
+  219:     def stopPrank(self) -> bool:
+  220:         # stopPrank calls are allowed even when no active prank exists
+  221:         self.active = NO_PRANK
+  222:         self.keep = False
+  223:         return True
+  224: 
+  225: 
+  226: def symbolic_storage(ex, arg, sevm, stack):
+  227:     account = uint160(arg.get_word(4))
+  228:     account_alias = sevm.resolve_address_alias(
+  229:         ex, account, stack, allow_branching=False
+  230:     )
+  231: 
+  232:     if account_alias is None:
+  233:         error_msg = f"enableSymbolicStorage() or setArbitraryStorage() is not allowed for a nonexistent account: {hexify(account)}"
+  234:         raise HalmosException(error_msg)
+  235: 
+  236:     ex.storage[account_alias].symbolic = True
+  237: 
+  238:     return ByteVec()  # empty return data
+  239: 
+  240: 
+  241: def snapshot_storage(ex, arg, sevm, stack):
+  242:     account = uint160(arg.get_word(4))
+  243:     account_alias = sevm.resolve_address_alias(
+  244:         ex, account, stack, allow_branching=False
+  245:     )
+  246: 
+  247:     if account_alias is None:
+  248:         error_msg = f"snapshotStorage() is not allowed for a nonexistent account: {hexify(account)}"
+  249:         raise HalmosException(error_msg)
+  250: 
+...
+ 1117: 
+ 1118:         # vm.assume(bool)
+ 1119:         elif funsig == hevm_cheat_code.assume_sig:
+ 1120:             assume_cond = simplify(BV(arg.get_word(4)).is_non_zero().as_z3())
+ 1121:             if is_false(assume_cond):
+ 1122:                 raise InfeasiblePath("vm.assume(false)")
+ 1123:             ex.path.append(assume_cond, branching=True)
+ 1124:             return ret
+ 1125: 
+ 1126:         # vm.getCode(string)
+ 1127:         elif funsig == hevm_cheat_code.get_code_sig:
+ 1128:             path_len = arg.get_word(36)
+ 1129:             path = arg[68 : 68 + path_len].unwrap().decode("utf-8")
+ 1130: 
+ 1131:             if ":" in path:
+ 1132:                 [filename, contract_name] = path.split(":")
+ 1133:                 path = "out/" + filename + "/" + contract_name + ".json"
+ 1134: 
+ 1135:             target = sevm.options.root.rstrip("/")
+ 1136:             path = target + "/" + path
+ 1137: 
+ 1138:             with open(path) as f:
+ 1139:                 artifact = json.loads(f.read())
+ 1140: 
+ 1141:             if artifact["bytecode"]["object"]:
+ 1142:                 bytecode = artifact["bytecode"]["object"].replace("0x", "")
+ 1143:             else:
+ 1144:                 bytecode = artifact["bytecode"].replace("0x", "")
+ 1145: 
+ 1146:             return stringified_bytes_to_bytes(bytecode)
+ 1147: 
+ 1148:         # vm.prank(address)
+ 1149:         elif funsig == hevm_cheat_code.prank_sig:
+ 1150:             sender = uint160(arg.get_word(4)).as_z3()
+ 1151:             result = ex.context.prank.prank(sender)
+ 1152:             if not result:
+ 1153:                 raise HalmosException(
+ 1154:                     "can not call vm.prank(address) with an active prank"
+ 1155:                 )
+ 1156:             return ret
+ 1157: 
+ 1158:         # vm.prank(address sender, address origin)
+ 1159:         elif funsig == hevm_cheat_code.prank_addr_addr_sig:
+ 1160:             sender = uint160(arg.get_word(4)).as_z3()
+ 1161:             origin = uint160(arg.get_word(36)).as_z3()
+ 1162:             result = ex.context.prank.prank(sender, origin)
+ 1163:             if not result:
+ 1164:                 raise HalmosException(
+ 1165:                     "can not call vm.prank(address, address) with an active prank"
+ 1166:                 )
+ 1167:             return ret
+ 1168: 
+ 1169:         # vm.startPrank(address)
+ 1170:         elif funsig == hevm_cheat_code.start_prank_sig:
+ 1171:             address = uint160(arg.get_word(4)).as_z3()
+ 1172:             result = ex.context.prank.startPrank(address)
+ 1173:             if not result:
+ 1174:                 raise HalmosException(
+ 1175:                     "can not call vm.startPrank(address) with an active prank"
+ 1176:                 )
+ 1177:             return ret
+ 1178: 
+ 1179:         # vm.startPrank(address sender, address origin)
+ 1180:         elif funsig == hevm_cheat_code.start_prank_addr_addr_sig:
+ 1181:             sender = uint160(arg.get_word(4)).as_z3()
+ 1182:             origin = uint160(arg.get_word(36)).as_z3()
+ 1183:             result = ex.context.prank.startPrank(sender, origin)
+ 1184:             if not result:
+ 1185:                 raise HalmosException(
+ 1186:                     "can not call vm.startPrank(address, address) with an active prank"
+ 1187:                 )
+ 1188:             return ret
+ 1189: 
+ 1190:         # vm.stopPrank()
+ 1191:         elif funsig == hevm_cheat_code.stop_prank_sig:
+ 1192:             ex.context.prank.stopPrank()
+ 1193:             return ret
+ 1194: 
+
+FILE /home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/calldata.py
+SHA256 9fb278350725cf4469eff019705db09c7d4424b9d3474242b99bf8cfa41895bf
+...
+  189:         return calldata, self.dyn_params
+  190: 
+  191:     def encode(self, name: str, typ: Type) -> EncodingResult:
+  192:         """Create symbolic ABI encoded calldata
+  193: 
+  194:         See https://docs.soliditylang.org/en/latest/abi-spec.html
+  195: 
+  196:         For dynamically-sized parameters, multiple size candidates are considered.
+  197:         A generalized encoding is used to represent these candidates, where the size field is symbolized,
+  198:         and the elements are provided assuming the maximum size of the candidates.
+  199:         The size symbols are mapped to their size candidates in the Path, and paths are later split based on these candidate values.
+  200:         (See sevm.calldataload for more details.)
+  201: 
+  202:         Note that this encoding approach leverages the non-uniqueness property of ABI encoding.
+  203:         In other words, the generalized encoding is not optimized for the shortest size when smaller sizes are used.
+  204:         """
+  205: 
+  206:         # (T1, T2, ..., Tn)
+  207:         if isinstance(typ, TupleType):
+  208:             prefix = f"{name}." if name else ""
+  209:             items = [self.encode(f"{prefix}{item.var}", item) for item in typ.items]
+  210:             return self.encode_tuple(items)
+  211: 
+  212:         # T[k]
+  213:         if isinstance(typ, FixedArrayType):
+  214:             items = [self.encode(f"{name}[{i}]", typ.base) for i in range(typ.size)]
+  215:             return self.encode_tuple(items)
+  216: 
+  217:         # T[]
+  218:         if isinstance(typ, DynamicArrayType):
+  219:             sizes, size_var = self.get_dyn_sizes(name, typ)
+  220:             items = [self.encode(f"{name}[{i}]", typ.base) for i in range(max(sizes))]
+  221:             encoded = self.encode_tuple(items)
+  222:             # generalized encoding for multiple sizes
+  223:             return EncodingResult([size_var] + encoded.data, 32 + encoded.size, False)
+  224: 
+  225:         if isinstance(typ, BaseType):
+  226:             new_symbol = f"p_{name}_{typ.typ}_{uid()}_{self.new_symbol_id():>02}"
+  227: 
+  228:             # bytes, string
+  229:             if typ.typ in ["bytes", "string"]:
+  230:                 sizes, size_var = self.get_dyn_sizes(name, typ)
+  231:                 size = max(sizes)
+  232:                 size_pad_right = ((size + 31) // 32) * 32
+  233:                 data = (
+  234:                     [BitVec(new_symbol, 8 * size_pad_right)]
+  235:                     if size > 0
+  236:                     else []  # empty bytes/string
+...
+  241:             # uintN, intN, address, bool, bytesN
+  242:             else:
+  243:                 return EncodingResult([BitVec(new_symbol, 256)], 32, True)
+  244: 
+  245:         raise ValueError(typ)
+  246: 
+  247:     def encode_tuple(self, items: list[EncodingResult]) -> EncodingResult:
+  248:         # For X = (X(1), ..., X(k)):
+  249:         #
+  250:         # enc(X) = head(X(1)) ... head(X(k)) tail(X(1)) ... tail(X(k))
+  251:         #
+  252:         # if Ti is static:
+  253:         #   head(X(i)) = enc(X(i))
+  254:         #   tail(X(i)) = "" (the empty string)
+  255:         #
+  256:         # if Ti is dynamic:
+  257:         #   head(X(i)) = enc(len( head(X(1)) ... head(X(k)) tail(X(1)) ... tail(X(i-1)) ))
+  258:         #   tail(X(i)) = enc(X(i))
+  259:         #
+  260:         # See https://docs.soliditylang.org/en/latest/abi-spec.html#formal-specification-of-the-encoding
+  261: 
+  262:         # compute total head size
+  263:         def head_size(x):
+  264:             return x.size if x.static else 32
+  265: 
+  266:         total_head_size = reduce(lambda s, x: s + head_size(x), items, 0)
+  267: 
+  268:         # generate heads and tails
+  269:         total_size = total_head_size
+  270:         heads, tails = [], []
+  271:         for item in items:
+  272:             if item.static:
+  273:                 heads.extend(item.data)
+  274:             else:
+  275:                 heads.append(con(total_size))
+  276:                 tails.extend(item.data)
+  277:                 total_size += item.size
+  278: 
+  279:         # tuple is static if all elements are static
+  280:         static = len(tails) == 0
+  281: 
+  282:         return EncodingResult(heads + tails, total_size, static)
+  283: 
+  284: 
+  285: def str_abi(item: dict) -> str:
+  286:     """
+  287:     Construct a function signature string from the given function abi item.
+  288: 
+
+FILE /home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/__main__.py
+SHA256 49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876
+...
+  162: 
+  163: @dataclass(frozen=True)
+  164: class TestResult:
+  165:     name: str  # test function name (funsig)
+  166:     exitcode: int
+  167:     num_models: int = None
+  168:     models: list[SolverOutput] = None
+  169:     num_paths: tuple[int, int, int] = None  # number of paths: [total, success, blocked]
+  170:     time: tuple[int, int, int] = None  # time: [total, paths, models]
+  171:     num_bounded_loops: int = None  # number of incomplete loops
+  172: 
+  173: 
+  174: class Exitcode(Enum):
+  175:     PASS = 0
+  176:     COUNTEREXAMPLE = 1
+  177:     TIMEOUT = 2
+  178:     STUCK = 3
+  179:     REVERT_ALL = 4
+  180:     EXCEPTION = 5
+  181: 
+  182: 
+  183: PASS = Exitcode.PASS.value
+  184: COUNTEREXAMPLE = Exitcode.COUNTEREXAMPLE.value
+  185: 
+  186: 
+  187: def with_devdoc(args: HalmosConfig, fn_sig: str, contract_json: dict) -> HalmosConfig:
+  188:     devdoc = parse_devdoc(fn_sig, contract_json)
+  189:     if not devdoc:
+  190:         return args
+  191: 
+  192:     overrides = arg_parser().parse_args(shlex.split(devdoc))
+  193:     source = ConfigSource.function_annotation
+  194:     return args.with_overrides(source, **vars(overrides))
+  195: 
+  196: 
+  197: def with_natspec(
+  198:     args: HalmosConfig, contract_name: str, contract_natspec: str
+  199: ) -> HalmosConfig:
+  200:     if not contract_natspec:
+  201:         return args
+  202: 
+  203:     parsed = parse_natspec(contract_natspec)
+  204:     if not parsed:
+  205:         return args
+  206: 
+  207:     overrides = arg_parser().parse_args(shlex.split(parsed))
+  208:     source = ConfigSource.contract_annotation
+  209:     return args.with_overrides(source, **vars(overrides))
+  210: 
+  211: 
+  212: def load_config(_args) -> HalmosConfig:
+  213:     config = default_config()
+  214: 
+...
+ 1123:                 print(f"# {path_id}")
+ 1124:                 print(ex)
+ 1125:             normal += 1
+ 1126: 
+ 1127:         # print post-states
+ 1128:         if args.print_states:
+ 1129:             print(f"# {path_id}")
+ 1130:             print(ex)
+ 1131:             print(rendered_call_sequence(ex.call_sequence))
+ 1132: 
+ 1133:         # 0 width is unlimited
+ 1134:         if args.width and path_id >= args.width:
+ 1135:             msg = "incomplete execution due to the specified limit"
+ 1136:             warn(f"{funsig}: {msg}: --width {args.width}")
+ 1137:             break
+ 1138: 
+ 1139:     num_execs = path_id + 1
+ 1140: 
+ 1141:     # the name is a bit misleading: this timer only starts after the exploration phase is complete
+ 1142:     # but it's possible that solvers have already been running for a while
+ 1143:     timer.create_subtimer("models")
+ 1144: 
+ 1145:     if potential > 0 and args.verbose >= 1:
+ 1146:         print(
+ 1147:             f"# of potential paths involving assertion violations: {potential} / {num_execs}"
+ 1148:             f" (--solver-threads {args.solver_threads})"
+ 1149:         )
+ 1150: 
+ 1151:     #
+ 1152:     # display assertion solving progress
+ 1153:     #
+ 1154: 
+ 1155:     if not args.no_status:
+ 1156:         while True:
+ 1157:             done = sum(fm.done() for fm in submitted_futures)
+ 1158:             total = potential
+ 1159:             if done == total:
+ 1160:                 break
+ 1161:             elapsed = timedelta(seconds=int(timer.elapsed()))
+ 1162:             new_status = f"{funsig}: [{elapsed}] solving queries: {done} / {total}"
+ 1163:             ui.update_status(new_status)
+ 1164:             time.sleep(0.1)
+ 1165: 
+ 1166:     ctx.thread_pool.shutdown(wait=True)
+ 1167: 
+ 1168:     timer.stop()
+ 1169:     time_info = timer.report(include_subtimers=args.statistics)
+ 1170: 
+...
+ 1186:         passfail = color_error("[ERROR]")
+ 1187:         exitcode = Exitcode.STUCK.value
+ 1188:     elif normal == 0:
+ 1189:         passfail = color_error("[ERROR]")
+ 1190:         exitcode = Exitcode.REVERT_ALL.value
+ 1191:         warn_code(
+ 1192:             REVERT_ALL,
+ 1193:             f"{funsig}: all paths have been reverted; the setup state or inputs may have been too restrictive.",
+ 1194:         )
+ 1195:     else:
+ 1196:         passfail = color_good("[PASS]")
+ 1197:         exitcode = Exitcode.PASS.value
+ 1198: 
+ 1199:     timer.stop()
+ 1200:     time_info = timer.report(include_subtimers=args.statistics)
+ 1201: 
+ 1202:     # print test result
+ 1203:     print(
+ 1204:         f"{passfail} {funsig} (paths: {num_execs}, {time_info}, "
+ 1205:         f"bounds: [{', '.join([str(x) for x in dyn_params])}])"
+ 1206:     )
+ 1207: 
+ 1208:     if exitcode in (Exitcode.TIMEOUT.value, Exitcode.EXCEPTION.value):
+ 1209:         # print query directory information
+ 1210:         failure_type = "timeout" if exitcode == Exitcode.TIMEOUT.value else "error"
+ 1211:         query_dir = f"{dirname(ctx.solving_ctx.dump_dir)}-{failure_type}"
+ 1212:         print(color_info(f"{failure_type.capitalize()} queries saved in: {query_dir}"))
+ 1213: 
+ 1214:     for path_id, _, err in stuck:
+ 1215:         warn_code(INTERNAL_ERROR, f"Encountered {type(err).__name__}: {err}")
+ 1216:         if args.print_blocked_states:
+ 1217:             print(f"\nPath #{path_id}")
+ 1218:             print(ctx.traces[path_id], end="")
+ 1219: 
+ 1220:     logs = sevm.logs
+ 1221:     if logs.bounded_loops:
+ 1222:         warn_code(
+ 1223:             LOOP_BOUND,
+ 1224:             f"{funsig}: paths have not been fully explored due to the loop unrolling bound: {args.loop}",
+ 1225:         )
+ 1226:         debug("\n".join(jumpid_str(x) for x in logs.bounded_loops))
+ 1227: 
+ 1228:     # return test result
+ 1229:     num_cexes = len(ctx.valid_counterexamples) + len(ctx.invalid_counterexamples)
+ 1230:     if args.minimal_json_output:
+ 1231:         return TestResult(funsig, exitcode, num_cexes)
+ 1232:     else:
+ 1233:         return TestResult(
+
+FILE /home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/solve.py
+SHA256 bf481deb6a8d82c35cec80354162556c4eb025fa42bf92bfa15d7b7a567f175a
+...
+  292:         return Path(dirname(self.solving_ctx.dump_dir)) / filename
+  293: 
+  294:     def refine(self) -> "PathContext":
+  295:         return PathContext(
+  296:             args=self.args,
+  297:             path_id=self.path_id,
+  298:             solving_ctx=self.solving_ctx,
+  299:             query=refine(self.query),
+  300:             is_refined=True,
+  301:         )
+  302: 
+  303: 
+  304: @dataclass(frozen=True, slots=True)
+  305: class SolverOutput:
+  306:     # solver result (sat, unsat, unknown, err)
+  307:     result: CheckSatResult | Literal["err"]
+  308: 
+  309:     # solver return code
+  310:     returncode: int
+  311: 
+  312:     # we don't backlink to the parent path context to avoid extra
+  313:     # references to Exec objects past the lifetime of the path
+  314:     path_id: int
+  315: 
+  316:     # input query file path
+  317:     query_file: str
+  318: 
+  319:     # solver model
+  320:     model: PotentialModel | None = None
+  321: 
+  322:     # optional unsat core
+  323:     unsat_core: list[str] | None = None
+  324: 
+  325:     # solver error
+  326:     error: str | None = None
+  327: 
+  328:     @staticmethod
+  329:     def from_result(
+  330:         stdout: str, stderr: str, returncode: int, path_ctx: PathContext
+  331:     ) -> "SolverOutput":
+  332:         # extract the first line (we expect sat/unsat/unknown)
+  333:         newline_idx = stdout.find("\n")
+  334:         first_line = stdout[:newline_idx] if newline_idx != -1 else stdout
+  335: 
+  336:         args, path_id = path_ctx.args, path_ctx.path_id
+  337:         query_file = str(path_ctx.dump_file)
+  338: 
+  339:         if args.verbose >= 1:
+...
+  494: 
+  495: 
+  496: def is_model_valid(solver_stdout: str) -> bool:
+  497:     # TODO: evaluate the path condition against the given model after excluding f_evm_* symbols,
+  498:     #       since the f_evm_* symbols may still appear in valid models.
+  499: 
+  500:     return "f_evm_" not in solver_stdout
+  501: 
+  502: 
+  503: def solve_low_level(path_ctx: PathContext) -> SolverOutput:
+  504:     """Invokes an external solver process to solve the given query.
+  505: 
+  506:     Can raise TimeoutError or some Exception raised during execution"""
+  507: 
+  508:     args, smt2_filename = path_ctx.args, str(path_ctx.dump_file)
+  509: 
+  510:     # make sure the smt2 file has been written
+  511:     dump(path_ctx)
+  512: 
+  513:     solver_command = args.resolved_solver_command + [smt2_filename]
+  514:     if args.verbose >= 1:
+  515:         print("  Checking with external solver process")
+  516:         print(f"    {shlex.join(solver_command)} > {smt2_filename}.out")
+  517: 
+  518:     # solver_timeout_assertion == 0 means no timeout,
+  519:     # which translates to timeout_seconds=None for subprocess.run
+  520:     timeout_seconds = t if (t := args.solver_timeout_assertion) else None
+  521:     future = PopenFuture(solver_command, timeout=timeout_seconds)
+  522: 
+  523:     # starts the subprocess asynchronously
+  524:     path_ctx.solving_ctx.executor.submit(future)
+  525: 
+  526:     # block until the external solver returns, times out, is interrupted, fails, etc.
+  527:     try:
+  528:         stdout, stderr, returncode = future.result()
+  529:     except subprocess.TimeoutExpired:
+  530:         return SolverOutput(
+  531:             result=unknown,
+  532:             returncode=EXIT_TIMEDOUT,
+  533:             path_id=path_ctx.path_id,
+  534:             query_file=smt2_filename,
+  535:         )
+  536: 
+  537:     # save solver stdout to file
+  538:     with open(f"{smt2_filename}.out", "w") as f:
+  539:         f.write(stdout)
+  540: 
+  541:     # save solver stderr to file (only if there is an error)
+...
+  570: 
+  571:     # if the ctx is already refined, we don't need to solve again
+  572:     if result == sat and not model.is_valid and not ctx.is_refined:
+  573:         verbose("  Checking again with refinement")
+  574: 
+  575:         refined_ctx = ctx.refine()
+  576: 
+  577:         if refined_ctx.query.smtlib != query.smtlib:
+  578:             # note that check_unsat_cores cannot return true for the refined query, because it relies on only
+  579:             # constraint ids, which don't change after refinement
+  580:             # therefore we can skip the unsat core check in solve_end_to_end and go directly to solve_low_level
+  581:             return solve_low_level(refined_ctx)
+  582:         else:
+  583:             verbose("    Refinement did not change the query, no need to solve again")
+  584: 
+  585:     return solver_output
+  586: 
+  587: 
+  588: def check_unsat_cores(query: SMTQuery, unsat_cores: list[list]) -> bool:
+  589:     # return true if the given query contains any given unsat core
+  590:     for unsat_core in unsat_cores:
+  591:         if all(core in query.assertions for core in unsat_core):
+  592:             return True
+  593:     return False
+  594: 
+  595: 
+  596: def refine(query: SMTQuery) -> SMTQuery:
+  597:     smtlib = query.smtlib
+  598: 
+  599:     # replace uninterpreted abstraction with actual symbols for assertion solving
+  600:     smtlib = re.sub(
+  601:         r"\(declare-fun f_evm_(bvmul)_([0-9]+) \(\(_ BitVec \2\) \(_ BitVec \2\)\) \(_ BitVec \2\)\)",
+  602:         r"(define-fun f_evm_\1_\2 ((x (_ BitVec \2)) (y (_ BitVec \2))) (_ BitVec \2) (\1 x y))",
+  603:         smtlib,
+  604:     )
+  605: 
+  606:     # replace `(f_evm_bvudiv_N x y)` with `(ite (= y (_ bv0 N)) (_ bv0 N) (bvudiv x y))`
+  607:     # similarly for bvurem, bvsdiv, and bvsrem
+  608:     # NOTE: (bvudiv x (_ bv0 N)) is *defined* to (bvneg (_ bv1 N)); while (div x 0) is undefined
+  609:     smtlib = re.sub(
+  610:         r"\(declare-fun f_evm_(bvudiv|bvurem|bvsdiv|bvsrem)_([0-9]+) \(\(_ BitVec \2\) \(_ BitVec \2\)\) \(_ BitVec \2\)\)",
+  611:         r"(define-fun f_evm_\1_\2 ((x (_ BitVec \2)) (y (_ BitVec \2))) (_ BitVec \2) (ite (= y (_ bv0 \2)) (_ bv0 \2) (\1 x y)))",
+  612:         smtlib,
+  613:     )
+  614: 
+  615:     return SMTQuery(smtlib, query.assertions)

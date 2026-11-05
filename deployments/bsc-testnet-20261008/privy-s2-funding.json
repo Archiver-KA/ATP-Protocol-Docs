@@ -1,0 +1,243 @@
+{
+  "startedAtUTC": "2026-10-10T09:05:22.501419+00:00",
+  "chainId": 97,
+  "accounts": {
+    "buyer": "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+    "seller": "0x282Be18838D7079C215F49749a9606d77e00888b",
+    "delegate": "0x181900C2a330207f8F2b1659D08bb589a474A17F"
+  },
+  "transactions": [
+    {
+      "label": "S2 Privy buyer SIN",
+      "role": "seller",
+      "from": "0x282Be18838D7079C215F49749a9606d77e00888b",
+      "to": "0x0cfc12f72acf42433949159700e08e20b8937712",
+      "nonce": 938,
+      "hash": "0x646674da94363f6bcf323a97ba5282cfc718b9b341a7ce514c18b058db0a789d",
+      "gasLimit": 77195,
+      "gasPriceWei": "100000000",
+      "valueWei": "0",
+      "input": "0xa9059cbb000000000000000000000000649cc292ccac8bb53d8323eec5649fa6f3aa88f000000000000000000000000000000000000000000000000000470de4df820000",
+      "status": "MINED_SUCCESS",
+      "receipt": {
+        "type": "0x0",
+        "from": "0x282be18838d7079c215f49749a9606d77e00888b",
+        "to": "0x0cfc12f72acf42433949159700e08e20b8937712",
+        "status": "0x1",
+        "cumulativeGasUsed": "0x29e04",
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000008000000000080000000000000000000000000000000000000000000000000000000020080000000000000000001000010000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000100000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000",
+        "logs": [
+          {
+            "address": "0x0cfc12f72acf42433949159700e08e20b8937712",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x000000000000000000000000282be18838d7079c215f49749a9606d77e00888b",
+              "0x000000000000000000000000649cc292ccac8bb53d8323eec5649fa6f3aa88f0"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000470de4df820000",
+            "blockNumber": "0x81a62fb",
+            "transactionHash": "0x646674da94363f6bcf323a97ba5282cfc718b9b341a7ce514c18b058db0a789d",
+            "transactionIndex": "0x1",
+            "blockHash": "0x0b3a0fd1751c6f794b66a1db56fe5ae2e6e1d7de2257af85b81fafd0fbf4729e",
+            "blockTimestamp": "0x6ac9ffd7",
+            "logIndex": "0x2",
+            "removed": false
+          }
+        ],
+        "transactionHash": "0x646674da94363f6bcf323a97ba5282cfc718b9b341a7ce514c18b058db0a789d",
+        "contractAddress": null,
+        "gasUsed": "0xc861",
+        "blockHash": "0x0b3a0fd1751c6f794b66a1db56fe5ae2e6e1d7de2257af85b81fafd0fbf4729e",
+        "blockNumber": "0x81a62fb",
+        "transactionIndex": "0x1",
+        "effectiveGasPrice": "0x5f5e100"
+      },
+      "finalized": true
+    },
+    {
+      "label": "S2 Privy buyer BNB",
+      "role": "seller",
+      "from": "0x282Be18838D7079C215F49749a9606d77e00888b",
+      "to": "0x649cc292ccAc8Bb53d8323eEc5649fA6F3AA88F0",
+      "nonce": 939,
+      "hash": "0xc27cc7132a457957b59d8f1cd5df7e2d35c88d90c19373a78c06e4593d90a7f8",
+      "gasLimit": 37300,
+      "gasPriceWei": "100000000",
+      "valueWei": "1000000000000000",
+      "input": "0x",
+      "status": "MINED_SUCCESS",
+      "receipt": {
+        "type": "0x0",
+        "from": "0x282be18838d7079c215f49749a9606d77e00888b",
+        "to": "0x649cc292ccac8bb53d8323eec5649fa6f3aa88f0",
+        "status": "0x1",
+        "cumulativeGasUsed": "0x314c0b",
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "logs": [],
+        "transactionHash": "0xc27cc7132a457957b59d8f1cd5df7e2d35c88d90c19373a78c06e4593d90a7f8",
+        "contractAddress": null,
+        "gasUsed": "0x5208",
+        "blockHash": "0x05616eb9cbb3a905b406f716a1f77ae3618173a2c3c770ed4140743cdb923d25",
+        "blockNumber": "0x81a6308",
+        "transactionIndex": "0x5",
+        "effectiveGasPrice": "0x5f5e100"
+      },
+      "finalized": true
+    },
+    {
+      "label": "S2 Privy seller BNB",
+      "role": "seller",
+      "from": "0x282Be18838D7079C215F49749a9606d77e00888b",
+      "to": "0x7C8b0e505B41843c95b1614B03f8c806162B9c02",
+      "nonce": 940,
+      "hash": "0xa932ed401888fa2611bce42fe4db0aeb267bf91ae582cb9f08d287d3e8e23c8b",
+      "gasLimit": 37300,
+      "gasPriceWei": "100000000",
+      "valueWei": "1000000000000000",
+      "input": "0x",
+      "status": "MINED_SUCCESS",
+      "receipt": {
+        "type": "0x0",
+        "from": "0x282be18838d7079c215f49749a9606d77e00888b",
+        "to": "0x7c8b0e505b41843c95b1614b03f8c806162b9c02",
+        "status": "0x1",
+        "cumulativeGasUsed": "0xd7ae",
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "logs": [],
+        "transactionHash": "0xa932ed401888fa2611bce42fe4db0aeb267bf91ae582cb9f08d287d3e8e23c8b",
+        "contractAddress": null,
+        "gasUsed": "0x5208",
+        "blockHash": "0x57949b176e624ffe24fb3af6b237ec4e453787c8e0d58e494c7566c4acf97b2f",
+        "blockNumber": "0x81a630e",
+        "transactionIndex": "0x1",
+        "effectiveGasPrice": "0x5f5e100"
+      },
+      "finalized": true
+    }
+  ],
+  "checks": [
+    {
+      "label": "BSC testnet chain ID",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "canonical receipt: S2 Privy buyer SIN",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "canonical receipt: S2 Privy buyer BNB",
+      "pass": true,
+      "details": null
+    },
+    {
+      "label": "canonical receipt: S2 Privy seller BNB",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "toolingSHA256": {
+    "deploy_active.py": "be429cd19f123cc7c7788eeed4527b0715481f3c16d643039ce73016cf66368e",
+    "fund_privy_s2.py": "9557e6ac81f40e8f3308cb1365af78a95a264bf8654cdd85ae3fc5c7adbac413",
+    "live_common.py": "708cb7de2c84cf851132550ac43a32867bea9397ed3c69af30e5dc8df4177884",
+    "live_scenarios.py": "fa424ec032ec9fd8aa3098a775dca2ec187c19330dfa457a34d0df5c3b13083e",
+    "rehearse_live.py": "2a9954d3e4e514d5942e649d8930e967ec9192793b83539d2f3de3c962ad9f52",
+    "report_results.py": "6b19a248434f3308122e051154f462d836764805566d2a55e83c99d63c1be662",
+    "run_live.py": "6fba83812c5178f4e8ed651f57b65063691639198780298578b2c3f2b2123e07",
+    "verify_active.py": "a8b2d2a6177156ff38f774bc338e5a0870c6885346675f20759f228970e5f514"
+  },
+  "manifestSHA256": "9cda0b325cfeda970fabace2b10a08d74ffa5863a974f51b6bfa1450882745dd",
+  "schemaVersion": 1,
+  "fundingPlan": {
+    "S2 Privy buyer SIN": {
+      "recipient": "0x649cc292ccAc8Bb53d8323eEc5649fA6F3AA88F0",
+      "asset": "0x0cfc12f72acf42433949159700e08e20b8937712",
+      "targetRaw": "20000000000000000"
+    },
+    "S2 Privy buyer BNB": {
+      "recipient": "0x649cc292ccAc8Bb53d8323eEc5649fA6F3AA88F0",
+      "asset": "BNB",
+      "targetRaw": "1000000000000000"
+    },
+    "S2 Privy seller BNB": {
+      "recipient": "0x7C8b0e505B41843c95b1614B03f8c806162B9c02",
+      "asset": "BNB",
+      "targetRaw": "1000000000000000"
+    }
+  },
+  "runnerSHA256": "9557e6ac81f40e8f3308cb1365af78a95a264bf8654cdd85ae3fc5c7adbac413",
+  "fundingActions": {
+    "S2 Privy buyer SIN": {
+      "state": "MINED_SUCCESS",
+      "hash": "0x646674da94363f6bcf323a97ba5282cfc718b9b341a7ce514c18b058db0a789d"
+    },
+    "S2 Privy buyer BNB": {
+      "state": "MINED_SUCCESS",
+      "hash": "0xc27cc7132a457957b59d8f1cd5df7e2d35c88d90c19373a78c06e4593d90a7f8"
+    },
+    "S2 Privy seller BNB": {
+      "state": "MINED_SUCCESS",
+      "hash": "0xa932ed401888fa2611bce42fe4db0aeb267bf91ae582cb9f08d287d3e8e23c8b"
+    }
+  },
+  "status": "PASS_WITHIN_RECORDED_SCOPE",
+  "lastStartedAtUTC": "2026-10-10T09:05:23.430991+00:00",
+  "observations": [
+    {
+      "label": "S2 Privy buyer SIN",
+      "balanceRaw": "0",
+      "block": {
+        "number": "0x81a62f4",
+        "hash": "0xa82319bada2b4bda12426a86e87674119b5d39e2997d627918e457f92f7f454f"
+      },
+      "atUTC": "2026-10-10T09:05:25.060958+00:00"
+    },
+    {
+      "label": "S2 Privy buyer BNB",
+      "balanceRaw": "0",
+      "block": {
+        "number": "0x81a62fb",
+        "hash": "0x0b3a0fd1751c6f794b66a1db56fe5ae2e6e1d7de2257af85b81fafd0fbf4729e"
+      },
+      "atUTC": "2026-10-10T09:05:28.431071+00:00"
+    },
+    {
+      "label": "S2 Privy seller BNB",
+      "balanceRaw": "0",
+      "block": {
+        "number": "0x81a6308",
+        "hash": "0x05616eb9cbb3a905b406f716a1f77ae3618173a2c3c770ed4140743cdb923d25"
+      },
+      "atUTC": "2026-10-10T09:05:34.185920+00:00"
+    }
+  ],
+  "postBalances": {
+    "S2 Privy buyer SIN": {
+      "balanceRaw": "20000000000000000",
+      "block": {
+        "number": "0x81a630f",
+        "hash": "0xfe4b0ac6b7b46d04eb114a97348620e99799e1f64060588fae914c6d96b9bd55"
+      }
+    },
+    "S2 Privy buyer BNB": {
+      "balanceRaw": "1000000000000000",
+      "block": {
+        "number": "0x81a630f",
+        "hash": "0xfe4b0ac6b7b46d04eb114a97348620e99799e1f64060588fae914c6d96b9bd55"
+      }
+    },
+    "S2 Privy seller BNB": {
+      "balanceRaw": "1000000000000000",
+      "block": {
+        "number": "0x81a630f",
+        "hash": "0xfe4b0ac6b7b46d04eb114a97348620e99799e1f64060588fae914c6d96b9bd55"
+      }
+    }
+  },
+  "finalizedBlock": {
+    "number": "0x81a6310",
+    "hash": "0xf01bd9c38bcd8895411f489a7f2229a678f8cac9fd4a71a44145452036139864",
+    "timestamp": "0x6ac9ffe0"
+  }
+}

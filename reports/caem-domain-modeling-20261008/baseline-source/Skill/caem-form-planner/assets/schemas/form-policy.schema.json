@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FormPolicy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policyId",
+    "domain",
+    "category",
+    "title",
+    "fieldKeys",
+    "transitionRefs",
+    "severity",
+    "enforcementLayer",
+    "rule",
+    "requiredEvidence",
+    "unknownBehavior",
+    "basisRefs",
+    "authorityEffect"
+  ],
+  "properties": {
+    "policyId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^POL-[A-Z0-9-]+$"
+    },
+    "domain": {
+      "enum": [
+        "PRODUCT_CATALOG",
+        "SERVICE_OFFER",
+        "FREELANCE_OFFER",
+        "SUPPLY_REQUEST",
+        "OTC_PRODUCT",
+        "ORDER_TO_CASH",
+        "CUSTOM"
+      ]
+    },
+    "category": {
+      "enum": [
+        "DATA_QUALITY",
+        "IDENTITY",
+        "SCOPE",
+        "COMMERCIAL",
+        "PRICE",
+        "TAX",
+        "CAPACITY",
+        "SUPPLY",
+        "QUALITY",
+        "REGULATORY",
+        "SAFETY",
+        "PRIVACY",
+        "SECURITY",
+        "EVIDENCE",
+        "LIFECYCLE",
+        "SEPARATION_OF_DUTIES",
+        "EXECUTION_BOUNDARY"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fieldKeys": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "transitionRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity": {
+      "enum": [
+        "BLOCK",
+        "ESCALATE",
+        "WARN",
+        "INFO"
+      ]
+    },
+    "enforcementLayer": {
+      "enum": [
+        "UI",
+        "API",
+        "WORKFLOW",
+        "HUMAN_REVIEW",
+        "WORKFLOW_AND_HUMAN_REVIEW",
+        "EXTERNAL_AUTHORITY"
+      ]
+    },
+    "rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requiredEvidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "approvalRole": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unknownBehavior": {
+      "enum": [
+        "BLOCK_TRANSITION",
+        "ESCALATE",
+        "PRESERVE_UNKNOWN",
+        "ALLOW_DRAFT_ONLY",
+        "WARN_ONLY"
+      ]
+    },
+    "basisRefs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "jurisdiction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effectiveFrom": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "prohibitedEffects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

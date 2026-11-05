@@ -1,0 +1,9 @@
+
+file /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/input.smv: line 13: at token "S": syntax error
+
+
+file /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/input.smv: line 13: Parser error
+
+NuSMV terminated by a signal
+
+Aborting batch mode

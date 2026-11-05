@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (last_expiry_rejection & last_expiry = PAST))  is true

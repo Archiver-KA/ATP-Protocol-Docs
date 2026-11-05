@@ -1,0 +1,5 @@
+{
+  "status": "INCOMPLETE_OR_FAILED",
+  "error": "Read-only RPC response failed: eth_getLogs",
+  "toolSHA256": "9b3eb27f6c93ed011a76576177e05497948a92411a03822e98f213df8e4a8f99"
+}

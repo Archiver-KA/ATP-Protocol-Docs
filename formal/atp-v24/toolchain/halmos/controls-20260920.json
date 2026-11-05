@@ -1,0 +1,55 @@
+{
+  "status": "PASS_19_LIGHTWEIGHT_CONTROLS",
+  "scope": "No compiler, EVM or real solver executed",
+  "initialDiscoveryAttempt": {
+    "command": "wsl.exe -d Ubuntu -- env -i PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/usr/bin:/bin LANG=C.UTF-8 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/tmp/preparation-controls-pycache-nBeFfcDw /home/orina/.local/share/atp-halmos-v24/venv/bin/python -m unittest discover -s /mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos -p test-source-proof-*.py -v",
+    "result": {
+      "chunk_id": "85e490",
+      "wall_time_seconds": 0.0000026,
+      "exit_code": 1,
+      "original_token_count": 27,
+      "output": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n"
+    },
+    "scope": "Synthetic fixtures only: no compilation, EVM or real solver"
+  },
+  "runs": [
+    {
+      "file": "test-source-proof-result.py",
+      "command": "wsl.exe -d Ubuntu -- env -i PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/usr/bin:/bin LANG=C.UTF-8 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/tmp/preparation-controls-pycache-nBeFfcDw /home/orina/.local/share/atp-halmos-v24/venv/bin/python /mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/test-source-proof-result.py",
+      "result": {
+        "chunk_id": "0bd4e4",
+        "wall_time_seconds": 0.0000125,
+        "exit_code": 0,
+        "original_token_count": 221,
+        "output": "test_complete_fixture_is_only_scoped (__main__.EvidenceAcceptance.test_complete_fixture_is_only_scoped) ... ok\ntest_each_incomplete_signal_is_rejected (__main__.EvidenceAcceptance.test_each_incomplete_signal_is_rejected) ... ok\ntest_missing_and_duplicate_checks_rejected (__main__.EvidenceAcceptance.test_missing_and_duplicate_checks_rejected) ... ok\ntest_missing_json_cannot_pass (__main__.EvidenceAcceptance.test_missing_json_cannot_pass) ... ok\ntest_process_failure_overrides_passing_json (__main__.EvidenceAcceptance.test_process_failure_overrides_passing_json) ... ok\ntest_setup_warning_overrides_passing_json (__main__.EvidenceAcceptance.test_setup_warning_overrides_passing_json) ... ok\ntest_wrong_suite_rejected (__main__.EvidenceAcceptance.test_wrong_suite_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.046s\n\nOK\n"
+      }
+    },
+    {
+      "file": "test-source-proof-observer.py",
+      "command": "wsl.exe -d Ubuntu -- env -i PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/usr/bin:/bin LANG=C.UTF-8 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/tmp/preparation-controls-pycache-nBeFfcDw /home/orina/.local/share/atp-halmos-v24/venv/bin/python /mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/test-source-proof-observer.py",
+      "result": {
+        "chunk_id": "e3e6a6",
+        "wall_time_seconds": 0.0000081,
+        "exit_code": 0,
+        "original_token_count": 213,
+        "output": "test_callback_cannot_be_witness (__main__.ObserverChecks.test_callback_cannot_be_witness) ... ok\ntest_error_and_unknown_cannot_parse_as_sat (__main__.ObserverChecks.test_error_and_unknown_cannot_parse_as_sat) ... ok\ntest_nested_call_cannot_be_witness (__main__.ObserverChecks.test_nested_call_cannot_be_witness) ... ok\ntest_panic_and_stuck_are_not_normal (__main__.ObserverChecks.test_panic_and_stuck_are_not_normal) ... ok\ntest_setup_cannot_be_witness (__main__.ObserverChecks.test_setup_cannot_be_witness) ... ok\ntest_top_level_normal_queries_model_without_state_mutation (__main__.ObserverChecks.test_top_level_normal_queries_model_without_state_mutation) ... ok\ntest_unsat_is_not_witness (__main__.ObserverChecks.test_unsat_is_not_witness) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.066s\n\nOK\n"
+      }
+    },
+    {
+      "file": "test-source-proof-preparation.py",
+      "command": "wsl.exe -d Ubuntu -- env -i PATH=/home/orina/.local/share/atp-halmos-v24/venv/bin:/usr/bin:/bin LANG=C.UTF-8 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/tmp/preparation-controls-pycache-nBeFfcDw /home/orina/.local/share/atp-halmos-v24/venv/bin/python /mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/test-source-proof-preparation.py",
+      "result": {
+        "chunk_id": "20d4ab",
+        "wall_time_seconds": 0.0000076,
+        "exit_code": 0,
+        "original_token_count": 189,
+        "output": "test_cache_must_exist_and_remain_empty (__main__.PreparationGuards.test_cache_must_exist_and_remain_empty) ... ok\ntest_cache_symlink_is_rejected (__main__.PreparationGuards.test_cache_symlink_is_rejected) ... ok\ntest_exact_original_name_has_no_prefix_or_suffix_match (__main__.PreparationGuards.test_exact_original_name_has_no_prefix_or_suffix_match) ... ok\ntest_original_lane_count_remains_enforced_for_subset (__main__.PreparationGuards.test_original_lane_count_remains_enforced_for_subset) ... ok\ntest_unknown_duplicate_or_overloaded_name_cannot_be_selected (__main__.PreparationGuards.test_unknown_duplicate_or_overloaded_name_cannot_be_selected) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.027s\n\nOK\n"
+      }
+    }
+  ],
+  "sourceHashes": {
+    "runner": "97a7d60434607a0dfcfe386d8487a9a2a8fa399adb40fbf12cc069ed4faf9de9",
+    "worker": "c08cc5a4614e37156bf3e641250e6b4307df34d5f63bf6bfb2fc6eeb5711ea2c",
+    "observer": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b"
+  }
+}

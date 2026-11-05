@@ -1,0 +1,23 @@
+{
+  "name": "caem-supply-risk-analytics",
+  "version": "0.1.0",
+  "caemIrVersion": "0.2",
+  "atpVersion": "1.0.0",
+  "shared": "caem-commercial-shared@0.1.0",
+  "counterpartyResearch": "caem-counterparty-research@0.1.0",
+  "sourcingStrategy": "caem-sourcing-strategy@0.1.0",
+  "procurementOptimizer": "caem-procurement-optimizer@0.1.0",
+  "logisticsObserver": "caem-logistics-observer@0.1.0",
+  "status": "research-derived",
+  "references": 5,
+  "schemas": 3,
+  "fixtures": 20,
+  "authorityEffect": "NONE",
+  "researchInputs": [
+    "kishorkukreja/awesome-supply-chain: skills/supplier-risk-management/SKILL.md",
+    "Sinera: caem-commercial-shared@0.1.0 RiskSignal",
+    "Sinera: caem-commercial-shared@0.1.0 OperationalObservation",
+    "Sinera: caem-counterparty-research@0.1.0",
+    "Sinera: caem-logistics-observer@0.1.0"
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "status": "OFFLINE_PUBLISHED_RECEIPT_CONSISTENCY_PASS",
+  "timeUTC": "2026-09-20T15:31:29.602298+00:00",
+  "reviewedSimulationSHA256": "865682b0dfdc01e59fcbf48dbbf5bccddd648b7d24b700293cac30a710fe943c",
+  "bindingsBefore": {
+    "deployments\\bsc-testnet-v24\\driver-evidence\\20260920T150043342401Z-simulate-protocol.json": "865682b0dfdc01e59fcbf48dbbf5bccddd648b7d24b700293cac30a710fe943c",
+    "deployments\\bsc-testnet-v24\\driver-evidence\\20260920T151041333658Z-broadcast-protocol.json": "1e5ca2761f0fc2a64c1283dd922b9c75ae32d213e6c7f27324319cf7f78cd964",
+    "deployments\\bsc-testnet-v24\\deployment-manifest.json": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+    "deployments\\bsc-testnet-v24\\public-inputs.json": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+    "deployments\\bsc-testnet-v24\\protocol-creation-check-20260920.json": "9243946e9805242314464f7a808528ad6070d416c5dfdad11c3add16f8d19000",
+    "deployments\\bsc-testnet-v24\\protocol-simulation-call-check-20260920.json": "35317cfdf6f115bd8c01b9b3342e7a6003365bf0bb4ad6a6b4c916f936daaf1f",
+    "deployments\\bsc-testnet-v24\\protocol-runtime-artifact-bundle.json": "e5a79a12a9898b075fdb058fe15ddaa8e8400aa5bd5e13c1365aa134ec463060",
+    "script\\DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "src\\delegation\\SessionExecutorFactory.sol": "657a1730217d8ebdef0963411dc36574f6262497718bd0ea73f1e0c9b28eafce",
+    "src\\libraries\\ATPConstants.sol": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed",
+    "src\\libraries\\ATPHashing.sol": "ab990d69f2ef4af4b44674f9c455314e1628cb0c7b0180a31173148e382a163c",
+    "src\\config\\ProtocolConfigRegistry.sol": "a6af75605a3af28653174bd70ef5e6d19698819e54da148a472349b7da65b4f7",
+    "formal\\atp-v24\\reviews\\protocol-deployment-receipts\\review_receipts.py": "8ee9f3526ef5e0a93dac094b63ec9acc2d88c73fa989e0ec32be96e291240c59"
+  },
+  "bindingsAfter": {
+    "deployments\\bsc-testnet-v24\\driver-evidence\\20260920T150043342401Z-simulate-protocol.json": "865682b0dfdc01e59fcbf48dbbf5bccddd648b7d24b700293cac30a710fe943c",
+    "deployments\\bsc-testnet-v24\\driver-evidence\\20260920T151041333658Z-broadcast-protocol.json": "1e5ca2761f0fc2a64c1283dd922b9c75ae32d213e6c7f27324319cf7f78cd964",
+    "deployments\\bsc-testnet-v24\\deployment-manifest.json": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+    "deployments\\bsc-testnet-v24\\public-inputs.json": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+    "deployments\\bsc-testnet-v24\\protocol-creation-check-20260920.json": "9243946e9805242314464f7a808528ad6070d416c5dfdad11c3add16f8d19000",
+    "deployments\\bsc-testnet-v24\\protocol-simulation-call-check-20260920.json": "35317cfdf6f115bd8c01b9b3342e7a6003365bf0bb4ad6a6b4c916f936daaf1f",
+    "deployments\\bsc-testnet-v24\\protocol-runtime-artifact-bundle.json": "e5a79a12a9898b075fdb058fe15ddaa8e8400aa5bd5e13c1365aa134ec463060",
+    "script\\DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+    "src\\delegation\\SessionExecutorFactory.sol": "657a1730217d8ebdef0963411dc36574f6262497718bd0ea73f1e0c9b28eafce",
+    "src\\libraries\\ATPConstants.sol": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed",
+    "src\\libraries\\ATPHashing.sol": "ab990d69f2ef4af4b44674f9c455314e1628cb0c7b0180a31173148e382a163c",
+    "src\\config\\ProtocolConfigRegistry.sol": "a6af75605a3af28653174bd70ef5e6d19698819e54da148a472349b7da65b4f7",
+    "formal\\atp-v24\\reviews\\protocol-deployment-receipts\\review_receipts.py": "8ee9f3526ef5e0a93dac094b63ec9acc2d88c73fa989e0ec32be96e291240c59"
+  },
+  "keccakTool": {
+    "path": "C:\\Tool\\foundry\\cast.exe",
+    "sha256BeforeAndAfter": "12c936efbf93b5e3faeb1ad345daee345fc7215df0bc8892f0b854ece62445f2",
+    "uniquePublicCalls": 24
+  },
+  "transactions": 45,
+  "successfulPublishedReceipts": 45,
+  "exactBodiesMatch": true,
+  "nonceFrom": 15,
+  "nonceTo": 59,
+  "outerCreates": 15,
+  "calls": 30,
+  "deploymentFromBlock": 132156927,
+  "deploymentToBlock": 132157270,
+  "configId": "0x5d1738cc79859b6c854d9b3d2a6edd368393b4b3c323cf879bd55689ad802e07",
+  "committeeHash": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+  "authorityProfileHash": "0x3497096da942e89a5a83cfcbb05865b116af60625d8ff77ec6ac33f8f8c39220",
+  "internalAddressFormula": {
+    "factory": "0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+    "nonce": 1,
+    "predicted": "0xee793133591ac2400cad88c937c9b0645a878676",
+    "traceVerified": false
+  },
+  "gasUsed": 30932123,
+  "actualPublishedCostWei": "3093212300000000",
+  "actualPublishedCostTBNB": "0.0030932123",
+  "maximumGasCostWei": "4041538600000000",
+  "receipts": [
+    {
+      "nonce": 15,
+      "kind": "CREATE",
+      "contract": "SIN",
+      "transactionHash": "0x48cb153cfadc7f7b0b3b7995ccda004427e5be9be88d815d4ebc76cb0113335c",
+      "address": "0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "blockNumber": 132156927,
+      "gasUsed": 959731,
+      "gasCostWei": "95973100000000"
+    },
+    {
+      "nonce": 16,
+      "kind": "CREATE",
+      "contract": "IntentValidator",
+      "transactionHash": "0x5bbf9e5bbdf057280f451b651d4967ab73f1c45d7ce4dc634c81aa5a2c3ab34d",
+      "address": "0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "blockNumber": 132156936,
+      "gasUsed": 2433160,
+      "gasCostWei": "243316000000000"
+    },
+    {
+      "nonce": 17,
+      "kind": "CREATE",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0xde2cba89ef14990631cc0d6bb3bbec8b080aba30ac6909a96608cf44f3d4484f",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132156943,
+      "gasUsed": 2034698,
+      "gasCostWei": "203469800000000"
+    },
+    {
+      "nonce": 18,
+      "kind": "CREATE",
+      "contract": "AtomCore",
+      "transactionHash": "0x0befdb60f5d156e4f51362492a11ad9ab91ecf18b5d487059c512f174fdb5bbc",
+      "address": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "blockNumber": 132156951,
+      "gasUsed": 5376263,
+      "gasCostWei": "537626300000000"
+    },
+    {
+      "nonce": 19,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0x86eae56377417fd239331379e525b173f584543dca2d43c77e8eaa1b5fd0dad5",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132156957,
+      "gasUsed": 50115,
+      "gasCostWei": "5011500000000"
+    },
+    {
+      "nonce": 20,
+      "kind": "CALL",
+      "contract": "AtomCore",
+      "transactionHash": "0xda185ea3000c8c89d80b359ec200a7f6113782c443640f562c7a8f4061d15cd0",
+      "address": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "blockNumber": 132156964,
+      "gasUsed": 50489,
+      "gasCostWei": "5048900000000"
+    },
+    {
+      "nonce": 21,
+      "kind": "CREATE",
+      "contract": "EscrowVault",
+      "transactionHash": "0xb1cb32173e4a8c32775d3dca1b046ca1a0020eff199be84a37b0a5efb3c55117",
+      "address": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "blockNumber": 132156973,
+      "gasUsed": 1931254,
+      "gasCostWei": "193125400000000"
+    },
+    {
+      "nonce": 22,
+      "kind": "CREATE",
+      "contract": "SettlementFeePolicy",
+      "transactionHash": "0x8578a8699a13f83e74278eaad5fb6939b7b89f8205115bf2bc9ea34cc4af7810",
+      "address": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "blockNumber": 132156980,
+      "gasUsed": 902738,
+      "gasCostWei": "90273800000000"
+    },
+    {
+      "nonce": 23,
+      "kind": "CREATE",
+      "contract": "AssetRegistry",
+      "transactionHash": "0x67736fde11bab541f7ec666942585f262bea30b5215462fdf144b3780aa109b6",
+      "address": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "blockNumber": 132156988,
+      "gasUsed": 1353577,
+      "gasCostWei": "135357700000000"
+    },
+    {
+      "nonce": 24,
+      "kind": "CREATE",
+      "contract": "DelegationManager",
+      "transactionHash": "0xf2804bbd8174c0a98d8c1f74440899ad238501ae54fd42b7092e7976eb6062f5",
+      "address": "0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "blockNumber": 132156996,
+      "gasUsed": 2414678,
+      "gasCostWei": "241467800000000"
+    },
+    {
+      "nonce": 25,
+      "kind": "CREATE",
+      "contract": "ArbitrationAwardAuthority",
+      "transactionHash": "0x07764b2f9d53f8726d87d254ddefcfd954d7e348624ea056ebb35045d864d529",
+      "address": "0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "blockNumber": 132157008,
+      "gasUsed": 572744,
+      "gasCostWei": "57274400000000"
+    },
+    {
+      "nonce": 26,
+      "kind": "CREATE",
+      "contract": "ArbitrationCaseManager",
+      "transactionHash": "0xa1e702b50761867746442d772269259fac9bae0789a9cd11d7cde026e3e21e21",
+      "address": "0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "blockNumber": 132157012,
+      "gasUsed": 4000992,
+      "gasCostWei": "400099200000000"
+    },
+    {
+      "nonce": 27,
+      "kind": "CREATE",
+      "contract": "SettlementEngine",
+      "transactionHash": "0xb6444dafa3175eb9076169c547fd06664183d80258bd224a26cea4644f6f3a78",
+      "address": "0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "blockNumber": 132157019,
+      "gasUsed": 1310942,
+      "gasCostWei": "131094200000000"
+    },
+    {
+      "nonce": 28,
+      "kind": "CREATE",
+      "contract": "TimeExecutor",
+      "transactionHash": "0x8a1b16418b4fc4d78b9b00dd69f03443d122239a527395d2fd953d33bb866c0c",
+      "address": "0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "blockNumber": 132157026,
+      "gasUsed": 373349,
+      "gasCostWei": "37334900000000"
+    },
+    {
+      "nonce": 29,
+      "kind": "CREATE",
+      "contract": "ATPMetadataRegistry",
+      "transactionHash": "0x485f9fab467d119f64b7fef267b6480b1cfbb5e648021f9ffbc4277b35631f04",
+      "address": "0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "blockNumber": 132157035,
+      "gasUsed": 1417156,
+      "gasCostWei": "141715600000000"
+    },
+    {
+      "nonce": 30,
+      "kind": "CREATE",
+      "contract": "ATPReceipt",
+      "transactionHash": "0xec876e8c999d29743d6d847d92823604a241b977e144eca19051279fad62c695",
+      "address": "0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "blockNumber": 132157042,
+      "gasUsed": 2723317,
+      "gasCostWei": "272331700000000"
+    },
+    {
+      "nonce": 31,
+      "kind": "CREATE",
+      "contract": "SessionExecutorFactory",
+      "transactionHash": "0xdbdaa80ec9d87760ad5fe563988ed70153a78525f00045fdae82bc40f7a292b6",
+      "address": "0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "blockNumber": 132157050,
+      "gasUsed": 1595593,
+      "gasCostWei": "159559300000000"
+    },
+    {
+      "nonce": 32,
+      "kind": "CALL",
+      "contract": "SettlementFeePolicy",
+      "transactionHash": "0x650dc788539076e54448b648af25bb081f8bce6e514356d21df5872464500a72",
+      "address": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "blockNumber": 132157058,
+      "gasUsed": 50893,
+      "gasCostWei": "5089300000000"
+    },
+    {
+      "nonce": 33,
+      "kind": "CALL",
+      "contract": "SettlementFeePolicy",
+      "transactionHash": "0xab78eb2c18f0a8f888254c19e5ed5fe95597670aff95ec6657e76e0e2016375b",
+      "address": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "blockNumber": 132157066,
+      "gasUsed": 50905,
+      "gasCostWei": "5090500000000"
+    },
+    {
+      "nonce": 34,
+      "kind": "CALL",
+      "contract": "EscrowVault",
+      "transactionHash": "0x7756926530ea34a9d9bc25d3a01292516947efd797f2e197c90564e5963106e3",
+      "address": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "blockNumber": 132157074,
+      "gasUsed": 51235,
+      "gasCostWei": "5123500000000"
+    },
+    {
+      "nonce": 35,
+      "kind": "CALL",
+      "contract": "AssetRegistry",
+      "transactionHash": "0x200aa5331f24240b093fb8e9b2c1919a9a4b86c4c5e5d4f7937320586c6723fe",
+      "address": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "blockNumber": 132157082,
+      "gasUsed": 51238,
+      "gasCostWei": "5123800000000"
+    },
+    {
+      "nonce": 36,
+      "kind": "CALL",
+      "contract": "DelegationManager",
+      "transactionHash": "0x7adafcac889fdc857cc3e60b0e9cf1e318240d2c7a0b8a9f227a963250df2500",
+      "address": "0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "blockNumber": 132157089,
+      "gasUsed": 51169,
+      "gasCostWei": "5116900000000"
+    },
+    {
+      "nonce": 37,
+      "kind": "CALL",
+      "contract": "AssetRegistry",
+      "transactionHash": "0x69844a52901731d1e4d1aec0fbca6517a761b21b77529c473beaa2fba8e2abe4",
+      "address": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "blockNumber": 132157097,
+      "gasUsed": 51226,
+      "gasCostWei": "5122600000000"
+    },
+    {
+      "nonce": 38,
+      "kind": "CALL",
+      "contract": "EscrowVault",
+      "transactionHash": "0x6ea13fb9ebbb6545a5ffb1fa84a75433ac0ed64c62e9f44c15457db2a07e6987",
+      "address": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "blockNumber": 132157104,
+      "gasUsed": 51223,
+      "gasCostWei": "5122300000000"
+    },
+    {
+      "nonce": 39,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0x7ab74e7eb161a20de53386717e13b6f4f55e9debc7b64749f597fd25e82ac953",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132157112,
+      "gasUsed": 237497,
+      "gasCostWei": "23749700000000"
+    },
+    {
+      "nonce": 40,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0xa468391d8e08107de57175508c50dd00dac2b962fd307c3b05594f6e216514ba",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132157120,
+      "gasUsed": 130875,
+      "gasCostWei": "13087500000000"
+    },
+    {
+      "nonce": 41,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0x910c18cfe85bb7f38a6678f505db4fd46415d0f4f1e0f5db6212a0f65c87148c",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132157128,
+      "gasUsed": 51157,
+      "gasCostWei": "5115700000000"
+    },
+    {
+      "nonce": 42,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0x6fbf0b80869c8ad26018040b9f3439d816707ba723843d5cd05ff510a391d19f",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132157136,
+      "gasUsed": 51157,
+      "gasCostWei": "5115700000000"
+    },
+    {
+      "nonce": 43,
+      "kind": "CALL",
+      "contract": "SettlementFeePolicy",
+      "transactionHash": "0xe5f824642cee9041eb068c81006120c047a9f9c86d1e80475b64565ce46e1831",
+      "address": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "blockNumber": 132157144,
+      "gasUsed": 51210,
+      "gasCostWei": "5121000000000"
+    },
+    {
+      "nonce": 44,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0xacfde5f75719b100b27a9c70691e1280b5a5f123bae09b74f4885db1ac829577",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132157151,
+      "gasUsed": 50773,
+      "gasCostWei": "5077300000000"
+    },
+    {
+      "nonce": 45,
+      "kind": "CALL",
+      "contract": "SettlementFeePolicy",
+      "transactionHash": "0x57929556449561913b523e37cf4a28472c7b13c0de29975b3f2931dcfb159701",
+      "address": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "blockNumber": 132157160,
+      "gasUsed": 50826,
+      "gasCostWei": "5082600000000"
+    },
+    {
+      "nonce": 46,
+      "kind": "CALL",
+      "contract": "EscrowVault",
+      "transactionHash": "0x9af5910eb54357c3886a6b3dcb27af0dde5ac173a716eecf0d0d7a89e913fd95",
+      "address": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "blockNumber": 132157168,
+      "gasUsed": 50839,
+      "gasCostWei": "5083900000000"
+    },
+    {
+      "nonce": 47,
+      "kind": "CALL",
+      "contract": "AssetRegistry",
+      "transactionHash": "0xaf0d0bf4413ffebdbc385618f586b2972df53697f86422a10fb51054b22614e4",
+      "address": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "blockNumber": 132157176,
+      "gasUsed": 50842,
+      "gasCostWei": "5084200000000"
+    },
+    {
+      "nonce": 48,
+      "kind": "CALL",
+      "contract": "DelegationManager",
+      "transactionHash": "0xd74a5ba4e20894459146206ef2f1d5e1c225d5ef41ea6848929799a5bd0111ce",
+      "address": "0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "blockNumber": 132157184,
+      "gasUsed": 50773,
+      "gasCostWei": "5077300000000"
+    },
+    {
+      "nonce": 49,
+      "kind": "CALL",
+      "contract": "SettlementEngine",
+      "transactionHash": "0xdb448eecad3e37e706c159e5d8f97342076fa775602feafd31b1d983ae9695ef",
+      "address": "0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "blockNumber": 132157191,
+      "gasUsed": 50734,
+      "gasCostWei": "5073400000000"
+    },
+    {
+      "nonce": 50,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0x85486e9c21a2d2833ac79e296d61c16bde4192c077a02f89ae84def2b5a22775",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132157200,
+      "gasUsed": 24891,
+      "gasCostWei": "2489100000000"
+    },
+    {
+      "nonce": 51,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0xf771709d791b307ec07a308e3e983928ec03811269a59bfd7f38294063c75e37",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132157207,
+      "gasUsed": 24891,
+      "gasCostWei": "2489100000000"
+    },
+    {
+      "nonce": 52,
+      "kind": "CALL",
+      "contract": "SettlementFeePolicy",
+      "transactionHash": "0xb7fb5b078893c821a01e2422c54195ddc89d95c16a1f2c9b572c8cb29bdb3a37",
+      "address": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "blockNumber": 132157215,
+      "gasUsed": 24927,
+      "gasCostWei": "2492700000000"
+    },
+    {
+      "nonce": 53,
+      "kind": "CALL",
+      "contract": "AssetRegistry",
+      "transactionHash": "0x6280c0bfc054c70138d869928f15238a6bf2dec01b1374ace9d7a1595cf96b21",
+      "address": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "blockNumber": 132157223,
+      "gasUsed": 24938,
+      "gasCostWei": "2493800000000"
+    },
+    {
+      "nonce": 54,
+      "kind": "CALL",
+      "contract": "ProtocolConfigRegistry",
+      "transactionHash": "0x45c388172a92184c69dfa633ae609ee75534702b34d1995dfdd6b38705228bd2",
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "blockNumber": 132157230,
+      "gasUsed": 24507,
+      "gasCostWei": "2450700000000"
+    },
+    {
+      "nonce": 55,
+      "kind": "CALL",
+      "contract": "SettlementFeePolicy",
+      "transactionHash": "0x3c81d955ccad6e5337b36fa18adc8cf70a57e9ad8f43f6e2f074eac19c4d6dbb",
+      "address": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "blockNumber": 132157238,
+      "gasUsed": 24543,
+      "gasCostWei": "2454300000000"
+    },
+    {
+      "nonce": 56,
+      "kind": "CALL",
+      "contract": "EscrowVault",
+      "transactionHash": "0xeace52f1f6d7500ddbcd52f6ac2dfef2e51271bb6c3d2e792e95e4755810563a",
+      "address": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "blockNumber": 132157246,
+      "gasUsed": 24551,
+      "gasCostWei": "2455100000000"
+    },
+    {
+      "nonce": 57,
+      "kind": "CALL",
+      "contract": "AssetRegistry",
+      "transactionHash": "0x69fbbb59cb02f074a1cc505db76517a1eeb80cca60f67c1ccd21a715eb666fed",
+      "address": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "blockNumber": 132157253,
+      "gasUsed": 24554,
+      "gasCostWei": "2455400000000"
+    },
+    {
+      "nonce": 58,
+      "kind": "CALL",
+      "contract": "DelegationManager",
+      "transactionHash": "0xe32450df102e1e825378d1bade18e6fe92aae2fb4e90c6292c5882b787259599",
+      "address": "0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "blockNumber": 132157262,
+      "gasUsed": 24507,
+      "gasCostWei": "2450700000000"
+    },
+    {
+      "nonce": 59,
+      "kind": "CALL",
+      "contract": "SettlementEngine",
+      "transactionHash": "0xf285c16cd8ca0be3c89fb5a53457e9d2dd3948f3fa12a75bf77889055360d46f",
+      "address": "0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "blockNumber": 132157270,
+      "gasUsed": 24446,
+      "gasCostWei": "2444600000000"
+    }
+  ],
+  "notEstablished": [
+    "Independent RPC receipt provenance, canonicality or finality",
+    "Runtime/source equivalence, current protocol state or role history",
+    "Internal CREATE trace/execution, canary/soak or unpause readiness"
+  ]
+}

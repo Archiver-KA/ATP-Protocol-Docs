@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarketResearchRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "researchQuestion",
+    "productScope",
+    "geography"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string"
+    },
+    "researchQuestion": {
+      "type": "string"
+    },
+    "productScope": {
+      "type": "string"
+    },
+    "geography": {
+      "type": "string"
+    },
+    "timeScope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "segment": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requiredMetrics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "comparisonBasis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

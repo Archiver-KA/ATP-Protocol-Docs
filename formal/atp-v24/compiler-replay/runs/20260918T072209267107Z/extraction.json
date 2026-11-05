@@ -1,0 +1,1088 @@
+{
+  "allImportTargetsEmbedded": true,
+  "claim": "DERIVED_STANDARD_JSON_NOT_RAW_ENVELOPE_REPLAY",
+  "closureLimitation": "Import closure uses the source-bound retained AST; fresh compilation independently checks acceptance. No file-read callback flags are supplied.",
+  "derived": {
+    "path": "formal/atp-v24/compiler-replay/derived-standard-json/input.solc-standard-json.json",
+    "sha256": "70330c19d4e90c1ab36395c4b2e279a22179cd281ed3da2687c76a9d99d3a43f"
+  },
+  "extractor": {
+    "path": "formal/atp-v24/compiler-replay/derive_input.py",
+    "sha256": "4f7887995c5a1f6d1f848653a31593c28f254e71b9fa6c120c19bf7d195d7d23"
+  },
+  "importClosure": [
+    {
+      "literal": "./IAccessControl.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+      "source": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "src": "134:52:0"
+    },
+    {
+      "literal": "../utils/Context.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "source": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "src": "187:45:0"
+    },
+    {
+      "literal": "../utils/introspection/ERC165.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+      "source": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "src": "233:57:0"
+    },
+    {
+      "literal": "./IERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "src": "131:36:6"
+    },
+    {
+      "literal": "./extensions/IERC20Metadata.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "src": "168:63:6"
+    },
+    {
+      "literal": "../../utils/Context.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "src": "232:48:6"
+    },
+    {
+      "literal": "../../interfaces/draft-IERC6093.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "src": "281:65:6"
+    },
+    {
+      "literal": "./IERC20Permit.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "src": "148:48:8"
+    },
+    {
+      "literal": "../ERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "src": "197:35:8"
+    },
+    {
+      "literal": "../../../utils/cryptography/ECDSA.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "src": "233:60:8"
+    },
+    {
+      "literal": "../../../utils/cryptography/EIP712.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "src": "294:62:8"
+    },
+    {
+      "literal": "../../../utils/Nonces.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Nonces.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "src": "357:49:8"
+    },
+    {
+      "literal": "../IERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "src": "151:37:9"
+    },
+    {
+      "literal": "../IERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "src": "141:37:11"
+    },
+    {
+      "literal": "../extensions/IERC20Permit.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "src": "179:60:11"
+    },
+    {
+      "literal": "../../../utils/Address.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "src": "240:51:11"
+    },
+    {
+      "literal": "./IERC721.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "src": "133:38:12"
+    },
+    {
+      "literal": "./IERC721Receiver.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "src": "172:54:12"
+    },
+    {
+      "literal": "./extensions/IERC721Metadata.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "src": "227:65:12"
+    },
+    {
+      "literal": "../../utils/Context.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "src": "293:48:12"
+    },
+    {
+      "literal": "../../utils/Strings.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "src": "342:48:12"
+    },
+    {
+      "literal": "../../utils/introspection/ERC165.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "src": "391:69:12"
+    },
+    {
+      "literal": "../../interfaces/draft-IERC6093.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "src": "461:66:12"
+    },
+    {
+      "literal": "../../utils/introspection/IERC165.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+      "src": "134:62:13"
+    },
+    {
+      "literal": "../IERC721.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+      "src": "153:39:15"
+    },
+    {
+      "literal": "../utils/Context.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+      "src": "128:45:20"
+    },
+    {
+      "literal": "./StorageSlot.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+      "src": "132:46:22"
+    },
+    {
+      "literal": "./math/Math.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "src": "127:37:24"
+    },
+    {
+      "literal": "./math/SignedMath.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "src": "165:49:24"
+    },
+    {
+      "literal": "./MessageHashUtils.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "src": "139:56:26"
+    },
+    {
+      "literal": "../ShortStrings.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "src": "196:62:26"
+    },
+    {
+      "literal": "../../interfaces/IERC5267.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "src": "259:55:26"
+    },
+    {
+      "literal": "../Strings.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+      "src": "149:39:27"
+    },
+    {
+      "literal": "./ECDSA.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "src": "149:34:28"
+    },
+    {
+      "literal": "../../interfaces/IERC1271.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "src": "184:55:28"
+    },
+    {
+      "literal": "./IERC165.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+      "source": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+      "src": "140:38:29"
+    },
+    {
+      "literal": "openzeppelin-contracts/access/AccessControl.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "source": "src/asset/AssetRegistry.sol",
+      "src": "57:80:33"
+    },
+    {
+      "literal": "../interfaces/IAssetRegistry.sol",
+      "resolved": "src/interfaces/IAssetRegistry.sol",
+      "source": "src/asset/AssetRegistry.sol",
+      "src": "139:66:33"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/asset/AssetRegistry.sol",
+      "src": "206:68:33"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/asset/AssetRegistry.sol",
+      "src": "275:61:33"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/asset/AssetRegistry.sol",
+      "src": "337:49:33"
+    },
+    {
+      "literal": "../interfaces/IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/automation/TimeExecutor.sol",
+      "src": "57:56:34"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/automation/TimeExecutor.sol",
+      "src": "114:68:34"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/automation/TimeExecutor.sol",
+      "src": "183:61:34"
+    },
+    {
+      "literal": "openzeppelin-contracts/access/AccessControl.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "57:80:35"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "139:49:35"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "189:61:35"
+    },
+    {
+      "literal": "../libraries/ATPHashing.sol",
+      "resolved": "src/libraries/ATPHashing.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "251:57:35"
+    },
+    {
+      "literal": "../interfaces/IAssetRegistry.sol",
+      "resolved": "src/interfaces/IAssetRegistry.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "309:66:35"
+    },
+    {
+      "literal": "../interfaces/IEscrowVault.sol",
+      "resolved": "src/interfaces/IEscrowVault.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "376:62:35"
+    },
+    {
+      "literal": "../interfaces/IProtocolConfigRegistry.sol",
+      "resolved": "src/interfaces/IProtocolConfigRegistry.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "439:84:35"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "524:68:35"
+    },
+    {
+      "literal": "../interfaces/ISettlementFeePolicy.sol",
+      "resolved": "src/interfaces/ISettlementFeePolicy.sol",
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "src": "593:78:35"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/Pausable.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "57:69:36"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/ReentrancyGuard.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "127:83:36"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "212:49:36"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "262:61:36"
+    },
+    {
+      "literal": "../libraries/ATPHashing.sol",
+      "resolved": "src/libraries/ATPHashing.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "324:57:36"
+    },
+    {
+      "literal": "../interfaces/IAssetRegistry.sol",
+      "resolved": "src/interfaces/IAssetRegistry.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "382:66:36"
+    },
+    {
+      "literal": "../interfaces/IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "449:56:36"
+    },
+    {
+      "literal": "../interfaces/IDelegationManager.sol",
+      "resolved": "src/interfaces/IDelegationManager.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "506:74:36"
+    },
+    {
+      "literal": "../interfaces/IEscrowVault.sol",
+      "resolved": "src/interfaces/IEscrowVault.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "581:62:36"
+    },
+    {
+      "literal": "../interfaces/IIntentValidator.sol",
+      "resolved": "src/interfaces/IIntentValidator.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "644:70:36"
+    },
+    {
+      "literal": "../interfaces/IProtocolConfigRegistry.sol",
+      "resolved": "src/interfaces/IProtocolConfigRegistry.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "715:84:36"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "800:68:36"
+    },
+    {
+      "literal": "../interfaces/IArbitrationCaseManager.sol",
+      "resolved": "src/interfaces/IArbitrationCaseManager.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "869:84:36"
+    },
+    {
+      "literal": "../interfaces/ISettlementEngine.sol",
+      "resolved": "src/interfaces/ISettlementEngine.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "954:72:36"
+    },
+    {
+      "literal": "../interfaces/ISettlementFeePolicy.sol",
+      "resolved": "src/interfaces/ISettlementFeePolicy.sol",
+      "source": "src/core/AtomCore.sol",
+      "src": "1027:78:36"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/cryptography/SignatureChecker.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "source": "src/core/IdentityValidator.sol",
+      "src": "57:98:37"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/cryptography/SignatureChecker.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "57:98:38"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "157:49:38"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "207:61:38"
+    },
+    {
+      "literal": "../libraries/ATPHashing.sol",
+      "resolved": "src/libraries/ATPHashing.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "269:57:38"
+    },
+    {
+      "literal": "../interfaces/IIntentValidator.sol",
+      "resolved": "src/interfaces/IIntentValidator.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "327:70:38"
+    },
+    {
+      "literal": "../interfaces/IProtocolConfigRegistry.sol",
+      "resolved": "src/interfaces/IProtocolConfigRegistry.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "398:84:38"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "483:68:38"
+    },
+    {
+      "literal": "../interfaces/IArbitrationCaseManager.sol",
+      "resolved": "src/interfaces/IArbitrationCaseManager.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "552:84:38"
+    },
+    {
+      "literal": "../interfaces/IArbitrationAwardAuthority.sol",
+      "resolved": "src/interfaces/IArbitrationAwardAuthority.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "637:90:38"
+    },
+    {
+      "literal": "../interfaces/IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/core/IntentValidator.sol",
+      "src": "728:56:38"
+    },
+    {
+      "literal": "openzeppelin-contracts/access/AccessControl.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "source": "src/delegation/DelegationManager.sol",
+      "src": "57:80:39"
+    },
+    {
+      "literal": "../interfaces/IDelegationManager.sol",
+      "resolved": "src/interfaces/IDelegationManager.sol",
+      "source": "src/delegation/DelegationManager.sol",
+      "src": "139:74:39"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/delegation/DelegationManager.sol",
+      "src": "214:68:39"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/delegation/DelegationManager.sol",
+      "src": "283:61:39"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/delegation/DelegationManager.sol",
+      "src": "345:49:39"
+    },
+    {
+      "literal": "openzeppelin-contracts/token/ERC20/IERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "source": "src/delegation/SessionExecutor.sol",
+      "src": "57:71:40"
+    },
+    {
+      "literal": "openzeppelin-contracts/token/ERC20/utils/SafeERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "source": "src/delegation/SessionExecutor.sol",
+      "src": "129:83:40"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/ReentrancyGuard.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "source": "src/delegation/SessionExecutor.sol",
+      "src": "213:83:40"
+    },
+    {
+      "literal": "../interfaces/IProtocolConfigRegistry.sol",
+      "resolved": "src/interfaces/IProtocolConfigRegistry.sol",
+      "source": "src/delegation/SessionExecutor.sol",
+      "src": "298:84:40"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/delegation/SessionExecutor.sol",
+      "src": "383:49:40"
+    },
+    {
+      "literal": "openzeppelin-contracts/proxy/Clones.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/proxy/Clones.sol",
+      "source": "src/delegation/SessionExecutorFactory.sol",
+      "src": "57:65:41"
+    },
+    {
+      "literal": "../interfaces/IDelegationManager.sol",
+      "resolved": "src/interfaces/IDelegationManager.sol",
+      "source": "src/delegation/SessionExecutorFactory.sol",
+      "src": "124:74:41"
+    },
+    {
+      "literal": "./SessionExecutor.sol",
+      "resolved": "src/delegation/SessionExecutor.sol",
+      "source": "src/delegation/SessionExecutorFactory.sol",
+      "src": "199:56:41"
+    },
+    {
+      "literal": "./IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/interfaces/IATPMetadataRegistry.sol",
+      "src": "57:44:42"
+    },
+    {
+      "literal": "openzeppelin-contracts/interfaces/IERC1271.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+      "source": "src/interfaces/IArbitrationAwardAuthority.sol",
+      "src": "57:74:43"
+    },
+    {
+      "literal": "./IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/interfaces/IArbitrationAwardAuthority.sol",
+      "src": "133:56:43"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/IArbitrationCaseManager.sol",
+      "src": "57:49:44"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/IAssetRegistry.sol",
+      "src": "57:49:45"
+    },
+    {
+      "literal": "./IArbitrationCaseManager.sol",
+      "resolved": "src/interfaces/IArbitrationCaseManager.sol",
+      "source": "src/interfaces/IAtomCore.sol",
+      "src": "57:72:46"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/IAtomCore.sol",
+      "src": "130:49:46"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/IDelegationManager.sol",
+      "src": "57:49:47"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/IIntentValidator.sol",
+      "src": "57:49:49"
+    },
+    {
+      "literal": "./IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/interfaces/IIntentValidator.sol",
+      "src": "107:44:49"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/IProtocolConfigRegistry.sol",
+      "src": "57:49:50"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/IResolutionManager.sol",
+      "src": "57:49:52"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/ISettlementEngine.sol",
+      "src": "57:49:53"
+    },
+    {
+      "literal": "./IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/interfaces/ISettlementEngine.sol",
+      "src": "107:44:53"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/interfaces/ISettlementFeePolicy.sol",
+      "src": "57:49:54"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/libraries/ATPHashing.sol",
+      "src": "57:49:56"
+    },
+    {
+      "literal": "./ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/libraries/ATPHashing.sol",
+      "src": "107:50:56"
+    },
+    {
+      "literal": "../interfaces/IATPMetadataRegistry.sol",
+      "resolved": "src/interfaces/IATPMetadataRegistry.sol",
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "src": "57:78:57"
+    },
+    {
+      "literal": "../interfaces/IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "src": "136:56:57"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "src": "193:68:57"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "src": "262:61:57"
+    },
+    {
+      "literal": "openzeppelin-contracts/token/ERC721/ERC721.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "source": "src/receipt/ATPReceipt.sol",
+      "src": "57:72:58"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/Base64.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Base64.sol",
+      "source": "src/receipt/ATPReceipt.sol",
+      "src": "130:65:58"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/Strings.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "source": "src/receipt/ATPReceipt.sol",
+      "src": "196:67:58"
+    },
+    {
+      "literal": "../interfaces/IATPMetadataRegistry.sol",
+      "resolved": "src/interfaces/IATPMetadataRegistry.sol",
+      "source": "src/receipt/ATPReceipt.sol",
+      "src": "265:78:58"
+    },
+    {
+      "literal": "../interfaces/IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/receipt/ATPReceipt.sol",
+      "src": "344:56:58"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/receipt/ATPReceipt.sol",
+      "src": "401:68:58"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/receipt/ATPReceipt.sol",
+      "src": "470:61:58"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/receipt/ATPReceipt.sol",
+      "src": "532:49:58"
+    },
+    {
+      "literal": "openzeppelin-contracts/interfaces/IERC1271.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "src": "57:74:59"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/cryptography/SignatureChecker.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "src": "132:98:59"
+    },
+    {
+      "literal": "../interfaces/IArbitrationAwardAuthority.sol",
+      "resolved": "src/interfaces/IArbitrationAwardAuthority.sol",
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "src": "232:90:59"
+    },
+    {
+      "literal": "../interfaces/IArbitrationCaseManager.sol",
+      "resolved": "src/interfaces/IArbitrationCaseManager.sol",
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "src": "323:84:59"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "src": "408:61:59"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/cryptography/EIP712.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "57:78:60"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/cryptography/SignatureChecker.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "136:98:60"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/ReentrancyGuard.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "235:83:60"
+    },
+    {
+      "literal": "../interfaces/IArbitrationCaseManager.sol",
+      "resolved": "src/interfaces/IArbitrationCaseManager.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "320:84:60"
+    },
+    {
+      "literal": "../interfaces/IArbitrationAwardAuthority.sol",
+      "resolved": "src/interfaces/IArbitrationAwardAuthority.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "405:90:60"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "496:68:60"
+    },
+    {
+      "literal": "../libraries/ATPHashing.sol",
+      "resolved": "src/libraries/ATPHashing.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "565:57:60"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "623:61:60"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "src": "685:49:60"
+    },
+    {
+      "literal": "openzeppelin-contracts/access/AccessControl.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "source": "src/resolution/ResolutionManager.sol",
+      "src": "57:80:61"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/resolution/ResolutionManager.sol",
+      "src": "139:68:61"
+    },
+    {
+      "literal": "../interfaces/IResolutionManager.sol",
+      "resolved": "src/interfaces/IResolutionManager.sol",
+      "source": "src/resolution/ResolutionManager.sol",
+      "src": "208:74:61"
+    },
+    {
+      "literal": "../interfaces/IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/resolution/ResolutionManager.sol",
+      "src": "283:56:61"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/resolution/ResolutionManager.sol",
+      "src": "340:61:61"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/resolution/ResolutionManager.sol",
+      "src": "402:49:61"
+    },
+    {
+      "literal": "openzeppelin-contracts/access/AccessControl.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "source": "src/settlement/EscrowVault.sol",
+      "src": "57:80:62"
+    },
+    {
+      "literal": "openzeppelin-contracts/token/ERC20/IERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "source": "src/settlement/EscrowVault.sol",
+      "src": "138:71:62"
+    },
+    {
+      "literal": "openzeppelin-contracts/token/ERC20/utils/SafeERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "source": "src/settlement/EscrowVault.sol",
+      "src": "210:83:62"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/ReentrancyGuard.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "source": "src/settlement/EscrowVault.sol",
+      "src": "294:83:62"
+    },
+    {
+      "literal": "../interfaces/IEscrowVault.sol",
+      "resolved": "src/interfaces/IEscrowVault.sol",
+      "source": "src/settlement/EscrowVault.sol",
+      "src": "379:62:62"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/settlement/EscrowVault.sol",
+      "src": "442:68:62"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/settlement/EscrowVault.sol",
+      "src": "511:61:62"
+    },
+    {
+      "literal": "openzeppelin-contracts/access/AccessControl.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "57:80:63"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/math/Math.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "138:66:63"
+    },
+    {
+      "literal": "openzeppelin-contracts/utils/ReentrancyGuard.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "205:83:63"
+    },
+    {
+      "literal": "../interfaces/IAssetRegistry.sol",
+      "resolved": "src/interfaces/IAssetRegistry.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "290:66:63"
+    },
+    {
+      "literal": "../interfaces/IAtomCore.sol",
+      "resolved": "src/interfaces/IAtomCore.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "357:56:63"
+    },
+    {
+      "literal": "../interfaces/IEscrowVault.sol",
+      "resolved": "src/interfaces/IEscrowVault.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "414:62:63"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "477:68:63"
+    },
+    {
+      "literal": "../interfaces/ISettlementEngine.sol",
+      "resolved": "src/interfaces/ISettlementEngine.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "546:72:63"
+    },
+    {
+      "literal": "../interfaces/ISettlementFeePolicy.sol",
+      "resolved": "src/interfaces/ISettlementFeePolicy.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "619:78:63"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "698:61:63"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/settlement/SettlementEngine.sol",
+      "src": "760:49:63"
+    },
+    {
+      "literal": "openzeppelin-contracts/access/AccessControl.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "src": "57:80:64"
+    },
+    {
+      "literal": "../interfaces/IProtocolModule.sol",
+      "resolved": "src/interfaces/IProtocolModule.sol",
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "src": "139:68:64"
+    },
+    {
+      "literal": "../interfaces/ISettlementFeePolicy.sol",
+      "resolved": "src/interfaces/ISettlementFeePolicy.sol",
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "src": "208:78:64"
+    },
+    {
+      "literal": "../libraries/ATPConstants.sol",
+      "resolved": "src/libraries/ATPConstants.sol",
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "src": "287:61:64"
+    },
+    {
+      "literal": "../libraries/ATPHashing.sol",
+      "resolved": "src/libraries/ATPHashing.sol",
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "src": "349:57:64"
+    },
+    {
+      "literal": "../types/ATPTypes.sol",
+      "resolved": "src/types/ATPTypes.sol",
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "src": "407:49:64"
+    },
+    {
+      "literal": "openzeppelin-contracts/token/ERC20/ERC20.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "source": "src/token/SIN.sol",
+      "src": "57:69:65"
+    },
+    {
+      "literal": "openzeppelin-contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "resolved": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "source": "src/token/SIN.sol",
+      "src": "127:92:65"
+    }
+  ],
+  "importCount": 167,
+  "justification": "Foundry SolcVersionedInput flattens compiler version and CliSettings around SolcInput. Its compiler selects version, copies CLI settings, then calls solc.compile(&input.input). Four envelope fields are excluded from stdin; version is separately binary-pinned, filesystem flags omitted because all imports are embedded. Top-level retained value lexemes are copied byte-for-byte.",
+  "limitation": "Derived serialization reproduces SolcInput values, not historical stdin whitespace. Installed Forge version maps to inspected published source, not a proved reproducible Forge binary.",
+  "original": {
+    "path": "audit/results/v2.4-ra-2026-09-18-solc-input-c82cd3bd85bcfd59.json",
+    "sha256": "f6c312fc1220bb85cb7690b49baf8e3ff51bc910bcc9cfb20058587658ab17ff"
+  },
+  "removedTopLevelFields": {
+    "allowPaths": [
+      "C:/Sinera/ATP",
+      "C:/Sinera/ATP/lib"
+    ],
+    "basePath": "C:/Sinera/ATP",
+    "includePaths": [
+      "C:/Sinera/ATP"
+    ],
+    "version": "0.8.24"
+  },
+  "retainedFields": [
+    {
+      "derivedRawValueSha256": "145fedd9fc33fe7f9fe6187d0d4ef56fbc1e0af3ef5c066ea7b805cb1a690ffe",
+      "field": "language",
+      "originalRawValueSha256": "145fedd9fc33fe7f9fe6187d0d4ef56fbc1e0af3ef5c066ea7b805cb1a690ffe",
+      "rawValueBytesExact": true
+    },
+    {
+      "derivedRawValueSha256": "e6f634b1a94e355215cd24ac03eef5260fec04ad0babc627c25aef6d739cf451",
+      "field": "settings",
+      "originalRawValueSha256": "e6f634b1a94e355215cd24ac03eef5260fec04ad0babc627c25aef6d739cf451",
+      "rawValueBytesExact": true
+    },
+    {
+      "derivedRawValueSha256": "1394031018654914484eee4f90282f2fc8d30bd902d5e16f0417c1bbfb5f3c48",
+      "field": "sources",
+      "originalRawValueSha256": "1394031018654914484eee4f90282f2fc8d30bd902d5e16f0417c1bbfb5f3c48",
+      "rawValueBytesExact": true
+    }
+  ],
+  "schema": "atp-v24-foundry-envelope-extraction-v1",
+  "schemaAndDriverEvidence": [
+    {
+      "path": "formal/atp-v24/compiler-replay/schema-sources/foundry-b0a9dd9-Cargo.lock",
+      "sha256": "3a29cfd00839c8c316ce79a0b6b7ae33d0a8a471e1a1e8289a61dc58eedcbe11"
+    },
+    {
+      "path": "formal/atp-v24/compiler-replay/schema-sources/foundry-compilers-v0.19.6-solc-compiler.rs",
+      "sha256": "9916258dd225b6645602524e5903b3cae676dedc4bbd1cc15b5d71afd7db6b50"
+    },
+    {
+      "path": "formal/atp-v24/compiler-replay/schema-sources/foundry-compilers-v0.19.6-solc-mod.rs",
+      "sha256": "5d0ee29d891c81a9f62e214b120be5c7ae18dd461d1ac25ba98bce25ae8a0574"
+    },
+    {
+      "path": "formal/atp-v24/compiler-replay/schema-sources/installed-forge-version.stdout",
+      "sha256": "182fca4f932b298ea8d3392270ec0abfd147e2622bb63b095a5e7ae9a63e32bd"
+    },
+    {
+      "path": "formal/atp-v24/compiler-replay/schema-sources/retrieval.json",
+      "sha256": "99a27ad5205bd6f597580ae8b210557103fdb9805d6e5f8b474fb81f75b2c6af"
+    },
+    {
+      "path": "formal/atp-v24/compiler-replay/schema-sources/StandardCompiler-v0.8.24.cpp",
+      "sha256": "93083b695595224074767dfc1fd70c2527276772b9a22b23c128cd7d0cad809f"
+    }
+  ],
+  "sourceBuildInfo": {
+    "path": ".audit-tools/v24-static-out/build-info/c82cd3bd85bcfd59.json",
+    "sha256": "d6ca1e9086d9970caa0e8fe781851d2c3e1753547c73bb3124bec8ce1d7362ad"
+  },
+  "sourceCount": 67,
+  "sourceUrls": false
+}

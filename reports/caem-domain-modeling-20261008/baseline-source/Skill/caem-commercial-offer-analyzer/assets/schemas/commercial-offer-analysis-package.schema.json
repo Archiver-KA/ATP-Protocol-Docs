@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CommercialOfferAnalysisPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId",
+    "requestId",
+    "counterpartyRef",
+    "offerArtifacts",
+    "candidateOffers",
+    "offerTerms",
+    "termComparisons",
+    "arithmeticChecks",
+    "comparabilityFindings",
+    "tcoScenarios",
+    "offerLineage",
+    "contradictions",
+    "unknowns",
+    "assumptions",
+    "escalations",
+    "sourceRefs",
+    "downstreamQuestions",
+    "acceptanceAuthority",
+    "rejectionAuthority",
+    "authorityEffect",
+    "prohibitedEffects"
+  ],
+  "properties": {
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counterpartyRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "offerArtifacts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "candidateOffers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "offerTerms": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "termComparisons": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "arithmeticChecks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "comparabilityFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "tcoScenarios": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "offerLineage": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "downstreamQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptanceAuthority": {
+      "const": "NONE"
+    },
+    "rejectionAuthority": {
+      "const": "NONE"
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "prohibitedEffects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "NO_OFFER_ACCEPTANCE",
+          "NO_OFFER_REJECTION",
+          "NO_OFFER_SEND",
+          "NO_COUNTERSIGN",
+          "NO_SUPPLIER_AWARD",
+          "NO_PURCHASE_ORDER",
+          "NO_PAYMENT_INITIATION",
+          "NO_CONTRACT_EXECUTION",
+          "NO_CONTRACT_AMENDMENT",
+          "NO_CAEM_STATE_MUTATION",
+          "NO_ATP_STATE_MUTATION",
+          "NO_ESCROW_ACTION",
+          "NO_ASSET_ACTION",
+          "NO_SETTLEMENT_ACTION",
+          "NO_DISPUTE_DECISION",
+          "NO_LEGAL_OR_COMPLIANCE_CLEARANCE"
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "NO_OFFER_ACCEPTANCE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_OFFER_REJECTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_OFFER_SEND"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_COUNTERSIGN"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SUPPLIER_AWARD"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PURCHASE_ORDER"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PAYMENT_INITIATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CONTRACT_EXECUTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CONTRACT_AMENDMENT"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CAEM_STATE_MUTATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ATP_STATE_MUTATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ESCROW_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ASSET_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SETTLEMENT_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_DISPUTE_DECISION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_LEGAL_OR_COMPLIANCE_CLEARANCE"
+          }
+        }
+      ]
+    }
+  }
+}

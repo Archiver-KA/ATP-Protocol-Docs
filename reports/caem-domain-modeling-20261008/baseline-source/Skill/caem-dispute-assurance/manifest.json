@@ -1,0 +1,29 @@
+{
+  "name": "caem-dispute-assurance",
+  "version": "0.1.1",
+  "caemIrVersion": "0.2",
+  "atpVersion": "1.0.0",
+  "status": "research-derived",
+  "domainReferences": 11,
+  "fixtures": 26,
+  "schemas": 4,
+  "researchSources": [
+    "Sinera ATP Protocol Core Specification v1.0.0",
+    "Sinera ATP Architecture Safety & Security v1.0.0",
+    "Sinera CAEM Atomizer v0.2.0",
+    "Sinera Product & Procurement Profile",
+    "UNCITRAL CISG",
+    "UNCITRAL Arbitration Rules",
+    "IBA Rules on the Taking of Evidence 2020",
+    "LCIA Arbitration Rules 2020",
+    "ICC Arbitration Rules 2026",
+    "Vietnam Law on Electronic Transactions 20/2023/QH15"
+  ],
+  "sourceResearch": "COMMERCIAL_ASSURANCE_RESEARCH_DISTILLATION_v0.1.md",
+  "realCaseFixtures": 5,
+  "gapModules": [
+    "counterparty_authorization_verification",
+    "commodity_sampling_assay",
+    "documentary_credit_boundary"
+  ]
+}
