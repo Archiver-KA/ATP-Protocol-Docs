@@ -13,8 +13,20 @@ This repository contains a snapshot of the documentation available in the ATP wo
 5. [Conformance matrix](docs/CONFORMANCE_MATRIX.md)
 6. [Release and security gates](docs/ATP_RELEASE_SECURITY_GATES.md)
 7. [Wallet, funding and delegation integration](docs/ATP_WALLET_FUNDING_DELEGATION_GUIDE.md)
+8. [TypeScript SDK documentation](docs/sdk/README.md)
 
 The authority index determines which document owns protocol requirements and release status. Its hierarchy and all existing blockers remain in force.
+
+## SDK documentation — 6 November 2026
+
+The [English SDK documentation](docs/sdk/README.md) covers the 0.1.0 TypeScript
+candidate for ATP 2.4.0, including usage, API, architecture, code review and
+verification records. It points to the exact committed implementation and is
+non-normative integration guidance.
+
+This SDK documentation was authored after the 5 November evidence import and is
+not part of the frozen `IMPORT_MANIFEST.json` inventory. The retained imported
+files, their evidence cutoffs and the protocol release verdict remain unchanged.
 
 ## Contents
 
@@ -40,3 +52,4 @@ For each manifest entry, compute SHA-256 over the file at `destination` if prese
 The import excludes local environment files, Python bytecode caches, active process locks and downloaded compiler executables. Excluded items are listed by path and digest in the manifest. Installed tools, wallet credentials and the source workspace's `.audit-tools` directory are outside the documentation import scope. Original evidence archives and compiler outputs remain included.
 
 The historical `ATP-pre24` archive referenced by [the local archive index](docs/LOCAL_ARCHIVE_INDEX.md) was unavailable at import time and is not included. Existing links into that archive retain their historical meaning. Relative links into implementation paths such as `src/` and `test/`, and absolute workspace paths in older reports, refer to the implementation workspace; use the linked code repository and the source commit in the manifest for that context.
+
