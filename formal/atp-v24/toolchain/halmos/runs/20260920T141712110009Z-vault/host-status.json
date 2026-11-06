@@ -1,6 +1,6 @@
 {
-  "completedAt": "2026-09-20T14:17:30.297950+00:00",
-  "workerExitCode": 0,
+  "completedAt": "2026-11-06T13:56:12.548335+00:00",
+  "workerExitCode": 1,
   "repoBindingsUnchanged": true,
-  "mode": "prepare-only"
+  "mode": "execute"
 }

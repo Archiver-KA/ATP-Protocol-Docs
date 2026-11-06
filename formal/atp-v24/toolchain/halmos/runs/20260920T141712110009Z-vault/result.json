@@ -1,0 +1,24 @@
+{
+    "exitcode": 1,
+    "test_results": {
+        "formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:EscrowVaultV24SourceProof": [
+            {
+                "name": "check_TwoAtomSharedLiabilityIsolation(uint256,uint256,uint256,uint256,uint8)",
+                "exitcode": 2,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    88,
+                    24,
+                    0
+                ],
+                "time": [
+                    1698.0778360250001,
+                    1400.4833177579999,
+                    297.59447616700004
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

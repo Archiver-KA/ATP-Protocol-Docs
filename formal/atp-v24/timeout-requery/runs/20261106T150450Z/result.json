@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-06T14:27:58.170299+00:00",
+  "completedAt": "2026-11-06T15:04:49.209643+00:00",
+  "host": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "perQueryTimeoutSeconds": 900,
+  "parallelJobs": 3,
+  "solverOrder": [
+    "yices",
+    "z3"
+  ],
+  "solverBinaries": {
+    "yices": {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+      "sha256": "8b5598ac07dfc73abb86ed0851d218e789b898274d83122535ac18af31373888"
+    },
+    "z3": {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+      "sha256": "170d9daa59579acd0a7d32f761be53475c123a275ed4643c19595bacca851782"
+    }
+  },
+  "runnerSha256": "1ffa54474ff0722b79ac3958139965564a00d7a476bb8136dbb7fb674a53db3c",
+  "productionSourceFiles": 34,
+  "productionSourceUnchanged": true,
+  "queries": [
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/136.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 26698,
+      "sha256": "1667bc5411d76edd9e04fec54703e04ff122c947b964667623dbc32917082267",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/136.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/136.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 0.451,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/155.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 26698,
+      "sha256": "b26b603ceb71f7e6c5944e876dde17c8d1b2d6939f96ea7f8361f787be711f60",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/155.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/155.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 0.46,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/168.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 26698,
+      "sha256": "63eab30b5e70b31ad3b3d20793aba4e9c5d8eb9b76861cbe30b3129513e9b906",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/168.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/168.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 0.501,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/172.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 57314,
+      "sha256": "11d41546925db79985eb50a8ff4d421ce84fd9ba3c253f3b27f222df6ab02a51",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/172.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/172.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 0.187,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/173.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 51758,
+      "sha256": "7fce215da349be794d7f6bc19c46bf2d5e68af7548a2ce8c2d3bf4ee1f5074f3",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/173.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/173.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 5.136,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/174.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 26704,
+      "sha256": "d5a4bcbce2e1edfdc69cb6cc0a6a58e3412c20d45f568e1e0fec008dfc6402bf",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/174.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/174.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 80.277,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/176.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 24576,
+      "sha256": "e1963d80b8730e7a82f2f57516dbf02ea8fc3a754a72759dfc4df6b6fef8a068",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/176.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/176.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 9.09,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/177.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 24128,
+      "sha256": "bca8910bc667c11098fdf94386222a20a4c741505d03ed73b1c7ddef846c5a72",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/177.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/177.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 76.096,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/178.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 23545,
+      "sha256": "afd9dc1ac98143f49cff529a84cee3394bbc9bd998c4bd1d462dc0bce67c4f37",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/178.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/178.smt2"
+          ],
+          "verdict": "timeout",
+          "seconds": 900.218,
+          "exitCode": null
+        },
+        {
+          "solver": "z3",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+            "-smt2",
+            "-memory:1536",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/178.smt2"
+          ],
+          "verdict": "timeout",
+          "seconds": 900.772,
+          "exitCode": null
+        }
+      ],
+      "final": "open"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/42.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 51812,
+      "sha256": "161713d903252aa633cfa8966f886deb2308a9dfb94dc1fb764a08eada1dfd78",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/42.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/42.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 8.674,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/43.smt2",
+      "check": "check_PrincipalAndThreeFeeLegsConserve",
+      "bytes": 26728,
+      "sha256": "89ca3cb1c0a217f3ff87886f74f92f3ff375c059cee6116ca914b1f020123062",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/43.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_PrincipalAndThreeFeeLegsConserve-3yud_9f0-timeout/43.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 83.395,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/12.smt2",
+      "check": "check_TwoAtomSharedLiabilityIsolation",
+      "bytes": 63050,
+      "sha256": "36e83db8a8c5998939a27bae45a5e3fa8989c4299cbc1430d5f9afc8739a285a",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/12.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/12.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 4.636,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260918T073138701317Z-vault",
+      "archiveSha256": "0252938047b5aba3841b7e31576c5ae679be4d58ad143fe01f912b6e2a16013c",
+      "member": "tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/78.smt2",
+      "check": "check_TwoAtomSharedLiabilityIsolation",
+      "bytes": 62891,
+      "sha256": "23db413b14247be53367c08d23a79a87672cc690efd81cf71a1bb047eb7caac3",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/78.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/78.smt2"
+          ],
+          "verdict": "timeout",
+          "seconds": 900.157,
+          "exitCode": null
+        },
+        {
+          "solver": "z3",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+            "-smt2",
+            "-memory:1536",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260918T073138701317Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-w605xh8f-timeout/78.smt2"
+          ],
+          "verdict": "timeout",
+          "seconds": 900.522,
+          "exitCode": null
+        }
+      ],
+      "final": "open"
+    },
+    {
+      "run": "20260920T141712110009Z-vault",
+      "archiveSha256": "e1bb05d14b05826361c52a638b94996d09bbeb3df499685c12bdd02a86ea3929",
+      "member": "tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/10.smt2",
+      "check": "check_TwoAtomSharedLiabilityIsolation",
+      "bytes": 63050,
+      "sha256": "16750913b2672d57dc86c7e2c56d932e3bcb4d8551dd4eff57cdd16703614903",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260920T141712110009Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/10.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260920T141712110009Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/10.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 4.552,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    },
+    {
+      "run": "20260920T141712110009Z-vault",
+      "archiveSha256": "e1bb05d14b05826361c52a638b94996d09bbeb3df499685c12bdd02a86ea3929",
+      "member": "tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/65.smt2",
+      "check": "check_TwoAtomSharedLiabilityIsolation",
+      "bytes": 62891,
+      "sha256": "4aa9a45a44433f1e972dc8bf862f51a989c1f0ba5fc7fc6716857ff8d81712fb",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260920T141712110009Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/65.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260920T141712110009Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/65.smt2"
+          ],
+          "verdict": "timeout",
+          "seconds": 900.17,
+          "exitCode": null
+        },
+        {
+          "solver": "z3",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+            "-smt2",
+            "-memory:1536",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260920T141712110009Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/65.smt2"
+          ],
+          "verdict": "timeout",
+          "seconds": 900.173,
+          "exitCode": null
+        }
+      ],
+      "final": "open"
+    },
+    {
+      "run": "20260920T141712110009Z-vault",
+      "archiveSha256": "e1bb05d14b05826361c52a638b94996d09bbeb3df499685c12bdd02a86ea3929",
+      "member": "tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/80.smt2",
+      "check": "check_TwoAtomSharedLiabilityIsolation",
+      "bytes": 62214,
+      "sha256": "ef3612aedece869b6d9b27f161f8c214bbf12d91163b9407b93d0ed3268f43b9",
+      "path": "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260920T141712110009Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/80.smt2",
+      "attempts": [
+        {
+          "solver": "yices",
+          "command": [
+            "/home/orina/.local/share/atp-halmos-v24/venv/bin/yices-smt2",
+            "/home/orina/.local/share/atp-halmos-v24/requery-scratch/20260920T141712110009Z-vault/tmp/check_TwoAtomSharedLiabilityIsolation-x3vumplx-timeout/80.smt2"
+          ],
+          "verdict": "unsat",
+          "seconds": 398.306,
+          "exitCode": 0,
+          "stdoutSha256": "9bc62d130af3bbdcd442e21d06231fe6485bcf30cbb594c27b7efd32240ac76b",
+          "stdoutHead": "unsat\n(error \"the context is unsatisfiable\")\n",
+          "stderrHead": ""
+        }
+      ],
+      "final": "unsat"
+    }
+  ],
+  "summary": {
+    "check_PrincipalAndThreeFeeLegsConserve": {
+      "unsat": 10,
+      "open": 1
+    },
+    "check_TwoAtomSharedLiabilityIsolation": {
+      "unsat": 3,
+      "open": 2
+    }
+  },
+  "allResolvedUnsat": false,
+  "scope": "Re-decides only the retained Halmos timeout assertion queries, unchanged. Does not rerun path exploration, relabel the original runs, prove arbitrary token behaviour, whole-protocol safety, deployed bytecode or close G5."
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "createdAtUTC": "2026-11-06T16:04:48.534270+00:00",
+  "sourceRepository": "https://github.com/Archiver-KA/ATP-Protocol",
+  "sourceCommit": "7e176ca766a9389bf4ae53604a00c6d2947ff4c5",
+  "roots": [
+    "formal/atp-v24/timeout-requery",
+    "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault",
+    "audit/bughunter-2026-11-06",
+    "docs",
+    "formal/atp-v24/FORMAL_INVENTORY_2026-09-18.md",
+    "audit/v24-comprehensive-2026-09-18/README.md"
+  ],
+  "copiedOrUpdatedFileCount": 42,
+  "alreadyIdenticalFileCount": 34,
+  "files": [
+    {
+      "path": "audit/bughunter-2026-11-06/CLASS_REVIEW.md",
+      "bytes": 5820,
+      "sha256": "9f3de81557c0415c0546f7d77a94d5c8f45b1c977504ce279a139b37966358f5",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/FINDINGS.md",
+      "bytes": 7971,
+      "sha256": "4629085fa1c966600590d9cf4de79a472b8a4193c4d338902b54db7a929742ae",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/poc/BH01ObjectScopeInventory.t.sol",
+      "bytes": 11175,
+      "sha256": "06b2a5a2ab0fdb338e082f4ebf5db6e12798839a75b19572faa56b1da64f2b0a",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/poc/BH02FeeSnapshotLock.t.sol",
+      "bytes": 8751,
+      "sha256": "2f642e29d34cf37fbfed1013140232543e72bf9ccea034f493a4f6991d0cdb36",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/poc/BH03CodeLengthAuthority.t.sol",
+      "bytes": 2773,
+      "sha256": "53a3400573288d2ee2bed76666b68dbcf032d7b48725ad14853efd6a536158b1",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/README.md",
+      "bytes": 3440,
+      "sha256": "ddd046caa3dc1b3e1f94a582586e2e39d4d450e3e887726ed4182f9a0102917b",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/run_poc.ps1",
+      "bytes": 3737,
+      "sha256": "8f1618b0b6202a197fd30f9daf2530e925fa7abcceac7c40543986b0a2e8b505",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/runs/20261106T154851Z/BH01ObjectScopeInventory.t.sol",
+      "bytes": 11175,
+      "sha256": "06b2a5a2ab0fdb338e082f4ebf5db6e12798839a75b19572faa56b1da64f2b0a",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/runs/20261106T154851Z/BH02FeeSnapshotLock.t.sol",
+      "bytes": 8751,
+      "sha256": "2f642e29d34cf37fbfed1013140232543e72bf9ccea034f493a4f6991d0cdb36",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/runs/20261106T154851Z/BH03CodeLengthAuthority.t.sol",
+      "bytes": 2773,
+      "sha256": "53a3400573288d2ee2bed76666b68dbcf032d7b48725ad14853efd6a536158b1",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/runs/20261106T154851Z/forge-test.log",
+      "bytes": 1198,
+      "sha256": "b44e72fb0eb456cc744810dd5b044aa0b2e35d8ec7312cacc47cdc65752aba14",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/bughunter-2026-11-06/runs/20261106T154851Z/result.json",
+      "bytes": 1385,
+      "sha256": "f12566ac11467091c1e1a2045a68ba0b4f8b0e62a9b8525e5b4a8d1c14c721e4",
+      "previousSha256": null
+    },
+    {
+      "path": "audit/v24-comprehensive-2026-09-18/README.md",
+      "bytes": 12491,
+      "sha256": "ef108457cf6e516f13b692629b2e6b6592bd0cc6a808677f4eb5df7426af2a29",
+      "previousSha256": "e2e041209c702511f53f0f4f3431f2f046b10bdbc291b7fdd621a893bb761628"
+    },
+    {
+      "path": "docs/ATP_RELEASE_SECURITY_GATES.md",
+      "bytes": 36657,
+      "sha256": "97cf65f722cb1b0e113355d0064ce2b6a9ccfed10e490eac61c378ee51ebf65e",
+      "previousSha256": "7642a0b6de88756f18d0cf4ebee1ebfc0cdff66bf764cf35596790e2944c99c4"
+    },
+    {
+      "path": "formal/atp-v24/FORMAL_INVENTORY_2026-09-18.md",
+      "bytes": 16216,
+      "sha256": "f65630766c27345e137e1cca4039b359668973f7f3ee87d9cbb06be328eea2ef",
+      "previousSha256": "fab2a7d44bb31ce042115775e20b2f6e5fa0e115693df0cf747a82caae87bbfa"
+    },
+    {
+      "path": "formal/atp-v24/timeout-requery/README.md",
+      "bytes": 4746,
+      "sha256": "ff0ac2882f3869a4d912f65fd8e1cae7f0fb5900a1696cb8fed76f60a1fb0ddc",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/timeout-requery/requery.py",
+      "bytes": 7880,
+      "sha256": "05b46bdbb110d9ce4ec0e489078e05342fba9fa29b346d77aa0593bd0941f406",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/timeout-requery/runs/20261106T150450Z/result.json",
+      "bytes": 21775,
+      "sha256": "0aea763058bfe3b8f4c752660839def2c348c93e61ce43bbaaac8a9c7167989f",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/timeout-requery/runs/20261106T150450Z/runner-snapshot.py",
+      "bytes": 7363,
+      "sha256": "1ffa54474ff0722b79ac3958139965564a00d7a476bb8136dbb7fb674a53db3c",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/artifact-hashes.json",
+      "bytes": 4709,
+      "sha256": "0b5631b010ba9c2e67d4b8dc2e644487fa91b537e95822a99ec4e6df18ed2a20",
+      "previousSha256": "e2fc82a9bdfc77554f12a49b594e666b04e6fa4fa84d544d8ba2312acbb7531b"
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/execution-started.json",
+      "bytes": 3022,
+      "sha256": "5ca8a69606e55e37cd3f60db65eb6f4210263366bb079f2598535f62146dd220",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/frozen-input-after.json",
+      "bytes": 48691,
+      "sha256": "58785b6efd7b3fdf1341474b72ac71bd79046f38575b18c1054dc703cf5ae6bd",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/host-command.json",
+      "bytes": 1237,
+      "sha256": "a0a475d9c955a3b8cb1fa1763d68aca1c67587b68e32d80189aafc4c7bf90976",
+      "previousSha256": "ce213e1356f26546e48e4b3c879eaa29f22fa3febdd348896583eb301d91d5e6"
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/host-status.json",
+      "bytes": 139,
+      "sha256": "41e14d8af31be6a71806205ee9d6fcbbd50e03d40fff84e6c81f1afe8635bf15",
+      "previousSha256": "5bebacd4834fb4a1459cec4af7a29c0654f8745f163087dffa92e6c096e318b1"
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/pre-execution-artifact-hashes.json",
+      "bytes": 2547,
+      "sha256": "e2fc82a9bdfc77554f12a49b594e666b04e6fa4fa84d544d8ba2312acbb7531b",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/preflight.json",
+      "bytes": 2610,
+      "sha256": "82b8ec71091306db56a3e50c36e00db3697852563a63072ac7b57d1cfa13aa2e",
+      "previousSha256": "65c4aaa604578c386a56451789ef0300f187c35808d81db2b0ee2b55c75c106b"
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/python-cache-after.json",
+      "bytes": 457,
+      "sha256": "4f52d0d12f527a539cff2fa51ab2c713ed8261291e2b6b0cdf6aefb73e294d0b",
+      "previousSha256": "d24a69b1b02534ccac320a3b43fceaa6958cb74009434b2fa1ef9268e75591fd"
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/python-cache-before.json",
+      "bytes": 457,
+      "sha256": "4f52d0d12f527a539cff2fa51ab2c713ed8261291e2b6b0cdf6aefb73e294d0b",
+      "previousSha256": "d24a69b1b02534ccac320a3b43fceaa6958cb74009434b2fa1ef9268e75591fd"
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/raw-output.txt",
+      "bytes": 6546,
+      "sha256": "199db94cac9851f9ecab866e9b76695fbaa91fba5aed91e219a6bafd41da93a2",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/result.json",
+      "bytes": 714,
+      "sha256": "81964447c45e5858f697e6ddd772c67c29a3355a99417c05f582c0eaab3f6976",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/tools-after.json",
+      "bytes": 1100406,
+      "sha256": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/tools-before.json",
+      "bytes": 1100406,
+      "sha256": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.smt2",
+      "bytes": 65841,
+      "sha256": "6504f5fb5f03ca815d242587e30c0e12891a1aa65c57300c3147afb2900832b4",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stdout.txt",
+      "bytes": 4,
+      "sha256": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.smt2",
+      "bytes": 65853,
+      "sha256": "d6352075cb4cf88361512f52b055eb66bc8284f61089865de3662db2a5a47084",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stdout.txt",
+      "bytes": 116955,
+      "sha256": "b7fd6cd5c6565af2ed7979d65deb02ba1489bb7701122eb93a9a85f659a08c65",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.original.smt2",
+      "bytes": 65807,
+      "sha256": "633cf076a458acd2d0bf58c058bfbce82b5f9ef263b146041742236cc2b16ee9",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/witnesses/report.json",
+      "bytes": 4289,
+      "sha256": "25263dc01cafcf6d458a0bfd1de1cd4238d47f0106d20a751e4b3dc77d60f0f7",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/work-artifacts.tar.gz",
+      "bytes": 3149659,
+      "sha256": "e1bb05d14b05826361c52a638b94996d09bbeb3df499685c12bdd02a86ea3929",
+      "previousSha256": null
+    },
+    {
+      "path": "formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/worker-status.json",
+      "bytes": 6522,
+      "sha256": "f0f9b0566d4ac6b02ad8f8069547bde23c9ce189fe46e634f10001f976881796",
+      "previousSha256": "1de31b29047870ff28aef8131bae57a7f227ee4d4eee167623a51e002ef7fdf4"
+    }
+  ],
+  "excludedLocalArtifacts": [],
+  "note": "Supplements IMPORT_MANIFEST.json for the 2026-11-06 formal continuation and Claude-BugHunter review. previousSha256 is null for new files."
+}

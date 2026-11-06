@@ -11,12 +11,12 @@
     "PYTHONNOUSERSITE=1",
     "PYTHONDONTWRITEBYTECODE=1",
     "PYTHONUNBUFFERED=1",
-    "PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/worker-pycache-20260920T141713007166Z",
+    "PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/worker-pycache-20261106T132627913862Z",
     "/home/orina/.local/share/atp-halmos-v24/venv/bin/python",
     "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/source-proof-worker.py",
     "--run-dir",
     "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault",
-    "--prepare-only"
+    "--execute"
   ],
   "cacheCreationCommands": [
     [
@@ -36,8 +36,8 @@
       "--",
       "mkdir",
       "--mode=700",
-      "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/worker-pycache-20260920T141713007166Z"
+      "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/worker-pycache-20261106T132627913862Z"
     ]
   ],
-  "startedAt": "2026-09-20T14:17:25.869664+00:00"
+  "startedAt": "2026-11-06T13:26:34.224441+00:00"
 }

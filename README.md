@@ -28,6 +28,23 @@ This SDK documentation was authored after the 5 November evidence import and is
 not part of the frozen `IMPORT_MANIFEST.json` inventory. The retained imported
 files, their evidence cutoffs and the protocol release verdict remain unchanged.
 
+## 6 November 2026 update: formal continuation and bug hunt
+
+- [Internal bug hunt](audit/bughunter-2026-11-06/README.md) using the Claude-BugHunter
+  web3-audit method: **BH-01 Medium, BH-02 Low, BH-03 Low**, each reproduced by a passing
+  Foundry PoC on unchanged source. See [FINDINGS.md](audit/bughunter-2026-11-06/FINDINGS.md).
+- [Vault timeout re-decision](formal/atp-v24/timeout-requery/README.md): 13 of 16 retained
+  Halmos unknown queries `unsat`, none `sat`, 3 open; plus the first execution of the prepared
+  TwoAtom snapshot.
+- [Release gates](docs/ATP_RELEASE_SECURITY_GATES.md) Section 5.7: **G4 reopened** by BH-01;
+  G5 remains BLOCKED; production promotion remains blocked.
+
+These files were copied from implementation commit `7e176ca` and are listed with byte length,
+SHA-256 and previous digest (for updated files) in
+[IMPORT_SUPPLEMENT_2026-11-06.json](IMPORT_SUPPLEMENT_2026-11-06.json).
+`IMPORT_MANIFEST.json` is not rewritten, so its digests for the three updated documents and the
+re-executed run directory describe the 5 November snapshot.
+
 ## Contents
 
 | Directory | Material |

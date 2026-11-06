@@ -5,7 +5,7 @@
 **Document role:** sole live authority for migration disposition, evidence labels, gate status and
 production promotion  
 **Current verdict:** `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`  
-**Documentation reconciliation:** 2026-09-27; evidence through the recorded 2026-09-20 testnet deployment. Section 5.6 controls the current evidence disposition; this edit is not a rerun or promotion approval.
+**Documentation reconciliation:** 2026-11-06; evidence through the 2026-11-06 formal continuation and internal bug hunt. Sections 5.6 and 5.7 control the current evidence disposition; this edit is not a promotion approval.
 
 **Fund-exit baseline:** the 2026-09-13 review records historical contract-root admission and
 operational freeze risks. v2.4 adds independent committee awards; passing executable checks does
@@ -153,9 +153,11 @@ Tool choice is capability-based: no individual tool name closes this gate, and a
 omitted capability requires a documented substitute or accepted limitation. No untriaged
 Critical, High or Medium finding may remain.
 
-**Status:** `LOCAL_PASS`; fresh source-bound Slither and targeted local manual review have complete
-finding dispositions, zero untriaged findings and no confirmed exploitable finding in the reviewed scope.
-Section 5.5 records all raw severities and dispositions; an independent frozen-scope security campaign remains outstanding.
+**Status:** `OPEN` (reopened 2026-11-06). The 18 September Slither and manual review had complete
+finding dispositions and no confirmed exploitable finding (Section 5.5). The 6 November internal
+bug hunt (Section 5.7) confirmed one Medium and two Low findings with passing PoCs; the Medium
+finding BH-01 is unresolved, so this gate's own rule is not met. An independent frozen-scope
+security campaign also remains outstanding.
 
 The [v2.2 fund-exit review](../../ATP-pre24/audit/ATP_V22_FUND_LOCK_AUDIT_2026-09-13.md) is the historical
 baseline. v2.4 implements FL-02 exact settlement callers, FL-03 fee claims, and FL-04 two-stage
@@ -174,7 +176,7 @@ bounds, trace/Receipt agreement and conditional liveness.
 Record assumptions, mutation evidence and model scope. Establish source-entrypoint traceability and
 the approved refinement/composition link; abstract-model success alone does not prove Solidity.
 
-**Status:** `BLOCKED`. Later v2.4 scoped formal evidence exists (Section 5.6), but an award counterexample, Vault timeouts and incomplete proof scope prevent closure. Every pre-v2.4 formal result remains historical, including any v2.1 result.
+**Status:** `BLOCKED`. Later v2.4 scoped formal evidence exists (Sections 5.6 and 5.7), but an award counterexample, three still-open Vault assertion queries and incomplete proof scope prevent closure. Every pre-v2.4 formal result remains historical, including any v2.1 result.
 
 ### G6 — Compiler and bytecode provenance
 
@@ -481,7 +483,23 @@ statements describe 18 September and must not be read as current inventory.
 
 Gate labels are unchanged: G0 OPEN; G1 OPEN; G2/G3/G4 LOCAL_PASS; G5 BLOCKED;
 G6 OPEN; G7/G8/G9 BLOCKED. The sole live verdict remains
-`LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`.
+`LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`. (Superseded for G4 by Section 5.7.)
+
+### 5.7 Formal continuation and internal bug hunt — 6 November 2026
+
+Source: implementation commit `7e176ca766a9389bf4ae53604a00c6d2947ff4c5`; all 34 production
+`src` files were hash-identical before and after every run below. No source was changed.
+
+| Evidence | Recorded result | Disposition / remaining boundary |
+|---|---|---|
+| [Vault `TwoAtomSharedLiabilityIsolation` source-import run](../formal/atp-v24/toolchain/halmos/runs/20260920T141712110009Z-vault/worker-status.json) (prepared 20 Sep, executed 6 Nov) | Halmos `[TIMEOUT]`: 88 paths, 24 normal, 0 blocked, 3 unknown queries, no counterexample, 1,698 s, no wall timeout; normal-path SAT witness present | Runner status `INCOMPLETE_OR_FAILED` retained unchanged. |
+| [Retained timeout re-decision](../formal/atp-v24/timeout-requery/README.md) | 16 retained unknown Vault assertion queries resubmitted unchanged to pinned Yices 2.6.4 / Z3 4.12.6: 13 `unsat`, 0 `sat`, 3 open after 900 s per solver | Scoped to Halmos's recorded symbolic model. Does not relabel either Halmos run, repeat path exploration or cover non-exact tokens. |
+| [Internal bug hunt (Claude-BugHunter web3-audit method)](../audit/bughunter-2026-11-06/README.md) | 10 bug classes swept; 3 confirmed findings with 5/5 passing Foundry PoCs; 12 candidates rejected with reasons | BH-01 **Medium** (Seller `objectScope` does not bind inventory), BH-02 Low (fee-snapshot admission/settlement mismatch), BH-03 Low (code-length authority check vs EIP-7702 EOAs). Not independent assurance. |
+
+Gate labels after this section: G0 OPEN; G1 OPEN; G2/G3 LOCAL_PASS; **G4 OPEN** (BH-01 unresolved);
+G5 BLOCKED; G6 OPEN; G7/G8/G9 BLOCKED. The verdict remains
+`LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`; local checks now pass only for G2/G3.
+Fixing BH-01..03 is a semantic source change and will reopen every affected downstream gate.
 
 ## 6. Promotion rule
 

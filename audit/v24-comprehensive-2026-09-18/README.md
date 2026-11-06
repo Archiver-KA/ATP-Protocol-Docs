@@ -73,3 +73,14 @@ timeouts, unsupported operations and superseded harness attempts. Source changes
 invalidate affected evidence and require re-review; do not weaken a claim to obtain
 a green result. Testnet configuration with shared controllers must remain labelled
 as such and must not be promoted as a production quorum arrangement.
+
+## Continuation — 6 November 2026
+
+| Requirement | Evidence / next obligation |
+|---|---|
+| Vault formal timeouts | The prepared TwoAtom snapshot was executed (`[TIMEOUT]`, 3 unknown queries, no counterexample). [Re-decision of all 16 retained unknown queries](../../formal/atp-v24/timeout-requery/README.md): 13 `unsat`, 0 `sat`, 3 open. Original runs are not relabelled. |
+| Comprehensive bug hunt | [Claude-BugHunter web3-audit sweep](../bughunter-2026-11-06/README.md) over all production source: BH-01 Medium, BH-02 Low, BH-03 Low, each with a passing PoC on unchanged source; 12 rejected candidates documented. G4 is reopened by BH-01 in the [release gates](../../docs/ATP_RELEASE_SECURITY_GATES.md) Section 5.7. |
+
+The objective "no exploitable vulnerability" is therefore **not** met: BH-01..03 require
+remediation, regression tests and re-run of the affected formal/CI lanes before redeployment.
+

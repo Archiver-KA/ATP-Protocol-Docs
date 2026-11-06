@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "observerSha256": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+  "pinnedHalmosModules": {
+    "__main__.py": "49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876",
+    "sevm.py": "89c29b200c4e94ef4321243d6eb801d1c4b36ca9504f1d822cfd0bcbd5e0edc4",
+    "solve.py": "bf481deb6a8d82c35cec80354162556c4eb025fa42bf92bfa15d7b7a567f175a"
+  },
+  "halmosVersion": "0.3.3",
+  "scope": "SAT under the pinned Halmos symbolic model; not a concrete EVM replay",
+  "stateOrAssertionSemanticsModified": false,
+  "maxConcurrentExternalSolvers": 1,
+  "timeoutSeconds": 30,
+  "solverMemoryMiB": 1024,
+  "errors": [],
+  "checks": {
+    "check_TwoAtomSharedLiabilityIsolation(uint256,uint256,uint256,uint256,uint8)": {
+      "endpointCounts": {
+        "normalCandidates": 24,
+        "panicOrGlobalFailCandidates": 63,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "errorTerminalTypes": {
+        "Revert": 1
+      },
+      "queries": [
+        {
+          "pathIndex": 0,
+          "terminal": {
+            "callDepth": 1,
+            "callbackIsNone": true,
+            "returnScheme": 243,
+            "errorIsNone": true,
+            "outputBytes": 0,
+            "selector": "5bb0376e"
+          },
+          "originalSmt": "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.original.smt2",
+          "originalSha256": "633cf076a458acd2d0bf58c058bfbce82b5f9ef263b146041742236cc2b16ee9",
+          "upstreamArithmeticRefinementChangedSmt": false,
+          "satisfiability": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.smt2": "6504f5fb5f03ca815d242587e30c0e12891a1aa65c57300c3147afb2900832b4",
+              "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+              "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": false
+          },
+          "model": {
+            "status": "SAT",
+            "command": [
+              "/home/orina/.local/share/atp-halmos-v24/venv/bin/z3",
+              "-smt2",
+              "-memory:1024",
+              "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/witnesses/check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.smt2"
+            ],
+            "exitCode": 0,
+            "artifacts": {
+              "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.smt2": "d6352075cb4cf88361512f52b055eb66bc8284f61089865de3662db2a5a47084",
+              "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stdout.txt": "b7fd6cd5c6565af2ed7979d65deb02ba1489bb7701122eb93a9a85f659a08c65",
+              "check_TwoAtomSharedLiabilityIsolation_uint256_uint256_uint256_uint256_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "withModel": true
+          }
+        }
+      ],
+      "satWitness": true,
+      "entryBinding": {
+        "contractName": "EscrowVaultV24SourceProof",
+        "functionName": "check_TwoAtomSharedLiabilityIsolation",
+        "signature": "check_TwoAtomSharedLiabilityIsolation(uint256,uint256,uint256,uint256,uint8)",
+        "selector": "5bb0376e",
+        "callDepth": 1,
+        "maxPriorTransactionDepth": 0,
+        "callScheme": 241,
+        "target": "728815563385977040452943777879061427756277306518",
+        "callbackIsNone": true
+      }
+    }
+  }
+}

@@ -20,7 +20,7 @@
     "PYTHONDONTWRITEBYTECODE=1",
     "PYTHON_DOTENV_DISABLED=1",
     "PYTHONUNBUFFERED=1",
-    "PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/namespace-pycache-q2__ui4l",
+    "PYTHONPYCACHEPREFIX=/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/namespace-pycache-zqg3t1zl",
     "XDG_CACHE_HOME=/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/xdg-cache",
     "XDG_CONFIG_HOME=/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/xdg-config",
     "TMPDIR=/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/tmp",
@@ -35,7 +35,7 @@
     "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/input"
   ],
   "exitCode": 0,
-  "stdout": "{\"inputReadOnlyViaEROFS\": true, \"interfaces\": [{\"ifindex\": 1, \"ifname\": \"lo\", \"flags\": [\"LOOPBACK\"], \"mtu\": 65536, \"qdisc\": \"noop\", \"operstate\": \"DOWN\", \"linkmode\": \"DEFAULT\", \"group\": \"default\", \"txqlen\": 1000, \"link_type\": \"loopback\", \"address\": \"00:00:00:00:00:00\", \"broadcast\": \"00:00:00:00:00:00\"}], \"routes\": [], \"networkIsolated\": true, \"addressSpaceLimit\": [3221225472, 3221225472], \"cpuAffinity\": [0, 1], \"buildsRun\": 0, \"proofsRun\": 0, \"pythonCache\": {\"path\": \"/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/namespace-pycache-q2__ui4l\", \"empty\": true, \"symlink\": false, \"dontWriteBytecode\": true, \"pythonUnbuffered\": true, \"noUserSite\": true}}\n",
+  "stdout": "{\"inputReadOnlyViaEROFS\": true, \"interfaces\": [{\"ifindex\": 1, \"ifname\": \"lo\", \"flags\": [\"LOOPBACK\"], \"mtu\": 65536, \"qdisc\": \"noop\", \"operstate\": \"DOWN\", \"linkmode\": \"DEFAULT\", \"group\": \"default\", \"txqlen\": 1000, \"link_type\": \"loopback\", \"address\": \"00:00:00:00:00:00\", \"broadcast\": \"00:00:00:00:00:00\"}], \"routes\": [], \"networkIsolated\": true, \"addressSpaceLimit\": [3221225472, 3221225472], \"cpuAffinity\": [0, 1], \"buildsRun\": 0, \"proofsRun\": 0, \"pythonCache\": {\"path\": \"/home/orina/.local/share/atp-halmos-v24/runs/20260920T141712110009Z-vault/work/namespace-pycache-zqg3t1zl\", \"empty\": true, \"symlink\": false, \"dontWriteBytecode\": true, \"pythonUnbuffered\": true, \"noUserSite\": true}}\n",
   "stderr": "",
   "sourceBuildsRun": 0,
   "proofsRun": 0

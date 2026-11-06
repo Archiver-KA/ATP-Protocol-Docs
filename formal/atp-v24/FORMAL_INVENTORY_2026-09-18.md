@@ -140,3 +140,24 @@ G5 remains open until the selected v2.4 claims and their implementation links ar
 these scope limits recorded. G6 is independent compiler/artifact provenance work and cannot be
 closed by a model checker. Neither gate alone establishes the absence of every exploitable
 vulnerability or constitutes an onchain deployment/readback.
+
+## Continuation — 6 November 2026
+
+The F24-2/F24-4 Vault lane was continued without changing any production source, harness or
+historical record:
+
+- The prepared snapshot `20260920T141712110009Z-vault` (`check_TwoAtomSharedLiabilityIsolation`
+  alone) was executed for the first time. Halmos returned `[TIMEOUT]`: 88 paths, 24 normal,
+  0 blocked, 3 unknown assertion queries, no counterexample, 1,698 s, no wall timeout. Runner
+  status remains `INCOMPLETE_OR_FAILED`.
+- [timeout-requery](timeout-requery/README.md) resubmitted all 16 retained unknown Vault
+  queries from both retained executions, byte-for-byte, to the pinned Yices 2.6.4 and Z3 4.12.6:
+  **13 `unsat`, 0 `sat`, 3 open** after 900 s per solver. A 3,600 s pass on the three open queries
+  is recorded in that directory when complete.
+
+G5 remains open: three queries, the award trailing-byte symbolic counterexample (concretely
+refuted for selected digests only), F24-3/5/6/7 and whole-protocol refinement are outstanding.
+The same-day [internal bug hunt](../../audit/bughunter-2026-11-06/README.md) reports three
+source findings (BH-01 Medium, BH-02/BH-03 Low); fixing them will invalidate source-bound formal
+evidence and require re-freezing the source map.
+
