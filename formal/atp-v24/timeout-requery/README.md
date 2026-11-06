@@ -1,7 +1,7 @@
 # Vault timeout re-decision lane (F24-2/F24-4 continuation)
 
-Date: 6 November 2026. Status: **PARTIAL — 13 of 16 retained timeout queries UNSAT; 3 OPEN**
-(final counts in the run linked below; this README is updated only from that record).
+Date: 6 November 2026. Status: **PARTIAL — 13 of 16 retained timeout queries UNSAT; 3 OPEN; 0 SAT**
+(counts from the recorded run linked below).
 
 ## Why this lane exists
 
@@ -58,8 +58,11 @@ First pass: 900 s per solver, 3 parallel jobs —
 Yices decided 12 queries in 0.2–83 s and `80.smt2` in 398 s; Z3 had previously returned unknown
 on all 16 at Halmos's 120 s assertion limit. No query returned `sat`.
 
-Second pass on the three open queries (3,600 s per solver): see
-[LONG_PASS.md](LONG_PASS.md) when present. Until that record exists they remain OPEN.
+A second pass on only the three open queries (3,600 s per solver, Yices then Z3, started
+6 November 2026 ≈15:16 UTC with `--only`) was still running when this record was committed;
+Yices had not decided any of them after 49 minutes. Its result will be a new
+`runs/<UTC>/result.json` with `selection` listing the three members. Until such a record shows
+`unsat`, the three queries remain **OPEN** and both Halmos checks remain unproved.
 
 ## What this does and does not establish
 

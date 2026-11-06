@@ -40,7 +40,7 @@ files, their evidence cutoffs and the protocol release verdict remain unchanged.
   G5 remains BLOCKED; production promotion remains blocked.
 
 These files were copied from implementation commit `7e176ca` and are listed with byte length,
-SHA-256 and previous digest (for updated files) in
+SHA-256 and the original import digest (`importManifestSha256`, null for new files) in
 [IMPORT_SUPPLEMENT_2026-11-06.json](IMPORT_SUPPLEMENT_2026-11-06.json).
 `IMPORT_MANIFEST.json` is not rewritten, so its digests for the three updated documents and the
 re-executed run directory describe the 5 November snapshot.

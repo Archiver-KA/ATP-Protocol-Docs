@@ -152,8 +152,8 @@ historical record:
   status remains `INCOMPLETE_OR_FAILED`.
 - [timeout-requery](timeout-requery/README.md) resubmitted all 16 retained unknown Vault
   queries from both retained executions, byte-for-byte, to the pinned Yices 2.6.4 and Z3 4.12.6:
-  **13 `unsat`, 0 `sat`, 3 open** after 900 s per solver. A 3,600 s pass on the three open queries
-  is recorded in that directory when complete.
+  **13 `unsat`, 0 `sat`, 3 open** after 900 s per solver. A 3,600 s-per-solver pass on the three
+  open queries was still running at commit time; they stay open until a recorded run decides them.
 
 G5 remains open: three queries, the award trailing-byte symbolic counterexample (concretely
 refuted for selected digests only), F24-3/5/6/7 and whole-protocol refinement are outstanding.
