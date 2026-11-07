@@ -1,0 +1,34 @@
+{
+  "reviewedAtUtc": "2026-09-18T05:17:29.023479+00:00",
+  "scope": "Final forge lint --severity high output; local manual diagnostic review.",
+  "log": {
+    "path": ".audit-tools/v24-lint.log",
+    "sha256": "6b12cb43a5c4390ba14ede23551021da9b44ad707d74d145b72d91f4362b269f"
+  },
+  "sourceRawSha256": {
+    "test/receipt/ATPReceipt.t.sol": "d2c7a1dd570a01b5f4c129383630c827fd4df85971edad282a76af15e211e9f3",
+    "test/arbitration/ArbitrationAwardAuthority.t.sol": "dbb3e957f04718058ac7ed4b73dfb49691f87cc00af6c834d47e97673ee66957",
+    "test/arbitration/ArbitrationCaseManager.t.sol": "49916a822579c5179560edbfb5165a294f3b103bc39cf5618f4abd341664d888"
+  },
+  "highLintDiagnostics": 1,
+  "compilerMutabilitySuggestions": 2,
+  "untriagedDiagnostics": 0,
+  "findings": [
+    {
+      "detector": "incorrect-shift",
+      "location": "test/receipt/ATPReceipt.t.sol:225",
+      "disposition": "False positive",
+      "rationale": "The private test-only Base64 decoder intentionally computes the low-bit mask (2**bits)-1 as (1 << bits)-1. Its residue cycles through 6, 4, 2, 0 bits after each digit, so no shift reaches 256. Reversing the operands would make the decoder wrong. This is not production settlement or receipt code."
+    },
+    {
+      "detector": "solc-2018",
+      "locations": [
+        "test/arbitration/ArbitrationAwardAuthority.t.sol:298",
+        "test/arbitration/ArbitrationCaseManager.t.sol:1754"
+      ],
+      "disposition": "Non-security test-helper suggestion",
+      "rationale": "The compiler permits restricting two signing helpers from view to pure. Their present declarations are valid and do not weaken any signature check. The tested source is preserved."
+    }
+  ],
+  "conclusion": "No production high-severity lint diagnostic was emitted. Exit zero alone is not the basis for this disposition; all emitted diagnostics are listed above."
+}

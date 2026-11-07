@@ -1,0 +1,136 @@
+Compiling 29 files with Solc 0.8.24
+Solc 0.8.24 finished in 9.36s
+Compiler run successful!
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:20:31
+   |
+20 |     bytes32 private immutable _signatureToken;
+   |                               ^^^^^^^^^^^^^^^ help: consider using: `_SIGNATURE_TOKEN`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[mixed-case-function]: function names should use mixedCase
+  --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:81:14
+   |
+81 |     function check_DistinctMemberPairAndReverse(bytes32 digest, uint8 pair) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkDistinctMemberPairAndReverse`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+  --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:91:14
+   |
+91 |     function check_DuplicateMemberRejected(bytes32 digest, uint8 memberIndex) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkDuplicateMemberRejected`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:100:14
+    |
+100 |     function check_ApprovingOutsiderRejected(bytes32 digest, uint8 memberIndex) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkApprovingOutsiderRejected`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:112:14
+    |
+112 |     function check_MissingSecondSignatureRejected(bytes32 digest) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkMissingSecondSignatureRejected`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:120:14
+    |
+120 |     function check_SingleTupleProofRejected(bytes32 digest) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkSingleTupleProofRejected`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:132:14
+    |
+132 |     function check_DigestBinding(bytes32 agreedDigest, bytes32 differentDigest) public {
+    |              ^^^^^^^^^^^^^^^^^^^ help: consider using: `checkDigestBinding`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:143:14
+    |
+143 |     function check_MemberSignatureBinding(bytes32 digest, bytes32 wrongToken) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkMemberSignatureBinding`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:154:14
+    |
+154 |     function check_WrongMagicFailsClosed(bytes32 digest, bool denyFirst) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkWrongMagicFailsClosed`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:165:14
+    |
+165 |     function check_RevertingMemberFailsClosed(bytes32 digest, bool revertFirst) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkRevertingMemberFailsClosed`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:176:14
+    |
+176 |     function check_TruncatedMagicFailsClosed(bytes32 digest, bool truncateFirst) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkTruncatedMagicFailsClosed`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:187:14
+    |
+187 |     function check_TrailingByteRejected(bytes32 digest, uint8 suffix) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkTrailingByteRejected`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:197:14
+    |
+197 |     function check_ArbitraryCallerHasNoImplicitVote(bytes32 digest, address caller) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkArbitraryCallerHasNoImplicitVote`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:210:14
+    |
+210 |     function check_SwappedSignatureTokensRejected(bytes32 digest) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `checkSwappedSignatureTokensRejected`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+
+Running 13 tests for formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol:ArbitrationAwardAuthoritySourceProof
+setup: 0.07s (decode: 0.00s, run: 0.07s)
+[32m[PASS][0m check_ApprovingOutsiderRejected(bytes32,uint8) (paths: 4, time: 0.27s (paths: 0.27s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_ArbitraryCallerHasNoImplicitVote(bytes32,address) (paths: 2, time: 0.32s (paths: 0.32s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_DigestBinding(bytes32,bytes32) (paths: 1, time: 0.17s (paths: 0.17s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_DistinctMemberPairAndReverse(bytes32,uint8) (paths: 4, time: 0.27s (paths: 0.27s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_DuplicateMemberRejected(bytes32,uint8) (paths: 4, time: 0.15s (paths: 0.15s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_MemberSignatureBinding(bytes32,bytes32) (paths: 1, time: 0.20s (paths: 0.20s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_MissingSecondSignatureRejected(bytes32) (paths: 1, time: 0.10s (paths: 0.10s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_RevertingMemberFailsClosed(bytes32,bool) (paths: 3, time: 0.23s (paths: 0.23s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_SingleTupleProofRejected(bytes32) (paths: 1, time: 0.09s (paths: 0.09s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_SwappedSignatureTokensRejected(bytes32) (paths: 1, time: 0.15s (paths: 0.15s, models: 0.00s), bounds: [])
+[31mCounterexample: 
+    p_suffix_uint8_9803a9f_00 = 0x00[0m
+[31m[FAIL][0m check_TrailingByteRejected(bytes32,uint8) (paths: 3, time: 0.19s (paths: 0.19s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_TruncatedMagicFailsClosed(bytes32,bool) (paths: 3, time: 0.27s (paths: 0.27s, models: 0.00s), bounds: [])
+[32m[PASS][0m check_WrongMagicFailsClosed(bytes32,bool) (paths: 3, time: 0.22s (paths: 0.22s, models: 0.00s), bounds: [])
+Symbolic test result: 12 passed; 1 failed; time: 2.73s
+
+[time] total: 13.89s (build: 10.70s, load: 0.46s, tests: 2.73s)

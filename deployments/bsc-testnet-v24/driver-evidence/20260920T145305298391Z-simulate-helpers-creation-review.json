@@ -1,0 +1,13 @@
+{
+  "status": "SIMULATED_HELPER_CREATION_INPUTS_MATCH",
+  "simulation": "deployments\\bsc-testnet-v24\\driver-evidence\\20260920T145305298391Z-simulate-helpers.json",
+  "simulationSHA256": "acfe736530429000f17b9fa0a3cf663fb1a77dc23d63764ece6081db620b0f3e",
+  "artifactSHA256": "3363e916f61c71d36983d716df8418dd22d58e725b0fe128bd5080ba368c9cf7",
+  "buildInfoSHA256": "e6bf298671885ba0a9bb251765bbd43a3ef1845368d6ef6a9bff3f30e0979f22",
+  "compiledSourcesMatched": 19,
+  "exactConstructorInputs": 3,
+  "createAddressDerivations": 3,
+  "owner": "0x282be18838d7079c215f49749a9606d77e00888b",
+  "maxGasCostWei": "123928200000000",
+  "scope": "Offline review of three simulated constructor transactions; no broadcast or onchain runtime claim."
+}

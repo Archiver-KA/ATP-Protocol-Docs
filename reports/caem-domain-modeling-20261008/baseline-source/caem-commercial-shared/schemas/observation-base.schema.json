@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ObservationBase",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recordId",
+    "sourceRefs",
+    "unknowns",
+    "assumptions",
+    "authorityEffect",
+    "recordClass"
+  ],
+  "properties": {
+    "recordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "observedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "validAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Instant or interval label; null if unknown"
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "recordClass": {
+      "enum": [
+        "OBSERVATION",
+        "ESTIMATE",
+        "FORECAST",
+        "SCORE",
+        "SIMULATION",
+        "CANDIDATE"
+      ]
+    }
+  }
+}

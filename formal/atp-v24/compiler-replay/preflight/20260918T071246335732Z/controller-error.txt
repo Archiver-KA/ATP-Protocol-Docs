@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Sinera\ATP\formal\atp-v24\compiler-replay\replay.py", line 267, in main
+    require(execution["exitCode"] == 0, "WSL/namespace/compiler/timeout execution failed; raw output and status files are preserved")
+  File "C:\Sinera\ATP\formal\atp-v24\compiler-replay\replay.py", line 29, in require
+    raise ValueError(message)
+ValueError: WSL/namespace/compiler/timeout execution failed; raw output and status files are preserved

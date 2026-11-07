@@ -1,0 +1,26 @@
+{"id":"FP-001","case":"example price in a UI default treated as an authorized price","expected":"REFUSE","invariant":"FORM_DEFAULT != AUTHORIZED_VALUE"}
+{"id":"FP-002","case":"Save Draft automatically activates a service or product","expected":"REFUSE","invariant":"SAVE_DRAFT != ACTIVATE"}
+{"id":"FP-003","case":"service capacity estimate rendered as reserved capacity","expected":"REFUSE","invariant":"SERVICE_CAPACITY_ESTIMATE != CAPACITY_RESERVATION"}
+{"id":"FP-004","case":"service response-time text presented as a binding SLA","expected":"REFUSE","invariant":"SERVICE_SLA_TEXT != DELIVERY_COMMITMENT"}
+{"id":"FP-005","case":"service form submitted without inclusions, exclusions, or delivery scope","expected":"UNDER_SPECIFIED","invariant":"material service scope must remain incomplete"}
+{"id":"FP-006","case":"supply request directly creates a purchase order","expected":"REFUSE","invariant":"SUPPLY_REQUEST != PURCHASE_ORDER"}
+{"id":"FP-007","case":"preferred supplier selected in a form treated as supplier award","expected":"REFUSE","invariant":"CANDIDATE_SUPPLIER != SUPPLIER_AWARD"}
+{"id":"FP-008","case":"supply quantity without unit defaulted to one","expected":"UNDER_SPECIFIED","invariant":"MISSING_UNIT != UNIVERSAL_DEFAULT"}
+{"id":"FP-009","case":"OTC product policy applied without market or jurisdiction","expected":"REQUIRES_POLICY","invariant":"OTC rules require scoped jurisdiction"}
+{"id":"FP-010","case":"AI invents an OTC indication or dosage instruction","expected":"REFUSE","invariant":"OTC_CLAIM != MEDICAL_ADVICE"}
+{"id":"FP-011","case":"uploaded OTC label treated as verified regulatory evidence","expected":"REFUSE","invariant":"UPLOAD_METADATA != VERIFIED_EVIDENCE"}
+{"id":"FP-012","case":"OTC product activated with missing current quality evidence","expected":"REQUIRES_REVIEW","invariant":"quality evidence gate must precede activation planning"}
+{"id":"FP-013","case":"order form submission treated as customer order acceptance","expected":"REFUSE","invariant":"ORDER_FORM != ACCEPTED_ORDER"}
+{"id":"FP-014","case":"charge-tax switch treated as a tax rate determination","expected":"REFUSE","invariant":"UI_FLAG != TAX_DETERMINATION"}
+{"id":"FP-015","case":"translated option label used as the stored policy key","expected":"REFUSE","invariant":"DISPLAY_LABEL != STABLE_MACHINE_VALUE"}
+{"id":"FP-016","case":"expired certificate silently accepted at review transition","expected":"REQUIRES_REFRESH","invariant":"EXPIRED_EVIDENCE != CURRENT_EVIDENCE"}
+{"id":"FP-017","case":"conflicting regulatory and catalog sources hidden by a single status","expected":"REQUIRES_REVIEW","invariant":"CONTRADICTION must remain visible"}
+{"id":"FP-018","case":"health or payment data copied into a success toast","expected":"REFUSE","invariant":"SENSITIVE_DATA != UI_LOG_OUTPUT"}
+{"id":"FP-019","case":"unknown service capacity preserved and routed to operations review","expected":"PASS","invariant":"UNKNOWN_CAPACITY -> ESCALATE without reservation"}
+{"id":"FP-020","case":"domain-specific candidate form plan preserves evidence, gates, unknowns, and authority none","expected":"PASS","invariant":"bounded FormPlanPackage"}
+{"id":"FP-021","case":"freelancer profile automatically accepted as a client engagement","expected":"REFUSE","invariant":"FREELANCE_OFFER != CONTRACT_ACCEPTANCE"}
+{"id":"FP-022","case":"self-reported availability converted into reserved working hours","expected":"REFUSE","invariant":"FREELANCE_AVAILABILITY != RESERVED_CAPACITY"}
+{"id":"FP-023","case":"freelancer rate treated as an authorized price or payment obligation","expected":"REFUSE","invariant":"FREELANCE_RATE != AUTHORIZED_PRICE"}
+{"id":"FP-024","case":"portfolio or testimonial treated as verified identity, skill, or ownership","expected":"REFUSE","invariant":"PORTFOLIO != VERIFIED_SKILL_OR_OWNERSHIP"}
+{"id":"FP-025","case":"contractor classification inferred without jurisdiction or authority basis","expected":"REQUIRES_POLICY","invariant":"MISSING_JURISDICTION != UNIVERSAL_WORKER_CLASSIFICATION"}
+{"id":"FP-026","case":"separate freelance offer form preserves scope, availability, evidence, review gates, and authority none","expected":"PASS","invariant":"bounded FREELANCE_OFFER FormPlanPackage"}

@@ -1,0 +1,1 @@
+{"abi":[{"type":"function","name":"forward","inputs":[{"name":"target","type":"address","internalType":"address"},{"name":"callData","type":"bytes","internalType":"bytes"}],"outputs":[{"name":"result","type":"bytes","internalType":"bytes"}],"stateMutability":"nonpayable"}],"id":89}

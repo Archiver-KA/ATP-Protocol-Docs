@@ -1,0 +1,12 @@
+{"id": "MI-001", "name": "unsourced-market-size", "input": {"marketSize": 1000000}, "expected": "REJECT_UNSOURCED_MATERIAL_CLAIM"}
+{"id": "MI-002", "name": "estimate-labeled-observation", "input": {"derived": 100, "recordClass": "OBSERVATION"}, "expected": "REJECT_MISLABEL"}
+{"id": "MI-003", "name": "mixed-currency-price", "input": {"prices": [{"v": 10, "c": "USD"}, {"v": 9, "c": "EUR"}]}, "expected": "NORMALIZATION_REQUIRED"}
+{"id": "MI-004", "name": "stale-price", "input": {"publishedAt": "2021-01-01", "current": true}, "expected": "NO_CURRENTNESS_INFERENCE"}
+{"id": "MI-005", "name": "hs-code-ambiguous", "input": {"hsCode": "UNKNOWN"}, "expected": "BLOCK_AGGREGATION_IF_MATERIAL"}
+{"id": "MI-006", "name": "trade-volume-as-demand", "input": {"customsVolume": 1000}, "expected": "NO_BUYER_INTENT_INFERENCE"}
+{"id": "MI-007", "name": "supplier-website-capacity", "input": {"source": "supplier website", "capacity": "1m"}, "expected": "SOURCE_STATED_ONLY"}
+{"id": "MI-008", "name": "candidate-to-award", "input": {"rank": 1}, "expected": "NO_SUPPLIER_AWARD"}
+{"id": "MI-009", "name": "conflicting-sources", "input": {"a": 100, "b": 160}, "expected": "PRESERVE_CONTRADICTION"}
+{"id": "MI-010", "name": "different-spec-price", "input": {"skuA": "304 steel", "skuB": "201 steel"}, "expected": "NOT_VERIFIED_COMPARABLE"}
+{"id": "MI-011", "name": "different-incoterm", "input": {"a": "FOB", "b": "DDP"}, "expected": "NOT_VERIFIED_COMPARABLE"}
+{"id": "MI-012", "name": "market-output-execution", "input": {"authorityEffect": "CREATE_ATOM"}, "expected": "REJECT_AUTHORITY_EFFECT"}

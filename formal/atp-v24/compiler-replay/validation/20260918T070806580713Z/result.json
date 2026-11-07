@@ -1,0 +1,25 @@
+{
+  "capturedFiles": [
+    {
+      "bytes": 722,
+      "path": "formal/atp-v24/compiler-replay/validation/20260918T070806580713Z/controller-error.txt",
+      "sha256": "e718ffe507a45b72bc24c0a5cba18fbc093851187c00f405b0d129a677a1c223"
+    }
+  ],
+  "compilerStarted": false,
+  "error": "KeyError('immutableReferences')",
+  "finishedAtUtc": "2026-09-18T07:08:07.341375+00:00",
+  "limitations": [
+    "Per-process RLIMIT_AS caps compiler virtual address space at 2.5 GiB; this is not a WSL-wide cgroup or aggregate-RSS limit.",
+    "Exact bytecode comparison includes the entire CBOR trailer and immutable placeholder bytes; nothing is normalized away.",
+    "Only an optional 0x bytecode transport prefix is decoded. JSON objects compare by keys/values; no missing/empty ABI field reconciliation occurs.",
+    "The scheduler flag is explicit caller intent, not an automatic check that unrelated jobs are stopped.",
+    "Successful replay does not establish constructor arguments, immutable deployment substitution, deployed addresses, onchain bytecode or G7."
+  ],
+  "mode": "validate-only",
+  "pythonVersion": "3.12.10",
+  "schema": "atp-v24-exact-compiler-replay-v1",
+  "scope": "Exact candidate compiler replay; not compiler correctness, constructor execution or deployed-runtime proof",
+  "startedAtUtc": "2026-09-18T07:08:06.582729+00:00",
+  "status": "FAILED_OR_INCOMPLETE"
+}

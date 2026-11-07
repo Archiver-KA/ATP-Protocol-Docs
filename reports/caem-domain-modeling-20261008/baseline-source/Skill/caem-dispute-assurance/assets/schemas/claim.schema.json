@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinera.example/schemas/caem-dispute-assurance/claim.schema.json",
+  "title": "Assurance Claim",
+  "type": "object",
+  "required": [
+    "claimId",
+    "caseId",
+    "claimType",
+    "statement",
+    "materiality",
+    "status"
+  ],
+  "properties": {
+    "claimId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "atomId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assertedBy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claimType": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "materiality": {
+      "enum": [
+        "MATERIAL",
+        "NON_MATERIAL",
+        "UNKNOWN"
+      ]
+    },
+    "burdenBasis": {
+      "enum": [
+        "CONTRACT",
+        "PROCEDURAL_RULE",
+        "ASSERTION_RELIANCE",
+        "UNKNOWN"
+      ]
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "SUPPORTED",
+        "PARTIALLY_SUPPORTED",
+        "CONTRADICTED",
+        "INSUFFICIENT_EVIDENCE",
+        "AUTHENTICITY_UNVERIFIED",
+        "SOURCE_UNVERIFIED",
+        "REQUIRES_EXPERT",
+        "REQUIRES_LEGAL_REVIEW",
+        "OUT_OF_SCOPE"
+      ]
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

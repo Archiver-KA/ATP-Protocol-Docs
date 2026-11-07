@@ -1,0 +1,11 @@
+{
+  "id": "O150_release",
+  "description": "Ordinary full release applies the selected normal rate",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "633435f7b425b3bab610cd37d6863e05b97a0af1ccd9f704075b3ff3e537730d",
+  "statistics": "(:max-memory          18.30\n :memory              17.30\n :num-allocs          32010910\n :rlimit-count        20272\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     1\n :time                0.00)",
+  "expectationMet": true
+}

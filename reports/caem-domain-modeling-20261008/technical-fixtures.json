@@ -1,0 +1,646 @@
+{
+  "warning": "Synthetic eth_call inputs only. Not signed or authorized business terms.",
+  "pinnedBlock": {
+    "number": "0x81399ee",
+    "hash": "0xfb8ce6fe80d222553d63362de73afc28ce7a94a93af97150e25f0245ec498a7c",
+    "timestamp": "0x6ac6f222"
+  },
+  "fixtures": [
+    {
+      "domain": "01_product_procurement",
+      "intent": [
+        "0x9df2300c2af49634735198eb9c73ecd2a6b6be5d3448aa729f7d559570f9723e",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x2a7f427830eb3a07e5d6b272f032077bc4f974da3ae3ffa40dbb10867825d339",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0xd4b76c1ff49d539e67d93d3f871229f76070f29f034b466d4099e696488de171",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x5680a5e495e163b8c74ef5da127be67165ecf53c0bf89017532931705c52a9c5",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        25602880441554953497648423971829082814115912692112485940780895135301996776584
+      ],
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "1fa73ac1c843147dc4ac4fee474e81186ed2cccd5971cd009a7397ad2a11417e"
+    },
+    {
+      "domain": "02_api",
+      "intent": [
+        "0x1ce114c4d33ae88ee9d40355bda1b925ff1e9fc3a36d7b86cc7247ee1477ce74",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x8c87cf11fee7731b684121b386d2781fddaaaaee5c4683c3719f88b67b2c8363",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0x4ad6a72a868c2cc9e97f4df42abd4057552a96eb78bc7b0ff1c68a767022de9f",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x7b7f9ec8a347d7a555e85159e9d72d565e49583cb6479af3042db9650b3038bd",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        35352341486453920629803278438016787652815711265249753709856221671610358429704
+      ],
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "e9b035930bf2b8cc316733e53edf3da88d9a417ae7a13f472855e4e708f03d8c"
+    },
+    {
+      "domain": "03_services",
+      "intent": [
+        "0xfc3d70040548fe9660942dd159ebef56ecfb217aaaad521b743454762d633928",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x07369763006ea91747db1852d6a4c149d0f531152387ad4563f08b0451b2b669",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0xd4b76c1ff49d539e67d93d3f871229f76070f29f034b466d4099e696488de171",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x2cdaf60224a24b154cf636119c9b6ad043c0d158fb55623869741cd71163f7b9",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        94944474502690916929941359672251171858614396816168838131220847344257982536779
+      ],
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "0a391dec5eda0706b991c91dae860c36d75fd86626aa955ed766b90c2ef01e09"
+    },
+    {
+      "domain": "04_compute",
+      "intent": [
+        "0x7a87a1fb04280b80a593aaec0034ad57835264eed30e23b09346e4906e937bb8",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x392235ee720949243ee75f3fbdd1223f123a850922b6a0384f815abee9d310f5",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0xd4b76c1ff49d539e67d93d3f871229f76070f29f034b466d4099e696488de171",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x25ba59d773bd01230f58a0e3c2548a335b1842ff68bff44ecaff64913beabe09",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        79629618563641439475210915360533392093181960344714776991971982001409455055001
+      ],
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "580d0231b0a05992525b4c74969be12fdb9a971506637f7161f500b3db394c09"
+    },
+    {
+      "domain": "05_construction",
+      "intent": [
+        "0x7165f481090436cd36354fa323d109283b17923fac97c8ce02749cffed53783b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xf628aacddf8b738d05c8e18ae02c5e6dffaf7825f109d3095f3493781e123176",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0x4ad6a72a868c2cc9e97f4df42abd4057552a96eb78bc7b0ff1c68a767022de9f",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x72a230a0aa947636458520d6bb1ccaa26288bcb2b3f86380a97447904befce16",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        40565172250659993589675279984643252793573151229335955843090081342336448225989
+      ],
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "ac12ffdf43baa068c0e74cd8291e3ba57b0f98ad1f62323b5765d9b7d999aa84"
+    },
+    {
+      "domain": "06_insurance",
+      "intent": [
+        "0x16241addccd715810938a0d97a7c444a5961705f3d786bdb3656851bd7306b39",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x4b9f47d1c661955404107aa3542d50d116c275dea5fb8109fa8721eacb6f10d7",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0x4ad6a72a868c2cc9e97f4df42abd4057552a96eb78bc7b0ff1c68a767022de9f",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x398043a9869313c01d7c2cf43bb8e5dda9b18aea6dde533b0757fbf254d8b976",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        71988106027030447155805969071323213946706918081809700861917262706126341684652
+      ],
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "6b19de4591893435bf490f8afb484d08d08e502687e52bb2548413bf07b6ce0b"
+    },
+    {
+      "domain": "07_rwa",
+      "intent": [
+        "0x5dc299d79f1176021683eafd069038018c3dc618cce6b678e17b9f7d0c352cec",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x5c8cc0cf815204e8c83851816006ac31292dcdc78c6b9cbab906dfcbc246abef",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0x4ad6a72a868c2cc9e97f4df42abd4057552a96eb78bc7b0ff1c68a767022de9f",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0xfe52bdd8de71a1e9066086025360de0279579fbc9d5e24e82be3f8638558ed18",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        28843642935460868088162062861726779552996096903587060296929243374289318659726
+      ],
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "6e15f43ee2b4e69e69a9e7f446a2d5d01ce33be0ded6177b764120c3e23a2de9"
+    },
+    {
+      "domain": "08_subscription_saas",
+      "intent": [
+        "0xdeaa28b66644a778845c2881f607ed8b516945b515c3a4bac43ab93773f5f293",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xb9674d2552c2b906ba34456bbe5e4effa56c320f17b9f2892a775c9e3ea71bce",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0xd4b76c1ff49d539e67d93d3f871229f76070f29f034b466d4099e696488de171",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0xa1d36a173e72ae8c83a1a26739824ccb9ae483583c96d72c75d96c8454fe823f",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        55271520977620203895721085089279255888792866442408868830395120562319195790377
+      ],
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "a62962806a6e24646cfb24cf29155f4143c96bab5a78101103d0576fef64cf78"
+    },
+    {
+      "domain": "09_msa_sow",
+      "intent": [
+        "0x9a1bce961b0d1b0196bd1eeca71e8e98afb6cfbea5a5909f7ab726cb8ea8530f",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x2f916d40c2e3cd6326e6d0627999df74cd02406e12c3427827e7ab63e36e17e7",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0xd4b76c1ff49d539e67d93d3f871229f76070f29f034b466d4099e696488de171",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0xc7122e375f2376e10f54f7d7a13000b6e9a807b860114e2389839667b54cabda",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        17088010353351888711761654885798299703056455971743694987362408777441986632754
+      ],
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "651ad8f6c2684101eb2024b8bfc0a4febf6d9637558aabede0bb6d852b8dfc23"
+    },
+    {
+      "domain": "10_framework_calloff",
+      "intent": [
+        "0x43edd2fea71456f1acb8002f44d001f987ccf06860cc73bf2e9bceb094938432",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x38e6be9e44177ec4f73ce9024d3d4a8613a377ed637cbaeb3e241ecc275b14dc",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0xd4b76c1ff49d539e67d93d3f871229f76070f29f034b466d4099e696488de171",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x894711f065baaf9dc72fbc5835b5b96204d90648912901565f35673f67549355",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        103667500163309955337219011468421650639988644480952734595877188056221458496857
+      ],
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "5f5547f67d790e742976386ed9a9179561f2386e3555602f032cdf4f9e60f937"
+    },
+    {
+      "domain": "11_lease_rental",
+      "intent": [
+        "0x5c5160b1708340622f60a5a82263d693392a6dd0e3dcb12771e9ca77634c376d",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x2ae7a1d6185324fd894622b4b316be84d1792482eb5ef16d908747fc17623d39",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0xd4b76c1ff49d539e67d93d3f871229f76070f29f034b466d4099e696488de171",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x5daa22fbe3f68a6bf523fb897958b132013998d617fa28899e134ed19f8d543f",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        108620706163392755326098264953109403054440461497674765640633487784022826057107
+      ],
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "ff41be7a12c654a044f5d3940bee27784e797105b6d48f3a384f80701e0ff6ab"
+    },
+    {
+      "domain": "12_employment_confidentiality",
+      "intent": [
+        "0xa29cc4aa3ca60a845911e76d286418f3c52daa6264cd33b454add5c6347d0e77",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+        "0xf972bbd096f192f2177ce9add65544b3434c5d4079751af76cb2ba9ea95a4ce2",
+        0,
+        "0x8800279B4a5528628ef069698169C58B89377809",
+        1000000,
+        1,
+        0,
+        "0x4ad6a72a868c2cc9e97f4df42abd4057552a96eb78bc7b0ff1c68a767022de9f",
+        "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+        "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+        "0x5b2d1e376e05c0529a8f5635ab64cfe457d8139e12273bae4054f639c73e890f",
+        "0x53ea902a66923480609eb2492e47fd62b10fab33678ed8cc1169a7818fbbedfd",
+        "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+        1791426610,
+        42820689477290212154435039325122004714439975090316278328547623224409776016654
+      ],
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "assetPolicy": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000",
+        0
+      ],
+      "resolutionPolicy": [
+        2,
+        "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+        "0xc673bccfd97b3ece0c8f9293a2bb7948346bf763ca1ef2a630e071a47b51596e",
+        300
+      ],
+      "feeSnapshot": [
+        2,
+        250,
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        "0x282be18838d7079c215f49749a9606d77e00888b",
+        1500,
+        500,
+        "0x282be18838d7079c215f49749a9606d77e00888b"
+      ],
+      "fixtureOnly": true,
+      "testGrossValueRaw": 1000000,
+      "timeValuesAreCommercialRecommendations": false,
+      "modelSHA256": "22a0597d54a407af3f01a5e41adcc88758617cb3b3220b63b67829f0f49a5832"
+    }
+  ]
+}

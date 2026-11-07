@@ -1,0 +1,11 @@
+{
+  "id": "C07_excess_withdrawal_preserves_liabilities",
+  "description": "Withdrawal bounded by excess cannot spend principal or fee liabilities",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.094,
+  "timeoutMs": 15000,
+  "querySha256": "ac5e5378ff94196e849e4654535658211106e80a746ac7d78e87cee47c25d331",
+  "statistics": "(:conflicts           1\n :max-memory          18.48\n :memory              18.03\n :mk-bool-var         7\n :num-allocs          73284878\n :num-checks          1\n :random-seed         100\n :rlimit-count        28951\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     2\n :time                0.10)",
+  "expectationMet": true
+}

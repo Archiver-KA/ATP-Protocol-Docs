@@ -1,0 +1,11 @@
+{
+  "scope": "Diagnostic only; does not alter original UNRESOLVED_MATCH status",
+  "templateBytes": 2892,
+  "chainBytes": 2892,
+  "executableEqualAfterDeclaredImmutablePatchAndCborRemoval": true,
+  "templateCborHex": "a2646970667358221220eaf2103d1d18c50f8c7c77b366fb9a40a6a4891f3d4c4987724f41171e01efa064736f6c63430008180033",
+  "chainCborHex": "a2646970667358221220ddbcd494629e6d48be104140d2b821fd53490ec91017427669756dd03bf0e5a664736f6c63430008180033",
+  "firstDifference": 2849,
+  "allSourceHashesMatch": true,
+  "inputResultSha256": "31eac1e48dc3b4c7dcf096fa3c84488d1d8a77e84b16b9bd76da5089bdf4b415"
+}

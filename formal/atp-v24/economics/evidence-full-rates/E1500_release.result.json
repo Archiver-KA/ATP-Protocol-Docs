@@ -1,0 +1,11 @@
+{
+  "id": "E1500_release",
+  "description": "Full release pays selected fee entirely from Seller gross",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.062,
+  "timeoutMs": 15000,
+  "querySha256": "2b5563a15341ab6a29e840b4046f9220074d5abce54545a2f57ae69d3291cfd2",
+  "statistics": "(:max-memory          18.30\n :memory              17.28\n :num-allocs          14576247\n :rlimit-count        14280\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     1\n :time                0.00)",
+  "expectationMet": true
+}

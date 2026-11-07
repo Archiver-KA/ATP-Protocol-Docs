@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LogisticsObserverRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "sourceSystemRefs",
+    "rawEventRefs",
+    "caemContextRefs",
+    "atpAtomRefs",
+    "procurementPlanRefs",
+    "correlationHints",
+    "allowedEventClasses"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceSystemRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "rawEventRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "caemContextRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "atpAtomRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "procurementPlanRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "correlationHints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "statusMappingProfileRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "allowedEventClasses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "observationWindow": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

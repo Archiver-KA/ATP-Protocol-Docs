@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplyRiskAnalyticsPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId",
+    "requestId",
+    "riskSignals",
+    "riskIndicators",
+    "concentrationFindings",
+    "exposureFindings",
+    "trendFindings",
+    "scenarioFindings",
+    "mitigationCandidates",
+    "contradictions",
+    "unknowns",
+    "assumptions",
+    "escalations",
+    "sourceRefs",
+    "downstreamQuestions",
+    "exclusionAuthority",
+    "complianceAuthority",
+    "disputeAuthority",
+    "stateMutationAuthority",
+    "authorityEffect",
+    "prohibitedEffects"
+  ],
+  "properties": {
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "riskSignals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "riskIndicators": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "concentrationFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exposureFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "trendFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "scenarioFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "mitigationCandidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "downstreamQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclusionAuthority": {
+      "const": "NONE"
+    },
+    "complianceAuthority": {
+      "const": "NONE"
+    },
+    "disputeAuthority": {
+      "const": "NONE"
+    },
+    "stateMutationAuthority": {
+      "const": "NONE"
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "prohibitedEffects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "NO_SUPPLIER_AWARD",
+          "NO_SUPPLIER_APPROVAL",
+          "NO_AUTOMATIC_EXCLUSION",
+          "NO_BLACKLIST",
+          "NO_FRAUD_DETERMINATION",
+          "NO_SANCTIONS_DETERMINATION",
+          "NO_LEGAL_OR_COMPLIANCE_CLEARANCE",
+          "NO_OFFER_ACCEPTANCE",
+          "NO_OFFER_REJECTION",
+          "NO_CONTRACT_TERMINATION",
+          "NO_CONTRACT_AMENDMENT",
+          "NO_PURCHASE_ORDER",
+          "NO_ORDER_SUBMISSION",
+          "NO_ORDER_CANCELLATION",
+          "NO_PAYMENT_INITIATION",
+          "NO_ESCROW_ACTION",
+          "NO_ASSET_ACTION",
+          "NO_SETTLEMENT_ACTION",
+          "NO_DISPUTE_DECISION",
+          "NO_RESOLUTION_DECISION",
+          "NO_CAEM_STATE_MUTATION",
+          "NO_ATP_STATE_MUTATION",
+          "NO_LIFECYCLE_TRANSITION",
+          "NO_RISK_OF_LOSS_CONCLUSION",
+          "NO_PROBABILITY_ASSERTION_WITHOUT_MODEL"
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "NO_SUPPLIER_AWARD"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SUPPLIER_APPROVAL"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_AUTOMATIC_EXCLUSION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_BLACKLIST"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_FRAUD_DETERMINATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SANCTIONS_DETERMINATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_LEGAL_OR_COMPLIANCE_CLEARANCE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_OFFER_ACCEPTANCE"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_OFFER_REJECTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CONTRACT_TERMINATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CONTRACT_AMENDMENT"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PURCHASE_ORDER"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ORDER_SUBMISSION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ORDER_CANCELLATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PAYMENT_INITIATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ESCROW_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ASSET_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_SETTLEMENT_ACTION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_DISPUTE_DECISION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_RESOLUTION_DECISION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_CAEM_STATE_MUTATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_ATP_STATE_MUTATION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_LIFECYCLE_TRANSITION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_RISK_OF_LOSS_CONCLUSION"
+          }
+        },
+        {
+          "contains": {
+            "const": "NO_PROBABILITY_ASSERTION_WITHOUT_MODEL"
+          }
+        }
+      ]
+    }
+  }
+}

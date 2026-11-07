@@ -1,0 +1,1 @@
+-- specification AG (((core = DISPUTED & phase = NEGOTIATION) & clock >= 2) -> EX ((last = ADVANCED & core = DISPUTED) & phase = ARBITRATION))  is true

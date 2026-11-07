@@ -1,0 +1,20 @@
+{
+  "BscTestnetAuthorityWallet.json.gz": "f087d87c5476e0d53c716e4e55c28bf7d7cc53484144a2eca5a87b95c62dc890",
+  "BscTestnetAuthorityWalletTest.json.gz": "062108e4a2480e01741335b142c6c9a387d4aa2cdb2b6f6eb2113f5f56765d60",
+  "DeployBscTestnetAuthorityWallets.json.gz": "5e3291e12f50bccd73562905e982e52345855ace0812b412fb618b0203f3b383",
+  "DeployBscTestnetAuthorityWalletsTest.json.gz": "ccf5977cf377ac09e93dc5b8b4e38ea6b739cec17420dafff8e71f0f7972498c",
+  "environment.json": "6f3b4197d509d4ae022ee82ed96306680d2442de8311b067da0230b7213ef0ab",
+  "frozen-input-after.json": "fc811cd5ef8545f0c59b5d509fe29e4d5c5f19ced7ed5c860f4050d5f3bb21a4",
+  "frozen-input-before.json": "fc811cd5ef8545f0c59b5d509fe29e4d5c5f19ced7ed5c860f4050d5f3bb21a4",
+  "frozen-input.tar.gz": "26eb30f411bc22c266e7e3c943de682733523080aac87e8e6fca4095d6551a79",
+  "repository-after.json": "09150176438699c62bf5a8e025fc6deff3e87ff9c9c1114f0faddec6f5ee3e4c",
+  "repository-before.json": "09150176438699c62bf5a8e025fc6deff3e87ff9c9c1114f0faddec6f5ee3e4c",
+  "runner.py.snapshot": "f59dd5694158e65a1f9ba67a0f33a4a7913e9d91aaaa0ac6bd5ef5d39487ff56",
+  "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout.json": "52e28478ee094441e04fcfc290b23f25857e947b4451f329dbe929f5522ef21f",
+  "tools-after.json": "11972ab921c1597371bd019b016189e18e968b9b3ffb9042f3f50cd06efe91a6",
+  "tools-before.json": "11972ab921c1597371bd019b016189e18e968b9b3ffb9042f3f50cd06efe91a6",
+  "versions.json": "8eed12f89e8959108310117420b4b7c5c40d6271103d9834aa278953811d2c62",
+  "work-artifacts.tar.gz": "9dc0de00dd9369ae760325056317ee19a1fd337ae5ac38034571af37d78ffac6",
+  "result.json": "ca652a0cf77186fb5a8054ece812a23962d65b354a0bac1740c508ce1b359b06"
+}

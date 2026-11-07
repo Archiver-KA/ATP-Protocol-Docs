@@ -1,0 +1,655 @@
+{
+  "schema": "atp-testnet-wallet-concrete-tests-v2",
+  "status": "CONCRETE_20_TESTS_PASS",
+  "phase": "FINISHED",
+  "startedAtUtc": "2026-09-20T14:27:10.045882+00:00",
+  "includeDeploymentScript": true,
+  "expectedSuites": {
+    "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest": [
+      "test_AttachedValueCanFundExplicitExecution()",
+      "test_ConstructorRejectsEthereumAndBscMainnet()",
+      "test_ConstructorRejectsZeroAndDeployedContractOwner()",
+      "test_EmptyTargetRevertIsNotReplacedOrSwallowed()",
+      "test_ExecuteRejectsNonContractDestination()",
+      "test_InvalidSignerAndAlteredDigestAreRejected()",
+      "test_MalformedLengthInvalidVAndHighSAreRejectedWithoutRevert()",
+      "test_OwnerExecutePreservesWalletCallerIdentityReturnDataAndValue()",
+      "test_PlainNativeDepositAndOwnerRecoveryWithEmptyCalldata()",
+      "test_TargetRevertBytesArePreservedExactly()",
+      "test_UnauthorizedExecuteCannotReachTarget()",
+      "test_ValidOwnerSignatureAcceptedByActualERC1271Consumer()"
+    ],
+    "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest": [
+      "test_MatchingPublicExecutionContextAccepted()",
+      "test_RejectsActualEthereumAndBscMainnet()",
+      "test_RejectsBroadcasterAsOwnerWithoutCreatingWallets()",
+      "test_RejectsExpectedChainOtherThan97()",
+      "test_RejectsZeroAndContractOwnerWithoutCreatingWallets()",
+      "test_RejectsZeroOrUnexpectedBroadcaster()",
+      "test_ReturnedWalletsEnforceOwnerAndExposeTheirOwnCaller()",
+      "test_ReturnsExactlyThreeDistinctWalletsWithExplicitOwner()"
+    ]
+  },
+  "expectedTestCount": 20,
+  "selectedSourcePins": {
+    "BscTestnetAuthorityWallet.sol": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+    "BscTestnetAuthorityWallet.t.sol": "8ce2e0eb80dfd48163b57536fff2ba5d6b0b150448fb36bd21f1cfeb6ad87fbd",
+    "DeployBscTestnetAuthorityWallets.s.sol": "2f80d5619b5ca080d52a7abe04d62e789d156ad61f84900184dc75ca1e4a4ef7",
+    "DeployBscTestnetAuthorityWallets.t.sol": "f73f37adceeedb5e35ce72af70f9db57f6e62089b1843605cb526adb950ed0e8"
+  },
+  "wallTimeoutSeconds": 1200,
+  "problems": [],
+  "sourceBuildStarted": true,
+  "testRunStarted": true,
+  "rpcCallsRequested": false,
+  "realKeySigningRequested": false,
+  "broadcastRequested": false,
+  "localFixtureVmSignExpected": true,
+  "globalHeavySlotConfirmedByCoordinator": true,
+  "scope": "Selected concrete wallet/script-guard tests; no formal or deployed-code claim",
+  "scriptRunEntryPointInvoked": false,
+  "inputArchive": {
+    "file": "frozen-input.tar.gz",
+    "sha256": "26eb30f411bc22c266e7e3c943de682733523080aac87e8e6fca4095d6551a79",
+    "bytes": 317319
+  },
+  "command": [
+    "C:\\Tool\\foundry\\forge.exe",
+    "test",
+    "--root",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\support\\runs\\20260920T142710045882Z\\work\\input",
+    "--offline",
+    "--json",
+    "--threads",
+    "1",
+    "--match-path",
+    "support/*.t.sol",
+    "--match-contract",
+    "^(BscTestnetAuthorityWalletTest|DeployBscTestnetAuthorityWalletsTest)$",
+    "--match-test",
+    "^test_"
+  ],
+  "pid": 16492,
+  "processExitCode": 0,
+  "tests": [
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 100047
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "57ms 236\u00b5s 100ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_AttachedValueCanFundExplicitExecution()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 350165
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "1ms 745\u00b5s 300ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_ConstructorRejectsEthereumAndBscMainnet()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 75196
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "197\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_ConstructorRejectsZeroAndDeployedContractOwner()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 16773
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "97\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_EmptyTargetRevertIsNotReplacedOrSwallowed()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 24013
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "993\u00b5s 700ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_ExecuteRejectsNonContractDestination()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 30275
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "18ms 611\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_InvalidSignerAndAlteredDigestAreRejected()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 24781
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "3ms 71\u00b5s 400ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_MalformedLengthInvalidVAndHighSAreRejectedWithoutRevert()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 91998
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "248\u00b5s 700ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_OwnerExecutePreservesWalletCallerIdentityReturnDataAndValue()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 62250
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "518\u00b5s 200ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_PlainNativeDepositAndOwnerRecoveryWithEmptyCalldata()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 18507
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "514\u00b5s 500ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_TargetRevertBytesArePreservedExactly()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 27261
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "237\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_UnauthorizedExecuteCannotReachTarget()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 22427
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "1ms 68\u00b5s 300ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/BscTestnetAuthorityWallet.t.sol:BscTestnetAuthorityWalletTest",
+      "name": "test_ValidOwnerSignatureAcceptedByActualERC1271Consumer()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 5976
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "64\u00b5s 800ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest",
+      "name": "test_MatchingPublicExecutionContextAccepted()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 12971
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "174\u00b5s 900ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest",
+      "name": "test_RejectsActualEthereumAndBscMainnet()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 11336
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "700\u00b5s 200ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest",
+      "name": "test_RejectsBroadcasterAsOwnerWithoutCreatingWallets()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 9382
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "80\u00b5s 400ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest",
+      "name": "test_RejectsExpectedChainOtherThan97()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 11361
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "113\u00b5s 200ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest",
+      "name": "test_RejectsZeroAndContractOwnerWithoutCreatingWallets()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 12958
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "87\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest",
+      "name": "test_RejectsZeroOrUnexpectedBroadcaster()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 1002134
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "431\u00b5s 100ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest",
+      "name": "test_ReturnedWalletsEnforceOwnerAndExposeTheirOwnCaller()"
+    },
+    {
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 841536
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "207\u00b5s 700ns",
+      "breakpoints": {},
+      "gas_snapshots": {},
+      "suite": "support/DeployBscTestnetAuthorityWallets.t.sol:DeployBscTestnetAuthorityWalletsTest",
+      "name": "test_ReturnsExactlyThreeDistinctWalletsWithExplicitOwner()"
+    }
+  ],
+  "selectedCompiledArtifacts": [
+    {
+      "file": "BscTestnetAuthorityWallet.json.gz",
+      "sha256": "f087d87c5476e0d53c716e4e55c28bf7d7cc53484144a2eca5a87b95c62dc890",
+      "uncompressedSha256": "662bd557fbbedaaac2fa6cfad8cc0e3858bbda8a1ba4db22744413c0beb647f9",
+      "compiler": {
+        "version": "0.8.24+commit.e11b9ed9"
+      },
+      "settings": {
+        "compilationTarget": {
+          "support/BscTestnetAuthorityWallet.sol": "BscTestnetAuthorityWallet"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "remappings": [
+          ":forge-std/=lib/forge-std/src/",
+          ":openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "viaIR": true
+      },
+      "compiledSourceNames": [
+        "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+        "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+        "support/BscTestnetAuthorityWallet.sol"
+      ]
+    },
+    {
+      "file": "BscTestnetAuthorityWalletTest.json.gz",
+      "sha256": "062108e4a2480e01741335b142c6c9a387d4aa2cdb2b6f6eb2113f5f56765d60",
+      "uncompressedSha256": "f94ad7765fdf59968ccc3fb6231a781641ace7381ddc8fd0e26daf0947e18d81",
+      "compiler": {
+        "version": "0.8.24+commit.e11b9ed9"
+      },
+      "settings": {
+        "compilationTarget": {
+          "support/BscTestnetAuthorityWallet.t.sol": "BscTestnetAuthorityWalletTest"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "remappings": [
+          ":forge-std/=lib/forge-std/src/",
+          ":openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "viaIR": true
+      },
+      "compiledSourceNames": [
+        "lib/forge-std/src/Base.sol",
+        "lib/forge-std/src/StdAssertions.sol",
+        "lib/forge-std/src/StdChains.sol",
+        "lib/forge-std/src/StdCheats.sol",
+        "lib/forge-std/src/StdConstants.sol",
+        "lib/forge-std/src/StdError.sol",
+        "lib/forge-std/src/StdInvariant.sol",
+        "lib/forge-std/src/StdJson.sol",
+        "lib/forge-std/src/StdMath.sol",
+        "lib/forge-std/src/StdStorage.sol",
+        "lib/forge-std/src/StdStyle.sol",
+        "lib/forge-std/src/StdToml.sol",
+        "lib/forge-std/src/StdUtils.sol",
+        "lib/forge-std/src/Test.sol",
+        "lib/forge-std/src/Vm.sol",
+        "lib/forge-std/src/console.sol",
+        "lib/forge-std/src/console2.sol",
+        "lib/forge-std/src/interfaces/IMulticall3.sol",
+        "lib/forge-std/src/safeconsole.sol",
+        "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+        "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+        "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+        "support/BscTestnetAuthorityWallet.sol",
+        "support/BscTestnetAuthorityWallet.t.sol"
+      ]
+    },
+    {
+      "file": "DeployBscTestnetAuthorityWallets.json.gz",
+      "sha256": "5e3291e12f50bccd73562905e982e52345855ace0812b412fb618b0203f3b383",
+      "uncompressedSha256": "4c8c90a34f65097947c17095611720eb05520de60c73e127e9279f71bb36bd5a",
+      "compiler": {
+        "version": "0.8.24+commit.e11b9ed9"
+      },
+      "settings": {
+        "compilationTarget": {
+          "support/DeployBscTestnetAuthorityWallets.s.sol": "DeployBscTestnetAuthorityWallets"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "remappings": [
+          ":forge-std/=lib/forge-std/src/",
+          ":openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "viaIR": true
+      },
+      "compiledSourceNames": [
+        "lib/forge-std/src/Base.sol",
+        "lib/forge-std/src/Script.sol",
+        "lib/forge-std/src/StdChains.sol",
+        "lib/forge-std/src/StdCheats.sol",
+        "lib/forge-std/src/StdConstants.sol",
+        "lib/forge-std/src/StdJson.sol",
+        "lib/forge-std/src/StdMath.sol",
+        "lib/forge-std/src/StdStorage.sol",
+        "lib/forge-std/src/StdStyle.sol",
+        "lib/forge-std/src/StdUtils.sol",
+        "lib/forge-std/src/Vm.sol",
+        "lib/forge-std/src/console.sol",
+        "lib/forge-std/src/console2.sol",
+        "lib/forge-std/src/interfaces/IMulticall3.sol",
+        "lib/forge-std/src/safeconsole.sol",
+        "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+        "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+        "support/BscTestnetAuthorityWallet.sol",
+        "support/DeployBscTestnetAuthorityWallets.s.sol"
+      ]
+    },
+    {
+      "file": "DeployBscTestnetAuthorityWalletsTest.json.gz",
+      "sha256": "ccf5977cf377ac09e93dc5b8b4e38ea6b739cec17420dafff8e71f0f7972498c",
+      "uncompressedSha256": "5f1197789ab783b8e8f0298761eac19f45cb27b99dcc55c3246ff3ae316ecd2e",
+      "compiler": {
+        "version": "0.8.24+commit.e11b9ed9"
+      },
+      "settings": {
+        "compilationTarget": {
+          "support/DeployBscTestnetAuthorityWallets.t.sol": "DeployBscTestnetAuthorityWalletsTest"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "remappings": [
+          ":forge-std/=lib/forge-std/src/",
+          ":openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "viaIR": true
+      },
+      "compiledSourceNames": [
+        "lib/forge-std/src/Base.sol",
+        "lib/forge-std/src/Script.sol",
+        "lib/forge-std/src/StdAssertions.sol",
+        "lib/forge-std/src/StdChains.sol",
+        "lib/forge-std/src/StdCheats.sol",
+        "lib/forge-std/src/StdConstants.sol",
+        "lib/forge-std/src/StdError.sol",
+        "lib/forge-std/src/StdInvariant.sol",
+        "lib/forge-std/src/StdJson.sol",
+        "lib/forge-std/src/StdMath.sol",
+        "lib/forge-std/src/StdStorage.sol",
+        "lib/forge-std/src/StdStyle.sol",
+        "lib/forge-std/src/StdToml.sol",
+        "lib/forge-std/src/StdUtils.sol",
+        "lib/forge-std/src/Test.sol",
+        "lib/forge-std/src/Vm.sol",
+        "lib/forge-std/src/console.sol",
+        "lib/forge-std/src/console2.sol",
+        "lib/forge-std/src/interfaces/IMulticall3.sol",
+        "lib/forge-std/src/safeconsole.sol",
+        "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+        "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+        "support/BscTestnetAuthorityWallet.sol",
+        "support/DeployBscTestnetAuthorityWallets.s.sol",
+        "support/DeployBscTestnetAuthorityWallets.t.sol"
+      ]
+    }
+  ],
+  "completedTestCount": 20,
+  "workArchive": {
+    "file": "work-artifacts.tar.gz",
+    "sha256": "9dc0de00dd9369ae760325056317ee19a1fd337ae5ac38034571af37d78ffac6",
+    "bytes": 3134505
+  },
+  "stdoutSha256": "52e28478ee094441e04fcfc290b23f25857e947b4451f329dbe929f5522ef21f",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "endedAtUtc": "2026-09-20T14:28:02.816588+00:00",
+  "seconds": 52.781
+}

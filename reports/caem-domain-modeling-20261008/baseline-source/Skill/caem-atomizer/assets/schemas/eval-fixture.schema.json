@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eval-fixture.schema.json",
+  "title": "CAEM Eval Fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "domain",
+    "title",
+    "input",
+    "expectedProperties",
+    "forbiddenAssumptions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "input": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedProperties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "forbiddenAssumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity": {
+      "enum": [
+        "NORMAL",
+        "EDGE",
+        "ADVERSARIAL"
+      ]
+    }
+  }
+}

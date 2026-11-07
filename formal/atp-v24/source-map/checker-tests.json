@@ -1,0 +1,44 @@
+{
+  "bindings": [
+    {
+      "path": "formal/atp-v24/source-map/test_source_map.py",
+      "sha256": "387495443a90cd4172b1552b48f7f34d4b17cabc715b284e7f33c40c74ede372"
+    },
+    {
+      "path": "formal/atp-v24/source-map/build_source_map.py",
+      "sha256": "169c8804758295e284f962559c2c40091b1d58a7b94357ac14d2e5aa8b497c3a"
+    },
+    {
+      "path": "formal/atp-v24/source-map/mapping_policy.py",
+      "sha256": "06a8a0553e41eb9e603668d2bc3033689c6bfff42ae50b15caab148b7507dbe0"
+    },
+    {
+      "path": "formal/atp-v24/source-map/baseline.json",
+      "sha256": "b142062e3387d26c2ed7d774d35d4eecdbb6ea41cab75f59d0249f88731e5994"
+    },
+    {
+      "path": "formal/atp-v24/source-map/source-abi-map.json",
+      "sha256": "73a2a9bbcb67448046bef66113822b9a83222de87e3107d60e1839f7568efcf5"
+    },
+    {
+      "path": "formal/atp-v24/source-map/checker-tests.log",
+      "sha256": "77b81e95bcff6b30f68266058bdcb9232a75f5a60462c172cfe4c519dc938acd"
+    }
+  ],
+  "claim": "CHECKER_REJECTION_TESTS_NOT_PROTOCOL_PROOF",
+  "errors": 0,
+  "failures": 0,
+  "finishedAtUtc": "2026-09-18T06:44:09.247786+00:00",
+  "mutationScope": "In-memory parsed input objects or mocked read values; production files and historical evidence untouched.",
+  "passed": true,
+  "schema": "atp-v24-source-map-checker-tests-v1",
+  "startedAtUtc": "2026-09-18T06:44:01.091127+00:00",
+  "testsRun": 16,
+  "toolchain": {
+    "eth_hash": "0.8.0",
+    "executable": "C:\\Sinera\\ATP\\.audit-tools\\slither-venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pycryptodome": "3.23.0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  }
+}

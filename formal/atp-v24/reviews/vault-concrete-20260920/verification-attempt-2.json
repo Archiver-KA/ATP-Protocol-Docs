@@ -1,0 +1,11 @@
+{
+  "reviewedAtUtc": "2026-09-20T14:31:27.058819+00:00",
+  "evidencePath": "formal/atp-v24/source-proof-vault-replay/runs/20260920T141826865768Z",
+  "verifierSha256": "f7db8bcc3ae1472a764af6554d145f4664c60e955a4ff9a7b995049bc0713407",
+  "compilerInvocations": 0,
+  "testInvocations": 0,
+  "solverInvocations": 0,
+  "networkOperations": 0,
+  "status": "FAILED_OR_INCOMPLETE_EVIDENCE_REVIEW",
+  "error": "ValueError('Compiler input bytes differ from frozen source: lib/forge-std/src/Base.sol')"
+}

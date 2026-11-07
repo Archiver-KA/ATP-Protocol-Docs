@@ -1,0 +1,26 @@
+﻿{
+    "schemaVersion":  1,
+    "startedAtUtc":  "2026-11-06T15:49:14.7293845Z",
+    "elapsedSeconds":  417,
+    "forgeVersion":  "forge Version: 1.5.1-v1.5.1\r\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\r\nBuild Timestamp: 2025-12-19T14:09:59.439684500Z (1766153399)\r\nBuild Profile: maxperf",
+    "command":  "forge test --match-path audit/bughunter-2026-11-06/poc/BH0* -vv",
+    "exitCode":  0,
+    "implementationCommit":  "7e176ca766a9389bf4ae53604a00c6d2947ff4c5",
+    "productionSourceFiles":  34,
+    "productionSourceUnchanged":  true,
+    "compilerSettings":  "solc 0.8.24, optimizer 500, via_ir, cancun (copied repository profile)",
+    "pocSha256":  [
+                      {
+                          "file":  "BH01ObjectScopeInventory.t.sol",
+                          "sha256":  "06b2a5a2ab0fdb338e082f4ebf5db6e12798839a75b19572faa56b1da64f2b0a"
+                      },
+                      {
+                          "file":  "BH02FeeSnapshotLock.t.sol",
+                          "sha256":  "2f642e29d34cf37fbfed1013140232543e72bf9ccea034f493a4f6991d0cdb36"
+                      },
+                      {
+                          "file":  "BH03CodeLengthAuthority.t.sol",
+                          "sha256":  "53a3400573288d2ee2bed76666b68dbcf032d7b48725ad14853efd6a536158b1"
+                      }
+                  ]
+}

@@ -1,0 +1,15 @@
+{
+  "worker": {
+    "path": "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141747537044Z-vault/worker-pycache-20260920T142846109599Z",
+    "empty": true,
+    "symlink": false,
+    "dontWriteBytecode": true,
+    "pythonUnbuffered": true,
+    "noUserSite": true
+  },
+  "namespace": {
+    "path": "/home/orina/.local/share/atp-halmos-v24/runs/20260920T141747537044Z-vault/work/namespace-pycache-_xdfrz71",
+    "empty": true,
+    "symlink": false
+  }
+}

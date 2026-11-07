@@ -1,0 +1,193 @@
+{
+  "schema": "atp-award-concrete-replay-v2",
+  "status": "CONCRETE_CASES_PASS",
+  "phase": "FINISHED",
+  "startedAtUtc": "2026-09-18T08:33:20.896153+00:00",
+  "wallTimeoutSeconds": 1200,
+  "expectedSuite": "formal/atp-v24/source-proof-award-replay/ArbitrationAwardAuthorityConcreteReplay.t.sol:ArbitrationAwardAuthorityConcreteReplay",
+  "expectedTests": [
+    "test_All256SuffixesWithMaxDigest()",
+    "test_All256SuffixesWithNamedDigest()",
+    "test_All256SuffixesWithZeroDigest()",
+    "test_ReportedZeroSuffixWithZeroDigest()"
+  ],
+  "problems": [],
+  "sourceBuildStarted": true,
+  "testRunStarted": true,
+  "globalHeavySlotConfirmedByCoordinator": true,
+  "limits": [
+    "Concrete finite cases only; symbolic suffix verdict remains unchanged.",
+    "768 suffix/digest pairs plus reported zero suffix; not arbitrary proof bytes.",
+    "Live source tree bound before/after; not a read-only mounted build.",
+    "Local offline Forge with scrubbed environment, not OS network isolation.",
+    "No RPC, broadcast, deployed contract or external signing is used."
+  ],
+  "command": [
+    "C:\\Tool\\foundry\\forge.exe",
+    "test",
+    "--offline",
+    "--skip",
+    "script",
+    "--json",
+    "--threads",
+    "1",
+    "--match-path",
+    "formal/atp-v24/source-proof-award-replay/ArbitrationAwardAuthorityConcreteReplay.t.sol",
+    "--match-contract",
+    "^ArbitrationAwardAuthorityConcreteReplay$",
+    "--match-test",
+    "^test_"
+  ],
+  "pid": 19116,
+  "exitCode": 0,
+  "tests": [
+    {
+      "suite": "formal/atp-v24/source-proof-award-replay/ArbitrationAwardAuthorityConcreteReplay.t.sol:ArbitrationAwardAuthorityConcreteReplay",
+      "name": "test_All256SuffixesWithMaxDigest()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 5967935
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "34ms 900\u00b5s 600ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "suite": "formal/atp-v24/source-proof-award-replay/ArbitrationAwardAuthorityConcreteReplay.t.sol:ArbitrationAwardAuthorityConcreteReplay",
+      "name": "test_All256SuffixesWithNamedDigest()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 5965511
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "33ms 218\u00b5s",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "suite": "formal/atp-v24/source-proof-award-replay/ArbitrationAwardAuthorityConcreteReplay.t.sol:ArbitrationAwardAuthorityConcreteReplay",
+      "name": "test_All256SuffixesWithZeroDigest()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 5884001
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "32ms 952\u00b5s",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    },
+    {
+      "suite": "formal/atp-v24/source-proof-award-replay/ArbitrationAwardAuthorityConcreteReplay.t.sol:ArbitrationAwardAuthorityConcreteReplay",
+      "name": "test_ReportedZeroSuffixWithZeroDigest()",
+      "status": "Success",
+      "reason": null,
+      "counterexample": null,
+      "logs": [],
+      "decoded_logs": [],
+      "kind": {
+        "Unit": {
+          "gas": 56282
+        }
+      },
+      "traces": [],
+      "labeled_addresses": {},
+      "duration": "186\u00b5s 200ns",
+      "breakpoints": {},
+      "gas_snapshots": {}
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "ArbitrationAwardAuthorityConcreteReplay.json.gz",
+      "sha256": "1711ba10682b51d20cc5ae7d07c0e14f7bb2ae24f3212b0d49c530e3ecd738a9",
+      "uncompressedSha256": "dace8fc216b03e0a6a3694006117d9a562718fcb6e5e11a99b37f90aa0bd4714",
+      "compiler": {
+        "version": "0.8.24+commit.e11b9ed9"
+      },
+      "settings": {
+        "compilationTarget": {
+          "formal/atp-v24/source-proof-award-replay/ArbitrationAwardAuthorityConcreteReplay.t.sol": "ArbitrationAwardAuthorityConcreteReplay"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "remappings": [
+          ":@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+          ":ds-test/=lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/src/",
+          ":erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+          ":forge-std/=lib/forge-std/src/",
+          ":halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          ":openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "viaIR": true
+      }
+    },
+    {
+      "file": "ArbitrationAwardAuthority.json.gz",
+      "sha256": "223d91c8bc25d9949a63858c005835cf2bf5193184f82ac78b19f48f728de28f",
+      "uncompressedSha256": "f5c1606714cb0d3e6d448c9ab7ee112a69f06ab44b52417d98d1841ae9d34545",
+      "compiler": {
+        "version": "0.8.24+commit.e11b9ed9"
+      },
+      "settings": {
+        "compilationTarget": {
+          "src/resolution/ArbitrationAwardAuthority.sol": "ArbitrationAwardAuthority"
+        },
+        "evmVersion": "cancun",
+        "libraries": {},
+        "metadata": {
+          "bytecodeHash": "ipfs"
+        },
+        "optimizer": {
+          "enabled": true,
+          "runs": 500
+        },
+        "remappings": [
+          ":@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+          ":ds-test/=lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/src/",
+          ":erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+          ":forge-std/=lib/forge-std/src/",
+          ":halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+          ":openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+        ],
+        "viaIR": true
+      }
+    }
+  ],
+  "workArchive": {
+    "file": "work-artifacts.tar.gz",
+    "sha256": "5e7e1e14356d96bdd6d179ccfd846547dd850fae4259cbd44b2c5b412d6fcd12"
+  },
+  "stdoutSha256": "d838e7f5058cb44173104210d0e5385fcd43618d6acdb36c9baab957ec3716bf",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "endedAtUtc": "2026-09-18T08:33:50.810468+00:00",
+  "seconds": 29.906
+}

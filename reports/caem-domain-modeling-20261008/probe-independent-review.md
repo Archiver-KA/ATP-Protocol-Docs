@@ -1,0 +1,22 @@
+# Independent review: read-only CAEM probes
+
+Reviewed 08/10/2026. Source inspected: `probe_testnet.py`; recorded run: `testnet-readonly-results.json`, block 135501059, hash `0x14617ed43fa0eded108a94897d761a2c522e8746640a6165db235b7c0ddce3a3`. The reviewed script SHA-256 `7d8b13f9d8aa48a55541aa369e7cab9797439c9af8a65f5c033ea28e06b4a198` matches the run's recorded hash. No probe source changed in this review.
+
+No blocking issue found in the inspected ABI layouts or read-only execution path:
+
+- AtomIntent's 19 fields and TimePolicy/AssetPolicy/ResolutionPolicy/FeeSnapshot tuple orders and widths agree with current Solidity declarations. Validator and Core signatures match their entrypoints. [probe:28](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:28), [ATPTypes:109](C:/Sinera/ATP/src/types/ATPTypes.sol:109), [IntentValidator:88](C:/Sinera/ATP/src/core/IntentValidator.sol:88), [Core:171](C:/Sinera/ATP/src/core/AtomCore.sol:171).
+- Only eth_chainId, eth_getBlockByNumber, eth_getCode, and eth_call are used. There is no private-key load, signing operation, or transaction-send path. The from values deliberately simulate callers. All calls use the captured finalized block number, followed by a canonical-hash recheck. [probe:33](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:33), [probe:85](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:85), [probe:223](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:223).
+- Positive probes compare the validator-returned Atom ID with Core create simulation and then observe consumedIntent=false. This appropriately demonstrates non-persistence. The Core simulation reaches the pending-acceptance/escrow path, not the complete lifecycle. [probe:164](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:164).
+- Negative probes check the expected custom-error selector, not merely any RPC failure. The unsigned-buyer fixture preserves the refund invariant so that it reaches buyer signature checking. [probe:206](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:206).
+
+Reporting constraints:
+
+1. The 12 positive inputs are synthetic payable fixtures, not a compiler for the full 12 domain IRs. Fixture construction reads the domain name, fixture execution duration, and model bytes for a hash; it fixes actor addresses, token/gross, quantity=0, SELLER, ROOT_ONLY, and EITHER_ROOT. PASS cannot establish that business authority, commercial conditions, delivery, legal/title facts, or all time-policy choices in those models are enforced. [probe:132](C:/Sinera/ATP/reports/caem-domain-modeling-20261008/probe_testnet.py:132).
+2. eth_call impersonation supplies no signer control or business approval. BuyerSignature bypass is the intended `actor==rootBuyer && empty signature` branch; the RPC from field does not prove possession of that Root's key. [IntentValidator:102](C:/Sinera/ATP/src/core/IntentValidator.sol:102).
+3. The fresh run compares 16 ATP module code hashes and reads helper owners. It does not independently re-read all v3 roles, helper runtime hashes, or committee topology; use v3 evidence for those separately recorded claims and do not describe this run as a complete repeat of the 573-check verifier.
+4. Block-number pinning plus a final hash recheck is adequate for the stated trusted-provider snapshot workflow, but is not a cryptographic proof of every intermediate RPC response. No provider-independence claim should be made.
+5. Model-byte changes require a rerun because fixture commercialPolicyHash and reported modelSHA256 bind the exact raw bytes.
+
+Fee formula cross-check: canonical runtime binding matches [SettlementEngine:135](C:/Sinera/ATP/src/settlement/SettlementEngine.sol:135). Ordinary fee is 150bps SIN or 250bps stablecoin on sellerGross. For dispute routes, the 500bps BUYER_SELLER or 1500bps other-route fee is calculated on full escrow gross; seller pays floor(sellerGross*p/10000), buyer pays the remaining part of the full-gross fee. There is no additional ordinary company/ecosystem fee on that dispute branch. A dispute REFUND therefore does not imply a gross-preserving refund. Fee claims are fixed-recipient accounted obligations, not extra discretionary payouts.
+
+Review result: **PASS within the explicitly stated synthetic/read-only scope; no business-authorization or complete-model-compiler claim.**

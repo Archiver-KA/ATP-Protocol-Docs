@@ -1,0 +1,75 @@
+{
+  "label": "baseline",
+  "startedAtUtc": "2026-09-18T06:34:49.731366+00:00",
+  "endedAtUtc": "2026-09-18T06:35:07.163315+00:00",
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "/usr/bin/unshare",
+    "-Urn",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "180s",
+    "/usr/bin/prlimit",
+    "--as=805306368",
+    "--cpu=180",
+    "--",
+    "/mnt/c/ATPFormalTools/NuSMV-2.7.0-executable",
+    "-dynamic",
+    "/mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/input.smv"
+  ],
+  "exitCode": 1,
+  "privacy": {
+    "environmentCleared": true,
+    "networkNamespace": "unshare -Urn",
+    "sourceUpload": false,
+    "newUserNamespace": true
+  },
+  "limits": {
+    "addressSpaceBytes": 805306368,
+    "wallSeconds": 180,
+    "cpuSeconds": 180
+  },
+  "binarySha256": "73abf81cd9d49dbfe7d42c67001d33b6df0bb4b31fe68160a2b1804e95803743",
+  "propertiesExpected": 49,
+  "verdictsCompleteAndUniquelyNamed": false,
+  "sourceSnapshotUnchanged": true,
+  "results": {},
+  "falseProperties": [],
+  "expectedFalseProperties": [],
+  "toolErrors": [
+    "file /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/input.smv: line 13: at token \"S\": syntax error",
+    "file /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/input.smv: line 13: Parser error",
+    "Aborting batch mode"
+  ],
+  "counterexampleTracePresent": false,
+  "status": "FAILED_OR_INCOMPLETE",
+  "files": [
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/input.smv",
+      "bytes": 18653,
+      "sha256": "a4af9aa92eac413dc5f029381b18d5e0828e176f0091bbdc266e2940d7c5bfbc"
+    },
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/stdout.txt",
+      "bytes": 671,
+      "sha256": "75941de11533e08715a7be2b878466d5a11aebedfc278c99e23bd43f2d77df5d"
+    },
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/stderr.txt",
+      "bytes": 310,
+      "sha256": "4945fd539d406f9cd6005a1a3b674d5ff9f3359ec524b48dcc2df55e08e3ffe4"
+    },
+    {
+      "path": "formal/atp-v24/model-ra/evidence/20260918T063449721065Z/baseline/started.json",
+      "bytes": 567,
+      "sha256": "ba2f33294a0749c771f5e919b6c331c3126582f4b7263334e38a7d67416991af"
+    }
+  ]
+}

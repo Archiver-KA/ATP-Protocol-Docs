@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SalesPlanningPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId",
+    "requestId",
+    "planningScope",
+    "planningHorizon",
+    "supplyBasis",
+    "targetAccountCandidates",
+    "salesAllocationScenarios",
+    "volumeRevenueMarginScenarios",
+    "contradictions",
+    "unknowns",
+    "assumptions",
+    "escalations",
+    "sourceRefs",
+    "atpReadiness",
+    "planState",
+    "approvalState",
+    "commitmentAuthority",
+    "pricingAuthority",
+    "inventoryAuthority",
+    "sendAuthority",
+    "stateMutationAuthority",
+    "authorityEffect",
+    "prohibitedEffects"
+  ],
+  "properties": {
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planningScope": {
+      "type": "object"
+    },
+    "planningHorizon": {
+      "type": "object"
+    },
+    "scopeLock": {
+      "type": "object"
+    },
+    "supplyBasis": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "targetAccountCandidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "salesAllocationScenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "sales-plan-scenario.schema.json"
+      }
+    },
+    "priceCorridorHypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "volumeRevenueMarginScenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "sales-plan-scenario.schema.json"
+      }
+    },
+    "pipelineCoverageScenarios": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "channelTerritoryAccountPlans": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "riskSensitivityFindings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "engagementHandoff": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "upstreamPackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "priorPackageRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "atpReadiness": {
+      "enum": [
+        "READY_FROM_AUTHORIZED_SOURCE",
+        "PENDING_ATP",
+        "NOT_REQUIRED_FOR_SCENARIO"
+      ]
+    },
+    "planState": {
+      "const": "CANDIDATE"
+    },
+    "approvalState": {
+      "const": "UNAPPROVED"
+    },
+    "commitmentAuthority": {
+      "const": "NONE"
+    },
+    "pricingAuthority": {
+      "const": "NONE"
+    },
+    "inventoryAuthority": {
+      "const": "NONE"
+    },
+    "sendAuthority": {
+      "const": "NONE"
+    },
+    "stateMutationAuthority": {
+      "const": "NONE"
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "prohibitedEffects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  }
+}

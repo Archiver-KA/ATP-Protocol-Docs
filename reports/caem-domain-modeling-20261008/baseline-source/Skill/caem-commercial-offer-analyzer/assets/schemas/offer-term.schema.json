@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OfferTerm",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "termId",
+    "offerRef",
+    "dimension",
+    "rawValue",
+    "normalizedValue",
+    "normalizationState",
+    "sourceRefs",
+    "unknowns",
+    "assumptions",
+    "authorityEffect"
+  ],
+  "properties": {
+    "termId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "offerRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimension": {
+      "enum": [
+        "PARTY_IDENTITY",
+        "PRODUCT_OR_SERVICE",
+        "SPECIFICATION",
+        "QUANTITY",
+        "UNIT",
+        "UNIT_PRICE",
+        "CURRENCY",
+        "DISCOUNT",
+        "SURCHARGE",
+        "TOTAL_PRICE",
+        "MOQ",
+        "PRICE_BREAK",
+        "PAYMENT_TERMS",
+        "PAYMENT_TRIGGER",
+        "DELIVERY_TERM",
+        "INCOTERM_CODE",
+        "NAMED_PLACE",
+        "LEAD_TIME",
+        "DELIVERY_DATE",
+        "TRANSIT_TIME",
+        "PACKAGING",
+        "FREIGHT",
+        "INSURANCE",
+        "DUTY_TAX_SCOPE",
+        "QUALITY",
+        "INSPECTION",
+        "ACCEPTANCE",
+        "WARRANTY",
+        "REMEDY",
+        "VALIDITY",
+        "RENEWAL",
+        "EXCLUSIVITY",
+        "MINIMUM_COMMITMENT",
+        "SERVICE_LEVEL",
+        "IP",
+        "CONFIDENTIALITY",
+        "DATA_RIGHTS",
+        "LIABILITY",
+        "INDEMNITY",
+        "TERMINATION",
+        "DISPUTE",
+        "GOVERNING_LAW",
+        "OTHER"
+      ]
+    },
+    "rawValue": {},
+    "normalizedValue": {},
+    "normalizationState": {
+      "enum": [
+        "RAW_ONLY",
+        "NORMALIZED",
+        "NOT_APPLICABLE",
+        "AMBIGUOUS",
+        "CONTRADICTED"
+      ]
+    },
+    "normalizationBasis": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

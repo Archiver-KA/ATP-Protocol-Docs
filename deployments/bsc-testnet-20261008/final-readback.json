@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "chainId": 97,
+  "publicRpc": "https://bsc-testnet-rpc.publicnode.com",
+  "block": {
+    "number": "0x813840f",
+    "hash": "0xab60702dfbfc2eb5ea636e10ac74d469e4fcabd7800e13129dbb0dbcc0c5fe8b",
+    "timestamp": "0x6ac6e84b"
+  },
+  "checks": [
+    {
+      "name": "Core.paused",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "activeConfigId",
+      "actual": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+      "expected": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+      "pass": true
+    },
+    {
+      "name": "AtomCore.activeAtomsForConfig",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "EscrowVault.activeEscrowsForConfig",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "EscrowVault.activeFeeClaimsForConfig",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "AssetRegistry.activeLocksForConfig",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "SIN.vaultTokenBalance",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "SIN.totalAccounted",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "SIN.isSolvent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "USDT.vaultTokenBalance",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "USDT.totalAccounted",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "USDT.isSolvent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "USDC.vaultTokenBalance",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "USDC.totalAccounted",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "USDC.isSolvent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "blockStillCanonical",
+      "actual": "0xab60702dfbfc2eb5ea636e10ac74d469e4fcabd7800e13129dbb0dbcc0c5fe8b",
+      "expected": "0xab60702dfbfc2eb5ea636e10ac74d469e4fcabd7800e13129dbb0dbcc0c5fe8b",
+      "pass": true
+    }
+  ]
+}

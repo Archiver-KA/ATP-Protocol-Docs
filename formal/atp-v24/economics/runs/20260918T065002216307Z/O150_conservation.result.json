@@ -1,0 +1,11 @@
+{
+  "id": "O150_conservation",
+  "description": "Ordinary principal plus both treasury claims equals escrow",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.063,
+  "timeoutMs": 15000,
+  "querySha256": "1cbbfe838b0fb54262ac9ff169bd0eeead735ad1b3b31fc922b6a5aaa7503ff5",
+  "statistics": "(:max-memory   18.30\n :memory       17.20\n :num-allocs   27397385\n :rlimit-count 18866)",
+  "expectationMet": true
+}

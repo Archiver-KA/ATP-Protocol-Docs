@@ -1,0 +1,42 @@
+{
+  "status": "FUTURE_RUNNER_PREPARED_SYNTAX_VALID",
+  "checkedAtUtc": "2026-09-20T14:27:36.226454+00:00",
+  "checks": [
+    {
+      "path": "run_replay.py",
+      "sha256": "cafa5db2ba9d83e043a787828f519a1f4f29b5997fd9a553ace3543c4c74aa59",
+      "bytes": 28630,
+      "pythonSyntax": "VALID"
+    },
+    {
+      "path": "windows_job.py",
+      "sha256": "ca91472fe8555927e8a0b429a82e01671bb0306c9ecdd9d1da405f2370b2fad9",
+      "bytes": 7148,
+      "pythonSyntax": "VALID"
+    },
+    {
+      "path": "bind_preparation.py",
+      "sha256": "88c2a6a5e577c579a908d359592ea34261ecc32c005109e152a88c853f1c0a3c",
+      "bytes": 6943,
+      "pythonSyntax": "VALID"
+    },
+    {
+      "path": "revalidate_retained.py",
+      "sha256": "a57652910619925b38dd2f8ba0989587884554ac50667e7369a5eaf3a8f0ae72",
+      "bytes": 13020,
+      "pythonSyntax": "VALID"
+    },
+    {
+      "path": "test_artifact_alias.py",
+      "sha256": "d3b07d54b882976d8add837802db54bd54b5458976f01245102a689d14d91507",
+      "bytes": 5458,
+      "pythonSyntax": "VALID"
+    }
+  ],
+  "preparationSha256": "49bd38cb9e1152fbb7ed656cb4f1850e85ec853b4f11b861e3d6666d2dce3a37",
+  "compilerInvocationsDuringThisCorrection": 0,
+  "evmInvocationsDuringThisCorrection": 0,
+  "solverInvocationsDuringThisCorrection": 0,
+  "retainedRevalidation": "revalidations/20260920T142647553215Z/result.json",
+  "retainedRevalidationSha256": "09629a6357255db12936bf805cb01eabf4248ceae8cbe85d455050b855dd7869"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "C08_M_withdraw_accounted",
+  "description": "Counterexample if withdrawal is bounded by balance instead of unaccounted excess",
+  "expected": "sat",
+  "result": "sat",
+  "seconds": 0.015,
+  "timeoutMs": 15000,
+  "querySha256": "a23ac9bdfd8c75b8cd624db88480446786d476857eeab397b53d8903f3e0d1f0",
+  "statistics": "(:arith-lower         2\n :arith-make-feasible 1\n :arith-max-columns   12\n :arith-max-rows      4\n :arith-upper         5\n :final-checks        1\n :max-memory          18.58\n :memory              17.99\n :mk-bool-var         7\n :num-allocs          80015368\n :num-checks          1\n :random-seed         100\n :rlimit-count        29741\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     2\n :time                0.01)",
+  "witness": {
+    "excess_withdrawal": "1",
+    "token_balance": "1",
+    "fee_claims_total": "0",
+    "accounted_total": "1",
+    "principal_total": "1"
+  },
+  "expectationMet": true
+}

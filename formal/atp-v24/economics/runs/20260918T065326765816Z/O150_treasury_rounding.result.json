@@ -1,0 +1,11 @@
+{
+  "id": "O150_treasury_rounding",
+  "description": "Ordinary fee split conserves fees with at most one extra ecosystem base unit",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.015,
+  "timeoutMs": 15000,
+  "querySha256": "2ff31158b4a4434211e4739e30b3730a4c3f13016b9c6345168775488e9a3837",
+  "statistics": "(:added-eqs           8\n :arith-eq-adapter    2\n :arith-conflicts     2\n :arith-lower         7\n :arith-make-feasible 3\n :arith-max-columns   19\n :arith-max-rows      7\n :arith-upper         9\n :binary-propagations 6\n :conflicts           2\n :decisions           1\n :del-clause          2\n :max-memory          18.30\n :memory              17.29\n :mk-bool-var         16\n :mk-clause           2\n :mk-clause-binary    6\n :num-allocs          29304656\n :num-checks          1\n :propagations        6\n :rlimit-count        19638\n :time                0.00)",
+  "expectationMet": true
+}

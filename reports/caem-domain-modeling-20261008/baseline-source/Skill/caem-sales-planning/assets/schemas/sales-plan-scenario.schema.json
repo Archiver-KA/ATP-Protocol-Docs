@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SalesPlanScenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenarioId",
+    "scenarioType",
+    "basisRefs",
+    "assumptions",
+    "unknowns",
+    "authorityEffect"
+  ],
+  "properties": {
+    "scenarioId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenarioType": {
+      "enum": [
+        "CONSERVATIVE",
+        "BASE",
+        "UPSIDE",
+        "STRESS",
+        "CUSTOM"
+      ]
+    },
+    "basisRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "dimensions": {
+      "type": "object"
+    },
+    "quantities": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "priceHypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "revenueModel": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "marginModel": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "pipelineCoverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "scenarioOnly": {
+      "const": true
+    },
+    "approvalState": {
+      "const": "UNAPPROVED"
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

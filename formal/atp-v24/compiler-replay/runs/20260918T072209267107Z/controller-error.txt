@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Sinera\ATP\formal\atp-v24\compiler-replay\replay.py", line 304, in main
+    require(comparison["allExact"], "Compiler outputs differ from retained references or include compiler errors")
+  File "C:\Sinera\ATP\formal\atp-v24\compiler-replay\replay.py", line 30, in require
+    raise ValueError(message)
+ValueError: Compiler outputs differ from retained references or include compiler errors

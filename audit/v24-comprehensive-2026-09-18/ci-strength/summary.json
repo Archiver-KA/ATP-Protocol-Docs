@@ -1,0 +1,300 @@
+{
+  "status": "PASS_WITHIN_STATED_SCOPE",
+  "validatedAtUtc": "2026-09-18T07:12:57.437463+00:00",
+  "validatorSha256": "56d6231a51753b021a17c31eafcd2284cb1ad0945180de04b2a6c37cce15b3a0",
+  "runnerSha256AtValidation": "2ed969c494c67499c6809604394023993d42f3fcd31f87f9dba359e65207ba85",
+  "sourceFileCount": 385,
+  "evidenceHashes": {
+    "arbitration.run.json": "4d20dff78d98a4711efc882571e1b5d2fafdab7e3b542e2d319b2fd66bfb844a",
+    "arbitration.stdout.json": "38b571378bc889660c035d714618c88bf06c76619322a638401bd73238e931de",
+    "arbitration.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "arbitration-ArbitrationAwardAuthorityTest.json.gz": "313eda3a0ef53994d36a94e69baa6dcaf16308a89d7de6a73898071aaa93f83c",
+    "asset.run.json": "f2f45f0c47f98fb977f0c87776deeab1ecb3fac0ad8d3dc2c756254698027e9e",
+    "asset.stdout.json": "69056f8d0f7aad7037744239ecf561027bbc1bcc6727e84a64ab94db05a54750",
+    "asset.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "asset-AssetRegistryTest.json.gz": "3e017d8f9588c77bc589c1b2a0ba0b207b63755caf3864010dd2d7040de38084",
+    "core.run.json": "5ed22938721ba92e3eb85401c945764fc6061cd25198abd58c7220187af05b57",
+    "core.stdout.json": "83459ad3159081a414627d1b2c525413b59ba2e53394ff0ffdc392c8b7e211ce",
+    "core.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-AtomCoreLifecycleTest.json.gz": "4e20171b0be8840d809d680ffeb3f2947c72d4ae2a9d137a843eecfbf789ed49",
+    "delegation.run.json": "423af34d05adf55a6d223a421c12433bd9204b3d09662a718d58209aebeab519",
+    "delegation.stdout.json": "8a58e6b941b21226263abd2938fca52f928124527daa58682c4c315af579dd17",
+    "delegation.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "delegation-DelegationManagerTest.json.gz": "fe7c4782fdec7695cba66a224f77cf956c4c40bf56db848abd6cef50155c0973",
+    "settlement.run.json": "035e4ed6f894fc74111ec6aeec5e2cd236c9b0f49d06c5741be54fbc25396fbc",
+    "settlement.stdout.json": "9d87423f7bb398d77ad2f092e4c5feae3793f9410a51756f49636e543dcf06ab",
+    "settlement.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "settlement-EscrowVaultTest.json.gz": "682c87378d7aecc3698962b66b433ccb018929f090a1a2ad9c6f5b25054fd5e1",
+    "settlement-FeeClaimsTest.json.gz": "76ac591190c96bc9d7c0e29d8fd5eb7c18045047ee841b981ec54fc5ec015a13",
+    "settlement-SettlementEngineTest.json.gz": "306aaca994b7195a14604f04f11bc8c095b84acd25b60faf7a906238bbce2164",
+    "invariant.run.json": "a2a8142d77b43d88bdb31d5d92cce049764a9d704db01f742735e54fb478ed57",
+    "invariant.stdout.json": "93cbda180ed7b96e62b1621434bbea55eb8ef55d8dcf3f9d39034eb399b35c75",
+    "invariant.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "invariant-AssetConservationInvariantTest.json.gz": "18da45369c2aa5b0ec0e56f7037f8ab16f928330434059295b97009deb0fa8f9"
+  },
+  "fuzzTests": 10,
+  "runsPerFuzzTest": 5000,
+  "invariants": 2,
+  "runsPerInvariant": 1000,
+  "callsPerInvariant": 500000,
+  "revertsPerInvariant": 0,
+  "tests": [
+    {
+      "lane": "arbitration",
+      "suite": "test/arbitration/ArbitrationAwardAuthority.t.sol:ArbitrationAwardAuthorityTest",
+      "test": "testFuzzApprovalCannotAuthorizeAnotherDigest(bytes32)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0x18811c2acef486bfa7c44c8494f4d9fca4c923d6c7a9a67c6a03c2bb2d5058bede888af3",
+            "gas": 46249,
+            "stipend": 21576
+          },
+          "runs": 5000,
+          "mean_gas": 24673,
+          "median_gas": 24673,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "asset",
+      "suite": "test/asset/AssetRegistry.t.sol:AssetRegistryTest",
+      "test": "testFuzz_AnyExactDispositionPreservesConservation(uint16,uint16,uint16)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0xb444ccec000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000018",
+            "gas": 415126,
+            "stipend": 21484
+          },
+          "runs": 5000,
+          "mean_gas": 383614,
+          "median_gas": 393916,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "core",
+      "suite": "test/core/AtomCoreLifecycle.t.sol:AtomCoreLifecycleTest",
+      "test": "testFuzzDecisionHashMatchesIndependentFlatEncoding(uint8,uint16,uint256,uint256,uint256,uint256,bytes32)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0xc3cfd7ab000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000025f2bdef61732beb33c51580000000000000000000000000000000000072cd64ec0c853e2806fdff9d37e2a000000000000000000000000000000000000000007e04fd10c0ad22fb48eadac00000000000000000000000000000000fe24c4dc733871fbcacca07a3aff6896bac4aa018d2cc5305005aa579f852a0a3154ad17f91ede73765fd41b48e07f04",
+            "gas": 37600,
+            "stipend": 23016
+          },
+          "runs": 5000,
+          "mean_gas": 14703,
+          "median_gas": 14781,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "delegation",
+      "suite": "test/delegation/DelegationManager.t.sol:DelegationManagerTest",
+      "test": "testFuzz_PerAtomOverspendAlwaysReverts(uint256)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0xa9b767980000000000000000000000000000000000000000000000000cfde38478f65f4c",
+            "gas": 589015,
+            "stipend": 21288
+          },
+          "runs": 5000,
+          "mean_gas": 567819,
+          "median_gas": 567727,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "delegation",
+      "suite": "test/delegation/DelegationManager.t.sol:DelegationManagerTest",
+      "test": "testFuzz_ValidConsumptionStaysWithinAllBounds(uint256,uint256)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0xe24bd6850000000000000000000000000000000000000000000000000cfde38478f65f4c000000000000000000000000000000000000000000000000000003a9fcdccdc7",
+            "gas": 639477,
+            "stipend": 21488
+          },
+          "runs": 5000,
+          "mean_gas": 616917,
+          "median_gas": 617989,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "settlement",
+      "suite": "test/settlement/EscrowVault.t.sol:EscrowVaultTest",
+      "test": "testFuzz_DistributionMustEqualDeposit(uint96,uint96)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0x68f75bc70000000000000000000000000000000000000000000000000000000000365f4c000000000000000000000000000000000000000000000000000000000000cdc7",
+            "gas": 289509,
+            "stipend": 21380
+          },
+          "runs": 5000,
+          "mean_gas": 268315,
+          "median_gas": 268403,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "settlement",
+      "suite": "test/settlement/EscrowVault.t.sol:EscrowVaultTest",
+      "test": "testFuzz_ExactTokenDepositAndSettlementRemainSolvent(uint96,uint96)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0x54bfa3fc0000000000000000000000000000000000000000000000000000000000365f4c000000000000000000000000000000000000000000000000000000000000cdc7",
+            "gas": 316367,
+            "stipend": 21380
+          },
+          "runs": 5000,
+          "mean_gas": 293191,
+          "median_gas": 295233,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "settlement",
+      "suite": "test/settlement/FeeClaims.t.sol:FeeClaimsTest",
+      "test": "testFuzz_PrincipalPlusPendingAndPaidFeesAlwaysEqualsDeposit(uint64,uint64,uint64,bool)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0xe56ef7f40000000000000000000000000000000000000000000000000000000000005f4c00000000000000000000000000000000000000000000000000000000000005c700000000000000000000000000000000000000000000000000000000003c51580000000000000000000000000000000000000000000000000000000000000001",
+            "gas": 614838,
+            "stipend": 21672
+          },
+          "runs": 5000,
+          "mean_gas": 593212,
+          "median_gas": 593252,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "settlement",
+      "suite": "test/settlement/SettlementEngine.t.sol:SettlementEngineTest",
+      "test": "testFuzz_FeeRoundingAndValueConservation(uint96,uint16,bool,bool)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0x78b9d1430000000000000000000000000000000000000000000000000000000000365f4c000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+            "gas": 777038,
+            "stipend": 21636
+          },
+          "runs": 5000,
+          "mean_gas": 741475,
+          "median_gas": 755625,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "settlement",
+      "suite": "test/settlement/SettlementEngine.t.sol:SettlementEngineTest",
+      "test": "testFuzz_SelfSettlementConservesBothAllocations(uint96,uint16)",
+      "kind": {
+        "Fuzz": {
+          "first_case": {
+            "calldata": "0xc69c9f490000000000000000000000000000000000000000000000000000000000365f4c0000000000000000000000000000000000000000000000000000000000000003",
+            "gas": 744469,
+            "stipend": 21368
+          },
+          "runs": 5000,
+          "mean_gas": 707462,
+          "median_gas": 723101,
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "invariant",
+      "suite": "test/invariant/AssetConservationInvariant.t.sol:AssetConservationInvariantTest",
+      "test": "invariant_OpenLockCounterMatchesConfigUsage()",
+      "kind": {
+        "Invariant": {
+          "runs": 1000,
+          "calls": 500000,
+          "reverts": 0,
+          "metrics": {
+            "test/invariant/AssetConservationInvariant.t.sol:AssetRegistryHandler.increaseInventory": {
+              "calls": 125329,
+              "reverts": 0,
+              "discards": 0
+            },
+            "test/invariant/AssetConservationInvariant.t.sol:AssetRegistryHandler.reserve": {
+              "calls": 124913,
+              "reverts": 0,
+              "discards": 0
+            },
+            "test/invariant/AssetConservationInvariant.t.sol:AssetRegistryHandler.initialize": {
+              "calls": 125153,
+              "reverts": 0,
+              "discards": 0
+            },
+            "test/invariant/AssetConservationInvariant.t.sol:AssetRegistryHandler.settle": {
+              "calls": 124605,
+              "reverts": 0,
+              "discards": 0
+            }
+          },
+          "failed_corpus_replays": 0
+        }
+      }
+    },
+    {
+      "lane": "invariant",
+      "suite": "test/invariant/AssetConservationInvariant.t.sol:AssetConservationInvariantTest",
+      "test": "invariant_TotalInventoryIsAlwaysConserved()",
+      "kind": {
+        "Invariant": {
+          "runs": 1000,
+          "calls": 500000,
+          "reverts": 0,
+          "metrics": {
+            "test/invariant/AssetConservationInvariant.t.sol:AssetRegistryHandler.increaseInventory": {
+              "calls": 125329,
+              "reverts": 0,
+              "discards": 0
+            },
+            "test/invariant/AssetConservationInvariant.t.sol:AssetRegistryHandler.reserve": {
+              "calls": 124913,
+              "reverts": 0,
+              "discards": 0
+            },
+            "test/invariant/AssetConservationInvariant.t.sol:AssetRegistryHandler.initialize": {
+              "calls": 125153,
+              "reverts": 0,
+              "discards": 0
+            },
+            "test/invariant/AssetConservationInvariant.t.sol:AssetRegistryHandler.settle": {
+              "calls": 124605,
+              "reverts": 0,
+              "discards": 0
+            }
+          },
+          "failed_corpus_replays": 0
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Finite randomized executions; not a formal proof or an exhaustive input space.",
+    "The two invariants cover AssetRegistry inventory and config open-lock counters only.",
+    "Both invariant checks use the same seed and report the same action metrics; do not describe their sum as one million distinct sequences.",
+    "The prior 328 default unit tests were not rerun by this CI-only campaign.",
+    "Runner hash captured at validation; per-lane records bind source/config and outputs at execution."
+  ]
+}

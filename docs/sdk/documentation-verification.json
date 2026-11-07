@@ -1,0 +1,30 @@
+{
+  "documentationDate": "2026-11-06",
+  "sdkVersion": "0.1.0",
+  "protocolVersion": "2.4.0",
+  "sourceCommit": "09e867cf9351c25e77464974905e5da70f2958c2",
+  "contractBaseline": "bc2891f9290302d208292586b3216904ffda22a0",
+  "documentationBaseline": "188cb3ec99320bb6c59a4758ce341ff27f6adb3e",
+  "authority": "Non-normative SDK integration guidance; protocol and release authority unchanged",
+  "validation": {
+    "typeCheckedExamples": 4,
+    "relativeLinksChecked": 15,
+    "immutableCodeLinksChecked": 15,
+    "markdownAndExampleFormatting": "PASS",
+    "originalImportManifestChanged": false
+  },
+  "files": {
+    "README.md": "021abb230b10f005db03138280018cd9fba44c430eedac5d6e24cabbe4962063",
+    "docs/sdk/README.md": "ee4474ece06f62cf0120600dd8bde00813a6db7b1bf4bdb8417ab153fd50b773",
+    "docs/sdk/api-reference.md": "54d31b7713177ec91508a9d9bea4235d7b0123e6b306e4e1efaf282114f69d5c",
+    "docs/sdk/architecture-and-design.md": "34045b22c9dc62ebe66725b8ba4779cd2f9405775898fa7a01ff86b7911a13d0",
+    "docs/sdk/checkpoint-review-template.md": "010752a740130dcd50cec25b4126340e24838c8279010c5108b2119cf2c937dd",
+    "docs/sdk/getting-started.md": "c54b2046c05c486233a2c7ae944d59cc33042a46b41974a9caadbad9becf9bad",
+    "docs/sdk/testing-and-code-review.md": "493f33df09c57a21d2771cb1211c4a420a9f50d39cf20f8eacccf4e9950ab16b",
+    "docs/sdk/verification-and-implementation-record.md": "65982f207299f8c62ed288a083e0cbc8593aaac70c66db564d86b2210b36df78",
+    "docs/sdk/examples/direct.ts": "9e8e447379183c3b371fc62546de7cedc58067473ea4014a7fc5e5624086d47d",
+    "docs/sdk/examples/executor.ts": "322ba642ea5a95399e3466f7e60d4f78b5e0b48fd9db4598141be8bc18d7b1d6",
+    "docs/sdk/examples/read.ts": "3bdba4ebfa69957d37e7ce32179c615b2b6686f48d0cd24ce6c38514a748cd5f",
+    "docs/sdk/examples/signing.ts": "dce627dd837394cbb082f38d61f8081bdee5c8c5e4fb867b77b6c05f64209d49"
+  }
+}

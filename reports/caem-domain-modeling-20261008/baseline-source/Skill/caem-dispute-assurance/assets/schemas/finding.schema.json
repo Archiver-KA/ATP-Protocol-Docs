@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinera.example/schemas/caem-dispute-assurance/finding.schema.json",
+  "title": "Claim Finding",
+  "type": "object",
+  "required": [
+    "claimId",
+    "status",
+    "supportingEvidence",
+    "contradictingEvidence",
+    "missingEvidence",
+    "reasoning",
+    "legalConclusion",
+    "protocolEffect"
+  ],
+  "properties": {
+    "claimId": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "SUPPORTED",
+        "PARTIALLY_SUPPORTED",
+        "CONTRADICTED",
+        "INSUFFICIENT_EVIDENCE",
+        "AUTHENTICITY_UNVERIFIED",
+        "SOURCE_UNVERIFIED",
+        "REQUIRES_EXPERT",
+        "REQUIRES_LEGAL_REVIEW",
+        "OUT_OF_SCOPE"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "supportingEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradictingEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missingEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reasoning": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "legalConclusion": {
+      "type": "null"
+    },
+    "protocolEffect": {
+      "const": "NONE"
+    }
+  },
+  "additionalProperties": true
+}

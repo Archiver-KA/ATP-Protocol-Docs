@@ -1,0 +1,8 @@
+{
+  "status": "INCOMPLETE_OR_FAILED",
+  "exceptionType": "VerificationError",
+  "error": "Local cast encoder unavailable or timed out.",
+  "lastRead": {
+    "method": "eth_getCode"
+  }
+}

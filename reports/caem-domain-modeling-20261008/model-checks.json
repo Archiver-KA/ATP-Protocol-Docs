@@ -1,0 +1,786 @@
+{
+  "checkedAtUTC": "2026-10-08T01:28:58.570190+00:00",
+  "scope": "LOCAL_SCHEMA_AND_SEMANTIC_PREDICATES_ONLY_NOT_A_FULL_ATP_COMPILER",
+  "broadcast": false,
+  "walletOrSecretsUsed": false,
+  "builderSHA256": "05acdcd0db0d38350e09c2205efe440dae443100dbf436c6774d326ea5b572c6",
+  "models": [
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\01_product_procurement.json",
+      "sha256": "1fa73ac1c843147dc4ac4fee474e81186ed2cccd5971cd009a7397ad2a11417e",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 4,
+      "candidates": [
+        {
+          "id": "D01-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D01-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D01-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\02_api.json",
+      "sha256": "e9b035930bf2b8cc316733e53edf3da88d9a417ae7a13f472855e4e708f03d8c",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 4,
+      "candidates": [
+        {
+          "id": "D02-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D02-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D02-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\03_services.json",
+      "sha256": "0a391dec5eda0706b991c91dae860c36d75fd86626aa955ed766b90c2ef01e09",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 3,
+      "candidates": [
+        {
+          "id": "D03-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D03-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D03-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\04_compute.json",
+      "sha256": "580d0231b0a05992525b4c74969be12fdb9a971506637f7161f500b3db394c09",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 4,
+      "candidates": [
+        {
+          "id": "D04-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D04-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D04-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\05_construction.json",
+      "sha256": "ac12ffdf43baa068c0e74cd8291e3ba57b0f98ad1f62323b5765d9b7d999aa84",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 4,
+      "candidates": [
+        {
+          "id": "D05-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D05-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D05-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\06_insurance.json",
+      "sha256": "6b19de4591893435bf490f8afb484d08d08e502687e52bb2548413bf07b6ce0b",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 5,
+      "candidates": [
+        {
+          "id": "D06-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D06-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D06-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\07_rwa.json",
+      "sha256": "6e15f43ee2b4e69e69a9e7f446a2d5d01ce33be0ded6177b764120c3e23a2de9",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 6,
+      "candidates": [
+        {
+          "id": "D07-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D07-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D07-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\08_subscription_saas.json",
+      "sha256": "a62962806a6e24646cfb24cf29155f4143c96bab5a78101103d0576fef64cf78",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 4,
+      "candidates": [
+        {
+          "id": "D08-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D08-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D08-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\09_msa_sow.json",
+      "sha256": "651ad8f6c2684101eb2024b8bfc0a4febf6d9637558aabede0bb6d852b8dfc23",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 4,
+      "candidates": [
+        {
+          "id": "D09-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D09-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D09-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\10_framework_calloff.json",
+      "sha256": "5f5547f67d790e742976386ed9a9179561f2386e3555602f032cdf4f9e60f937",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 5,
+      "candidates": [
+        {
+          "id": "D10-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D10-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D10-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\11_lease_rental.json",
+      "sha256": "ff41be7a12c654a044f5d3940bee27784e797105b6d48f3a384f80701e0ff6ab",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 4,
+      "candidates": [
+        {
+          "id": "D11-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D11-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D11-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "file": "reports\\caem-domain-modeling-20261008\\models\\12_employment_confidentiality.json",
+      "sha256": "22a0597d54a407af3f01a5e41adcc88758617cb3b3220b63b67829f0f49a5832",
+      "checks": {
+        "schema": true,
+        "uniqueIdsAndGraphReferences": true,
+        "businessPartyTypesUnknown": true,
+        "allRoleBindingsUnassigned": true,
+        "factAuthorityScopesDistinct": true,
+        "proposedRelationsNotEnforced": true,
+        "allCandidatePredicates": true
+      },
+      "factAuthorityCount": 5,
+      "candidates": [
+        {
+          "id": "D12-A1",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D12-A2",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        },
+        {
+          "id": "D12-A3",
+          "checks": {
+            "distinctLogicalActorRefs": true,
+            "factScopeBinding": true,
+            "cashDirectionAndRefund": true,
+            "timeUnknownAndNotAutoMapped": true,
+            "netGrossQuoteRemainUnknown": true,
+            "outcomesDoNotDischargeDebt": true,
+            "blockedNoAuthority": true,
+            "runtimeEmissionRejectsUnknown": true,
+            "statusOnlyPromotionStillRejectsUnknown": true
+          },
+          "runtimeEmissionRejection": "Runtime emission rejected: MODEL_AND_CANDIDATE_NOT_MATERIALIZABLE,UNRESOLVED_MATERIALIZATION_BLOCKERS,ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN",
+          "statusOnlyPromotionRejection": "Runtime emission rejected: ACTION_AUTHORIZATION_NOT_VERIFIED,ROOT_AND_PAYER_ADDRESS_BINDINGS_UNKNOWN,TIME_POLICY_UNKNOWN,NET_OR_GROSS_AMOUNT_UNKNOWN,ACTUAL_FEE_QUOTATION_NOT_VERIFIED,REQUIRED_ACTION_AND_FACT_MANDATES_UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models": 12,
+    "candidates": 36,
+    "factAuthorities": 52,
+    "blockedCandidates": 36,
+    "emissionRejections": 36,
+    "status": "PASS",
+    "statusOnlyPromotionRejections": 36
+  }
+}

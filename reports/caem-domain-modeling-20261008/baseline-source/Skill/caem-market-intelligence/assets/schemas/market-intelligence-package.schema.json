@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarketIntelligencePackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId",
+    "researchQuestion",
+    "scope",
+    "sourceRefs",
+    "observations",
+    "estimates",
+    "forecasts",
+    "contradictions",
+    "unknowns",
+    "assumptions",
+    "candidateEntities",
+    "downstreamQuestions",
+    "authorityEffect"
+  ],
+  "properties": {
+    "packageId": {
+      "type": "string"
+    },
+    "researchQuestion": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object"
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "estimates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "forecasts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "candidateEntities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "downstreamQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

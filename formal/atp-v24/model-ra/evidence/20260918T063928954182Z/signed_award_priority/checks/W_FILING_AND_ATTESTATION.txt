@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (((buyer_filed & seller_filed) & attested) & core = DISPUTED))  is true

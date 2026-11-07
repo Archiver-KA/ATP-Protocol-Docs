@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0",
+  "reviewDate": "2026-10-08",
+  "scope": "Current source predicates and recorded BSC deployment v3 evidence; no new RPC or transactions",
+  "enums": {
+    "AtomState": {
+      "PENDING_ACCEPTANCE": 0,
+      "PENDING_REACCEPTANCE": 1,
+      "ACTIVE": 2,
+      "DISPUTED": 3,
+      "FINALIZED": 4
+    },
+    "AcceptanceMode": {
+      "NONE": 0,
+      "SELLER": 1
+    },
+    "CompletionMode": {
+      "ROOT_ONLY": 0,
+      "ROOT_OR_DELEGATE": 1,
+      "TIMEOUT_ONLY": 2
+    },
+    "DisputeOpeningMode": {
+      "UNSET_INVALID": 0,
+      "DISABLED": 1,
+      "EITHER_ROOT": 2
+    },
+    "AssetDisposition": {
+      "NONE": 0,
+      "ENTITLE_BUYER": 1,
+      "CONSUME_BUYER": 2,
+      "UNLOCK_SELLER": 3,
+      "BURN": 4
+    }
+  },
+  "timePolicy": {
+    "durationUnit": "seconds",
+    "storageType": "uint64",
+    "uint64Max": "18446744073709551615",
+    "filingWindowSeconds": 1209600,
+    "anchors": {
+      "acceptanceDeadline": "creationTimestamp+a if SELLER",
+      "reacceptanceDeadline": "min(proposalTimestamp+r,proposalDeadline)",
+      "executionDeadline": "activationTimestamp+currentExecutionDuration",
+      "challengeDeadline": "executionDeadline+currentChallengeWindow",
+      "negotiationDeadline": "disputeOpenedAt+negotiationWindow",
+      "awardEligibleAt": "negotiationDeadline+1209600"
+    },
+    "activationEvents": [
+      "create NONE",
+      "acceptOriginal",
+      "acceptRevision"
+    ],
+    "revisionMutableFields": [
+      "completionMode",
+      "executionDuration",
+      "challengeWindow"
+    ],
+    "proposalDeadlineIsNotStoredAsTimePolicy": true,
+    "revisionCountMaximum": 1,
+    "acceptBound": "strictly before deadline",
+    "timeoutBound": "at or after deadline",
+    "disputeBound": "[executionDeadline,challengeDeadline)",
+    "automaticClockTransitions": false,
+    "disputedCaseHasAutomaticFinalization": false,
+    "filingWindowIsHardSubmissionCutoff": false
+  },
+  "consensus": {
+    "BUYER_SELLER": {
+      "signers": [
+        "rootBuyer",
+        "rootSeller"
+      ],
+      "submitter": "any nonzero",
+      "beforeNegotiationDeadline": false
+    },
+    "SINERA_BUYER": {
+      "signers": [
+        "sineraApprovalAuthority",
+        "rootBuyer"
+      ],
+      "submitter": "sineraExecutionAuthority",
+      "beforeNegotiationDeadline": true
+    },
+    "SINERA_SELLER": {
+      "signers": [
+        "sineraApprovalAuthority",
+        "rootSeller"
+      ],
+      "submitter": "sineraExecutionAuthority",
+      "beforeNegotiationDeadline": true
+    }
+  },
+  "assets": {
+    "runtimeAssetKindEnumExists": false,
+    "runtimeQuantityIsRegisteredInventoryQuantity": true,
+    "runtimeSupportsZeroGross": false,
+    "runtimeSupportsNativeTokenEscrow": false,
+    "runtimeCustodiesNFTOrRWAToken": false,
+    "coreEnforcesObjectRefAssetIdCorrespondence": false,
+    "assetSplitAndMoneySplitAreIndependent": true,
+    "metadataBindingIsOwnershipProof": false
+  },
+  "rules": [
+    {
+      "id": "intent_nonzero",
+      "level": "runtime",
+      "predicate": "profileId,rootBuyer,rootSeller,payer,settlementToken,objectRef != 0; grossValue > 0; rootBuyer != rootSeller",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 223
+      }
+    },
+    {
+      "id": "payer_is_immediate_caller",
+      "level": "runtime",
+      "predicate": "intent.payer == actor; Core supplies msg.sender as actor",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 229
+      }
+    },
+    {
+      "id": "refund_to_buyer_root",
+      "level": "runtime",
+      "predicate": "refundBeneficiary == rootBuyer",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 230
+      }
+    },
+    {
+      "id": "intent_expiry",
+      "level": "runtime",
+      "predicate": "creationTimestamp < intentDeadline",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 231
+      }
+    },
+    {
+      "id": "buyer_consent_direct",
+      "level": "runtime",
+      "predicate": "(actor == rootBuyer and buyerSignature.length == 0) or validSignature(rootBuyer,intentDigest,buyerSignature)",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 102
+      }
+    },
+    {
+      "id": "seller_consent",
+      "level": "runtime",
+      "predicate": "acceptanceMode != NONE or validSignature(rootSeller,intentDigest,sellerSignature)",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 383
+      }
+    },
+    {
+      "id": "time_zero_cases",
+      "level": "runtime",
+      "predicate": "challengeWindow > 0 and (acceptanceMode != SELLER or (acceptanceWindow > 0 and reacceptanceWindow > 0)); executionDuration >= 0",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 255
+      }
+    },
+    {
+      "id": "lifecycle_horizon",
+      "level": "runtime",
+      "predicate": "tCreate+a+r+e+c+negotiationWindow+(openingMode==EITHER_ROOT ? 1209600 : 0) <= 18446744073709551615",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 315
+      }
+    },
+    {
+      "id": "disabled_resolution",
+      "level": "runtime",
+      "predicate": "openingMode==DISABLED => authorityProfileHash==0 and arbitrationAgreementHash==0 and negotiationWindow==0",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 279
+      }
+    },
+    {
+      "id": "enabled_resolution",
+      "level": "runtime",
+      "predicate": "openingMode==EITHER_ROOT => authorityProfileHash!=0 and arbitrationAgreementHash!=0 and negotiationWindow>0 and profileMatchesConfigAndACM",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 288
+      }
+    },
+    {
+      "id": "quantity_zero",
+      "level": "runtime",
+      "predicate": "quantity==0 => assetId==0 and releaseDisposition==NONE",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 262
+      }
+    },
+    {
+      "id": "quantity_positive",
+      "level": "runtime",
+      "predicate": "quantity>0 => assetId!=0 and releaseDisposition in [ENTITLE_BUYER,CONSUME_BUYER,UNLOCK_SELLER,BURN]",
+      "source": {
+        "file": "src/core/IntentValidator.sol",
+        "line": 267
+      }
+    },
+    {
+      "id": "offchain_quantity_mapping",
+      "level": "CAEM_mapping",
+      "predicate": "If business object has no explicit ATP registered inventory binding, compile runtime quantity=0,assetId=0,releaseDisposition=NONE; preserve businessQuantity separately",
+      "source": {
+        "file": "src/core/AtomCore.sol",
+        "line": 928
+      }
+    },
+    {
+      "id": "inventory_units",
+      "level": "runtime",
+      "predicate": "minimumQuantity>0 and quantityStep>0 and minimumQuantity>=quantityStep; initial/increase/reserve quantity>=minimumQuantity and quantity%quantityStep==0",
+      "source": {
+        "file": "src/asset/AssetRegistry.sol",
+        "line": 299
+      }
+    },
+    {
+      "id": "asset_object_correspondence",
+      "level": "CAEM_additional_validation",
+      "predicate": "Ensure intended business object and chosen assetId correspond; Core does not recompute assetId from intent.objectRef",
+      "source": {
+        "file": "src/core/AtomCore.sol",
+        "line": 928
+      }
+    },
+    {
+      "id": "revision_root",
+      "level": "runtime",
+      "predicate": "state==PENDING_ACCEPTANCE and t<acceptanceDeadline and revision.challengeWindow>0 and t<proposalDeadline",
+      "source": {
+        "file": "src/core/AtomCore.sol",
+        "line": 693
+      }
+    },
+    {
+      "id": "revision_delegate",
+      "level": "runtime",
+      "predicate": "proposalDeadline >= t + original.reacceptanceWindow; delegated bounds check revised mode/e/c",
+      "source": {
+        "file": "src/core/AtomCore.sol",
+        "line": 285
+      }
+    },
+    {
+      "id": "completion_early_allowed",
+      "level": "runtime",
+      "predicate": "state==ACTIVE and t<challengeDeadline; no t>=executionDeadline condition",
+      "source": {
+        "file": "src/core/AtomCore.sol",
+        "line": 349
+      }
+    },
+    {
+      "id": "dispute_open_window",
+      "level": "runtime",
+      "predicate": "openingMode==EITHER_ROOT and caller in [rootBuyer,rootSeller] and executionDeadline<=t<challengeDeadline",
+      "source": {
+        "file": "src/core/AtomCore.sol",
+        "line": 391
+      }
+    },
+    {
+      "id": "active_timeout_all_modes",
+      "level": "runtime",
+      "predicate": "state==ACTIVE and t>=challengeDeadline => permissionless RELEASE",
+      "source": {
+        "file": "src/core/AtomCore.sol",
+        "line": 480
+      }
+    },
+    {
+      "id": "disputed_timeout_not_terminal",
+      "level": "runtime",
+      "predicate": "state==DISPUTED => advanceCase only; returns finalized=false",
+      "source": {
+        "file": "src/core/AtomCore.sol",
+        "line": 486
+      }
+    },
+    {
+      "id": "sinera_consensus_submitter",
+      "level": "runtime",
+      "predicate": "SINERA_BUYER/SINERA_SELLER require submitter==sineraExecutionAuthority and t<negotiationDeadline",
+      "source": {
+        "file": "src/resolution/ArbitrationCaseManager.sol",
+        "line": 414
+      }
+    },
+    {
+      "id": "approval_expiry",
+      "level": "runtime",
+      "predicate": "t < validUntil; equality is expired",
+      "source": {
+        "file": "src/resolution/ArbitrationCaseManager.sol",
+        "line": 423
+      }
+    },
+    {
+      "id": "award_eligibility",
+      "level": "runtime",
+      "predicate": "liveCase and t>=awardEligibleAt and t<validUntil and validERC1271AwardProof; filing/attestation/advance not prerequisites",
+      "source": {
+        "file": "src/resolution/ArbitrationCaseManager.sol",
+        "line": 483
+      }
+    },
+    {
+      "id": "session_exact_actor",
+      "level": "runtime",
+      "predicate": "expectedRoot==terms.root and actor==terms.delegate and config/token exact; session active",
+      "source": {
+        "file": "src/delegation/DelegationManager.sol",
+        "line": 225
+      }
+    },
+    {
+      "id": "session_zero_time_bounds",
+      "level": "runtime",
+      "predicate": "action a/r==0 skips respective min/max; e/c always checked; session min a/r/c >0",
+      "source": {
+        "file": "src/delegation/DelegationManager.sol",
+        "line": 280
+      }
+    },
+    {
+      "id": "session_spend",
+      "level": "runtime",
+      "predicate": "BUY_CREATE_AND_ESCROW spend=gross; other actions spend=0; refunds do not replenish counters",
+      "source": {
+        "file": "src/delegation/DelegationManager.sol",
+        "line": 314
+      }
+    },
+    {
+      "id": "controller_separation",
+      "level": "CAEM_evidence_property",
+      "predicate": "Threshold distinct member addresses does not establish independent controllers",
+      "source": {
+        "file": "src/resolution/ArbitrationAwardAuthority.sol",
+        "line": 93
+      }
+    }
+  ],
+  "deployment": {
+    "chainId": 97,
+    "configId": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+    "modules": {
+      "SIN": "0x0cfc12f72acf42433949159700e08e20b8937712",
+      "IntentValidator": "0xf93fd14b260e240e01d3aadb2b8ac2541619ee9b",
+      "ProtocolConfigRegistry": "0xe13eb0ab51da756a3595644b3b8ba9620131a181",
+      "AtomCore": "0x5db8ce9604c03cc43a5dc9dc20fb76583ba5a46c",
+      "EscrowVault": "0x0edeeb286d338dea2a8315f7de7aba096e59649b",
+      "SettlementFeePolicy": "0x8f75695794d47cb9c53b0494bb6038bfd534531a",
+      "AssetRegistry": "0x321176242797a9a07b5c317bdbba647d3e3be514",
+      "DelegationManager": "0x1624463de4727d91d027fcc16c6b3d932cbd38d5",
+      "ArbitrationAwardAuthority": "0x60a5c7cfcf5a09a36e8311fbd36246d2cfe7c959",
+      "ArbitrationCaseManager": "0xd507edd7a0cde5f6980afadba1798c57e2093b2b",
+      "SettlementEngine": "0x47bd36ed2d09ad945faafc4b6cca7cfaba125e33",
+      "TimeExecutor": "0xef3903f44b40a5253454bc0339a3ab13efe43cd2",
+      "ATPMetadataRegistry": "0x750308185dc93f3d0e2892dc592f7659e96b5abe",
+      "ATPReceipt": "0xba7dd2eb89c47a686e8c6c8f0f5125351d5036f8",
+      "SessionExecutorFactory": "0x1721b784acdd2f1f691ec032dca3b86a030b2294",
+      "SessionExecutor": "0x69b041b5a261886b0eaf112dbd3bc8dff3180fdc"
+    },
+    "verifiedBlock": 135492730,
+    "verifiedBlockHash": "0x9124facf6bb980b7fe24d8ea1ca0161f1c5e20ba9fca1d98d410fe6ec112738b",
+    "creationPausedExpected": false,
+    "checkCount": 573,
+    "failedCheckCount": 0,
+    "runtimeMatchCount": 16,
+    "authorityWallets": [
+      "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6"
+    ],
+    "awardMembers": [
+      "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6"
+    ],
+    "sharedController": "0x282Be18838D7079C215F49749a9606d77e00888b",
+    "controllerIndependenceEstablished": false,
+    "knownControllerGroups": [
+      {
+        "controllerAddress": "0x282Be18838D7079C215F49749a9606d77e00888b",
+        "controls": [
+          "0xc468f5143458327bb905f316d9c5c739653c41f2",
+          "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+          "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6"
+        ],
+        "alsoSellerTestRootAndAdmin": true,
+        "basis": [
+          {
+            "file": "deployments/bsc-testnet-20261008/deployment-preflight.json",
+            "line": 42
+          },
+          {
+            "file": "deployments/bsc-testnet-20261008/deploy_active.py",
+            "line": 50
+          },
+          {
+            "file": "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol",
+            "line": 22
+          }
+        ]
+      }
+    ],
+    "evidenceSHA256": "334a25defae5e009d72984edf6c9208baeb12c77145db6f0b10de760912fb4aa"
+  },
+  "sourceVerification": {
+    "checked": 64,
+    "allMatchV3SourceBindings": true,
+    "files": [
+      {
+        "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+        "currentSHA256": "cfe67e3219c154cca752a2eb433687dc4165397d1f97e716e7fa0496a0a94c1e",
+        "v3SourceSHA256": "cfe67e3219c154cca752a2eb433687dc4165397d1f97e716e7fa0496a0a94c1e",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+        "currentSHA256": "d359d25207164e9f98778435cefb04669e0413015a268b8c199ba65cdbbacd4d",
+        "v3SourceSHA256": "d359d25207164e9f98778435cefb04669e0413015a268b8c199ba65cdbbacd4d",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+        "currentSHA256": "feca04c195742587658a0b227a48ef59359a3ddedeeb66e5d7ce393d5b30b3a3",
+        "v3SourceSHA256": "feca04c195742587658a0b227a48ef59359a3ddedeeb66e5d7ce393d5b30b3a3",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+        "currentSHA256": "cdf6a0bb3f7856dae8d86db8b1c16e27902452527990b5efb1ac5f89459df142",
+        "v3SourceSHA256": "cdf6a0bb3f7856dae8d86db8b1c16e27902452527990b5efb1ac5f89459df142",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+        "currentSHA256": "12f69c18fb614ad021a9bac7b89d91073343e9ba8b870d21b838d9f5ad17235f",
+        "v3SourceSHA256": "12f69c18fb614ad021a9bac7b89d91073343e9ba8b870d21b838d9f5ad17235f",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+        "currentSHA256": "afa5ee4dd66617a8d61a3172b4dca2376386d9846fb550a1f4e15e819b75806d",
+        "v3SourceSHA256": "afa5ee4dd66617a8d61a3172b4dca2376386d9846fb550a1f4e15e819b75806d",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+        "currentSHA256": "9c6097af8a256057954cfd057e223d637458181b8eb0b7c263e5d9d49387184c",
+        "v3SourceSHA256": "9c6097af8a256057954cfd057e223d637458181b8eb0b7c263e5d9d49387184c",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+        "currentSHA256": "1d2f9cd76e0e0179dd8522aae8d0774b05d9a1902555ff5704ffa5e229047798",
+        "v3SourceSHA256": "1d2f9cd76e0e0179dd8522aae8d0774b05d9a1902555ff5704ffa5e229047798",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/Nonces.sol",
+        "currentSHA256": "31b98a996a6daedbcc4cff10c5e74f2604c6236defa33fcaf6f89ec52bb796d8",
+        "v3SourceSHA256": "31b98a996a6daedbcc4cff10c5e74f2604c6236defa33fcaf6f89ec52bb796d8",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+        "currentSHA256": "c74cdc38c94d6e89add366f760bba1f7075b8bf9860b07ee122e3f676d672963",
+        "v3SourceSHA256": "c74cdc38c94d6e89add366f760bba1f7075b8bf9860b07ee122e3f676d672963",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+        "currentSHA256": "9bcf11ab590bcc5500193562a668323e1f84401cd75ca65d8da632e6d17f1690",
+        "v3SourceSHA256": "9bcf11ab590bcc5500193562a668323e1f84401cd75ca65d8da632e6d17f1690",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+        "currentSHA256": "5988461c09bda34311c3596a07a031b2d3d378c121b29cc9d1a8dd9bb2eed1a4",
+        "v3SourceSHA256": "5988461c09bda34311c3596a07a031b2d3d378c121b29cc9d1a8dd9bb2eed1a4",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+        "currentSHA256": "3ee4a67ad61ff87af3f3affec2a4ceed9c81c2c0d3d35caadf1353929979b37a",
+        "v3SourceSHA256": "3ee4a67ad61ff87af3f3affec2a4ceed9c81c2c0d3d35caadf1353929979b37a",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+        "currentSHA256": "7c0573934f50e5a00941fe282d55a58eaacd92ff33a38fb72349f0fa1dff81ab",
+        "v3SourceSHA256": "7c0573934f50e5a00941fe282d55a58eaacd92ff33a38fb72349f0fa1dff81ab",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+        "currentSHA256": "ae78c8d0110613c87db6a011985200f12b619c34bd7cd339ad8282a5d2c2e7b1",
+        "v3SourceSHA256": "ae78c8d0110613c87db6a011985200f12b619c34bd7cd339ad8282a5d2c2e7b1",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+        "currentSHA256": "b604cdbc4cf26ab017770274674cc5c8722f677bd4ce3db60eb470f30f117c63",
+        "v3SourceSHA256": "b604cdbc4cf26ab017770274674cc5c8722f677bd4ce3db60eb470f30f117c63",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+        "currentSHA256": "ec261b15ae4d5d2d9ef07675fe0a600e9bbe5d9a51490950819a6bb9bff80ee8",
+        "v3SourceSHA256": "ec261b15ae4d5d2d9ef07675fe0a600e9bbe5d9a51490950819a6bb9bff80ee8",
+        "matches": true
+      },
+      {
+        "file": "src/token/SIN.sol",
+        "currentSHA256": "d9466cca0854c37f98fea964cded48439760e892a23854993b6fcdbe6f8a0b46",
+        "v3SourceSHA256": "d9466cca0854c37f98fea964cded48439760e892a23854993b6fcdbe6f8a0b46",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+        "currentSHA256": "3c7e5bdc49abd181f865a7f46e66377d96975f580768085d9c4e5b0af28fc9d7",
+        "v3SourceSHA256": "3c7e5bdc49abd181f865a7f46e66377d96975f580768085d9c4e5b0af28fc9d7",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+        "currentSHA256": "9b6a003f5231c7c0ce500d8eb157e2154c1a0e040ac8a99e9c0c3c15d1d1e40f",
+        "v3SourceSHA256": "9b6a003f5231c7c0ce500d8eb157e2154c1a0e040ac8a99e9c0c3c15d1d1e40f",
+        "matches": true
+      },
+      {
+        "file": "src/core/IntentValidator.sol",
+        "currentSHA256": "9d798ae5903485d6f81f94bcfc8ce1b69425f80a369a763f91f933a763327038",
+        "v3SourceSHA256": "9d798ae5903485d6f81f94bcfc8ce1b69425f80a369a763f91f933a763327038",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IArbitrationAwardAuthority.sol",
+        "currentSHA256": "7b36e57b80ad3aac55e846c2a19d69811dae6c8bac4c02cd6919994b3339360e",
+        "v3SourceSHA256": "7b36e57b80ad3aac55e846c2a19d69811dae6c8bac4c02cd6919994b3339360e",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IArbitrationCaseManager.sol",
+        "currentSHA256": "35b1db3042ad71caafec1ac1e71979e508bc764dfc9f3e85f4dab4fa3a775969",
+        "v3SourceSHA256": "35b1db3042ad71caafec1ac1e71979e508bc764dfc9f3e85f4dab4fa3a775969",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IAtomCore.sol",
+        "currentSHA256": "c018dc734b35602cb339ac470222ebf2613239958d53ab7cbdd100d356b14ce5",
+        "v3SourceSHA256": "c018dc734b35602cb339ac470222ebf2613239958d53ab7cbdd100d356b14ce5",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IIntentValidator.sol",
+        "currentSHA256": "7e1a6775db806efdd53231365ddd2760e175c84b588fd1d8c07cb792c2005225",
+        "v3SourceSHA256": "7e1a6775db806efdd53231365ddd2760e175c84b588fd1d8c07cb792c2005225",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IProtocolConfigRegistry.sol",
+        "currentSHA256": "6d8c3e289820b80bb49da1a396062eb6b98b1013a168728925a5fc27aa7d3a5a",
+        "v3SourceSHA256": "6d8c3e289820b80bb49da1a396062eb6b98b1013a168728925a5fc27aa7d3a5a",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IProtocolModule.sol",
+        "currentSHA256": "bf6ef937268117d2871a053c2b92f6fd784287fbfa57308550f5ff18e139114e",
+        "v3SourceSHA256": "bf6ef937268117d2871a053c2b92f6fd784287fbfa57308550f5ff18e139114e",
+        "matches": true
+      },
+      {
+        "file": "src/libraries/ATPConstants.sol",
+        "currentSHA256": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed",
+        "v3SourceSHA256": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed",
+        "matches": true
+      },
+      {
+        "file": "src/libraries/ATPHashing.sol",
+        "currentSHA256": "ab990d69f2ef4af4b44674f9c455314e1628cb0c7b0180a31173148e382a163c",
+        "v3SourceSHA256": "ab990d69f2ef4af4b44674f9c455314e1628cb0c7b0180a31173148e382a163c",
+        "matches": true
+      },
+      {
+        "file": "src/types/ATPTypes.sol",
+        "currentSHA256": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376",
+        "v3SourceSHA256": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "currentSHA256": "478331c490a5bd4b63407f32e734b81bc928f05b895389791280a90faec464cd",
+        "v3SourceSHA256": "478331c490a5bd4b63407f32e734b81bc928f05b895389791280a90faec464cd",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+        "currentSHA256": "cb7aa825f8bb2dacb248ae5e62d31c603640fcce0923e07bcb5b8aa35bd7b430",
+        "v3SourceSHA256": "cb7aa825f8bb2dacb248ae5e62d31c603640fcce0923e07bcb5b8aa35bd7b430",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+        "currentSHA256": "52dd80bc21c30697d6080e3aba42e4e51b3f9a670c75662cb491f7e714ac252b",
+        "v3SourceSHA256": "52dd80bc21c30697d6080e3aba42e4e51b3f9a670c75662cb491f7e714ac252b",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+        "currentSHA256": "47fe4b9580584c9fc38afb02874f25ded21d1a15dce25ffe0eaec3a4423e53ed",
+        "v3SourceSHA256": "47fe4b9580584c9fc38afb02874f25ded21d1a15dce25ffe0eaec3a4423e53ed",
+        "matches": true
+      },
+      {
+        "file": "src/config/ProtocolConfigRegistry.sol",
+        "currentSHA256": "a6af75605a3af28653174bd70ef5e6d19698819e54da148a472349b7da65b4f7",
+        "v3SourceSHA256": "a6af75605a3af28653174bd70ef5e6d19698819e54da148a472349b7da65b4f7",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IAssetRegistry.sol",
+        "currentSHA256": "1f91821a57b9ecae709652642f8cc02cda4f6032869e3011e66f7cf0c5776766",
+        "v3SourceSHA256": "1f91821a57b9ecae709652642f8cc02cda4f6032869e3011e66f7cf0c5776766",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IEscrowVault.sol",
+        "currentSHA256": "c37f6df776c3362ee70acee0ab22b594b019ff5b78f34bfb61e95e92001af9d5",
+        "v3SourceSHA256": "c37f6df776c3362ee70acee0ab22b594b019ff5b78f34bfb61e95e92001af9d5",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/ISettlementFeePolicy.sol",
+        "currentSHA256": "8d2c44f4bdd3574a901b55a6464f2adb4eabed5367292e8a363b1875e5a600b0",
+        "v3SourceSHA256": "8d2c44f4bdd3574a901b55a6464f2adb4eabed5367292e8a363b1875e5a600b0",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+        "currentSHA256": "4f3f2fef1a0a0514628c7bbce58e7ee03ba93eabc65db66ba36c652a992a4a9e",
+        "v3SourceSHA256": "4f3f2fef1a0a0514628c7bbce58e7ee03ba93eabc65db66ba36c652a992a4a9e",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+        "currentSHA256": "5a3c1b4405812d6254f27b32772d9b5e6ac9b8ce1adb7933bc60ed891418dec3",
+        "v3SourceSHA256": "5a3c1b4405812d6254f27b32772d9b5e6ac9b8ce1adb7933bc60ed891418dec3",
+        "matches": true
+      },
+      {
+        "file": "src/core/AtomCore.sol",
+        "currentSHA256": "93d4254afc2d83a522a7406aceb803aa95c0129058df212d164f110c299801fc",
+        "v3SourceSHA256": "93d4254afc2d83a522a7406aceb803aa95c0129058df212d164f110c299801fc",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IDelegationManager.sol",
+        "currentSHA256": "c488c96dcb089dd69eda853830f9525378b34a9cade79f07c4f89bbaf7bf46b0",
+        "v3SourceSHA256": "c488c96dcb089dd69eda853830f9525378b34a9cade79f07c4f89bbaf7bf46b0",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/ISettlementEngine.sol",
+        "currentSHA256": "a7361ac03d26873ab4bcb5378f91f0e6689275434f3361ee802caff18319c6a0",
+        "v3SourceSHA256": "a7361ac03d26873ab4bcb5378f91f0e6689275434f3361ee802caff18319c6a0",
+        "matches": true
+      },
+      {
+        "file": "src/settlement/SettlementFeePolicy.sol",
+        "currentSHA256": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895",
+        "v3SourceSHA256": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+        "currentSHA256": "8b407154bd72f635d18ceaab9fa4ee0b484343d47649c980f028ec31ab168c2d",
+        "v3SourceSHA256": "8b407154bd72f635d18ceaab9fa4ee0b484343d47649c980f028ec31ab168c2d",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+        "currentSHA256": "45ff28c7580ecc75fed86ff83e503d7ead0b757dd6febddd7ff9b634a7b3d447",
+        "v3SourceSHA256": "45ff28c7580ecc75fed86ff83e503d7ead0b757dd6febddd7ff9b634a7b3d447",
+        "matches": true
+      },
+      {
+        "file": "src/settlement/EscrowVault.sol",
+        "currentSHA256": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+        "v3SourceSHA256": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+        "matches": true
+      },
+      {
+        "file": "src/asset/AssetRegistry.sol",
+        "currentSHA256": "7f291feacc73e15506182b82d1b9bc0af64661fa0c3e0f3115ef2322a1355658",
+        "v3SourceSHA256": "7f291feacc73e15506182b82d1b9bc0af64661fa0c3e0f3115ef2322a1355658",
+        "matches": true
+      },
+      {
+        "file": "src/delegation/DelegationManager.sol",
+        "currentSHA256": "7e52cbb21707339b19d20d6d69539be0a4cc00a893ff095902e86aa07ac12db2",
+        "v3SourceSHA256": "7e52cbb21707339b19d20d6d69539be0a4cc00a893ff095902e86aa07ac12db2",
+        "matches": true
+      },
+      {
+        "file": "src/resolution/ArbitrationCaseManager.sol",
+        "currentSHA256": "63316ee0760a45fae2d8201d2c6d67d7f7e560a17a658626cf9b3c958355a741",
+        "v3SourceSHA256": "63316ee0760a45fae2d8201d2c6d67d7f7e560a17a658626cf9b3c958355a741",
+        "matches": true
+      },
+      {
+        "file": "src/resolution/ArbitrationAwardAuthority.sol",
+        "currentSHA256": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+        "v3SourceSHA256": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+        "matches": true
+      },
+      {
+        "file": "src/settlement/SettlementEngine.sol",
+        "currentSHA256": "6a146c591fba991172335951228be0afa6c173abdb169467f92081a57ddc4ba9",
+        "v3SourceSHA256": "6a146c591fba991172335951228be0afa6c173abdb169467f92081a57ddc4ba9",
+        "matches": true
+      },
+      {
+        "file": "src/automation/TimeExecutor.sol",
+        "currentSHA256": "49501e3fc21f27cd1375651668a4b49a0d033701f27c920b5f7eaa9736611d6b",
+        "v3SourceSHA256": "49501e3fc21f27cd1375651668a4b49a0d033701f27c920b5f7eaa9736611d6b",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+        "currentSHA256": "f3d7b60288b2ce86144142393ecf6ef82d51fda34f17d969937169546dba81e1",
+        "v3SourceSHA256": "f3d7b60288b2ce86144142393ecf6ef82d51fda34f17d969937169546dba81e1",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+        "currentSHA256": "81c4ea772dbd602117e313491a3ece4abfc4db95b24cb8ed3c8a1210d7c6f00e",
+        "v3SourceSHA256": "81c4ea772dbd602117e313491a3ece4abfc4db95b24cb8ed3c8a1210d7c6f00e",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+        "currentSHA256": "4497b7744407d6eedb35cddbe0ea309455aa41a2bd148163833d7f043082c92d",
+        "v3SourceSHA256": "4497b7744407d6eedb35cddbe0ea309455aa41a2bd148163833d7f043082c92d",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+        "currentSHA256": "09f145e1466aa07078447be26c4590c204579733d960a52da8c4c67eb139d463",
+        "v3SourceSHA256": "09f145e1466aa07078447be26c4590c204579733d960a52da8c4c67eb139d463",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/utils/Base64.sol",
+        "currentSHA256": "6bd8e37d698db0d7a2f1e83a0ea32ab4cd7c02d33129c888751c8cdc726460f3",
+        "v3SourceSHA256": "6bd8e37d698db0d7a2f1e83a0ea32ab4cd7c02d33129c888751c8cdc726460f3",
+        "matches": true
+      },
+      {
+        "file": "src/interfaces/IATPMetadataRegistry.sol",
+        "currentSHA256": "020fb3e8fe1225e8e337e8e0bbb2f48fbbeeb70bb5ba9eec881baff7b007de8c",
+        "v3SourceSHA256": "020fb3e8fe1225e8e337e8e0bbb2f48fbbeeb70bb5ba9eec881baff7b007de8c",
+        "matches": true
+      },
+      {
+        "file": "src/receipt/ATPReceipt.sol",
+        "currentSHA256": "6b6970e2147bc77fc5ea9011ecffc59612a5202909be0a8f9e0fc43d05a6542e",
+        "v3SourceSHA256": "6b6970e2147bc77fc5ea9011ecffc59612a5202909be0a8f9e0fc43d05a6542e",
+        "matches": true
+      },
+      {
+        "file": "src/metadata/ATPMetadataRegistry.sol",
+        "currentSHA256": "428338358fe58cade446958dd422fa01ce06e50c4bf1fe95dcbf9f2c3b9c005e",
+        "v3SourceSHA256": "428338358fe58cade446958dd422fa01ce06e50c4bf1fe95dcbf9f2c3b9c005e",
+        "matches": true
+      },
+      {
+        "file": "lib/openzeppelin-contracts/contracts/proxy/Clones.sol",
+        "currentSHA256": "985ede7b87c8b1e14be3f5e776501c6d2acf2980fbb9000630d8f90128aaa93c",
+        "v3SourceSHA256": "985ede7b87c8b1e14be3f5e776501c6d2acf2980fbb9000630d8f90128aaa93c",
+        "matches": true
+      },
+      {
+        "file": "src/delegation/SessionExecutor.sol",
+        "currentSHA256": "2d1b46506862d5fd56ccd77ff34d11bd2e1ba15f2129cb1df13760b075841d5f",
+        "v3SourceSHA256": "2d1b46506862d5fd56ccd77ff34d11bd2e1ba15f2129cb1df13760b075841d5f",
+        "matches": true
+      },
+      {
+        "file": "src/delegation/SessionExecutorFactory.sol",
+        "currentSHA256": "657a1730217d8ebdef0963411dc36574f6262497718bd0ea73f1e0c9b28eafce",
+        "v3SourceSHA256": "657a1730217d8ebdef0963411dc36574f6262497718bd0ea73f1e0c9b28eafce",
+        "matches": true
+      }
+    ]
+  },
+  "validateDirectEthCallLimitations": [
+    "Not Core pause/activeConfigId/replay validation",
+    "Not ERC20 allowance/balance/exact transfer validation",
+    "Not AssetRegistry reserve validation",
+    "Not activation or settlement execution",
+    "Not controller independence proof"
+  ]
+}

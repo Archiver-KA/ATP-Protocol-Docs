@@ -1,0 +1,279 @@
+{
+  "schema": "atp-v24-award-harness-review-v1",
+  "capturedAtUtc": "2026-09-18T07:17:56.990574+00:00",
+  "method": "Read-only self-review by harness author, not an independent external audit",
+  "compilerInvocations": 0,
+  "proofInvocations": 0,
+  "repositoryInputs": {
+    "formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol": {
+      "sha256": "531268db6a1144c62e5950f6c555bb0cce77c4ca44d3a187cab912cdc9b81bbc",
+      "bytes": 11226
+    },
+    "formal/atp-v24/source-proof-award/README.md": {
+      "sha256": "77311b986eb49aaf2b9b2b711864fd4087eeaa8105b77a25c764e0f5ba2b39f7",
+      "bytes": 6501
+    },
+    "formal/atp-v24/source-proof-award/preparation.json": {
+      "sha256": "b992d3e70a6e6b1b78142e0bd28ca2ebd81d1f48c198cdf521d423c987a3e067",
+      "bytes": 3476
+    },
+    "src/resolution/ArbitrationAwardAuthority.sol": {
+      "sha256": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+      "bytes": 4597
+    },
+    "src/resolution/ArbitrationCaseManager.sol": {
+      "sha256": "63316ee0760a45fae2d8201d2c6d67d7f7e560a17a658626cf9b3c958355a741",
+      "bytes": 37248
+    },
+    "src/interfaces/IArbitrationCaseManager.sol": {
+      "sha256": "35b1db3042ad71caafec1ac1e71979e508bc764dfc9f3e85f4dab4fa3a775969",
+      "bytes": 5907
+    },
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol": {
+      "sha256": "9b6a003f5231c7c0ce500d8eb157e2154c1a0e040ac8a99e9c0c3c15d1d1e40f",
+      "bytes": 2322
+    },
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol": {
+      "sha256": "3ee4a67ad61ff87af3f3affec2a4ceed9c81c2c0d3d35caadf1353929979b37a",
+      "bytes": 7905
+    },
+    "formal/atp-v24/toolchain/halmos/README.md": {
+      "sha256": "9388b18d0def26c75bef868c9c7af9d43b06ab5b611f0c9d28d7bfcee6bb2eb3",
+      "bytes": 5119
+    },
+    "formal/atp-v24/toolchain/halmos/installed-files.json": {
+      "sha256": "1b38cfc324195e75608108412840c41d969a3333b41e1b9e07e17e0ee11bec26",
+      "bytes": 1038583
+    },
+    "formal/atp-v24/toolchain/halmos/installed-freeze.txt": {
+      "sha256": "c7059cbf1b0f106db3081a11392140cb64969d1058258ec898190d09b0b0ea6b",
+      "bytes": 335
+    },
+    "formal/atp-v24/toolchain/halmos/source-proof-runner.py": {
+      "sha256": "c613ba52b80cd79aa6cedad2a751e18aae2ed3c58eaa6c8c7032df03a118a0a9",
+      "bytes": 8545
+    },
+    "formal/atp-v24/toolchain/halmos/source-proof-worker.py": {
+      "sha256": "b815cb460fa413721fc3f8336c42ed7981f204c04159b05cc52e15299384a881",
+      "bytes": 15209
+    }
+  },
+  "repositoryInputsUnchangedDuringCapture": true,
+  "installedHalmosSources": [
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/sevm.py",
+      "sha256": "89c29b200c4e94ef4321243d6eb801d1c4b36ca9504f1d822cfd0bcbd5e0edc4",
+      "bytes": 128005,
+      "matchesInstalledManifest": true,
+      "readCommand": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "--",
+        "cat",
+        "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/sevm.py"
+      ],
+      "anchors": [
+        {
+          "pattern": "def sha3_hash(",
+          "lines": [
+            1467
+          ]
+        },
+        {
+          "pattern": "def sha3_expr(",
+          "lines": [
+            1488
+          ]
+        },
+        {
+          "pattern": "def sha3_data(",
+          "lines": [
+            1502
+          ]
+        },
+        {
+          "pattern": "def assume_sha3_distinct(",
+          "lines": [
+            1542
+          ]
+        },
+        {
+          "pattern": "def resolve_prank(",
+          "lines": [
+            1294
+          ]
+        },
+        {
+          "pattern": "self.path.append(ULE(sha3_expr",
+          "lines": [
+            1524
+          ]
+        },
+        {
+          "pattern": "if byte_length(data) > 128:",
+          "lines": [
+            1510
+          ]
+        },
+        {
+          "pattern": "sha3_expr_core = Extract(159, 0, sha3_expr)",
+          "lines": [
+            1559
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/cheatcodes.py",
+      "sha256": "e843a3a13afc5a004d5e354e4de63ee7d53b55e19339151c0e8e5bde63a3a019",
+      "bytes": 51977,
+      "matchesInstalledManifest": true,
+      "readCommand": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "--",
+        "cat",
+        "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/cheatcodes.py"
+      ],
+      "anchors": [
+        {
+          "pattern": "class Prank:",
+          "lines": [
+            159
+          ]
+        },
+        {
+          "pattern": "def lookup(",
+          "lines": [
+            189
+          ]
+        },
+        {
+          "pattern": "def prank(",
+          "lines": [
+            205
+          ]
+        },
+        {
+          "pattern": "elif funsig == hevm_cheat_code.assume_sig:",
+          "lines": [
+            1119
+          ]
+        },
+        {
+          "pattern": "elif funsig == hevm_cheat_code.prank_sig:",
+          "lines": [
+            1149
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/calldata.py",
+      "sha256": "9fb278350725cf4469eff019705db09c7d4424b9d3474242b99bf8cfa41895bf",
+      "bytes": 10413,
+      "matchesInstalledManifest": true,
+      "readCommand": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "--",
+        "cat",
+        "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/calldata.py"
+      ],
+      "anchors": [
+        {
+          "pattern": "def encode(",
+          "lines": [
+            191
+          ]
+        },
+        {
+          "pattern": "return EncodingResult([BitVec(new_symbol, 256)], 32, True)",
+          "lines": [
+            243
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/__main__.py",
+      "sha256": "49adc2f633fd56d3900c8990bdd99de26e25314716f31c1e9f7d4b16d9296876",
+      "bytes": 62644,
+      "matchesInstalledManifest": true,
+      "readCommand": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "--",
+        "cat",
+        "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/__main__.py"
+      ],
+      "anchors": [
+        {
+          "pattern": "class TestResult:",
+          "lines": [
+            164
+          ]
+        },
+        {
+          "pattern": "normal += 1",
+          "lines": [
+            1125
+          ]
+        },
+        {
+          "pattern": "elif normal == 0:",
+          "lines": [
+            1188
+          ]
+        },
+        {
+          "pattern": "num_paths: tuple[int, int, int]",
+          "lines": [
+            169
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/solve.py",
+      "sha256": "bf481deb6a8d82c35cec80354162556c4eb025fa42bf92bfa15d7b7a567f175a",
+      "bytes": 20621,
+      "matchesInstalledManifest": true,
+      "readCommand": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu",
+        "--",
+        "cat",
+        "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/solve.py"
+      ],
+      "anchors": [
+        {
+          "pattern": "def refine(",
+          "lines": [
+            294,
+            596
+          ]
+        },
+        {
+          "pattern": "def is_model_valid(",
+          "lines": [
+            496
+          ]
+        },
+        {
+          "pattern": "if result == sat and not model.is_valid",
+          "lines": [
+            572
+          ]
+        }
+      ]
+    }
+  ],
+  "excerptsSha256": "28220f0cccb9320c999b79f5fabd8297218ce7694f562cd9a9ea168b27aa39c9",
+  "captureScriptSha256": "363d9d91819d8c9e3d5aa5fe4f22724fb943f03742ab8fc156574653096dbb30"
+}

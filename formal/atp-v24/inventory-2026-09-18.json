@@ -1,0 +1,4217 @@
+{
+  "schema": "atp-v24-formal-inventory-v1",
+  "createdAtUtc": "2026-09-18T06:21:49.993560+00:00",
+  "claim": "INVENTORY_ONLY_NOT_FORMAL_PROOF",
+  "scriptSha256": "121a81ac281a2b227ee26f8ce69e210b0573d38605a670ebd311a2ec9457f4c3",
+  "historicalSourceManifest": {
+    "path": "formal/atp-candidate/manifest/candidate-source-manifest.sha256",
+    "sha256": "ae1ef27932bb3250e48792e4d766874de60d9027b68aabe1ef0b2c610e580329",
+    "entries": 697,
+    "changed": [
+      "script/DeployATP.s.sol",
+      "src/asset/AssetRegistry.sol",
+      "src/automation/TimeExecutor.sol",
+      "src/config/ProtocolConfigRegistry.sol",
+      "src/core/AtomCore.sol",
+      "src/core/IntentValidator.sol",
+      "src/delegation/DelegationManager.sol",
+      "src/delegation/SessionExecutor.sol",
+      "src/interfaces/IAtomCore.sol",
+      "src/interfaces/IEscrowVault.sol",
+      "src/interfaces/IIntentValidator.sol",
+      "src/interfaces/IProtocolConfigRegistry.sol",
+      "src/interfaces/ISettlementEngine.sol",
+      "src/interfaces/ISettlementFeePolicy.sol",
+      "src/libraries/ATPConstants.sol",
+      "src/libraries/ATPHashing.sol",
+      "src/receipt/ATPReceipt.sol",
+      "src/resolution/ResolutionManager.sol",
+      "src/settlement/EscrowVault.sol",
+      "src/settlement/SettlementEngine.sol",
+      "src/settlement/SettlementFeePolicy.sol",
+      "src/types/ATPTypes.sol"
+    ],
+    "unchanged": [
+      "foundry.toml",
+      "lib/forge-std/.gitattributes",
+      "lib/forge-std/.github/CODEOWNERS",
+      "lib/forge-std/.github/dependabot.yml",
+      "lib/forge-std/.github/workflows/ci.yml",
+      "lib/forge-std/.github/workflows/sync.yml",
+      "lib/forge-std/.gitignore",
+      "lib/forge-std/CONTRIBUTING.md",
+      "lib/forge-std/foundry.toml",
+      "lib/forge-std/LICENSE-APACHE",
+      "lib/forge-std/LICENSE-MIT",
+      "lib/forge-std/package.json",
+      "lib/forge-std/README.md",
+      "lib/forge-std/RELEASE_CHECKLIST.md",
+      "lib/forge-std/scripts/vm.py",
+      "lib/forge-std/src/Base.sol",
+      "lib/forge-std/src/Config.sol",
+      "lib/forge-std/src/console.sol",
+      "lib/forge-std/src/console2.sol",
+      "lib/forge-std/src/interfaces/IERC1155.sol",
+      "lib/forge-std/src/interfaces/IERC165.sol",
+      "lib/forge-std/src/interfaces/IERC20.sol",
+      "lib/forge-std/src/interfaces/IERC4626.sol",
+      "lib/forge-std/src/interfaces/IERC6909.sol",
+      "lib/forge-std/src/interfaces/IERC721.sol",
+      "lib/forge-std/src/interfaces/IERC7540.sol",
+      "lib/forge-std/src/interfaces/IERC7575.sol",
+      "lib/forge-std/src/interfaces/IMulticall3.sol",
+      "lib/forge-std/src/LibVariable.sol",
+      "lib/forge-std/src/safeconsole.sol",
+      "lib/forge-std/src/Script.sol",
+      "lib/forge-std/src/StdAssertions.sol",
+      "lib/forge-std/src/StdChains.sol",
+      "lib/forge-std/src/StdCheats.sol",
+      "lib/forge-std/src/StdConfig.sol",
+      "lib/forge-std/src/StdConstants.sol",
+      "lib/forge-std/src/StdError.sol",
+      "lib/forge-std/src/StdInvariant.sol",
+      "lib/forge-std/src/StdJson.sol",
+      "lib/forge-std/src/StdMath.sol",
+      "lib/forge-std/src/StdStorage.sol",
+      "lib/forge-std/src/StdStyle.sol",
+      "lib/forge-std/src/StdToml.sol",
+      "lib/forge-std/src/StdUtils.sol",
+      "lib/forge-std/src/Test.sol",
+      "lib/forge-std/src/Vm.sol",
+      "lib/forge-std/test/CommonBase.t.sol",
+      "lib/forge-std/test/compilation/CompilationScript.sol",
+      "lib/forge-std/test/compilation/CompilationScriptBase.sol",
+      "lib/forge-std/test/compilation/CompilationTest.sol",
+      "lib/forge-std/test/compilation/CompilationTestBase.sol",
+      "lib/forge-std/test/Config.t.sol",
+      "lib/forge-std/test/fixtures/broadcast.log.json",
+      "lib/forge-std/test/fixtures/config.toml",
+      "lib/forge-std/test/fixtures/test.json",
+      "lib/forge-std/test/fixtures/test.toml",
+      "lib/forge-std/test/LibVariable.t.sol",
+      "lib/forge-std/test/StdAssertions.t.sol",
+      "lib/forge-std/test/StdChains.t.sol",
+      "lib/forge-std/test/StdCheats.t.sol",
+      "lib/forge-std/test/StdConstants.t.sol",
+      "lib/forge-std/test/StdError.t.sol",
+      "lib/forge-std/test/StdJson.t.sol",
+      "lib/forge-std/test/StdMath.t.sol",
+      "lib/forge-std/test/StdStorage.t.sol",
+      "lib/forge-std/test/StdStyle.t.sol",
+      "lib/forge-std/test/StdToml.t.sol",
+      "lib/forge-std/test/StdUtils.t.sol",
+      "lib/forge-std/test/Vm.t.sol",
+      "lib/openzeppelin-contracts/.changeset/config.json",
+      "lib/openzeppelin-contracts/.codecov.yml",
+      "lib/openzeppelin-contracts/.editorconfig",
+      "lib/openzeppelin-contracts/.eslintrc",
+      "lib/openzeppelin-contracts/.github/actions/gas-compare/action.yml",
+      "lib/openzeppelin-contracts/.github/actions/setup/action.yml",
+      "lib/openzeppelin-contracts/.github/actions/storage-layout/action.yml",
+      "lib/openzeppelin-contracts/.github/ISSUE_TEMPLATE/bug_report.md",
+      "lib/openzeppelin-contracts/.github/ISSUE_TEMPLATE/config.yml",
+      "lib/openzeppelin-contracts/.github/ISSUE_TEMPLATE/feature_request.md",
+      "lib/openzeppelin-contracts/.github/PULL_REQUEST_TEMPLATE.md",
+      "lib/openzeppelin-contracts/.github/workflows/actionlint.yml",
+      "lib/openzeppelin-contracts/.github/workflows/changeset.yml",
+      "lib/openzeppelin-contracts/.github/workflows/checks.yml",
+      "lib/openzeppelin-contracts/.github/workflows/docs.yml",
+      "lib/openzeppelin-contracts/.github/workflows/formal-verification.yml",
+      "lib/openzeppelin-contracts/.github/workflows/release-cycle.yml",
+      "lib/openzeppelin-contracts/.github/workflows/upgradeable.yml",
+      "lib/openzeppelin-contracts/.gitignore",
+      "lib/openzeppelin-contracts/.gitmodules",
+      "lib/openzeppelin-contracts/.mocharc.js",
+      "lib/openzeppelin-contracts/.prettierrc",
+      "lib/openzeppelin-contracts/.solcover.js",
+      "lib/openzeppelin-contracts/audits/2017-03.md",
+      "lib/openzeppelin-contracts/audits/2018-10.pdf",
+      "lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+      "lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+      "lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+      "lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+      "lib/openzeppelin-contracts/audits/README.md",
+      "lib/openzeppelin-contracts/certora/.gitignore",
+      "lib/openzeppelin-contracts/certora/diff/access_manager_AccessManager.sol.patch",
+      "lib/openzeppelin-contracts/certora/harnesses/AccessControlDefaultAdminRulesHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/AccessControlHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/DoubleEndedQueueHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/EnumerableMapHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/EnumerableSetHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/ERC20FlashMintHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/ERC20PermitHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/ERC20WrapperHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/ERC3156FlashBorrowerHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/ERC721Harness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/ERC721ReceiverHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/InitializableHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/Ownable2StepHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/OwnableHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/PausableHarness.sol",
+      "lib/openzeppelin-contracts/certora/harnesses/TimelockControllerHarness.sol",
+      "lib/openzeppelin-contracts/certora/Makefile",
+      "lib/openzeppelin-contracts/certora/README.md",
+      "lib/openzeppelin-contracts/certora/reports/2021-10.pdf",
+      "lib/openzeppelin-contracts/certora/reports/2022-03.pdf",
+      "lib/openzeppelin-contracts/certora/reports/2022-05.pdf",
+      "lib/openzeppelin-contracts/certora/run.js",
+      "lib/openzeppelin-contracts/certora/specs.json",
+      "lib/openzeppelin-contracts/certora/specs/AccessControl.spec",
+      "lib/openzeppelin-contracts/certora/specs/AccessControlDefaultAdminRules.spec",
+      "lib/openzeppelin-contracts/certora/specs/DoubleEndedQueue.spec",
+      "lib/openzeppelin-contracts/certora/specs/EnumerableMap.spec",
+      "lib/openzeppelin-contracts/certora/specs/EnumerableSet.spec",
+      "lib/openzeppelin-contracts/certora/specs/ERC20.spec",
+      "lib/openzeppelin-contracts/certora/specs/ERC20FlashMint.spec",
+      "lib/openzeppelin-contracts/certora/specs/ERC20Wrapper.spec",
+      "lib/openzeppelin-contracts/certora/specs/ERC721.spec",
+      "lib/openzeppelin-contracts/certora/specs/helpers/helpers.spec",
+      "lib/openzeppelin-contracts/certora/specs/Initializable.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IAccessControl.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IAccessControlDefaultAdminRules.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IERC20.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IERC2612.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IERC3156FlashBorrower.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IERC3156FlashLender.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IERC5313.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IERC721.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IERC721Receiver.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IOwnable.spec",
+      "lib/openzeppelin-contracts/certora/specs/methods/IOwnable2Step.spec",
+      "lib/openzeppelin-contracts/certora/specs/Ownable.spec",
+      "lib/openzeppelin-contracts/certora/specs/Ownable2Step.spec",
+      "lib/openzeppelin-contracts/certora/specs/Pausable.spec",
+      "lib/openzeppelin-contracts/certora/specs/TimelockController.spec",
+      "lib/openzeppelin-contracts/CHANGELOG.md",
+      "lib/openzeppelin-contracts/CODE_OF_CONDUCT.md",
+      "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "lib/openzeppelin-contracts/contracts/access/extensions/AccessControlDefaultAdminRules.sol",
+      "lib/openzeppelin-contracts/contracts/access/extensions/AccessControlEnumerable.sol",
+      "lib/openzeppelin-contracts/contracts/access/extensions/IAccessControlDefaultAdminRules.sol",
+      "lib/openzeppelin-contracts/contracts/access/extensions/IAccessControlEnumerable.sol",
+      "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+      "lib/openzeppelin-contracts/contracts/access/manager/AccessManaged.sol",
+      "lib/openzeppelin-contracts/contracts/access/manager/AccessManager.sol",
+      "lib/openzeppelin-contracts/contracts/access/manager/AuthorityUtils.sol",
+      "lib/openzeppelin-contracts/contracts/access/manager/IAccessManaged.sol",
+      "lib/openzeppelin-contracts/contracts/access/manager/IAccessManager.sol",
+      "lib/openzeppelin-contracts/contracts/access/manager/IAuthority.sol",
+      "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+      "lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol",
+      "lib/openzeppelin-contracts/contracts/access/README.adoc",
+      "lib/openzeppelin-contracts/contracts/finance/README.adoc",
+      "lib/openzeppelin-contracts/contracts/finance/VestingWallet.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorCountingSimple.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorPreventLateQuorum.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorStorage.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockAccess.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockCompound.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotes.sol",
+      "lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol",
+      "lib/openzeppelin-contracts/contracts/governance/Governor.sol",
+      "lib/openzeppelin-contracts/contracts/governance/IGovernor.sol",
+      "lib/openzeppelin-contracts/contracts/governance/README.adoc",
+      "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+      "lib/openzeppelin-contracts/contracts/governance/utils/IVotes.sol",
+      "lib/openzeppelin-contracts/contracts/governance/utils/Votes.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1155.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1155MetadataURI.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1155Receiver.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1363Receiver.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1363Spender.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1820Implementer.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1820Registry.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC20Metadata.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC2309.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC2612.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC2981.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC3156.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC3156FlashBorrower.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC3156FlashLender.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC4626.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC4906.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC5313.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC5805.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC6372.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC721.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC721Enumerable.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC721Metadata.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC721Receiver.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC777.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC777Recipient.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC777Sender.sol",
+      "lib/openzeppelin-contracts/contracts/interfaces/README.adoc",
+      "lib/openzeppelin-contracts/contracts/metatx/ERC2771Context.sol",
+      "lib/openzeppelin-contracts/contracts/metatx/ERC2771Forwarder.sol",
+      "lib/openzeppelin-contracts/contracts/metatx/README.adoc",
+      "lib/openzeppelin-contracts/contracts/mocks/AccessManagedTarget.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ArraysMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/AuthorityMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/Base64Dirty.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/CallReceiverMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/compound/CompTimelock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ContextMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/access-control/AccessControlERC20MintBase.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/access-control/AccessControlERC20MintMissing.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/access-control/AccessControlERC20MintOnlyRole.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/access-control/AccessManagedERC20MintBase.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/access-control/MyContractOwnable.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/ERC20WithAutoMinerReward.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/ERC4626Fees.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/governance/MyGovernor.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/governance/MyToken.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/governance/MyTokenTimestampBased.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/docs/governance/MyTokenWrapped.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/DummyImplementation.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/EIP712Verifier.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ERC1271WalletMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ERC165/ERC165InterfacesSupported.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ERC165/ERC165MaliciousData.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ERC165/ERC165MissingData.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ERC165/ERC165NotSupported.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ERC165/ERC165ReturnBomb.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ERC2771ContextMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ERC3156FlashBorrowerMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/EtherReceiverMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/governance/GovernorMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/governance/GovernorPreventLateQuorumMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/governance/GovernorStorageMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/governance/GovernorTimelockAccessMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/governance/GovernorTimelockCompoundMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/governance/GovernorTimelockControlMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/governance/GovernorVoteMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/governance/GovernorWithParamsMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/InitializableMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/MulticallTest.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/MultipleInheritanceInitializableMocks.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/PausableMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/proxy/BadBeacon.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/proxy/ClashingImplementation.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/proxy/UUPSUpgradeableMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ReentrancyAttack.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/ReentrancyMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/RegressionImplementation.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/SingleInheritanceInitializableMocks.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/Stateless.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/StorageSlotMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/TimelockReentrant.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC1155ReceiverMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20ApprovalMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20DecimalsMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20ExcessDecimalsMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20FlashMintMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20ForceApproveMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20Mock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20MulticallMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20NoReturnMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20Reentrant.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20ReturnFalseMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC20VotesLegacyMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC4626LimitsMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC4626Mock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC4626OffsetMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC4646FeesMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC721ConsecutiveEnumerableMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC721ConsecutiveMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC721ReceiverMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/ERC721URIStorageMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/token/VotesTimestamp.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/UpgradeableBeaconMock.sol",
+      "lib/openzeppelin-contracts/contracts/mocks/VotesMock.sol",
+      "lib/openzeppelin-contracts/contracts/package.json",
+      "lib/openzeppelin-contracts/contracts/proxy/beacon/BeaconProxy.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/Clones.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/README.adoc",
+      "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol",
+      "lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "lib/openzeppelin-contracts/contracts/token/common/ERC2981.sol",
+      "lib/openzeppelin-contracts/contracts/token/common/README.adoc",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/ERC1155.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/extensions/ERC1155Burnable.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/extensions/ERC1155Pausable.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/extensions/ERC1155Supply.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/extensions/ERC1155URIStorage.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/extensions/IERC1155MetadataURI.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/IERC1155.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/IERC1155Receiver.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/README.adoc",
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Capped.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20FlashMint.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Pausable.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Votes.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Wrapper.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC4626.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/README.adoc",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Burnable.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Consecutive.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Enumerable.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Pausable.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Royalty.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721URIStorage.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Votes.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Wrapper.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Enumerable.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/README.adoc",
+      "lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Holder.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Arrays.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Base64.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Create2.sol",
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/MerkleProof.sol",
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+      "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165Checker.sol",
+      "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+      "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+      "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol",
+      "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Multicall.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Nonces.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+      "lib/openzeppelin-contracts/contracts/utils/README.adoc",
+      "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+      "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "lib/openzeppelin-contracts/contracts/utils/structs/BitMaps.sol",
+      "lib/openzeppelin-contracts/contracts/utils/structs/Checkpoints.sol",
+      "lib/openzeppelin-contracts/contracts/utils/structs/DoubleEndedQueue.sol",
+      "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableMap.sol",
+      "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol",
+      "lib/openzeppelin-contracts/contracts/utils/types/Time.sol",
+      "lib/openzeppelin-contracts/contracts/vendor/compound/ICompoundTimelock.sol",
+      "lib/openzeppelin-contracts/contracts/vendor/compound/LICENSE",
+      "lib/openzeppelin-contracts/CONTRIBUTING.md",
+      "lib/openzeppelin-contracts/docs/antora.yml",
+      "lib/openzeppelin-contracts/docs/config.js",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/access-control-multiple.svg",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/access-manager.svg",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/access-manager-functions.svg",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-attack.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-attack-3a.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-attack-3b.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-attack-6.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-deposit.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-mint.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-rate-linear.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-rate-loglog.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/erc4626-rate-loglogext.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/tally-exec.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/images/tally-vote.png",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/nav.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/access-control.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/backwards-compatibility.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/crowdsales.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/drafts.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/erc1155.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/erc20.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/erc20-supply.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/erc4626.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/erc721.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/extending-contracts.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/faq.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/governance.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/index.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/tokens.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/upgradeable.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/utilities.adoc",
+      "lib/openzeppelin-contracts/docs/modules/ROOT/pages/wizard.adoc",
+      "lib/openzeppelin-contracts/docs/README.md",
+      "lib/openzeppelin-contracts/docs/templates/contract.hbs",
+      "lib/openzeppelin-contracts/docs/templates/helpers.js",
+      "lib/openzeppelin-contracts/docs/templates/page.hbs",
+      "lib/openzeppelin-contracts/docs/templates/properties.js",
+      "lib/openzeppelin-contracts/foundry.toml",
+      "lib/openzeppelin-contracts/GUIDELINES.md",
+      "lib/openzeppelin-contracts/hardhat.config.js",
+      "lib/openzeppelin-contracts/hardhat/env-artifacts.js",
+      "lib/openzeppelin-contracts/hardhat/env-contract.js",
+      "lib/openzeppelin-contracts/hardhat/ignore-unreachable-warnings.js",
+      "lib/openzeppelin-contracts/hardhat/skip-foundry-tests.js",
+      "lib/openzeppelin-contracts/hardhat/task-test-get-files.js",
+      "lib/openzeppelin-contracts/lib/erc4626-tests/ERC4626.prop.sol",
+      "lib/openzeppelin-contracts/lib/erc4626-tests/ERC4626.test.sol",
+      "lib/openzeppelin-contracts/lib/erc4626-tests/LICENSE",
+      "lib/openzeppelin-contracts/lib/erc4626-tests/README.md",
+      "lib/openzeppelin-contracts/lib/forge-std/.github/workflows/ci.yml",
+      "lib/openzeppelin-contracts/lib/forge-std/.gitignore",
+      "lib/openzeppelin-contracts/lib/forge-std/.gitmodules",
+      "lib/openzeppelin-contracts/lib/forge-std/foundry.toml",
+      "lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/.gitignore",
+      "lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/default.nix",
+      "lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/demo/demo.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/LICENSE",
+      "lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/Makefile",
+      "lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/package.json",
+      "lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/src/test.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/LICENSE-APACHE",
+      "lib/openzeppelin-contracts/lib/forge-std/LICENSE-MIT",
+      "lib/openzeppelin-contracts/lib/forge-std/package.json",
+      "lib/openzeppelin-contracts/lib/forge-std/README.md",
+      "lib/openzeppelin-contracts/lib/forge-std/src/Base.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/console.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/console2.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/interfaces/IERC1155.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/interfaces/IERC165.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/interfaces/IERC20.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/interfaces/IERC4626.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/interfaces/IERC721.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/Script.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/StdAssertions.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/StdChains.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/StdCheats.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/StdError.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/StdJson.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/StdMath.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/StdStorage.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/StdUtils.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/Test.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/src/Vm.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/compilation/CompilationScript.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/compilation/CompilationScriptBase.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/compilation/CompilationTest.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/compilation/CompilationTestBase.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/fixtures/broadcast.log.json",
+      "lib/openzeppelin-contracts/lib/forge-std/test/StdAssertions.t.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/StdChains.t.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/StdCheats.t.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/StdError.t.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/StdMath.t.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/StdStorage.t.sol",
+      "lib/openzeppelin-contracts/lib/forge-std/test/StdUtils.t.sol",
+      "lib/openzeppelin-contracts/lib/halmos-cheatcodes/LICENSE",
+      "lib/openzeppelin-contracts/lib/halmos-cheatcodes/README.md",
+      "lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/SVM.sol",
+      "lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/SymTest.sol",
+      "lib/openzeppelin-contracts/LICENSE",
+      "lib/openzeppelin-contracts/logo.svg",
+      "lib/openzeppelin-contracts/netlify.toml",
+      "lib/openzeppelin-contracts/package.json",
+      "lib/openzeppelin-contracts/package-lock.json",
+      "lib/openzeppelin-contracts/README.md",
+      "lib/openzeppelin-contracts/RELEASING.md",
+      "lib/openzeppelin-contracts/remappings.txt",
+      "lib/openzeppelin-contracts/renovate.json",
+      "lib/openzeppelin-contracts/requirements.txt",
+      "lib/openzeppelin-contracts/scripts/checks/compareGasReports.js",
+      "lib/openzeppelin-contracts/scripts/checks/compare-layout.js",
+      "lib/openzeppelin-contracts/scripts/checks/extract-layout.js",
+      "lib/openzeppelin-contracts/scripts/checks/generation.sh",
+      "lib/openzeppelin-contracts/scripts/checks/inheritance-ordering.js",
+      "lib/openzeppelin-contracts/scripts/generate/format-lines.js",
+      "lib/openzeppelin-contracts/scripts/generate/run.js",
+      "lib/openzeppelin-contracts/scripts/generate/templates/Checkpoints.js",
+      "lib/openzeppelin-contracts/scripts/generate/templates/Checkpoints.opts.js",
+      "lib/openzeppelin-contracts/scripts/generate/templates/Checkpoints.t.js",
+      "lib/openzeppelin-contracts/scripts/generate/templates/conversion.js",
+      "lib/openzeppelin-contracts/scripts/generate/templates/EnumerableMap.js",
+      "lib/openzeppelin-contracts/scripts/generate/templates/EnumerableSet.js",
+      "lib/openzeppelin-contracts/scripts/generate/templates/SafeCast.js",
+      "lib/openzeppelin-contracts/scripts/generate/templates/StorageSlot.js",
+      "lib/openzeppelin-contracts/scripts/gen-nav.js",
+      "lib/openzeppelin-contracts/scripts/git-user-config.sh",
+      "lib/openzeppelin-contracts/scripts/helpers.js",
+      "lib/openzeppelin-contracts/scripts/prepack.sh",
+      "lib/openzeppelin-contracts/scripts/prepare-docs.sh",
+      "lib/openzeppelin-contracts/scripts/release/format-changelog.js",
+      "lib/openzeppelin-contracts/scripts/release/synchronize-versions.js",
+      "lib/openzeppelin-contracts/scripts/release/update-comment.js",
+      "lib/openzeppelin-contracts/scripts/release/version.sh",
+      "lib/openzeppelin-contracts/scripts/release/workflow/exit-prerelease.sh",
+      "lib/openzeppelin-contracts/scripts/release/workflow/github-release.js",
+      "lib/openzeppelin-contracts/scripts/release/workflow/integrity-check.sh",
+      "lib/openzeppelin-contracts/scripts/release/workflow/pack.sh",
+      "lib/openzeppelin-contracts/scripts/release/workflow/publish.sh",
+      "lib/openzeppelin-contracts/scripts/release/workflow/rerun.js",
+      "lib/openzeppelin-contracts/scripts/release/workflow/set-changesets-pr-title.js",
+      "lib/openzeppelin-contracts/scripts/release/workflow/start.sh",
+      "lib/openzeppelin-contracts/scripts/release/workflow/state.js",
+      "lib/openzeppelin-contracts/scripts/remove-ignored-artifacts.js",
+      "lib/openzeppelin-contracts/scripts/solhint-custom/index.js",
+      "lib/openzeppelin-contracts/scripts/solhint-custom/package.json",
+      "lib/openzeppelin-contracts/scripts/update-docs-branch.js",
+      "lib/openzeppelin-contracts/scripts/upgradeable/patch-apply.sh",
+      "lib/openzeppelin-contracts/scripts/upgradeable/patch-save.sh",
+      "lib/openzeppelin-contracts/scripts/upgradeable/README.md",
+      "lib/openzeppelin-contracts/scripts/upgradeable/transpile.sh",
+      "lib/openzeppelin-contracts/scripts/upgradeable/transpile-onto.sh",
+      "lib/openzeppelin-contracts/scripts/upgradeable/upgradeable.patch",
+      "lib/openzeppelin-contracts/SECURITY.md",
+      "lib/openzeppelin-contracts/slither.config.json",
+      "lib/openzeppelin-contracts/solhint.config.js",
+      "lib/openzeppelin-contracts/test/access/AccessControl.behavior.js",
+      "lib/openzeppelin-contracts/test/access/AccessControl.test.js",
+      "lib/openzeppelin-contracts/test/access/extensions/AccessControlDefaultAdminRules.test.js",
+      "lib/openzeppelin-contracts/test/access/extensions/AccessControlEnumerable.test.js",
+      "lib/openzeppelin-contracts/test/access/manager/AccessManaged.test.js",
+      "lib/openzeppelin-contracts/test/access/manager/AccessManager.behavior.js",
+      "lib/openzeppelin-contracts/test/access/manager/AccessManager.test.js",
+      "lib/openzeppelin-contracts/test/access/manager/AuthorityUtils.test.js",
+      "lib/openzeppelin-contracts/test/access/Ownable.test.js",
+      "lib/openzeppelin-contracts/test/access/Ownable2Step.test.js",
+      "lib/openzeppelin-contracts/test/finance/VestingWallet.behavior.js",
+      "lib/openzeppelin-contracts/test/finance/VestingWallet.test.js",
+      "lib/openzeppelin-contracts/test/governance/extensions/GovernorERC721.test.js",
+      "lib/openzeppelin-contracts/test/governance/extensions/GovernorPreventLateQuorum.test.js",
+      "lib/openzeppelin-contracts/test/governance/extensions/GovernorStorage.test.js",
+      "lib/openzeppelin-contracts/test/governance/extensions/GovernorTimelockAccess.test.js",
+      "lib/openzeppelin-contracts/test/governance/extensions/GovernorTimelockCompound.test.js",
+      "lib/openzeppelin-contracts/test/governance/extensions/GovernorTimelockControl.test.js",
+      "lib/openzeppelin-contracts/test/governance/extensions/GovernorVotesQuorumFraction.test.js",
+      "lib/openzeppelin-contracts/test/governance/extensions/GovernorWithParams.test.js",
+      "lib/openzeppelin-contracts/test/governance/Governor.t.sol",
+      "lib/openzeppelin-contracts/test/governance/Governor.test.js",
+      "lib/openzeppelin-contracts/test/governance/TimelockController.test.js",
+      "lib/openzeppelin-contracts/test/governance/utils/EIP6372.behavior.js",
+      "lib/openzeppelin-contracts/test/governance/utils/Votes.behavior.js",
+      "lib/openzeppelin-contracts/test/governance/utils/Votes.test.js",
+      "lib/openzeppelin-contracts/test/helpers/access-manager.js",
+      "lib/openzeppelin-contracts/test/helpers/account.js",
+      "lib/openzeppelin-contracts/test/helpers/chainid.js",
+      "lib/openzeppelin-contracts/test/helpers/constants.js",
+      "lib/openzeppelin-contracts/test/helpers/create.js",
+      "lib/openzeppelin-contracts/test/helpers/customError.js",
+      "lib/openzeppelin-contracts/test/helpers/eip712.js",
+      "lib/openzeppelin-contracts/test/helpers/enums.js",
+      "lib/openzeppelin-contracts/test/helpers/erc1967.js",
+      "lib/openzeppelin-contracts/test/helpers/governance.js",
+      "lib/openzeppelin-contracts/test/helpers/iterate.js",
+      "lib/openzeppelin-contracts/test/helpers/math.js",
+      "lib/openzeppelin-contracts/test/helpers/methods.js",
+      "lib/openzeppelin-contracts/test/helpers/sign.js",
+      "lib/openzeppelin-contracts/test/helpers/time.js",
+      "lib/openzeppelin-contracts/test/helpers/txpool.js",
+      "lib/openzeppelin-contracts/test/metatx/ERC2771Context.test.js",
+      "lib/openzeppelin-contracts/test/metatx/ERC2771Forwarder.t.sol",
+      "lib/openzeppelin-contracts/test/metatx/ERC2771Forwarder.test.js",
+      "lib/openzeppelin-contracts/test/proxy/beacon/BeaconProxy.test.js",
+      "lib/openzeppelin-contracts/test/proxy/beacon/UpgradeableBeacon.test.js",
+      "lib/openzeppelin-contracts/test/proxy/Clones.behaviour.js",
+      "lib/openzeppelin-contracts/test/proxy/Clones.test.js",
+      "lib/openzeppelin-contracts/test/proxy/ERC1967/ERC1967Proxy.test.js",
+      "lib/openzeppelin-contracts/test/proxy/ERC1967/ERC1967Utils.test.js",
+      "lib/openzeppelin-contracts/test/proxy/Proxy.behaviour.js",
+      "lib/openzeppelin-contracts/test/proxy/transparent/ProxyAdmin.test.js",
+      "lib/openzeppelin-contracts/test/proxy/transparent/TransparentUpgradeableProxy.behaviour.js",
+      "lib/openzeppelin-contracts/test/proxy/transparent/TransparentUpgradeableProxy.test.js",
+      "lib/openzeppelin-contracts/test/proxy/utils/Initializable.test.js",
+      "lib/openzeppelin-contracts/test/proxy/utils/UUPSUpgradeable.test.js",
+      "lib/openzeppelin-contracts/test/TESTING.md",
+      "lib/openzeppelin-contracts/test/token/common/ERC2981.behavior.js",
+      "lib/openzeppelin-contracts/test/token/ERC1155/ERC1155.behavior.js",
+      "lib/openzeppelin-contracts/test/token/ERC1155/ERC1155.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC1155/extensions/ERC1155Burnable.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC1155/extensions/ERC1155Pausable.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC1155/extensions/ERC1155Supply.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC1155/extensions/ERC1155URIStorage.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC1155/utils/ERC1155Holder.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/ERC20.behavior.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/ERC20.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20Burnable.behavior.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20Burnable.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20Capped.behavior.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20Capped.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20FlashMint.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20Pausable.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20Permit.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20Votes.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC20Wrapper.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC4626.t.sol",
+      "lib/openzeppelin-contracts/test/token/ERC20/extensions/ERC4626.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC20/utils/SafeERC20.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/ERC721.behavior.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/ERC721.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/ERC721Enumerable.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/extensions/ERC721Burnable.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/extensions/ERC721Consecutive.t.sol",
+      "lib/openzeppelin-contracts/test/token/ERC721/extensions/ERC721Consecutive.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/extensions/ERC721Pausable.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/extensions/ERC721Royalty.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/extensions/ERC721URIStorage.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/extensions/ERC721Votes.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/extensions/ERC721Wrapper.test.js",
+      "lib/openzeppelin-contracts/test/token/ERC721/utils/ERC721Holder.test.js",
+      "lib/openzeppelin-contracts/test/utils/Address.test.js",
+      "lib/openzeppelin-contracts/test/utils/Arrays.test.js",
+      "lib/openzeppelin-contracts/test/utils/Base64.test.js",
+      "lib/openzeppelin-contracts/test/utils/Context.behavior.js",
+      "lib/openzeppelin-contracts/test/utils/Context.test.js",
+      "lib/openzeppelin-contracts/test/utils/Create2.test.js",
+      "lib/openzeppelin-contracts/test/utils/cryptography/ECDSA.test.js",
+      "lib/openzeppelin-contracts/test/utils/cryptography/EIP712.test.js",
+      "lib/openzeppelin-contracts/test/utils/cryptography/MerkleProof.test.js",
+      "lib/openzeppelin-contracts/test/utils/cryptography/MessageHashUtils.test.js",
+      "lib/openzeppelin-contracts/test/utils/cryptography/SignatureChecker.test.js",
+      "lib/openzeppelin-contracts/test/utils/introspection/ERC165.test.js",
+      "lib/openzeppelin-contracts/test/utils/introspection/ERC165Checker.test.js",
+      "lib/openzeppelin-contracts/test/utils/introspection/SupportsInterface.behavior.js",
+      "lib/openzeppelin-contracts/test/utils/math/Math.t.sol",
+      "lib/openzeppelin-contracts/test/utils/math/Math.test.js",
+      "lib/openzeppelin-contracts/test/utils/math/SafeCast.test.js",
+      "lib/openzeppelin-contracts/test/utils/math/SignedMath.test.js",
+      "lib/openzeppelin-contracts/test/utils/Multicall.test.js",
+      "lib/openzeppelin-contracts/test/utils/Nonces.test.js",
+      "lib/openzeppelin-contracts/test/utils/Pausable.test.js",
+      "lib/openzeppelin-contracts/test/utils/ReentrancyGuard.test.js",
+      "lib/openzeppelin-contracts/test/utils/ShortStrings.t.sol",
+      "lib/openzeppelin-contracts/test/utils/ShortStrings.test.js",
+      "lib/openzeppelin-contracts/test/utils/StorageSlot.test.js",
+      "lib/openzeppelin-contracts/test/utils/Strings.test.js",
+      "lib/openzeppelin-contracts/test/utils/structs/BitMap.test.js",
+      "lib/openzeppelin-contracts/test/utils/structs/Checkpoints.t.sol",
+      "lib/openzeppelin-contracts/test/utils/structs/Checkpoints.test.js",
+      "lib/openzeppelin-contracts/test/utils/structs/DoubleEndedQueue.test.js",
+      "lib/openzeppelin-contracts/test/utils/structs/EnumerableMap.behavior.js",
+      "lib/openzeppelin-contracts/test/utils/structs/EnumerableMap.test.js",
+      "lib/openzeppelin-contracts/test/utils/structs/EnumerableSet.behavior.js",
+      "lib/openzeppelin-contracts/test/utils/structs/EnumerableSet.test.js",
+      "lib/openzeppelin-contracts/test/utils/types/Time.test.js",
+      "remappings.txt",
+      "src/core/IdentityValidator.sol",
+      "src/delegation/SessionExecutorFactory.sol",
+      "src/interfaces/IAssetRegistry.sol",
+      "src/interfaces/IDelegationManager.sol",
+      "src/interfaces/IProtocolModule.sol",
+      "src/interfaces/IResolutionManager.sol",
+      "src/token/SIN.sol"
+    ],
+    "missing": []
+  },
+  "currentProductionSources": [
+    {
+      "path": "src/asset/AssetRegistry.sol",
+      "sha256": "7f291feacc73e15506182b82d1b9bc0af64661fa0c3e0f3115ef2322a1355658",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/automation/TimeExecutor.sol",
+      "sha256": "49501e3fc21f27cd1375651668a4b49a0d033701f27c920b5f7eaa9736611d6b",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/config/ProtocolConfigRegistry.sol",
+      "sha256": "a6af75605a3af28653174bd70ef5e6d19698819e54da148a472349b7da65b4f7",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/core/AtomCore.sol",
+      "sha256": "93d4254afc2d83a522a7406aceb803aa95c0129058df212d164f110c299801fc",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/core/IdentityValidator.sol",
+      "sha256": "70ae143a56b045e2b2c8cdb310b2d1b40ada21e720aea768b8c40464647f9093",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": true
+    },
+    {
+      "path": "src/core/IntentValidator.sol",
+      "sha256": "9d798ae5903485d6f81f94bcfc8ce1b69425f80a369a763f91f933a763327038",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/delegation/DelegationManager.sol",
+      "sha256": "7e52cbb21707339b19d20d6d69539be0a4cc00a893ff095902e86aa07ac12db2",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/delegation/SessionExecutor.sol",
+      "sha256": "2d1b46506862d5fd56ccd77ff34d11bd2e1ba15f2129cb1df13760b075841d5f",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/delegation/SessionExecutorFactory.sol",
+      "sha256": "657a1730217d8ebdef0963411dc36574f6262497718bd0ea73f1e0c9b28eafce",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": true
+    },
+    {
+      "path": "src/interfaces/IATPMetadataRegistry.sol",
+      "sha256": "020fb3e8fe1225e8e337e8e0bbb2f48fbbeeb70bb5ba9eec881baff7b007de8c",
+      "presentInHistoricalManifest": false,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/interfaces/IArbitrationAwardAuthority.sol",
+      "sha256": "7b36e57b80ad3aac55e846c2a19d69811dae6c8bac4c02cd6919994b3339360e",
+      "presentInHistoricalManifest": false,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/interfaces/IArbitrationCaseManager.sol",
+      "sha256": "35b1db3042ad71caafec1ac1e71979e508bc764dfc9f3e85f4dab4fa3a775969",
+      "presentInHistoricalManifest": false,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/interfaces/IAssetRegistry.sol",
+      "sha256": "1f91821a57b9ecae709652642f8cc02cda4f6032869e3011e66f7cf0c5776766",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": true
+    },
+    {
+      "path": "src/interfaces/IAtomCore.sol",
+      "sha256": "c018dc734b35602cb339ac470222ebf2613239958d53ab7cbdd100d356b14ce5",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/interfaces/IDelegationManager.sol",
+      "sha256": "c488c96dcb089dd69eda853830f9525378b34a9cade79f07c4f89bbaf7bf46b0",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": true
+    },
+    {
+      "path": "src/interfaces/IEscrowVault.sol",
+      "sha256": "c37f6df776c3362ee70acee0ab22b594b019ff5b78f34bfb61e95e92001af9d5",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/interfaces/IIntentValidator.sol",
+      "sha256": "7e1a6775db806efdd53231365ddd2760e175c84b588fd1d8c07cb792c2005225",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/interfaces/IProtocolConfigRegistry.sol",
+      "sha256": "6d8c3e289820b80bb49da1a396062eb6b98b1013a168728925a5fc27aa7d3a5a",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/interfaces/IProtocolModule.sol",
+      "sha256": "bf6ef937268117d2871a053c2b92f6fd784287fbfa57308550f5ff18e139114e",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": true
+    },
+    {
+      "path": "src/interfaces/IResolutionManager.sol",
+      "sha256": "ae86bb5029f63d846f22c1c884243c6b5de3400a3872695c96f7d49140af96a8",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": true
+    },
+    {
+      "path": "src/interfaces/ISettlementEngine.sol",
+      "sha256": "a7361ac03d26873ab4bcb5378f91f0e6689275434f3361ee802caff18319c6a0",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/interfaces/ISettlementFeePolicy.sol",
+      "sha256": "8d2c44f4bdd3574a901b55a6464f2adb4eabed5367292e8a363b1875e5a600b0",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/libraries/ATPConstants.sol",
+      "sha256": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/libraries/ATPHashing.sol",
+      "sha256": "ab990d69f2ef4af4b44674f9c455314e1628cb0c7b0180a31173148e382a163c",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/metadata/ATPMetadataRegistry.sol",
+      "sha256": "428338358fe58cade446958dd422fa01ce06e50c4bf1fe95dcbf9f2c3b9c005e",
+      "presentInHistoricalManifest": false,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/receipt/ATPReceipt.sol",
+      "sha256": "6b6970e2147bc77fc5ea9011ecffc59612a5202909be0a8f9e0fc43d05a6542e",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/resolution/ArbitrationAwardAuthority.sol",
+      "sha256": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+      "presentInHistoricalManifest": false,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/resolution/ArbitrationCaseManager.sol",
+      "sha256": "63316ee0760a45fae2d8201d2c6d67d7f7e560a17a658626cf9b3c958355a741",
+      "presentInHistoricalManifest": false,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/resolution/ResolutionManager.sol",
+      "sha256": "a1989b280f613181da5c5ceff45ecd457013a09cfa9f67d9780dd2b1ca1f1b0d",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/settlement/EscrowVault.sol",
+      "sha256": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/settlement/SettlementEngine.sol",
+      "sha256": "6a146c591fba991172335951228be0afa6c173abdb169467f92081a57ddc4ba9",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/settlement/SettlementFeePolicy.sol",
+      "sha256": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    },
+    {
+      "path": "src/token/SIN.sol",
+      "sha256": "d9466cca0854c37f98fea964cded48439760e892a23854993b6fcdbe6f8a0b46",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": true
+    },
+    {
+      "path": "src/types/ATPTypes.sol",
+      "sha256": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376",
+      "presentInHistoricalManifest": true,
+      "sameBytesAsHistoricalManifest": false
+    }
+  ],
+  "newProductionPaths": [
+    "src/interfaces/IATPMetadataRegistry.sol",
+    "src/interfaces/IArbitrationAwardAuthority.sol",
+    "src/interfaces/IArbitrationCaseManager.sol",
+    "src/metadata/ATPMetadataRegistry.sol",
+    "src/resolution/ArbitrationAwardAuthority.sol",
+    "src/resolution/ArbitrationCaseManager.sol"
+  ],
+  "currentVerificationManifest": {
+    "path": "audit/results/v2.4-ra-2026-09-18-verification.json",
+    "sha256": "d7c8eb8890ec6969cd18c6dde66b49d8f736a090caf71c6c205fbb777bd0d218"
+  },
+  "currentArtifactBindings": [
+    {
+      "module": "AtomCore",
+      "path": "out/AtomCore.sol/AtomCore.json",
+      "sha256": "c8178c6d7b99cfa9dd42224c20704f2f8328fc039661d414b94c675d58361886"
+    },
+    {
+      "module": "IntentValidator",
+      "path": "out/IntentValidator.sol/IntentValidator.json",
+      "sha256": "0d8cd6fdf2610b5c2ddec2a9327ae18c62a8402c04f86a4599b287d632dc138f"
+    },
+    {
+      "module": "ProtocolConfigRegistry",
+      "path": "out/ProtocolConfigRegistry.sol/ProtocolConfigRegistry.json",
+      "sha256": "690cc34e6200d9c748c5fb5e610534eb9d2574a3f96ad6cc73e05276fdee2de3"
+    },
+    {
+      "module": "ArbitrationCaseManager",
+      "path": "out/ArbitrationCaseManager.sol/ArbitrationCaseManager.json",
+      "sha256": "981f7ed2ab755f1ce1f585e9021282608f2103a29ebac9c07e3bee3f93e07245"
+    },
+    {
+      "module": "ArbitrationAwardAuthority",
+      "path": "out/ArbitrationAwardAuthority.sol/ArbitrationAwardAuthority.json",
+      "sha256": "276b9385927b0e727caa12c585e29ff563c3756556134ad76a458907d0dd6633"
+    },
+    {
+      "module": "EscrowVault",
+      "path": "out/EscrowVault.sol/EscrowVault.json",
+      "sha256": "35635105c400f6017be29a96b63f9ef08584ba86164c0522853d4c2ea3b61518"
+    },
+    {
+      "module": "SettlementEngine",
+      "path": "out/SettlementEngine.sol/SettlementEngine.json",
+      "sha256": "e8c0b5f75f2dd83ff053ed1d1b9114bf68bbfe07a766af402b9f580e3e9d5f5c"
+    },
+    {
+      "module": "SettlementFeePolicy",
+      "path": "out/SettlementFeePolicy.sol/SettlementFeePolicy.json",
+      "sha256": "c9de3bb0cea61b696eb0bf792b17dcdfe23a67af07a8ee190c7bd907143c177b"
+    },
+    {
+      "module": "AssetRegistry",
+      "path": "out/AssetRegistry.sol/AssetRegistry.json",
+      "sha256": "35720d9f2597d4a1e3fe737a8aa485d4a27cac7bd409f15ed905c70598a2f04d"
+    },
+    {
+      "module": "DelegationManager",
+      "path": "out/DelegationManager.sol/DelegationManager.json",
+      "sha256": "f5b86675688c94c13b262d67cefd13e1e0179d8866b92414df08d93b7c058c3f"
+    },
+    {
+      "module": "SessionExecutor",
+      "path": "out/SessionExecutor.sol/SessionExecutor.json",
+      "sha256": "160a37203f7048f7f9ece7d100ee6945d98ea8e0dd3debb8b4cea3aac4cf73a8"
+    },
+    {
+      "module": "SessionExecutorFactory",
+      "path": "out/SessionExecutorFactory.sol/SessionExecutorFactory.json",
+      "sha256": "786edc580c12bd4f6f3d015d5b38e7789ebbfdeeafba36e2bb9ab6f5c0f508ca"
+    },
+    {
+      "module": "ATPReceipt",
+      "path": "out/ATPReceipt.sol/ATPReceipt.json",
+      "sha256": "de105ad65cddfbfa0ec4b83838f3449bc627db085351b21eebebdf0159560f39"
+    },
+    {
+      "module": "ATPMetadataRegistry",
+      "path": "out/ATPMetadataRegistry.sol/ATPMetadataRegistry.json",
+      "sha256": "8a12ca913c3e338b0b0c43c11449697d0444cfb59bd4a0fb486c6545904a86d6"
+    },
+    {
+      "module": "TimeExecutor",
+      "path": "out/TimeExecutor.sol/TimeExecutor.json",
+      "sha256": "329214ae252312bda9d628b2f3af072900b83164490a3b020eba783100b7aa94"
+    },
+    {
+      "module": "SIN",
+      "path": "out/SIN.sol/SIN.json",
+      "sha256": "1c59fb72547f011b75bbf916aae2cd47fde7e6ac70f350418fda43f7c15f38d6"
+    }
+  ],
+  "mutatingEntrypoints": [
+    {
+      "contract": "AtomCore",
+      "signature": "acceptOriginal(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "acceptOriginalWithSession(bytes32,bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "acceptRevision(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "acceptRevisionWithSession(bytes32,bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "cancelPending(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "confirmCompletion(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "confirmCompletionWithSession(bytes32,bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "createAndEscrow(tuple,tuple,tuple,tuple,bytes,bytes,bytes,bytes)",
+      "inputs": [
+        {
+          "name": "intent",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.AtomIntent",
+          "components": [
+            {
+              "name": "profileId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "rootBuyer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "rootSeller",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "payer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "refundBeneficiary",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "objectRef",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "quantity",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "settlementToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "grossValue",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "acceptanceMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.AcceptanceMode"
+            },
+            {
+              "name": "completionMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.CompletionMode"
+            },
+            {
+              "name": "timePolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "assetPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "resolutionPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "expectedFeePolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "commercialPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "configId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "intentDeadline",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "intentSalt",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ]
+        },
+        {
+          "name": "timePolicy",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.TimePolicy",
+          "components": [
+            {
+              "name": "acceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "reacceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "executionDuration",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "challengeWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "assetPolicy",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.AssetPolicy",
+          "components": [
+            {
+              "name": "assetId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "releaseDisposition",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.AssetDisposition"
+            }
+          ]
+        },
+        {
+          "name": "resolutionPolicy",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.ResolutionPolicy",
+          "components": [
+            {
+              "name": "openingMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.DisputeOpeningMode"
+            },
+            {
+              "name": "authorityProfileHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "arbitrationAgreementHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "negotiationWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "buyerSignature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "sellerSignature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "buyerRootProof",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "sellerRootProof",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "createAndEscrowWithSession(bytes32,tuple,tuple,tuple,tuple,bytes,bytes,bytes)",
+      "inputs": [
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "intent",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.AtomIntent",
+          "components": [
+            {
+              "name": "profileId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "rootBuyer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "rootSeller",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "payer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "refundBeneficiary",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "objectRef",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "quantity",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "settlementToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "grossValue",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "acceptanceMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.AcceptanceMode"
+            },
+            {
+              "name": "completionMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.CompletionMode"
+            },
+            {
+              "name": "timePolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "assetPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "resolutionPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "expectedFeePolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "commercialPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "configId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "intentDeadline",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "intentSalt",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ]
+        },
+        {
+          "name": "timePolicy",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.TimePolicy",
+          "components": [
+            {
+              "name": "acceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "reacceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "executionDuration",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "challengeWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "assetPolicy",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.AssetPolicy",
+          "components": [
+            {
+              "name": "assetId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "releaseDisposition",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.AssetDisposition"
+            }
+          ]
+        },
+        {
+          "name": "resolutionPolicy",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.ResolutionPolicy",
+          "components": [
+            {
+              "name": "openingMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.DisputeOpeningMode"
+            },
+            {
+              "name": "authorityProfileHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "arbitrationAgreementHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "negotiationWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        },
+        {
+          "name": "sellerSignature",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "buyerRootProof",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "sellerRootProof",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "executeTimeout(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "finalized",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "finalizeDisputeByAward(bytes32,tuple,bytes32,bytes32,uint64,bytes)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "decision",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.SettlementDecision",
+          "components": [
+            {
+              "name": "outcome",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.TerminalOutcome"
+            },
+            {
+              "name": "sellerShareBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "entitledToBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "consumedForBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "unlockedToSeller",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "burned",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "resolutionId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        },
+        {
+          "name": "evidenceHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "contextHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "validUntil",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "authorityProof",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "finalizeDisputeByConsensus(bytes32,uint8,tuple,bytes32,bytes32,uint64,tuple,tuple)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "route",
+          "type": "uint8",
+          "internalType": "enum IArbitrationCaseManager.ConsensusRoute"
+        },
+        {
+          "name": "decision",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.SettlementDecision",
+          "components": [
+            {
+              "name": "outcome",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.TerminalOutcome"
+            },
+            {
+              "name": "sellerShareBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "entitledToBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "consumedForBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "unlockedToSeller",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "burned",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "resolutionId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        },
+        {
+          "name": "evidenceHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "contextHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "validUntil",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "first",
+          "type": "tuple",
+          "internalType": "struct IArbitrationCaseManager.SignerSignature",
+          "components": [
+            {
+              "name": "signer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
+        },
+        {
+          "name": "second",
+          "type": "tuple",
+          "internalType": "struct IArbitrationCaseManager.SignerSignature",
+          "components": [
+            {
+              "name": "signer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "openDispute(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "pauseCreation()",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "proposeRevision(bytes32,tuple)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "terms",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.RevisionTerms",
+          "components": [
+            {
+              "name": "completionMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.CompletionMode"
+            },
+            {
+              "name": "executionDuration",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "challengeWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "proposalDeadline",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "proposeRevisionWithSession(bytes32,bytes32,tuple)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "terms",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.RevisionTerms",
+          "components": [
+            {
+              "name": "completionMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.CompletionMode"
+            },
+            {
+              "name": "executionDuration",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "challengeWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "proposalDeadline",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "unpauseCreation()",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ProtocolConfigRegistry",
+      "signature": "activateConfig(bytes32)",
+      "inputs": [
+        {
+          "name": "configId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ProtocolConfigRegistry",
+      "signature": "bindAtomCore(address)",
+      "inputs": [
+        {
+          "name": "atomCore_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ProtocolConfigRegistry",
+      "signature": "grantRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ProtocolConfigRegistry",
+      "signature": "registerConfig(tuple)",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "tuple",
+          "internalType": "struct ProtocolConfigRegistry.ConfigInput",
+          "components": [
+            {
+              "name": "escrowVault",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "assetRegistry",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "feePolicy",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "settlementEngine",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "delegationManager",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "arbitrationCaseManager",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "authorityProfileHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "configId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ProtocolConfigRegistry",
+      "signature": "renounceRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ProtocolConfigRegistry",
+      "signature": "retireConfig(bytes32)",
+      "inputs": [
+        {
+          "name": "configId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ProtocolConfigRegistry",
+      "signature": "revokeRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "advanceCase(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resultingPhase",
+          "type": "uint8",
+          "internalType": "enum IArbitrationCaseManager.CasePhase"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "attestFiling(bytes32,bytes32,bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "filingHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "proceedingHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "consumeAwardDecision(bytes32,tuple,bytes32,bytes32,uint64,bytes,address)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "decision",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.SettlementDecision",
+          "components": [
+            {
+              "name": "outcome",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.TerminalOutcome"
+            },
+            {
+              "name": "sellerShareBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "entitledToBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "consumedForBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "unlockedToSeller",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "burned",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "resolutionId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        },
+        {
+          "name": "evidenceHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "contextHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "validUntil",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "authorityProof",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "submitter",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "source",
+          "type": "uint8",
+          "internalType": "enum IArbitrationCaseManager.DecisionSource"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "consumeConsensusDecision(bytes32,uint8,tuple,bytes32,bytes32,uint64,tuple,tuple,address)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "route",
+          "type": "uint8",
+          "internalType": "enum IArbitrationCaseManager.ConsensusRoute"
+        },
+        {
+          "name": "decision",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.SettlementDecision",
+          "components": [
+            {
+              "name": "outcome",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.TerminalOutcome"
+            },
+            {
+              "name": "sellerShareBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "entitledToBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "consumedForBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "unlockedToSeller",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "burned",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "resolutionId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        },
+        {
+          "name": "evidenceHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "contextHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "validUntil",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "first",
+          "type": "tuple",
+          "internalType": "struct IArbitrationCaseManager.SignerSignature",
+          "components": [
+            {
+              "name": "signer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
+        },
+        {
+          "name": "second",
+          "type": "tuple",
+          "internalType": "struct IArbitrationCaseManager.SignerSignature",
+          "components": [
+            {
+              "name": "signer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
+        },
+        {
+          "name": "submitter",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "source",
+          "type": "uint8",
+          "internalType": "enum IArbitrationCaseManager.DecisionSource"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "openCase(bytes32,bytes32,address,address,address,tuple)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "configId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "openedBy",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "rootBuyer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "rootSeller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "policy",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.ResolutionPolicy",
+          "components": [
+            {
+              "name": "openingMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.DisputeOpeningMode"
+            },
+            {
+              "name": "authorityProfileHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "arbitrationAgreementHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "negotiationWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "submitFilingNotice(bytes32,bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "filingHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "claimFee(bytes32,uint8)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "kind",
+          "type": "uint8",
+          "internalType": "enum IEscrowVault.FeeKind"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "deposit(bytes32,bytes32,address,address,address,address,address,uint256)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "configId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "settlementEngine",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "rootBuyer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "payer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "refundBeneficiary",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "emergencyWithdrawExcess(address,address,uint256)",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "recipient",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "grantRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "renounceRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "revokeRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "settle(bytes32,address,uint256,address,uint256,address,uint256,address,uint256,address,uint256)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "buyerRecipient",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "buyerOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sellerRecipient",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "sellerOut",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "companyTreasury",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "companyFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "ecosystemTreasury",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "ecosystemFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "disputeFeeTreasury",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "heldDisputeFee",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementEngine",
+      "signature": "grantRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementEngine",
+      "signature": "renounceRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementEngine",
+      "signature": "revokeRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementEngine",
+      "signature": "settle(bytes32,bytes32,address,address,tuple,tuple,uint8)",
+      "inputs": [
+        {
+          "name": "configId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "rootBuyer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "rootSeller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "fee",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.FeeSnapshot",
+          "components": [
+            {
+              "name": "feeClass",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.FeeClass"
+            },
+            {
+              "name": "totalFeeBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "companyTreasury",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "ecosystemTreasury",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "disputeFeeBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "selfSettlementFeeBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "disputeFeeTreasury",
+              "type": "address",
+              "internalType": "address"
+            }
+          ]
+        },
+        {
+          "name": "decision",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.SettlementDecision",
+          "components": [
+            {
+              "name": "outcome",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.TerminalOutcome"
+            },
+            {
+              "name": "sellerShareBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "entitledToBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "consumedForBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "unlockedToSeller",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "burned",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "resolutionId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        },
+        {
+          "name": "route",
+          "type": "uint8",
+          "internalType": "enum IAtomCore.FinalizationRoute"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.SettlementResult",
+          "components": [
+            {
+              "name": "buyerOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "sellerOut",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "companyFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "ecosystemFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "heldDisputeFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementFeePolicy",
+      "signature": "disableStablecoin(address)",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementFeePolicy",
+      "signature": "enableStablecoin(address)",
+      "inputs": [
+        {
+          "name": "token",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementFeePolicy",
+      "signature": "grantRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementFeePolicy",
+      "signature": "renounceRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SettlementFeePolicy",
+      "signature": "revokeRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "createAsset(bytes32,uint256,uint256,uint256)",
+      "inputs": [
+        {
+          "name": "objectRef",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "initialQuantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minimumQuantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "quantityStep",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "assetId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "createAssetFor(address,bytes32,uint256,uint256,uint256)",
+      "inputs": [
+        {
+          "name": "seller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "objectRef",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "initialQuantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "minimumQuantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "quantityStep",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "assetId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "grantRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "increaseInventory(bytes32,uint256)",
+      "inputs": [
+        {
+          "name": "assetId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "quantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "increaseInventoryFor(bytes32,uint256)",
+      "inputs": [
+        {
+          "name": "assetId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "quantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "renounceRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "reserve(bytes32,bytes32,bytes32,address,address,uint256)",
+      "inputs": [
+        {
+          "name": "configId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "assetId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "settlementEngine",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "seller",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "quantity",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "revokeRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "AssetRegistry",
+      "signature": "settle(bytes32,bytes32,address,tuple)",
+      "inputs": [
+        {
+          "name": "configId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "buyer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "decision",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.SettlementDecision",
+          "components": [
+            {
+              "name": "outcome",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.TerminalOutcome"
+            },
+            {
+              "name": "sellerShareBps",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "entitledToBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "consumedForBuyer",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "unlockedToSeller",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "burned",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "resolutionId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "DelegationManager",
+      "signature": "createSession(tuple)",
+      "inputs": [
+        {
+          "name": "terms",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.DelegationTerms",
+          "components": [
+            {
+              "name": "root",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "delegate",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "configId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "profileScope",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "settlementToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "counterpartyScope",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "objectScope",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "assetScope",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "commercialPolicyScope",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "assetPolicyScope",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "resolutionPolicyScope",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "completionModeMask",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "minAcceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "maxAcceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "minReacceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "maxReacceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "minExecutionDuration",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "maxExecutionDuration",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "minChallengeWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "maxChallengeWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "actionMask",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lifetime",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.DelegationLifetime"
+            },
+            {
+              "name": "validUntil",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "periodSeconds",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "maxPerAtom",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxPerPeriod",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "lifetimeCap",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxQuantity",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "minGrossValue",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "minUnitPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "maxUnitPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "DelegationManager",
+      "signature": "grantRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "DelegationManager",
+      "signature": "renounceRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "DelegationManager",
+      "signature": "revokeAll()",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "newEpoch",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "DelegationManager",
+      "signature": "revokeRole(bytes32,address)",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "DelegationManager",
+      "signature": "revokeSession(bytes32)",
+      "inputs": [
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "DelegationManager",
+      "signature": "validateAndConsume(bytes32,address,address,tuple)",
+      "inputs": [
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "expectedRoot",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "actor",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "action",
+          "type": "tuple",
+          "internalType": "struct ATPTypes.DelegatedAction",
+          "components": [
+            {
+              "name": "configId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "profileId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "settlementToken",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "counterparty",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "objectRef",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "assetId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "commercialPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "assetPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "resolutionPolicyHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "completionMode",
+              "type": "uint8",
+              "internalType": "enum ATPTypes.CompletionMode"
+            },
+            {
+              "name": "acceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "reacceptanceWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "executionDuration",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "challengeWindow",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "action",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "value",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "spendValue",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "quantity",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SessionExecutor",
+      "signature": "executeCreate(bytes,uint256)",
+      "inputs": [
+        {
+          "name": "coreCall",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "approvalAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "returnData",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SessionExecutor",
+      "signature": "initialize(address,address,address,address,bytes32)",
+      "inputs": [
+        {
+          "name": "root_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "operator_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "core_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "settlementToken_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "sessionId_",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SessionExecutor",
+      "signature": "sweepToRoot()",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "amount",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SessionExecutorFactory",
+      "signature": "createExecutor(bytes32,address,address,bytes32)",
+      "inputs": [
+        {
+          "name": "sessionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "operator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "settlementToken",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "userSalt",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "executor",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ATPReceipt",
+      "signature": "approve(address,uint256)",
+      "inputs": [
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ATPReceipt",
+      "signature": "claim(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ATPReceipt",
+      "signature": "safeTransferFrom(address,address,uint256)",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ATPReceipt",
+      "signature": "safeTransferFrom(address,address,uint256,bytes)",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ATPReceipt",
+      "signature": "setApprovalForAll(address,bool)",
+      "inputs": [
+        {
+          "name": "operator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "approved",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ATPReceipt",
+      "signature": "transferFrom(address,address,uint256)",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "tokenId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "ATPMetadataRegistry",
+      "signature": "publish(bytes32,uint64,tuple)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "expectedPreviousRevision",
+          "type": "uint64",
+          "internalType": "uint64"
+        },
+        {
+          "name": "input",
+          "type": "tuple",
+          "internalType": "struct IATPMetadataRegistry.MetadataInput",
+          "components": [
+            {
+              "name": "metadataURI",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "contentDigest",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "schemaVersion",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "rwaBinding",
+              "type": "tuple",
+              "internalType": "struct IATPMetadataRegistry.RWABinding",
+              "components": [
+                {
+                  "name": "chainId",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "tokenContract",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "tokenId",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "lotRef",
+                  "type": "bytes32",
+                  "internalType": "bytes32"
+                }
+              ]
+            },
+            {
+              "name": "parentAtomKeys",
+              "type": "bytes32[]",
+              "internalType": "bytes32[]"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "revision",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "TimeExecutor",
+      "signature": "execute(bytes32)",
+      "inputs": [
+        {
+          "name": "atomId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "finalized",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "TimeExecutor",
+      "signature": "executeBatch(bytes32[])",
+      "inputs": [
+        {
+          "name": "atomIds",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "successes",
+          "type": "bool[]",
+          "internalType": "bool[]"
+        },
+        {
+          "name": "finalizeds",
+          "type": "bool[]",
+          "internalType": "bool[]"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SIN",
+      "signature": "approve(address,uint256)",
+      "inputs": [
+        {
+          "name": "spender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SIN",
+      "signature": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "inputs": [
+        {
+          "name": "owner",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "spender",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "deadline",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "v",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "r",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "s",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SIN",
+      "signature": "transfer(address,uint256)",
+      "inputs": [
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "contract": "SIN",
+      "signature": "transferFrom(address,address,uint256)",
+      "inputs": [
+        {
+          "name": "from",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "value",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    }
+  ],
+  "historicalMutatingEntrypoints": {
+    "path": "formal/atp-candidate/refinement/entrypoints.csv",
+    "sha256": "3aab5b182ada646fe5de4df4ffa035ba98addfa9f3dd9b87f7aa4ee7e265e494",
+    "rows": 77
+  },
+  "newOrChangedMutatorSignatures": [
+    {
+      "contract": "ATPMetadataRegistry",
+      "signature": "publish(bytes32,uint64,tuple)"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "advanceCase(bytes32)"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "attestFiling(bytes32,bytes32,bytes32)"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "consumeAwardDecision(bytes32,tuple,bytes32,bytes32,uint64,bytes,address)"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "consumeConsensusDecision(bytes32,uint8,tuple,bytes32,bytes32,uint64,tuple,tuple,address)"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "openCase(bytes32,bytes32,address,address,address,tuple)"
+    },
+    {
+      "contract": "ArbitrationCaseManager",
+      "signature": "submitFilingNotice(bytes32,bytes32)"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "createAndEscrow(tuple,tuple,tuple,tuple,bytes,bytes,bytes,bytes)"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "createAndEscrowWithSession(bytes32,tuple,tuple,tuple,tuple,bytes,bytes,bytes)"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "finalizeDisputeByAward(bytes32,tuple,bytes32,bytes32,uint64,bytes)"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "finalizeDisputeByConsensus(bytes32,uint8,tuple,bytes32,bytes32,uint64,tuple,tuple)"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "claimFee(bytes32,uint8)"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "settle(bytes32,address,uint256,address,uint256,address,uint256,address,uint256,address,uint256)"
+    },
+    {
+      "contract": "SettlementEngine",
+      "signature": "settle(bytes32,bytes32,address,address,tuple,tuple,uint8)"
+    }
+  ],
+  "historicalMutatorSignaturesAbsentFromCurrentSelectedModules": [
+    {
+      "contract": "AtomCore",
+      "signature": "createAndEscrow(tuple,tuple,tuple,tuple,bytes,bytes)"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "createAndEscrowWithSession(bytes32,tuple,tuple,tuple,tuple,bytes)"
+    },
+    {
+      "contract": "AtomCore",
+      "signature": "resolveDispute(bytes32)"
+    },
+    {
+      "contract": "EscrowVault",
+      "signature": "settle(bytes32,address,uint256,address,uint256,address,uint256,address,uint256)"
+    },
+    {
+      "contract": "ResolutionManager",
+      "signature": "approveDecision(bytes32,tuple)"
+    },
+    {
+      "contract": "ResolutionManager",
+      "signature": "consumeDecision(bytes32)"
+    },
+    {
+      "contract": "ResolutionManager",
+      "signature": "grantRole(bytes32,address)"
+    },
+    {
+      "contract": "ResolutionManager",
+      "signature": "openCase(bytes32,address,address,uint64)"
+    },
+    {
+      "contract": "ResolutionManager",
+      "signature": "recordDecision(bytes32,tuple)"
+    },
+    {
+      "contract": "ResolutionManager",
+      "signature": "renounceRole(bytes32,address)"
+    },
+    {
+      "contract": "ResolutionManager",
+      "signature": "revokeRole(bytes32,address)"
+    },
+    {
+      "contract": "SettlementEngine",
+      "signature": "settle(bytes32,bytes32,address,address,tuple,tuple)"
+    }
+  ],
+  "signatureComparisonLimit": "Tuple components are retained in current ABI records but historical tuple signatures do not retain them. Name-level overlap does not imply ABI or semantic equivalence. Current selection includes SIN and excludes historical-only ResolutionManager.",
+  "harnesses": [
+    {
+      "path": "tests/formal/AtomCoreSourceLinked.t.sol",
+      "sha256": "5c1fe36739c7b047e84851d8c2c40d095b8510de8429128480c32d83f083b3d5",
+      "checks": [],
+      "productionImports": [
+        "../../src/asset/AssetRegistry.sol",
+        "../../src/config/ProtocolConfigRegistry.sol",
+        "../../src/core/AtomCore.sol",
+        "../../src/core/IntentValidator.sol",
+        "../../src/delegation/DelegationManager.sol",
+        "../../src/interfaces/IAtomCore.sol",
+        "../../src/interfaces/IEscrowVault.sol",
+        "../../src/resolution/ResolutionManager.sol",
+        "../../src/settlement/EscrowVault.sol",
+        "../../src/settlement/SettlementEngine.sol",
+        "../../src/settlement/SettlementFeePolicy.sol",
+        "../../src/types/ATPTypes.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    },
+    {
+      "path": "tests/formal/ATPSourceProof.t.sol",
+      "sha256": "296b295c52bdf572a10b1c8fa737488b0cb914df63bd61e3e75ab872b85c8598",
+      "checks": [
+        "check_VaultDepositConservation",
+        "check_VaultSettlementConservation",
+        "check_VaultSettlementTokenRevertIsStutter",
+        "check_VaultRejectsDepositCreditShortfall",
+        "check_VaultRejectsPayerSurcharge",
+        "check_VaultRejectsPayoutCreditShortfall",
+        "check_VaultDepositExactCaller",
+        "check_VaultSettleExactCaller",
+        "check_CoreCreateVaultRevertIsStutter",
+        "check_CoreSettlementRevertIsStutter",
+        "check_CoreConfigSnapshotIsolation",
+        "check_CoreTerminalAbsorption",
+        "check_ConfigRotationPreservesOldSnapshot",
+        "check_ConfigRetirementRequiresDrain",
+        "check_ConfigRejectsTreasuryVaultAlias",
+        "check_SettlementEngineExactCaller"
+      ],
+      "productionImports": [
+        "../../src/types/ATPTypes.sol",
+        "../../src/libraries/ATPConstants.sol",
+        "../../src/core/AtomCore.sol",
+        "../../src/config/ProtocolConfigRegistry.sol",
+        "../../src/settlement/EscrowVault.sol",
+        "../../src/settlement/SettlementEngine.sol",
+        "../../src/interfaces/IAssetRegistry.sol",
+        "../../src/interfaces/IEscrowVault.sol",
+        "../../src/interfaces/IIntentValidator.sol",
+        "../../src/interfaces/IProtocolConfigRegistry.sol",
+        "../../src/interfaces/ISettlementEngine.sol",
+        "../../src/interfaces/ISettlementFeePolicy.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    },
+    {
+      "path": "tests/formal-peripheral/AssetRegistryPeripheralProof.t.sol",
+      "sha256": "69f32d58d52486e4805a94f05d27888ecff26a1a11ee6dead1fc6f6a8810b1a6",
+      "checks": [
+        "check_AssetTwoAtomInterleavingConserves",
+        "check_AssetInvalidDispositionIsStutter",
+        "check_AssetExactCoreAndEngineCallers",
+        "check_AssetUnitPreflightMatchesSettlement"
+      ],
+      "productionImports": [
+        "../../src/asset/AssetRegistry.sol",
+        "../../src/types/ATPTypes.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    },
+    {
+      "path": "tests/formal-peripheral/ATPReceiptPeripheralProof.t.sol",
+      "sha256": "ab09cdec06765a2862b1b9001cd4c5a2d56e71796b1b3115a0c0ca4f5811a95e",
+      "checks": [
+        "check_ReceiptPermissionlessClaimSnapshotsData",
+        "check_ReceiptPendingAndReplayAreStutter",
+        "check_ReceiptApprovalsCannotBypassSoulbound",
+        "check_ReceiptBurnPathIsSoulbound",
+        "check_ReceiptTwoAtomProjectionIsIndependent"
+      ],
+      "productionImports": [
+        "../../src/receipt/ATPReceipt.sol",
+        "../../src/interfaces/IAtomCore.sol",
+        "../../src/interfaces/IArbitrationCaseManager.sol",
+        "../../src/types/ATPTypes.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    },
+    {
+      "path": "tests/formal-peripheral/DelegationManagerPeripheralProof.t.sol",
+      "sha256": "1d0e3015d531757bc8af3c640ef5a9a0efc8660ae9d692fbdf749340404944b0",
+      "checks": [
+        "check_DelegationExactConsumerAndScopes",
+        "check_DelegationTwoSessionBudgetInterleaving",
+        "check_DelegationPeriodBoundaryKeepsLifetimeMonotonic",
+        "check_DelegationRevocationIsolation",
+        "check_DelegationOneShotConsumesOnlyValidAction"
+      ],
+      "productionImports": [
+        "../../src/delegation/DelegationManager.sol",
+        "../../src/libraries/ATPConstants.sol",
+        "../../src/types/ATPTypes.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    },
+    {
+      "path": "tests/formal-peripheral/ResolutionManagerPeripheralProof.t.sol",
+      "sha256": "5475927c908217f0476d7659496475cafecedf436251e110ffabfe6360115123",
+      "checks": [
+        "check_ResolutionMutualApprovalsRequireSameHash",
+        "check_ResolutionDecisionConsumesAtMostOnce",
+        "check_ResolutionExactCoreAndDeadlineBoundary",
+        "check_ResolutionTwoCaseInterleavingIsIndependent"
+      ],
+      "productionImports": [
+        "../../src/resolution/ResolutionManager.sol",
+        "../../src/types/ATPTypes.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    },
+    {
+      "path": "tests/formal-peripheral/SessionExecutorPeripheralProof.t.sol",
+      "sha256": "d5c9b27b61a8e9521635e148259ab5021f96388acbe424cc9b6c58aadc4168d1",
+      "checks": [
+        "check_SessionExactOperatorAndBindings",
+        "check_SessionExactSpendClearsAllowance",
+        "check_SessionCoreRevertIsStutter"
+      ],
+      "productionImports": [
+        "../../src/delegation/SessionExecutor.sol",
+        "../../src/interfaces/IProtocolConfigRegistry.sol",
+        "../../src/types/ATPTypes.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    },
+    {
+      "path": "tests/formal-peripheral/SettlementFeePolicyPeripheralProof.t.sol",
+      "sha256": "8e3f79b14a8c34b39452e30c957df03c31b679360b65f74409cae73ad2fc5745",
+      "checks": [
+        "check_FeeSnapshotsAndCanonicalHashes",
+        "check_FeeGuardianDisableAndAdminReenable",
+        "check_FeeFutureStablecoinAdmissionIsExplicit",
+        "check_FeeTreasuryVaultAliasRejected"
+      ],
+      "productionImports": [
+        "../../src/settlement/SettlementFeePolicy.sol",
+        "../../src/interfaces/ISettlementFeePolicy.sol",
+        "../../src/libraries/ATPHashing.sol",
+        "../../src/types/ATPTypes.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    },
+    {
+      "path": "tests/formal-peripheral/TimeExecutorPeripheralProof.t.sol",
+      "sha256": "68e5f3940b9ecbcc3992fb9c45edee619a02605996d5adda07a0aacb46624a48",
+      "checks": [
+        "check_TimeSingleExecutionMirrorsCore",
+        "check_TimeThreeAtomBatchFailureIsolation"
+      ],
+      "productionImports": [
+        "../../src/automation/TimeExecutor.sol",
+        "../../src/interfaces/IAtomCore.sol",
+        "../../src/interfaces/IArbitrationCaseManager.sol",
+        "../../src/types/ATPTypes.sol"
+      ],
+      "executionStatus": "NOT_RUN_FOR_V24_BY_THIS_INVENTORY"
+    }
+  ],
+  "validationScope": "Raw file hashes and existing v2.4 artifact envelope hashes were checked. No compilation, symbolic execution, model checking, compiler replay, deployment readback or proof is performed."
+}

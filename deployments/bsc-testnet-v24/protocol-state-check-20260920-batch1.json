@@ -1,0 +1,3220 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0",
+  "chainId": 97,
+  "checkedAtUTC": "2026-09-20T15:32:59.591259+00:00",
+  "scope": "POST_DEPLOY_STATE_READBACK",
+  "inputSHA256": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+  "toolSHA256": "14a020be864860898246ad9e23997494c15f7bf550be4457551d4ba3b7cfc9d4",
+  "deployScriptSHA256": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce",
+  "checks": [
+    {
+      "check": "ATP_USDT.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ATP_USDT.reviewedRuntimeHash",
+      "actual": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd",
+      "expected": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd",
+      "pass": true
+    },
+    {
+      "check": "ATP_USDT.decimals",
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "check": "ATP_USDC.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ATP_USDC.reviewedRuntimeHash",
+      "actual": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd",
+      "expected": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd",
+      "pass": true
+    },
+    {
+      "check": "ATP_USDC.decimals",
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_APPROVAL_AUTHORITY.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_APPROVAL_AUTHORITY.reviewedRuntimeHash",
+      "actual": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2",
+      "expected": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2",
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_EXECUTION_AUTHORITY.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ATP_SINERA_EXECUTION_AUTHORITY.reviewedRuntimeHash",
+      "actual": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2",
+      "expected": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2",
+      "pass": true
+    },
+    {
+      "check": "ATP_CASE_AUTHORITY.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ATP_CASE_AUTHORITY.reviewedRuntimeHash",
+      "actual": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2",
+      "expected": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2",
+      "pass": true
+    },
+    {
+      "check": "SIN.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "IntentValidator.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "AtomCore.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ArbitrationAwardAuthority.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ArbitrationCaseManager.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "TimeExecutor.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ATPMetadataRegistry.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ATPReceipt.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SessionExecutorFactory.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SessionExecutor.codePresent",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "IntentValidator.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "AtomCore.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "ArbitrationCaseManager.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "ArbitrationAwardAuthority.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "TimeExecutor.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "ATPReceipt.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "ATPMetadataRegistry.protocolVersion",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "AtomCore.configRegistry()",
+      "actual": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "expected": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "pass": true
+    },
+    {
+      "check": "AtomCore.intentValidator()",
+      "actual": "0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "expected": "0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.escrowVault()",
+      "actual": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "expected": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.sinToken()",
+      "actual": "0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "expected": "0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.escrowVault()",
+      "actual": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "expected": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.assetRegistry()",
+      "actual": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "expected": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.feePolicy()",
+      "actual": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "expected": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "pass": true
+    },
+    {
+      "check": "ArbitrationCaseManager.awardAuthority()",
+      "actual": "0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "expected": "0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "pass": true
+    },
+    {
+      "check": "ATPReceipt.metadataRegistry()",
+      "actual": "0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "expected": "0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "pass": true
+    },
+    {
+      "check": "SessionExecutorFactory.core()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "SessionExecutorFactory.delegationManager()",
+      "actual": "0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "expected": "0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "pass": true
+    },
+    {
+      "check": "SessionExecutorFactory.implementation()",
+      "actual": "0xee793133591ac2400cad88c937c9b0645a878676",
+      "expected": "0xee793133591ac2400cad88c937c9b0645a878676",
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "ArbitrationCaseManager.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "TimeExecutor.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "ATPReceipt.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "ATPMetadataRegistry.atomCore()",
+      "actual": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "expected": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "pass": true
+    },
+    {
+      "check": "AtomCore.creationPaused",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "registry.activeConfigId",
+      "actual": "0x5d1738cc79859b6c854d9b3d2a6edd368393b4b3c323cf879bd55689ad802e07",
+      "expected": "0x5d1738cc79859b6c854d9b3d2a6edd368393b4b3c323cf879bd55689ad802e07",
+      "pass": true
+    },
+    {
+      "check": "award.threshold",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "check": "award.memberCount",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "check": "award.memberAt.0",
+      "actual": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "expected": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "pass": true
+    },
+    {
+      "check": "award.memberAt.1",
+      "actual": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "expected": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "pass": true
+    },
+    {
+      "check": "award.memberAt.2",
+      "actual": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "expected": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "pass": true
+    },
+    {
+      "check": "award.committeeHash",
+      "actual": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+      "expected": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+      "pass": true
+    },
+    {
+      "check": "arbitration.committeeHash",
+      "actual": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+      "expected": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+      "pass": true
+    },
+    {
+      "check": "arbitration.sineraApprovalAuthority()",
+      "actual": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "expected": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "pass": true
+    },
+    {
+      "check": "arbitration.sineraExecutionAuthority()",
+      "actual": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "expected": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "pass": true
+    },
+    {
+      "check": "arbitration.caseAuthority()",
+      "actual": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "expected": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "pass": true
+    },
+    {
+      "check": "arbitration.authorityProfileHash",
+      "actual": "0x3497096da942e89a5a83cfcbb05865b116af60625d8ff77ec6ac33f8f8c39220",
+      "expected": "0x3497096da942e89a5a83cfcbb05865b116af60625d8ff77ec6ac33f8f8c39220",
+      "pass": true
+    },
+    {
+      "check": "registry.moduleConfig",
+      "actual": [
+        "0x0000000000000000000000000c8a863528c96d62831f807a0cc7154b16d612e1",
+        "0x000000000000000000000000fb88dc30195324870b11a691b3b6451f53e7d7a9",
+        "0x00000000000000000000000059367fa6b720dacbd31854bc883fc5c0ebd0011b",
+        "0x0000000000000000000000001e327f72de0d009fa657337e511496d704a2f4fa",
+        "0x00000000000000000000000062c83b6a5309fbbd04fc2e4424baef8d3f758882",
+        "0x000000000000000000000000e206a15ed20d491d3f70b22433170bd0fd9febad",
+        "0x3497096da942e89a5a83cfcbb05865b116af60625d8ff77ec6ac33f8f8c39220",
+        "0x0000000000000000000000000000000000000000000000000000000000000001"
+      ],
+      "expected": [
+        "0x0000000000000000000000000c8a863528c96d62831f807a0cc7154b16d612e1",
+        "0x000000000000000000000000fb88dc30195324870b11a691b3b6451f53e7d7a9",
+        "0x00000000000000000000000059367fa6b720dacbd31854bc883fc5c0ebd0011b",
+        "0x0000000000000000000000001e327f72de0d009fa657337e511496d704a2f4fa",
+        "0x00000000000000000000000062c83b6a5309fbbd04fc2e4424baef8d3f758882",
+        "0x000000000000000000000000e206a15ed20d491d3f70b22433170bd0fd9febad",
+        "0x3497096da942e89a5a83cfcbb05865b116af60625d8ff77ec6ac33f8f8c39220",
+        "0x0000000000000000000000000000000000000000000000000000000000000001"
+      ],
+      "pass": true
+    },
+    {
+      "check": "registry.configIdComputedLocally",
+      "actual": "0x5d1738cc79859b6c854d9b3d2a6edd368393b4b3c323cf879bd55689ad802e07",
+      "expected": "0x5d1738cc79859b6c854d9b3d2a6edd368393b4b3c323cf879bd55689ad802e07",
+      "pass": true
+    },
+    {
+      "check": "fees.companyTreasury()",
+      "actual": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "expected": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "pass": true
+    },
+    {
+      "check": "fees.ecosystemTreasury()",
+      "actual": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "expected": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "pass": true
+    },
+    {
+      "check": "fees.disputeFeeTreasury()",
+      "actual": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "expected": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "pass": true
+    },
+    {
+      "check": "fees.SIN_TOTAL_FEE_BPS",
+      "actual": 150,
+      "expected": 150,
+      "pass": true
+    },
+    {
+      "check": "fees.STABLECOIN_TOTAL_FEE_BPS",
+      "actual": 250,
+      "expected": 250,
+      "pass": true
+    },
+    {
+      "check": "fees.DISPUTE_FEE_BPS",
+      "actual": 1500,
+      "expected": 1500,
+      "pass": true
+    },
+    {
+      "check": "fees.SELF_SETTLEMENT_FEE_BPS",
+      "actual": 500,
+      "expected": 500,
+      "pass": true
+    },
+    {
+      "check": "fees.enabled.ATP_USDT",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "check": "fees.enabled.ATP_USDC",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "check": "SIN.name",
+      "actual": "Sinera",
+      "expected": "Sinera",
+      "pass": true
+    },
+    {
+      "check": "SIN.symbol",
+      "actual": "SIN",
+      "expected": "SIN",
+      "pass": true
+    },
+    {
+      "check": "SIN.totalSupply",
+      "actual": 1000000000000000000000000,
+      "expected": 1000000000000000000000000,
+      "pass": true
+    },
+    {
+      "check": "SIN.initialHolderBalance",
+      "actual": 1000000000000000000000000,
+      "expected": 1000000000000000000000000,
+      "pass": true
+    },
+    {
+      "check": "ATPReceipt.soulbound",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.roleAdmin.DEFAULT_ADMIN_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.DEFAULT_ADMIN_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.roleAdmin.GOVERNANCE_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.GOVERNANCE_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.roleAdmin.PAUSER_ROLE",
+      "actual": "0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1",
+      "expected": "0x71840dc4906352362b0cdaf79870196c8e42acafade72d5d5a6d59291253ceb1",
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "ProtocolConfigRegistry.role.PAUSER_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.roleAdmin.DEFAULT_ADMIN_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.DEFAULT_ADMIN_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.roleAdmin.POLICY_ADMIN_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.POLICY_ADMIN_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.roleAdmin.TOKEN_GUARDIAN_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementFeePolicy.role.TOKEN_GUARDIAN_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.roleAdmin.DEFAULT_ADMIN_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEFAULT_ADMIN_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.roleAdmin.DEPOSITOR_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.DEPOSITOR_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.roleAdmin.EMERGENCY_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.EMERGENCY_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.roleAdmin.SETTLER_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.role.SETTLER_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.roleAdmin.DEFAULT_ADMIN_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.DEFAULT_ADMIN_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.roleAdmin.ISSUER_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.ISSUER_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.roleAdmin.RESERVER_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.RESERVER_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.roleAdmin.SETTLER_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.role.SETTLER_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.roleAdmin.DEFAULT_ADMIN_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.DEFAULT_ADMIN_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.roleAdmin.CONSUMER_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "DelegationManager.role.CONSUMER_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.roleAdmin.DEFAULT_ADMIN_ROLE",
+      "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x181900c2a330207f8f2b1659d08bb589a474a17f",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x282be18838d7079c215f49749a9606d77e00888b",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x8800279b4a5528628ef069698169c58b89377809",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xee793133591ac2400cad88c937c9b0645a878676",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "SettlementEngine.role.DEFAULT_ADMIN_ROLE.0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "check": "AtomCore.emptyConfigUsage",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.emptyConfigUsage",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "EscrowVault.emptyConfigUsage",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "AssetRegistry.emptyConfigUsage",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "pinnedBlockStillCanonical",
+      "actual": "0x671bc81e83423ed6dfe70ad6b23fcfbbbe9d8747fe0edbf0f74da2a03874eda0",
+      "expected": "0x671bc81e83423ed6dfe70ad6b23fcfbbbe9d8747fe0edbf0f74da2a03874eda0",
+      "pass": true
+    },
+    {
+      "check": "chainStill97",
+      "actual": "0x61",
+      "expected": "0x61",
+      "pass": true
+    }
+  ],
+  "ethCallBatchSize": 25,
+  "notEstablished": [
+    "Private-key availability or signer/authority control and independence",
+    "Source-to-runtime/constructor-input linkage and compiler reproduction",
+    "Deployment receipts, nonce/transaction completeness and internal CREATE provenance",
+    "Exhaustive role-event reconstruction or unknown role holders",
+    "External authority proxy implementation, owners, threshold or upgrade policy",
+    "Gas sufficiency, successful deployment simulation, formal proof, or canary/soak completion"
+  ],
+  "manifestSHA256": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+  "block": {
+    "number": "0x7e0954d",
+    "hash": "0x671bc81e83423ed6dfe70ad6b23fcfbbbe9d8747fe0edbf0f74da2a03874eda0",
+    "timestamp": "0x6aaffcaa"
+  },
+  "finalizedHeadObserved": {
+    "number": "0x7e0954d",
+    "hash": "0x671bc81e83423ed6dfe70ad6b23fcfbbbe9d8747fe0edbf0f74da2a03874eda0"
+  },
+  "externalContracts": {
+    "ATP_USDT": {
+      "address": "0x8800279b4a5528628ef069698169c58b89377809",
+      "runtimeBytes": 2892,
+      "runtimeKeccak256": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd"
+    },
+    "ATP_USDC": {
+      "address": "0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+      "runtimeBytes": 2892,
+      "runtimeKeccak256": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd"
+    },
+    "ATP_SINERA_APPROVAL_AUTHORITY": {
+      "address": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "runtimeBytes": 1200,
+      "runtimeKeccak256": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2"
+    },
+    "ATP_SINERA_EXECUTION_AUTHORITY": {
+      "address": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "runtimeBytes": 1200,
+      "runtimeKeccak256": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2"
+    },
+    "ATP_CASE_AUTHORITY": {
+      "address": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "runtimeBytes": 1200,
+      "runtimeKeccak256": "0xe9f019ef60aa3f08498c3f55af8296a1597713b2e816a7c1a71670984260cbf2"
+    }
+  },
+  "deployerBalanceWei": "46070569810000000",
+  "deployerNonce": 60,
+  "moduleCode": {
+    "SIN": {
+      "address": "0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+      "runtimeBytes": 3621,
+      "runtimeKeccak256": "0x55f1e9f8b98303e469e962c5ef6a54a79220512e5544aeff1c509109fb99bb95"
+    },
+    "IntentValidator": {
+      "address": "0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+      "runtimeBytes": 11015,
+      "runtimeKeccak256": "0x6cb3994e8ad8e6feca0f315ebfa08a4f51596808215da15926460ac60d725922"
+    },
+    "ProtocolConfigRegistry": {
+      "address": "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+      "runtimeBytes": 8647,
+      "runtimeKeccak256": "0xaef6cd7cf688f7eec511ad52dcbe847a34fcaa3bcaa045817abd2340447f1a77"
+    },
+    "AtomCore": {
+      "address": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+      "runtimeBytes": 24480,
+      "runtimeKeccak256": "0x155b83468a11fd5bb5968cb575deb551a6ddbbe3c1e72b02d3683c570e3690f9"
+    },
+    "EscrowVault": {
+      "address": "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+      "runtimeBytes": 8440,
+      "runtimeKeccak256": "0xd14bbaed9d6f1764cae918825ad41e93183af15f8c47fe5c1b4f875700c25bde"
+    },
+    "SettlementFeePolicy": {
+      "address": "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+      "runtimeBytes": 3381,
+      "runtimeKeccak256": "0x4fdf7c6ef97540fd0ef7d1364b824b4bb63e95af3df6bccbe4fd43c51b661416"
+    },
+    "AssetRegistry": {
+      "address": "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+      "runtimeBytes": 5745,
+      "runtimeKeccak256": "0xb37dd4ac86aafc741a64435254b1a443e031dafa67cd888a785472d7b39f7906"
+    },
+    "DelegationManager": {
+      "address": "0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+      "runtimeBytes": 10787,
+      "runtimeKeccak256": "0x62ed1f8c7e8629f2f71973fb1941183a3afc9ca3746746864b9eb615deb83026"
+    },
+    "ArbitrationAwardAuthority": {
+      "address": "0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+      "runtimeBytes": 2376,
+      "runtimeKeccak256": "0x373b656aeaf81a34e89f57f0bf92a1b1d901a7d2db01b889b514a424c3689791"
+    },
+    "ArbitrationCaseManager": {
+      "address": "0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+      "runtimeBytes": 17891,
+      "runtimeKeccak256": "0x92c85c37db1e11803eb2290b766d07f13c41478bc271a3582c33a7a18bd74994"
+    },
+    "SettlementEngine": {
+      "address": "0x1e327f72de0d009fa657337e511496d704a2f4fa",
+      "runtimeBytes": 5511,
+      "runtimeKeccak256": "0x375c3e535d207a78b737dc5006e8c0d0469efbd1d2cab82d8fb4f3074ae306c7"
+    },
+    "TimeExecutor": {
+      "address": "0xf228328122049bfda672ba33fb330377fb5c51eb",
+      "runtimeBytes": 1458,
+      "runtimeKeccak256": "0xcc2b2c78954c4b056f9b32a6e40c8427af85b186588ef0e3d008046da64d3ac1"
+    },
+    "ATPMetadataRegistry": {
+      "address": "0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+      "runtimeBytes": 6288,
+      "runtimeKeccak256": "0x9f6000f6ccd9b1f1a0d14a030ccc07dcc70c887a4f6709f05c9c6832f3d3034a"
+    },
+    "ATPReceipt": {
+      "address": "0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+      "runtimeBytes": 12049,
+      "runtimeKeccak256": "0x3e330bcceb01eed21fa367847cf8afe7d0250a405067fadc8469fc53c1ef5f68"
+    },
+    "SessionExecutorFactory": {
+      "address": "0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+      "runtimeBytes": 2247,
+      "runtimeKeccak256": "0x80124f911f6dd725068cfd7c9809122271568d84fa5167e39d2a731988927bff"
+    },
+    "SessionExecutor": {
+      "address": "0xee793133591ac2400cad88c937c9b0645a878676",
+      "runtimeBytes": 4514,
+      "runtimeKeccak256": "0x3867e5a9b5541b51a4e74df6eb6dd40795976d86b0dee8dd599cf46ef605d660"
+    }
+  },
+  "committeeHash": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+  "authorityProfileHash": "0x3497096da942e89a5a83cfcbb05865b116af60625d8ff77ec6ac33f8f8c39220",
+  "rolePrincipalsChecked": [
+    "0x0c8a863528c96d62831f807a0cc7154b16d612e1",
+    "0x181900c2a330207f8f2b1659d08bb589a474a17f",
+    "0x1e327f72de0d009fa657337e511496d704a2f4fa",
+    "0x282be18838d7079c215f49749a9606d77e00888b",
+    "0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+    "0x536e72f1bea36f670378ee0e515222e9a8bf6084",
+    "0x59367fa6b720dacbd31854bc883fc5c0ebd0011b",
+    "0x62c83b6a5309fbbd04fc2e4424baef8d3f758882",
+    "0x75d062bf93a07ba1a83be3733a52ffc2df03966c",
+    "0x8800279b4a5528628ef069698169c58b89377809",
+    "0x96c419afcd4317009b838189e5bbb6de91d6d1ed",
+    "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+    "0xb02c1a074dd7abe7081a9fe8ab56420b4fe05111",
+    "0xb0f9f16d1759dab2ecb101f7187b4f78a760a63c",
+    "0xbdca834a71f5bff1420eb5d1b0491d58a33141e5",
+    "0xc468f5143458327bb905f316d9c5c739653c41f2",
+    "0xe206a15ed20d491d3f70b22433170bd0fd9febad",
+    "0xee793133591ac2400cad88c937c9b0645a878676",
+    "0xf0c1dc87c9d6c212918b5a75804c32a1defe65b0",
+    "0xf228328122049bfda672ba33fb330377fb5c51eb",
+    "0xfb88dc30195324870b11a691b3b6451f53e7d7a9",
+    "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+    "0xffa709eb291b881e1e24495aa1d1db5d51064737"
+  ],
+  "rpcCalls": 503,
+  "result": "PASS_WITHIN_STATED_SCOPE",
+  "failedChecks": 0
+}

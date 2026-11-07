@@ -1,0 +1,11 @@
+{
+  "id": "C03_existing_claim_settlement_commute",
+  "description": "Existing independent claim and settlement commute in this exact-token model",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.015,
+  "timeoutMs": 15000,
+  "querySha256": "bf8c337766bffbb6f1bf9fe812e171078777e729272e665753cde0340fe66e8f",
+  "statistics": "(:max-memory   18.41\n :memory       17.20\n :num-allocs   33192396\n :rlimit-count 20014)",
+  "expectationMet": true
+}

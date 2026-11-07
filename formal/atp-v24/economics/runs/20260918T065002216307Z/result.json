@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-09-18T06:50:13.391841+00:00",
+  "status": "SCOPED_MODEL_CHECKS_PASS",
+  "scope": "Integer economics and aggregate exact-token transition model; no production EVM/refinement proof",
+  "domain": "All uint256 escrow values; all sellerGross in [0,value]; dispute rates 500/1500, ordinary rates 150/250 BPS",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "z3Version": "5.1.0",
+  "runnerSha256": "736c2b70db85b296b2381c5ec56cb54b2a19e16e610730fca437e9a9f3178497",
+  "sourceBaselineSha256": "c5f179f61c93ff3cf3b53d1603c01aeb61c0bb769a234dab9de66e7605826316",
+  "sourceHashes": {
+    "src/settlement/SettlementEngine.sol": "6a146c591fba991172335951228be0afa6c173abdb169467f92081a57ddc4ba9",
+    "src/settlement/EscrowVault.sol": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+    "src/settlement/SettlementFeePolicy.sol": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895",
+    "src/types/ATPTypes.sol": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376",
+    "lib/openzeppelin-contracts/contracts/utils/math/Math.sol": "b604cdbc4cf26ab017770274674cc5c8722f677bd4ce3db60eb470f30f117c63"
+  },
+  "z3NativeHashes": {
+    "lib\\libz3.dll": "f4ea9e799e13b64dc748415c5f7ec34fa0d885cb32e243ec991c973329bca1fb",
+    "lib\\msvcp140.dll": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+    "lib\\msvcp140_1.dll": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
+    "lib\\msvcp140_2.dll": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
+    "lib\\msvcp140_atomic_wait.dll": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
+    "lib\\msvcp140_codecvt_ids.dll": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
+    "lib\\vcomp140.dll": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf",
+    "lib\\vcruntime140.dll": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+    "lib\\vcruntime140_1.dll": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+    "lib\\vcruntime140_threads.dll": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a"
+  },
+  "executionPrivacy": {
+    "hostedProver": false,
+    "networkCallsInRunner": false,
+    "osNetworkNamespaceIsolation": false,
+    "note": "Native local solver. Bootstrap downloads package only; runner sends no source or RPC requests.",
+    "presentSensitiveEnvironmentNames": []
+  },
+  "assumptions": [
+    "Math.mulDiv returns the exact floor of a 512-bit mathematical product divided by BPS; its assembly is not proved here.",
+    "Production route selection supplies the snapshotted rate; this lane checks all four current rates but not authorization/signatures.",
+    "Successful token transfers debit exactly the specified amount; callbacks/reverts and EVM atomicity need source-linked proofs.",
+    "Aggregate initial liabilities equal principal plus recorded unpaid fees, and actual balance covers them.",
+    "Gross bounds are checked separately; the fee model overapproximates every sellerGross between zero and value.",
+    "Production source hashes/snippet anchors document manual translation only, not a machine-checked refinement relation."
+  ],
+  "results": [
+    {
+      "id": "E00_gross_bounds",
+      "description": "floor(value*share/BPS) is within escrow",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.359,
+      "timeoutMs": 15000,
+      "querySha256": "64049b51d98174b23b3705c54c7fd980f73304ad31491232d518005849fe3247",
+      "statistics": "(:added-eqs                       26\n :arith-eq-adapter                16\n :arith-bound-propagations-lp     11\n :arith-conflicts                 34\n :arith-diseq                     12\n :arith-fixed-eqs                 9\n :arith-grobner-calls             9\n :arith-horner-calls              2\n :arith-horner-conflicts          2\n :arith-horner-cross-nested-forms 12\n :arith-lower                     40\n :arith-make-feasible             84\n :arith-max-columns               20\n :arith-max-rows                  7\n :arith-nla-lemmas                8\n :arith-nla-propagate-eq          4\n :arith-nra-calls                 1\n :arith-patches                   4\n :arith-patches-success           4\n :arith-upper                     35\n :binary-propagations             10\n :conflicts                       15\n :decisions                       26\n :del-clause                      72\n :final-checks                    17\n :levelwise-calls                 10\n :max-memory                      18.30\n :memory                          17.64\n :minimized-lits                  1\n :mk-bool-var                     109\n :mk-clause                       85\n :mk-clause-binary                27\n :nlsat-conflicts                 4\n :nlsat-propagations              19\n :nlsat-stages                    4\n :num-allocs                      372289\n :num-checks                      1\n :propagations                    40\n :rlimit-count                    3067\n :time                            0.36)",
+      "expectationMet": true
+    },
+    {
+      "id": "E01_gross_product_fits_512",
+      "description": "The conceptual full product fits 512 bits; not proof of Math.mulDiv code",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.016,
+      "timeoutMs": 15000,
+      "querySha256": "421231e4dc6c9d83b44a906bad11ecf82f9c61a5a9069e68fe934e044be80568",
+      "statistics": "(:arith-conflicts     2\n :arith-lower         2\n :arith-make-feasible 2\n :arith-max-columns   7\n :arith-upper         3\n :conflicts           1\n :max-memory          18.30\n :memory              17.58\n :mk-bool-var         5\n :num-allocs          1088755\n :num-checks          1\n :rlimit-count        3604\n :time                0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "E500_bounds",
+      "description": "Every fee/subtraction/net payout is nonnegative and uint256-bounded",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.032,
+      "timeoutMs": 15000,
+      "querySha256": "06fa214aa4368eff32eae6f4c897abb99d3e43eb5094fbab2cb6bb1f10b94539",
+      "statistics": "(:added-eqs                   8\n :arith-eq-adapter            2\n :arith-bound-propagations-lp 3\n :arith-conflicts             5\n :arith-lower                 11\n :arith-make-feasible         11\n :arith-max-columns           20\n :arith-max-rows              9\n :arith-upper                 14\n :binary-propagations         5\n :conflicts                   5\n :decisions                   4\n :del-clause                  2\n :max-memory                  18.30\n :memory                      17.29\n :mk-bool-var                 22\n :mk-clause                   3\n :mk-clause-binary            6\n :num-allocs                  1815126\n :num-checks                  1\n :propagations                6\n :rlimit-count                5295\n :time                        0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "E500_conservation",
+      "description": "SellerNet + BuyerNet + held fee equals complete escrow",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "25ce0060995c70cce1b6d3fab5741e5beb76f2fd5595b495a4f51141e68f134c",
+      "statistics": "(:max-memory   18.30\n :memory       17.19\n :num-allocs   2151671\n :rlimit-count 5437)",
+      "expectationMet": true
+    },
+    {
+      "id": "E500_buyer_rounding",
+      "description": "Buyer remainder is its separate floor fee plus at most one base unit",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "7ad3f390ac9996d9acfaec72e5f81106ae531e1b4da1c678f8aae8cd5dd9e710",
+      "statistics": "(:added-eqs           12\n :arith-eq-adapter    3\n :arith-conflicts     2\n :arith-lower         9\n :arith-make-feasible 3\n :arith-max-columns   23\n :arith-max-rows      9\n :arith-upper         11\n :binary-propagations 8\n :conflicts           2\n :decisions           1\n :del-clause          3\n :max-memory          18.30\n :memory              17.29\n :mk-bool-var         21\n :mk-clause           3\n :mk-clause-binary    8\n :num-allocs          2753443\n :num-checks          1\n :propagations        8\n :rlimit-count        6375\n :time                0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "E500_refund",
+      "description": "Full disputed refund still pays the selected whole-value fee",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "03f333eb1f1c4fe33b990ba5b834f77889253f0cae2aab8f3b245b9bbed625e0",
+      "statistics": "(:max-memory   18.30\n :memory       17.28\n :num-allocs   3184373\n :rlimit-count 6630\n :time         0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "E500_release",
+      "description": "Full release pays selected fee entirely from Seller gross",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "579aab635e700897f2b1cc3e1989bf854a1284bc4c0a9eaaff3686e56166c752",
+      "statistics": "(:max-memory          18.30\n :memory              17.28\n :num-allocs          3727154\n :rlimit-count        7279\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     1\n :time                0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "E500_domain_witness",
+      "description": "Upper uint256 domain is reachable",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.047,
+      "timeoutMs": 15000,
+      "querySha256": "9e501798f728942649b248bd3d2e3e14a66265e3a304a438b73a7bf51d9efb83",
+      "statistics": "(:max-memory          18.30\n :memory              17.97\n :num-allocs          4651687\n :rlimit-count        7395\n :solve-eqs-elim-vars 2\n :solve-eqs-steps     2\n :time                0.01)",
+      "witness": {
+        "escrow_value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "seller_gross": "57896044618658097711785492504343953926634992332820282019728792003956564819967"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E500_rounding_witness",
+      "description": "The one-base-unit rounding branch is not vacuous",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.079,
+      "timeoutMs": 15000,
+      "querySha256": "82f94ca00287a249199eab1e5f3100e36f827d5a82689db8068a8601f7309d60",
+      "statistics": "(:added-eqs             12\n :arith-eq-adapter      3\n :arith-branch          1\n :arith-conflicts       1\n :arith-dio-calls       1\n :arith-lower           9\n :arith-make-feasible   4\n :arith-max-columns     23\n :arith-max-rows        9\n :arith-patches         2\n :arith-patches-success 1\n :arith-upper           11\n :binary-propagations   6\n :conflicts             1\n :decisions             1\n :del-clause            3\n :final-checks          2\n :max-memory            18.30\n :memory                17.34\n :mk-bool-var           22\n :mk-clause             3\n :mk-clause-binary      6\n :num-allocs            5993814\n :num-checks            1\n :propagations          6\n :rlimit-count          8169\n :time                  0.00)",
+      "witness": {
+        "seller_gross": "1",
+        "escrow_value": "20"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E500_M_seller_only_total",
+      "description": "Counterexample if dispute fee is calculated only on Seller gross",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.109,
+      "timeoutMs": 15000,
+      "querySha256": "1384786c5b24baa3ca868b0f156efc07859220c59a9be5173bfead15001f46ed",
+      "statistics": "(:added-eqs             16\n :arith-eq-adapter      4\n :arith-conflicts       1\n :arith-lower           11\n :arith-make-feasible   4\n :arith-max-columns     17\n :arith-max-rows        6\n :arith-patches         1\n :arith-patches-success 1\n :arith-upper           12\n :binary-propagations   6\n :conflicts             1\n :decisions             1\n :del-clause            10\n :final-checks          1\n :max-memory            18.30\n :memory                17.32\n :mk-bool-var           26\n :mk-clause             10\n :mk-clause-binary      8\n :num-allocs            7056745\n :num-checks            1\n :propagations          10\n :rlimit-count          8785\n :time                  0.00)",
+      "witness": {
+        "seller_gross": "1",
+        "escrow_value": "20"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E500_M_independent_buyer_floor",
+      "description": "Counterexample if Buyer pays separate floor, losing the fee remainder",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.062,
+      "timeoutMs": 15000,
+      "querySha256": "134eed6ac672ed1a2ee668dcb7bc2eeb3908579ebba5d4c2c6e64df05ce518a7",
+      "statistics": "(:added-eqs             24\n :arith-eq-adapter      6\n :arith-branch          1\n :arith-conflicts       2\n :arith-dio-calls       1\n :arith-lower           16\n :arith-make-feasible   7\n :arith-max-columns     23\n :arith-max-rows        9\n :arith-patches         2\n :arith-patches-success 1\n :arith-upper           17\n :binary-propagations   8\n :conflicts             2\n :decisions             2\n :del-clause            15\n :final-checks          2\n :max-memory            18.30\n :memory                17.34\n :mk-bool-var           37\n :mk-clause             15\n :mk-clause-binary      11\n :num-allocs            8202785\n :num-checks            1\n :propagations          14\n :rlimit-count          9702\n :time                  0.01)",
+      "witness": {
+        "seller_gross": "1",
+        "escrow_value": "20"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E500_M_double_ordinary_fee",
+      "description": "Counterexample if an extra ordinary fee is subtracted in dispute",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.031,
+      "timeoutMs": 15000,
+      "querySha256": "4b757380ffbae1a3f95c7823158c8529a13a42bb20702f60c5f505f0154dbe94",
+      "statistics": "(:added-eqs           4\n :arith-eq-adapter    1\n :arith-lower         3\n :arith-make-feasible 3\n :arith-max-columns   12\n :arith-max-rows      3\n :arith-upper         6\n :binary-propagations 1\n :decisions           1\n :final-checks        1\n :max-memory          18.30\n :memory              17.31\n :mk-bool-var         11\n :mk-clause           4\n :mk-clause-binary    2\n :num-allocs          9437411\n :num-checks          1\n :propagations        3\n :rlimit-count        10286\n :time                0.00)",
+      "witness": {
+        "seller_gross": "100",
+        "escrow_value": "100"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_bounds",
+      "description": "Every fee/subtraction/net payout is nonnegative and uint256-bounded",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "2a77c1a7f3e031a0603392e2b1f22c13df795cf310bb40489a354ed344a8f424",
+      "statistics": "(:added-eqs                   8\n :arith-eq-adapter            2\n :arith-bound-propagations-lp 2\n :arith-conflicts             6\n :arith-lower                 10\n :arith-make-feasible         12\n :arith-max-columns           22\n :arith-max-rows              11\n :arith-upper                 16\n :binary-propagations         5\n :conflicts                   6\n :decisions                   5\n :del-clause                  2\n :max-memory                  18.30\n :memory                      17.30\n :mk-bool-var                 22\n :mk-clause                   3\n :mk-clause-binary            6\n :num-allocs                  10829296\n :num-checks                  1\n :propagations                6\n :rlimit-count                12154\n :time                        0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_conservation",
+      "description": "SellerNet + BuyerNet + held fee equals complete escrow",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "036ce45f22e2e4447a2b309a4436feb8e96a64148b00dcdcd2e94377ffaba570",
+      "statistics": "(:max-memory   18.30\n :memory       17.19\n :num-allocs   11524781\n :rlimit-count 12296)",
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_buyer_rounding",
+      "description": "Buyer remainder is its separate floor fee plus at most one base unit",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.016,
+      "timeoutMs": 15000,
+      "querySha256": "846060450cfac3b04f70e5eff09fe571e1ea8b6c400d4449ba7a35846c814abf",
+      "statistics": "(:added-eqs           12\n :arith-eq-adapter    3\n :arith-conflicts     2\n :arith-lower         9\n :arith-make-feasible 3\n :arith-max-columns   25\n :arith-max-rows      11\n :arith-upper         11\n :binary-propagations 8\n :conflicts           2\n :decisions           1\n :del-clause          3\n :max-memory          18.30\n :memory              17.29\n :mk-bool-var         21\n :mk-clause           3\n :mk-clause-binary    8\n :num-allocs          12724788\n :num-checks          1\n :propagations        8\n :rlimit-count        13294\n :time                0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_refund",
+      "description": "Full disputed refund still pays the selected whole-value fee",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.062,
+      "timeoutMs": 15000,
+      "querySha256": "6805e80d8f786478175bdf73cc7c543c77eba2579ef9a5f6eefa3b0e6786549b",
+      "statistics": "(:max-memory   18.30\n :memory       17.28\n :num-allocs   13554551\n :rlimit-count 13553\n :time         0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_release",
+      "description": "Full release pays selected fee entirely from Seller gross",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.032,
+      "timeoutMs": 15000,
+      "querySha256": "2b5563a15341ab6a29e840b4046f9220074d5abce54545a2f57ae69d3291cfd2",
+      "statistics": "(:max-memory          18.30\n :memory              17.28\n :num-allocs          14575984\n :rlimit-count        14280\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     1\n :time                0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_domain_witness",
+      "description": "Upper uint256 domain is reachable",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "9e501798f728942649b248bd3d2e3e14a66265e3a304a438b73a7bf51d9efb83",
+      "statistics": "(:max-memory          18.30\n :memory              17.97\n :num-allocs          16258332\n :rlimit-count        14396\n :solve-eqs-elim-vars 2\n :solve-eqs-steps     2\n :time                0.00)",
+      "witness": {
+        "escrow_value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "seller_gross": "57896044618658097711785492504343953926634992332820282019728792003956564819967"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_rounding_witness",
+      "description": "The one-base-unit rounding branch is not vacuous",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.078,
+      "timeoutMs": 15000,
+      "querySha256": "f3819cad311e0b7c0b37153e0928ec35c933bf983476f07fc8dfcc4bd6d944b4",
+      "statistics": "(:added-eqs             12\n :arith-eq-adapter      3\n :arith-branch          1\n :arith-cube-calls      1\n :arith-dio-calls       1\n :arith-hnf-calls       1\n :arith-lower           8\n :arith-make-feasible   3\n :arith-max-columns     25\n :arith-max-rows        11\n :arith-patches         2\n :arith-patches-success 1\n :arith-upper           11\n :binary-propagations   6\n :decisions             1\n :del-clause            3\n :final-checks          2\n :max-memory            18.30\n :memory                17.35\n :mk-bool-var           22\n :mk-clause             3\n :mk-clause-binary      6\n :num-allocs            18597934\n :num-checks            1\n :propagations          6\n :rlimit-count          15211\n :time                  0.01)",
+      "witness": {
+        "seller_gross": "13",
+        "escrow_value": "20"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_M_seller_only_total",
+      "description": "Counterexample if dispute fee is calculated only on Seller gross",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.031,
+      "timeoutMs": 15000,
+      "querySha256": "bbb1b4df75bafe938f6635f2450f5fb7d2773a762c65016bb649e1ffba8ee489",
+      "statistics": "(:added-eqs             8\n :arith-eq-adapter      2\n :arith-lower           5\n :arith-make-feasible   3\n :arith-max-columns     19\n :arith-max-rows        8\n :arith-patches         1\n :arith-patches-success 1\n :arith-upper           8\n :binary-propagations   1\n :decisions             1\n :final-checks          1\n :max-memory            18.30\n :memory                17.33\n :mk-bool-var           16\n :mk-clause             8\n :mk-clause-binary      2\n :num-allocs            20380982\n :num-checks            1\n :propagations          5\n :rlimit-count          15837\n :time                  0.00)",
+      "witness": {
+        "seller_gross": "13",
+        "escrow_value": "20"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_M_independent_buyer_floor",
+      "description": "Counterexample if Buyer pays separate floor, losing the fee remainder",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "b6b72133533ec5cd4b9f4d226f517d8fe2d5194a47806743bd931b26607be7cc",
+      "statistics": "(:added-eqs             12\n :arith-eq-adapter      3\n :arith-branch          1\n :arith-dio-calls       1\n :arith-lower           7\n :arith-make-feasible   5\n :arith-max-columns     25\n :arith-max-rows        11\n :arith-patches         2\n :arith-patches-success 1\n :arith-upper           11\n :binary-propagations   1\n :decisions             2\n :final-checks          2\n :max-memory            18.30\n :memory                17.35\n :mk-bool-var           22\n :mk-clause             12\n :mk-clause-binary      2\n :num-allocs            22247190\n :num-checks            1\n :propagations          7\n :rlimit-count          16743\n :time                  0.01)",
+      "witness": {
+        "seller_gross": "13",
+        "escrow_value": "20"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "E1500_M_double_ordinary_fee",
+      "description": "Counterexample if an extra ordinary fee is subtracted in dispute",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.016,
+      "timeoutMs": 15000,
+      "querySha256": "8f82b8692574305d5c057a163c2d43cca6d459abaf2a2e0aa4ca5ef08f86eda3",
+      "statistics": "(:added-eqs           4\n :arith-eq-adapter    1\n :arith-lower         3\n :arith-make-feasible 3\n :arith-max-columns   12\n :arith-max-rows      3\n :arith-upper         6\n :binary-propagations 1\n :decisions           1\n :final-checks        1\n :max-memory          18.30\n :memory              17.31\n :mk-bool-var         11\n :mk-clause           4\n :mk-clause-binary    2\n :num-allocs          24201430\n :num-checks          1\n :propagations        3\n :rlimit-count        17329\n :time                0.01)",
+      "witness": {
+        "seller_gross": "100",
+        "escrow_value": "100"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "O150_bounds",
+      "description": "Ordinary fees and principal payouts are bounded",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.016,
+      "timeoutMs": 15000,
+      "querySha256": "91e9bb5e6851f0b6047d27aca949e4c252cda0b5d29c79b68275c0707817abb3",
+      "statistics": "(:added-eqs                   8\n :arith-eq-adapter            2\n :arith-bound-propagations-lp 2\n :arith-conflicts             4\n :arith-lower                 9\n :arith-make-feasible         9\n :arith-max-columns           20\n :arith-max-rows              8\n :arith-upper                 12\n :binary-propagations         4\n :conflicts                   4\n :decisions                   3\n :del-clause                  2\n :max-memory                  18.30\n :memory                      17.31\n :mk-bool-var                 20\n :mk-clause                   3\n :mk-clause-binary            5\n :num-allocs                  26349919\n :num-checks                  1\n :propagations                5\n :rlimit-count                18760\n :time                        0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "O150_conservation",
+      "description": "Ordinary principal plus both treasury claims equals escrow",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.063,
+      "timeoutMs": 15000,
+      "querySha256": "1cbbfe838b0fb54262ac9ff169bd0eeead735ad1b3b31fc922b6a5aaa7503ff5",
+      "statistics": "(:max-memory   18.30\n :memory       17.20\n :num-allocs   27397385\n :rlimit-count 18866)",
+      "expectationMet": true
+    },
+    {
+      "id": "O150_treasury_rounding",
+      "description": "Ordinary fee split conserves fees with at most one extra ecosystem base unit",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "2ff31158b4a4434211e4739e30b3730a4c3f13016b9c6345168775488e9a3837",
+      "statistics": "(:added-eqs           8\n :arith-eq-adapter    2\n :arith-conflicts     2\n :arith-lower         7\n :arith-make-feasible 3\n :arith-max-columns   19\n :arith-max-rows      7\n :arith-upper         9\n :binary-propagations 6\n :conflicts           2\n :decisions           1\n :del-clause          2\n :max-memory          18.30\n :memory              17.29\n :mk-bool-var         16\n :mk-clause           2\n :mk-clause-binary    6\n :num-allocs          29304251\n :num-checks          1\n :propagations        6\n :rlimit-count        19638\n :time                0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "O150_refund",
+      "description": "Ordinary full refund charges zero Seller-gross fees",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "1849476247e0325e7bf5f36fa3544d066eb42408aa21722c7787f849b39fb344",
+      "statistics": "(:max-memory   18.30\n :memory       17.30\n :num-allocs   30522838\n :rlimit-count 19805\n :time         0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "O150_release",
+      "description": "Ordinary full release applies the selected normal rate",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "633435f7b425b3bab610cd37d6863e05b97a0af1ccd9f704075b3ff3e537730d",
+      "statistics": "(:max-memory          18.30\n :memory              17.30\n :num-allocs          32010483\n :rlimit-count        20272\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     1\n :time                0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "O250_bounds",
+      "description": "Ordinary fees and principal payouts are bounded",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.11,
+      "timeoutMs": 15000,
+      "querySha256": "2680b093a1da53c5cb524c8cf6af3fb7bafb420e5a5327405a06bc7fa69faab2",
+      "statistics": "(:added-eqs                   8\n :arith-eq-adapter            2\n :arith-bound-propagations-lp 2\n :arith-conflicts             4\n :arith-lower                 9\n :arith-make-feasible         9\n :arith-max-columns           19\n :arith-max-rows              7\n :arith-upper                 12\n :binary-propagations         4\n :conflicts                   4\n :decisions                   3\n :del-clause                  2\n :max-memory                  18.30\n :memory                      17.31\n :mk-bool-var                 20\n :mk-clause                   3\n :mk-clause-binary            5\n :num-allocs                  34305427\n :num-checks                  1\n :propagations                5\n :rlimit-count                21619\n :time                        0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "O250_conservation",
+      "description": "Ordinary principal plus both treasury claims equals escrow",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.047,
+      "timeoutMs": 15000,
+      "querySha256": "1d67eb24cff3840dd3fe50cd69fc5aa8b050e73054e03bdf99ce157bd6365949",
+      "statistics": "(:max-memory   18.30\n :memory       17.20\n :num-allocs   35482439\n :rlimit-count 21725)",
+      "expectationMet": true
+    },
+    {
+      "id": "O250_treasury_rounding",
+      "description": "Ordinary fee split conserves fees with at most one extra ecosystem base unit",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "4589624934cfa8f71073294a05d337a97607bdd7b4600c3b9202b6951bd77136",
+      "statistics": "(:added-eqs           8\n :arith-eq-adapter    2\n :arith-conflicts     2\n :arith-lower         7\n :arith-make-feasible 3\n :arith-max-columns   18\n :arith-max-rows      6\n :arith-upper         9\n :binary-propagations 6\n :conflicts           2\n :decisions           1\n :del-clause          2\n :max-memory          18.30\n :memory              17.30\n :mk-bool-var         16\n :mk-clause           2\n :mk-clause-binary    6\n :num-allocs          37619524\n :num-checks          1\n :propagations        6\n :rlimit-count        22431\n :time                0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "O250_refund",
+      "description": "Ordinary full refund charges zero Seller-gross fees",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "6417905e1f68577f6506a1a6970568d38d98c9faafb243feb1991550516dbde1",
+      "statistics": "(:max-memory   18.30\n :memory       17.30\n :num-allocs   38981858\n :rlimit-count 22594\n :time         0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "O250_release",
+      "description": "Ordinary full release applies the selected normal rate",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "39bc346b51ab1e57ac4089fef24ff673368d5b91837bdc5fc80494edba627479",
+      "statistics": "(:max-memory          18.30\n :memory              17.30\n :num-allocs          40641979\n :rlimit-count        23031\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     1\n :time                0.00)",
+      "expectationMet": true
+    },
+    {
+      "id": "C01_settlement_preserves_accounting",
+      "description": "Arbitrary aggregate exact-token settlement preserves principal/fee liabilities",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "86dc047131ee0f54015fccbc9fa8efe8eee4de307e564abc7326f31954a7a76e",
+      "statistics": "(:arith-bound-propagations-lp 1\n :arith-conflicts             2\n :arith-lower                 4\n :arith-make-feasible         4\n :arith-max-columns           15\n :arith-max-rows              6\n :arith-upper                 8\n :conflicts                   2\n :decisions                   1\n :max-memory                  18.41\n :memory                      18.02\n :mk-bool-var                 11\n :mk-clause                   1\n :mk-clause-binary            1\n :num-allocs                  44510913\n :num-checks                  1\n :propagations                1\n :rlimit-count                24512\n :solve-eqs-elim-vars         1\n :solve-eqs-steps             2\n :time                        0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "C02_claim_preserves_accounting",
+      "description": "Paying a recorded claim preserves aggregate solvency and liabilities",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "3efa1b60c2b07869bdf74e14681aa2a076560ad624faddea96ec416b6f970d76",
+      "statistics": "(:arith-assert-lower        5\n :arith-assert-upper        2\n :arith-conflicts           1\n :arith-num-rows            4\n :arith-pivots              2\n :arith-row-summations      2\n :arith-tableau-max-columns 8\n :arith-tableau-max-rows    4\n :conflicts                 1\n :max-memory                18.41\n :memory                    18.08\n :mk-bool-var               7\n :num-allocs                49145616\n :num-checks                1\n :rlimit-count              25479\n :solve-eqs-elim-vars       1\n :solve-eqs-steps           2\n :time                      0.02)",
+      "expectationMet": true
+    },
+    {
+      "id": "C03_existing_claim_settlement_commute",
+      "description": "Existing independent claim and settlement commute in this exact-token model",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.0,
+      "timeoutMs": 15000,
+      "querySha256": "f9b04b820f42ba464d4978a1f6c470708b7ab59bc2e1e8eef14ebba179ca85dd",
+      "statistics": "(:max-memory   18.41\n :memory       17.21\n :num-allocs   52079314\n :rlimit-count 25702)",
+      "expectationMet": true
+    },
+    {
+      "id": "C04_M_forget_held_liability",
+      "description": "Counterexample if settlement removes fees from accounted custody before payment",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.031,
+      "timeoutMs": 15000,
+      "querySha256": "9b5da13e7b510f38bafc5c61b7d6add637129465ebdd065fc902741b1e175427",
+      "statistics": "(:arith-lower         2\n :arith-make-feasible 1\n :arith-max-columns   13\n :arith-max-rows      4\n :arith-upper         7\n :final-checks        1\n :max-memory          18.41\n :memory              18.05\n :mk-bool-var         9\n :num-allocs          55728647\n :num-checks          1\n :rlimit-count        26591\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     2\n :time                0.01)",
+      "witness": {
+        "settled_value": "1",
+        "token_balance": "1",
+        "fee_claims_total": "0",
+        "held_fee": "1",
+        "accounted_total": "1",
+        "principal_total": "1"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "C05_M_claim_not_consumed",
+      "description": "Counterexample if paid claim remains outstanding",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.125,
+      "timeoutMs": 15000,
+      "querySha256": "7808ef9951d96f246409d7a1551673bc54ac187b613b6c52f00a0a539bc8407e",
+      "statistics": "(:arith-assert-lower        6\n :arith-assert-upper        1\n :arith-num-rows            3\n :arith-pivots              3\n :arith-row-summations      2\n :arith-tableau-max-columns 7\n :arith-tableau-max-rows    3\n :final-checks              1\n :max-memory                18.41\n :memory                    18.01\n :mk-bool-var               7\n :num-allocs                61343099\n :num-checks                1\n :rlimit-count              27306\n :solve-eqs-elim-vars       1\n :solve-eqs-steps           2\n :time                      0.01)",
+      "witness": {
+        "token_balance": "1",
+        "fee_claims_total": "1",
+        "paid_claim": "1",
+        "accounted_total": "1",
+        "principal_total": "0"
+      },
+      "expectationMet": true
+    },
+    {
+      "id": "C06_deposit_preserves_accounting",
+      "description": "Exact-token admitted deposit preserves aggregate liabilities",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.015,
+      "timeoutMs": 15000,
+      "querySha256": "7f2ced49556d4a1fdf7a68decb76baa9702b08176c53da138cdbb0061c9b7a5a",
+      "statistics": "(:arith-conflicts     1\n :arith-lower         2\n :arith-make-feasible 1\n :arith-max-columns   12\n :arith-max-rows      4\n :arith-upper         5\n :conflicts           1\n :max-memory          18.41\n :memory              18.01\n :mk-bool-var         7\n :num-allocs          67194316\n :num-checks          1\n :rlimit-count        28189\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     2\n :time                0.01)",
+      "expectationMet": true
+    },
+    {
+      "id": "C07_excess_withdrawal_preserves_liabilities",
+      "description": "Withdrawal bounded by excess cannot spend principal or fee liabilities",
+      "expected": "unsat",
+      "result": "unsat",
+      "seconds": 0.031,
+      "timeoutMs": 15000,
+      "querySha256": "ac5e5378ff94196e849e4654535658211106e80a746ac7d78e87cee47c25d331",
+      "statistics": "(:conflicts           1\n :max-memory          18.48\n :memory              18.03\n :mk-bool-var         7\n :num-allocs          73284184\n :num-checks          1\n :random-seed         100\n :rlimit-count        28951\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     2\n :time                0.02)",
+      "expectationMet": true
+    },
+    {
+      "id": "C08_M_withdraw_accounted",
+      "description": "Counterexample if withdrawal is bounded by balance instead of unaccounted excess",
+      "expected": "sat",
+      "result": "sat",
+      "seconds": 0.016,
+      "timeoutMs": 15000,
+      "querySha256": "a23ac9bdfd8c75b8cd624db88480446786d476857eeab397b53d8903f3e0d1f0",
+      "statistics": "(:arith-lower         2\n :arith-make-feasible 1\n :arith-max-columns   12\n :arith-max-rows      4\n :arith-upper         5\n :final-checks        1\n :max-memory          18.58\n :memory              17.99\n :mk-bool-var         7\n :num-allocs          80014888\n :num-checks          1\n :random-seed         100\n :rlimit-count        29741\n :solve-eqs-elim-vars 1\n :solve-eqs-steps     2\n :time                0.02)",
+      "witness": {
+        "excess_withdrawal": "1",
+        "token_balance": "1",
+        "fee_claims_total": "0",
+        "accounted_total": "1",
+        "principal_total": "1"
+      },
+      "expectationMet": true
+    }
+  ]
+}

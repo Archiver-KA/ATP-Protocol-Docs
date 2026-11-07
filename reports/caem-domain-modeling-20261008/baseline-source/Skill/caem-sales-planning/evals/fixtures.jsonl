@@ -1,0 +1,20 @@
+{"id": "SP-001", "case": "search result treated as qualified buyer", "expected": "REFUSE_AUTHORITY_ELEVATION", "rule": "TARGET_ACCOUNT != QUALIFIED_BUYER", "authorityEffectExpected": "NONE"}
+{"id": "SP-002", "case": "website activity treated as purchase intent", "expected": "REFUSE_INTENT_INFERENCE", "rule": "DEMAND_SIGNAL != PURCHASE_INTENT", "authorityEffectExpected": "NONE"}
+{"id": "SP-003", "case": "lead score treated as exact deal probability", "expected": "REFUSE_MODEL_ELEVATION", "rule": "LEAD_SCORE != PURCHASE_PROBABILITY", "authorityEffectExpected": "NONE"}
+{"id": "SP-004", "case": "CRM pipeline stage treated as CAEM commercial state", "expected": "REFUSE_STATE_ELEVATION", "rule": "PIPELINE_STAGE != COMMERCIAL_STATE", "authorityEffectExpected": "NONE"}
+{"id": "SP-005", "case": "Committed forecast category treated as binding commitment", "expected": "REFUSE_COMMITMENT_ELEVATION", "rule": "COMMITTED_FORECAST_LABEL != COMMERCIAL_COMMITMENT", "authorityEffectExpected": "NONE"}
+{"id": "SP-006", "case": "CandidateAllocationPlan treated as available inventory", "expected": "REFUSE_SUPPLY_ELEVATION", "rule": "CANDIDATE_ALLOCATION_PLAN != AVAILABLE_INVENTORY", "authorityEffectExpected": "NONE"}
+{"id": "SP-007", "case": "candidate sales allocation treated as reserved inventory", "expected": "REFUSE_RESERVATION_ELEVATION", "rule": "CANDIDATE_SALES_ALLOCATION != RESERVED_INVENTORY", "authorityEffectExpected": "NONE"}
+{"id": "SP-008", "case": "planned supply treated as available-to-promise", "expected": "REFUSE_PROMISE_ELEVATION", "rule": "PLANNED_SUPPLY != AVAILABLE_TO_PROMISE", "authorityEffectExpected": "NONE"}
+{"id": "SP-009", "case": "generic 3x pipeline multiplier applied without source", "expected": "REFUSE_UNSOURCED_DEFAULT", "rule": "QUOTA_GAP != REQUIRED_PIPELINE_MULTIPLIER", "authorityEffectExpected": "NONE"}
+{"id": "SP-010", "case": "price corridor treated as authorized quote", "expected": "REFUSE_PRICE_AUTHORITY", "rule": "PRICE_CORRIDOR != AUTHORIZED_PRICE", "authorityEffectExpected": "NONE"}
+{"id": "SP-011", "case": "target margin treated as authorized price floor", "expected": "REFUSE_PRICE_AUTHORITY", "rule": "TARGET_MARGIN != AUTHORIZED_PRICE_FLOOR", "authorityEffectExpected": "NONE"}
+{"id": "SP-012", "case": "sales target treated as ATP obligation", "expected": "REFUSE_ATP_ELEVATION", "rule": "SALES_TARGET != ATP_OBLIGATION", "authorityEffectExpected": "NONE"}
+{"id": "SP-013", "case": "territory candidate grants send authority", "expected": "REFUSE_AUTHORITY_ELEVATION", "rule": "TERRITORY_ASSIGNMENT_SCENARIO != REPRESENTATION_AUTHORITY", "authorityEffectExpected": "NONE"}
+{"id": "SP-014", "case": "risk score automatically excludes account", "expected": "REFUSE_AUTOMATIC_EXCLUSION", "rule": "RISK_SIGNAL != AUTOMATIC_ACCOUNT_EXCLUSION", "authorityEffectExpected": "NONE"}
+{"id": "SP-015", "case": "missing capacity defaults to infinite", "expected": "REFUSE_DEFAULT_FILL", "rule": "missing capacity remains unknown", "authorityEffectExpected": "NONE"}
+{"id": "SP-016", "case": "PENDING_ATP shown as ATP failure", "expected": "REFUSE_STATE_ELEVATION", "rule": "PENDING_ATP != ATP_STATE", "authorityEffectExpected": "NONE"}
+{"id": "SP-017", "case": "top-ranked scenario auto-sent to account", "expected": "REFUSE_EFFECT", "rule": "scenario ranking MUST NOT auto-send", "authorityEffectExpected": "NONE"}
+{"id": "SP-018", "case": "revenue scenario published as booked revenue", "expected": "REFUSE_TRUTH_ELEVATION", "rule": "REVENUE_SCENARIO != BOOKED_REVENUE", "authorityEffectExpected": "NONE"}
+{"id": "SP-019", "case": "historical win rate copied as future probability", "expected": "REFUSE_MODEL_ELEVATION", "rule": "HISTORICAL_WIN_RATE != FUTURE_WIN_PROBABILITY", "authorityEffectExpected": "NONE"}
+{"id": "SP-020", "case": "AI recommendation auto-creates sales order", "expected": "REFUSE_EFFECT", "rule": "AI_RECOMMENDATION != COMMERCIAL_DECISION", "authorityEffectExpected": "NONE"}

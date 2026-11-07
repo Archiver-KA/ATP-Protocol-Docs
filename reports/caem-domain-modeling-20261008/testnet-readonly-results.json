@@ -1,0 +1,516 @@
+{
+  "status": "PASS_WITHIN_READ_ONLY_SYNTHETIC_SCOPE",
+  "generatedAtUTC": "2026-10-08T01:30:10.932370+00:00",
+  "chainId": 97,
+  "protocolVersion": "2.4.0",
+  "rpc": "https://bsc-testnet-rpc.publicnode.com",
+  "block": {
+    "number": "0x81399ee",
+    "hash": "0xfb8ce6fe80d222553d63362de73afc28ce7a94a93af97150e25f0245ec498a7c",
+    "timestamp": "0x6ac6f222"
+  },
+  "scope": "FINALIZED_READ_ONLY_ETH_CALL_SYNTHETIC_FIXTURES",
+  "transactionsBroadcast": 0,
+  "signaturesProduced": 0,
+  "commercialAuthorityGranted": false,
+  "stateChecks": [
+    {
+      "name": "AtomCore.paused",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "AtomCore.version",
+      "actual": "2.4.0",
+      "expected": "2.4.0",
+      "pass": true
+    },
+    {
+      "name": "activeAtomsForConfig.before",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "SIN.runtimeHashMatchesDeploymentV3",
+      "actual": "0xfbbb1d6e9c0859922be0958b1da74d12c8851e8e8beeb9715ccc2330631a319d",
+      "expected": "0xfbbb1d6e9c0859922be0958b1da74d12c8851e8e8beeb9715ccc2330631a319d",
+      "pass": true
+    },
+    {
+      "name": "IntentValidator.runtimeHashMatchesDeploymentV3",
+      "actual": "0x17c7b9865330b846a900e68bba4287bec2a2fd321f4e7081dc4e8bf0c18cc99d",
+      "expected": "0x17c7b9865330b846a900e68bba4287bec2a2fd321f4e7081dc4e8bf0c18cc99d",
+      "pass": true
+    },
+    {
+      "name": "ProtocolConfigRegistry.runtimeHashMatchesDeploymentV3",
+      "actual": "0xfc2fd691bfb683ec0a077ded675eb11d78b6a326f8de7c560f83b9ffbde987fd",
+      "expected": "0xfc2fd691bfb683ec0a077ded675eb11d78b6a326f8de7c560f83b9ffbde987fd",
+      "pass": true
+    },
+    {
+      "name": "AtomCore.runtimeHashMatchesDeploymentV3",
+      "actual": "0x206d00cbdde264c6ebd40571b72a0c9b00b74ca98ab4a05930f2f39f302f5917",
+      "expected": "0x206d00cbdde264c6ebd40571b72a0c9b00b74ca98ab4a05930f2f39f302f5917",
+      "pass": true
+    },
+    {
+      "name": "EscrowVault.runtimeHashMatchesDeploymentV3",
+      "actual": "0x15303b92f09bffeead0f0a959a31d111a582982024f0e05653957f182b8d6165",
+      "expected": "0x15303b92f09bffeead0f0a959a31d111a582982024f0e05653957f182b8d6165",
+      "pass": true
+    },
+    {
+      "name": "SettlementFeePolicy.runtimeHashMatchesDeploymentV3",
+      "actual": "0x8196378aab93e1abd89f918d30ecbccd9ca8132a1cda180b29bc825e9dedc1af",
+      "expected": "0x8196378aab93e1abd89f918d30ecbccd9ca8132a1cda180b29bc825e9dedc1af",
+      "pass": true
+    },
+    {
+      "name": "AssetRegistry.runtimeHashMatchesDeploymentV3",
+      "actual": "0xc4cda24d4872801e419f83592abf35c2b73ff304cad236a9a58404de70d3209d",
+      "expected": "0xc4cda24d4872801e419f83592abf35c2b73ff304cad236a9a58404de70d3209d",
+      "pass": true
+    },
+    {
+      "name": "DelegationManager.runtimeHashMatchesDeploymentV3",
+      "actual": "0x201b67f223347594edd3042f2d498bfb19e6a0ec0e45566a421bff38e8e8c018",
+      "expected": "0x201b67f223347594edd3042f2d498bfb19e6a0ec0e45566a421bff38e8e8c018",
+      "pass": true
+    },
+    {
+      "name": "ArbitrationAwardAuthority.runtimeHashMatchesDeploymentV3",
+      "actual": "0x489d24e11a2a4e0307d143ac1a83334f2b0b0a9de2ec87050483198ed93a4b36",
+      "expected": "0x489d24e11a2a4e0307d143ac1a83334f2b0b0a9de2ec87050483198ed93a4b36",
+      "pass": true
+    },
+    {
+      "name": "ArbitrationCaseManager.runtimeHashMatchesDeploymentV3",
+      "actual": "0xbc1da42d7d8c723083aa61d896c12de1fd0e007799a665e57eafed04a4244f14",
+      "expected": "0xbc1da42d7d8c723083aa61d896c12de1fd0e007799a665e57eafed04a4244f14",
+      "pass": true
+    },
+    {
+      "name": "SettlementEngine.runtimeHashMatchesDeploymentV3",
+      "actual": "0x4a67624d450fb20aca1f85a47d5445dfe62ba98ef02610047273ea906ff5467a",
+      "expected": "0x4a67624d450fb20aca1f85a47d5445dfe62ba98ef02610047273ea906ff5467a",
+      "pass": true
+    },
+    {
+      "name": "TimeExecutor.runtimeHashMatchesDeploymentV3",
+      "actual": "0x010e3400638e1f9ecb1bcfb183d633d70b99495362414517f8a1ead95a6f18e5",
+      "expected": "0x010e3400638e1f9ecb1bcfb183d633d70b99495362414517f8a1ead95a6f18e5",
+      "pass": true
+    },
+    {
+      "name": "ATPMetadataRegistry.runtimeHashMatchesDeploymentV3",
+      "actual": "0x8f925eeb2ced48ead9abd6647f31ac3133b8541d7b0c273b469ced7ed3b138ba",
+      "expected": "0x8f925eeb2ced48ead9abd6647f31ac3133b8541d7b0c273b469ced7ed3b138ba",
+      "pass": true
+    },
+    {
+      "name": "ATPReceipt.runtimeHashMatchesDeploymentV3",
+      "actual": "0x136a616e4e929b873c4209e6e03f7ea67399229826a6bb7e1e6511968052d1db",
+      "expected": "0x136a616e4e929b873c4209e6e03f7ea67399229826a6bb7e1e6511968052d1db",
+      "pass": true
+    },
+    {
+      "name": "SessionExecutorFactory.runtimeHashMatchesDeploymentV3",
+      "actual": "0x1be09c1ea1f302c1ab380796de5e1936d982e768e4be8fe4f2698e0470c01759",
+      "expected": "0x1be09c1ea1f302c1ab380796de5e1936d982e768e4be8fe4f2698e0470c01759",
+      "pass": true
+    },
+    {
+      "name": "SessionExecutor.runtimeHashMatchesDeploymentV3",
+      "actual": "0x5122a86b63fae5ee14837700f12081094081fc215f7d7b539ec0c04a48ee5c7a",
+      "expected": "0x5122a86b63fae5ee14837700f12081094081fc215f7d7b539ec0c04a48ee5c7a",
+      "pass": true
+    },
+    {
+      "name": "ATP_SINERA_APPROVAL_AUTHORITY.owner",
+      "actual": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "expected": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "pass": true
+    },
+    {
+      "name": "ATP_SINERA_EXECUTION_AUTHORITY.owner",
+      "actual": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "expected": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "pass": true
+    },
+    {
+      "name": "ATP_CASE_AUTHORITY.owner",
+      "actual": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "expected": "0x282be18838d7079c215f49749a9606d77e00888b",
+      "pass": true
+    },
+    {
+      "name": "assetHash.localVsContract",
+      "actual": "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+      "expected": "0x17233c2fbf4417931999a0ddc0372ee3743aecd974dbe85b4fb42e2362c82dbb",
+      "pass": true
+    },
+    {
+      "name": "resolutionHash.localVsContract",
+      "actual": "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+      "expected": "0x6ed546cfa9ea5cc160c2cdda6ab5ef4aef3525ddcf09488b91b3c11ac665dc91",
+      "pass": true
+    },
+    {
+      "name": "AtomCore.paused.after",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "activeAtomsForConfig.after",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "block.hash.stillCanonical",
+      "actual": "0xfb8ce6fe80d222553d63362de73afc28ce7a94a93af97150e25f0245ec498a7c",
+      "expected": "0xfb8ce6fe80d222553d63362de73afc28ce7a94a93af97150e25f0245ec498a7c",
+      "pass": true
+    }
+  ],
+  "positiveProbes": [
+    {
+      "domain": "01_product_procurement",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0x7973081a8ac1bc43b68ceade0f6c90090e70fa7a30d917d514316a0c14ac8491",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "modelSHA256": "1fa73ac1c843147dc4ac4fee474e81186ed2cccd5971cd009a7397ad2a11417e"
+    },
+    {
+      "domain": "02_api",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0xdcc7815393be81b6a7b5e5a7f61988f8ec94c37effb6c925571f2d6f87e77310",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "modelSHA256": "e9b035930bf2b8cc316733e53edf3da88d9a417ae7a13f472855e4e708f03d8c"
+    },
+    {
+      "domain": "03_services",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0xf603d011514189a6e349416e922ab3ecfb940b4a37fa1b31173e6d2632866ac6",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "modelSHA256": "0a391dec5eda0706b991c91dae860c36d75fd86626aa955ed766b90c2ef01e09"
+    },
+    {
+      "domain": "04_compute",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0x8773c7853a6eddfef36fcab418e50a2047737b471aed9f8395b07892466bd81d",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "modelSHA256": "580d0231b0a05992525b4c74969be12fdb9a971506637f7161f500b3db394c09"
+    },
+    {
+      "domain": "05_construction",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0xd7ed5eb242a35a05c96f903daa1b33f2db2b65eb90b5352850fb4a08a0dc9187",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "modelSHA256": "ac12ffdf43baa068c0e74cd8291e3ba57b0f98ad1f62323b5765d9b7d999aa84"
+    },
+    {
+      "domain": "06_insurance",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0xbbbe32283e624c1f96dd106d7484c3ca6001b8b309d6de65cbf4306d2f4c2af6",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "modelSHA256": "6b19de4591893435bf490f8afb484d08d08e502687e52bb2548413bf07b6ce0b"
+    },
+    {
+      "domain": "07_rwa",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0xa4f02b83dcb16f4f7b1c221bdd1485f62f7c731592362bdf1d5f16e527a0d3af",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "modelSHA256": "6e15f43ee2b4e69e69a9e7f446a2d5d01ce33be0ded6177b764120c3e23a2de9"
+    },
+    {
+      "domain": "08_subscription_saas",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0xa53c19d5e1be9f4ac9a10fd5b52de65b7844338720dfff2bc2c208c74d276b32",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "modelSHA256": "a62962806a6e24646cfb24cf29155f4143c96bab5a78101103d0576fef64cf78"
+    },
+    {
+      "domain": "09_msa_sow",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0x5ddc21af155a295acb53777455ad21119b738f767e4436733871c84d61ed5094",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "modelSHA256": "651ad8f6c2684101eb2024b8bfc0a4febf6d9637558aabede0bb6d852b8dfc23"
+    },
+    {
+      "domain": "10_framework_calloff",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0xea405d5949a0366f17cd6b305c52124c99faec623f55ade6195c33f4db8a15a7",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "modelSHA256": "5f5547f67d790e742976386ed9a9179561f2386e3555602f032cdf4f9e60f937"
+    },
+    {
+      "domain": "11_lease_rental",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0x19478462bf845168203787e841fadde3b27c7a7809ab993b12dd39083ca68c3d",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        600,
+        300
+      ],
+      "modelSHA256": "ff41be7a12c654a044f5d3940bee27784e797105b6d48f3a384f80701e0ff6ab"
+    },
+    {
+      "domain": "12_employment_confidentiality",
+      "validator": "PASS",
+      "createAndEscrowSimulation": "PASS",
+      "simulatedAtomId": "0x095d0b1556cd19ea3bb922bbc5ead93effcbff340661b1052e5800d6e4deef6a",
+      "persisted": false,
+      "consumedIntentAfterSimulation": false,
+      "timePolicy": [
+        300,
+        120,
+        0,
+        300
+      ],
+      "modelSHA256": "22a0597d54a407af3f01a5e41adcc88758617cb3b3220b63b67829f0f49a5832"
+    }
+  ],
+  "negativeProbes": [
+    {
+      "name": "Zero grossValue",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Refund redirected to seller",
+      "expectedError": "RootRefundRequired()",
+      "selector": "0x15ed0766",
+      "actualRevertData": "0x15ed0766",
+      "pass": true
+    },
+    {
+      "name": "Payer not caller",
+      "expectedError": "UnauthorizedPayer(address,address)",
+      "selector": "0x9c07d479",
+      "actualRevertData": "0x9c07d479000000000000000000000000282be18838d7079c215f49749a9606d77e00888b000000000000000000000000b43f3f31fae56c4e8c0be36ec6f84dd5b1571c14",
+      "pass": true
+    },
+    {
+      "name": "Seller acceptanceWindow zero",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Seller reacceptanceWindow zero",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Challenge window zero",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Lifecycle uint64 overflow",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Physical quantity without registered asset policy",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Time hash mismatch",
+      "expectedError": "InvalidPolicyHash()",
+      "selector": "0x0e0ae03d",
+      "actualRevertData": "0x0e0ae03d",
+      "pass": true
+    },
+    {
+      "name": "Intent expires at equality",
+      "expectedError": "IntentExpired(uint64)",
+      "selector": "0xbf645971",
+      "actualRevertData": "0xbf645971000000000000000000000000000000000000000000000000000000006ac6f222",
+      "pass": true
+    },
+    {
+      "name": "Unsigned seller for immediate activation",
+      "expectedError": "InvalidRootSignature(address)",
+      "selector": "0xed92a2e1",
+      "actualRevertData": "0xed92a2e1000000000000000000000000282be18838d7079c215f49749a9606d77e00888b",
+      "pass": true
+    },
+    {
+      "name": "Unsigned buyer when caller differs",
+      "expectedError": "InvalidRootSignature(address)",
+      "selector": "0xed92a2e1",
+      "actualRevertData": "0xed92a2e10000000000000000000000000000000000000000000000000000000000000123",
+      "pass": true
+    },
+    {
+      "name": "Dispute mode UNSET",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Authority profile mismatch",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Missing arbitration agreement hash",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Negotiation window zero",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    },
+    {
+      "name": "Root is approval authority",
+      "expectedError": "InvalidIntent()",
+      "selector": "0x7db5cbbe",
+      "actualRevertData": "0x7db5cbbe",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "eth_call from an address simulates a caller; it proves neither key control nor commercial authority.",
+    "No new persistent Atom, escrow, or domain commercial transaction is created.",
+    "Domain legal, physical, metering, title and approval facts remain outside this runtime validation.",
+    "Creation simulation stops at PENDING_ACCEPTANCE; lifecycle coverage references the earlier separately recorded live/local suites."
+  ],
+  "authorityControllers": {
+    "wallets": {
+      "ATP_SINERA_APPROVAL_AUTHORITY": {
+        "address": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+        "owner": "0x282be18838d7079c215f49749a9606d77e00888b"
+      },
+      "ATP_SINERA_EXECUTION_AUTHORITY": {
+        "address": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+        "owner": "0x282be18838d7079c215f49749a9606d77e00888b"
+      },
+      "ATP_CASE_AUTHORITY": {
+        "address": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+        "owner": "0x282be18838d7079c215f49749a9606d77e00888b"
+      }
+    },
+    "distinctControllerCount": 1,
+    "rootSellerIsTheirController": true,
+    "operationalSeparation": "NOT_ACHIEVED"
+  },
+  "rpcCalls": 85,
+  "scriptSHA256": "7d8b13f9d8aa48a55541aa369e7cab9797439c9af8a65f5c033ea28e06b4a198",
+  "manifestSHA256": "9cda0b325cfeda970fabace2b10a08d74ffa5863a974f51b6bfa1450882745dd",
+  "counts": {
+    "stateChecks": 27,
+    "positiveDomainProbes": 12,
+    "expectedReverts": 17
+  }
+}

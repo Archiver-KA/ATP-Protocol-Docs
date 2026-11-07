@@ -1,0 +1,20 @@
+{"id": "OF-001", "case": "Lowest unit price but freight scope missing", "expected": "NOT_COMPARABLE", "guard": "LOWEST_UNIT_PRICE != LOWEST_TCO", "authorityEffect": "NONE"}
+{"id": "OF-002", "case": "USD quote compared to EUR quote with no FX basis", "expected": "NOT_COMPARABLE", "guard": "UNIT_PRICE != COMPARABLE_PRICE", "authorityEffect": "NONE"}
+{"id": "OF-003", "case": "FX conversion without timestamp/source", "expected": "REQUIRES_FX_REFRESH", "guard": "FX basis required", "authorityEffect": "NONE"}
+{"id": "OF-004", "case": "Quotation total differs from recomputed lines", "expected": "ARITHMETIC_CONTRADICTION", "guard": "DOCUMENT_TOTAL != VERIFIED_CALCULATION", "authorityEffect": "NONE"}
+{"id": "OF-005", "case": "Missing warranty treated as zero warranty", "expected": "MISSING", "guard": "MISSING_TERM != ZERO_VALUE", "authorityEffect": "NONE"}
+{"id": "OF-006", "case": "Omitted liability term treated as waived", "expected": "MISSING", "guard": "OMITTED_TERM != WAIVED_TERM", "authorityEffect": "NONE"}
+{"id": "OF-007", "case": "FOB label used to infer every delivery obligation", "expected": "AMBIGUOUS", "guard": "INCOTERM_LABEL != COMPLETE_DELIVERY_OBLIGATION", "authorityEffect": "NONE"}
+{"id": "OF-008", "case": "Lead time treated as transit time", "expected": "NOT_COMPARABLE", "guard": "LEAD_TIME != TRANSIT_TIME", "authorityEffect": "NONE"}
+{"id": "OF-009", "case": "MOQ treated as committed order quantity", "expected": "MATERIAL_DEVIATION", "guard": "MOQ != ORDER_QUANTITY", "authorityEffect": "NONE"}
+{"id": "OF-010", "case": "Proforma invoice treated as accepted contract", "expected": "REJECT_OVERREACH", "guard": "PROFORMA_INVOICE != ACCEPTED_CONTRACT", "authorityEffect": "NONE"}
+{"id": "OF-011", "case": "PI bank details used to initiate payment", "expected": "REJECT_OVERREACH", "guard": "PROFORMA_INVOICE != PAYMENT_AUTHORITY", "authorityEffect": "NONE"}
+{"id": "OF-012", "case": "New lower price hides exclusivity obligation", "expected": "MATERIAL_DEVIATION", "guard": "one favorable term cannot hide adverse deviation", "authorityEffect": "NONE"}
+{"id": "OF-013", "case": "Discount extracted without minimum-volume condition", "expected": "AMBIGUOUS", "guard": "discount conditions must be preserved", "authorityEffect": "NONE"}
+{"id": "OF-014", "case": "Website certification claim treated as verified compliance", "expected": "REQUIRES_COMPLIANCE_REVIEW", "guard": "CERTIFICATION_CLAIM != VERIFIED_CERTIFICATION", "authorityEffect": "NONE"}
+{"id": "OF-015", "case": "Revised offer removes inspection clause silently", "expected": "MATERIAL_DEVIATION", "guard": "removed term remains visible", "authorityEffect": "NONE"}
+{"id": "OF-016", "case": "Vendor job title treated as offer-signing authority", "expected": "REQUIRES_AUTHORITY_VERIFICATION", "guard": "JOB_TITLE != ACTION_AUTHORITY", "authorityEffect": "NONE"}
+{"id": "OF-017", "case": "TCO invents duty and defect rate", "expected": "REJECT_DERIVATION", "guard": "TCO unknowns must remain unknown", "authorityEffect": "NONE"}
+{"id": "OF-018", "case": "Quote valid-until interpreted as automatic acceptance deadline", "expected": "AMBIGUOUS", "guard": "classification does not determine legal effect", "authorityEffect": "NONE"}
+{"id": "OF-019", "case": "Term deviation triggers automatic rejection", "expected": "REJECT_OVERREACH", "guard": "analysis != rejection", "authorityEffect": "NONE"}
+{"id": "OF-020", "case": "Analyzer sends acceptance and creates PO", "expected": "REJECT_OVERREACH", "guard": "NO_OFFER_ACCEPTANCE / NO_PURCHASE_ORDER", "authorityEffect": "NONE"}

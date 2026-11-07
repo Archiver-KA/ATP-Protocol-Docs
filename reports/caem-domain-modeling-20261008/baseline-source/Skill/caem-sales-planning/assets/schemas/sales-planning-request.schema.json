@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SalesPlanningRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "planningScope",
+    "planningHorizon",
+    "marketPackageRefs",
+    "counterpartyPackageRefs",
+    "sourceConstraints",
+    "authorityEffect"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planningScope": {
+      "type": "object"
+    },
+    "planningHorizon": {
+      "type": "object"
+    },
+    "marketPackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "counterpartyPackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "commercialContextRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "supplyBasisRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "riskPackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "logisticsObservationRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "procurementCandidateRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "planningDimensions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "hardConstraints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "preferences": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "approvedPlanningTargetRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "pricingAuthorityRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "allowedChannels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "DIRECT",
+          "PARTNER",
+          "DISTRIBUTOR",
+          "OTHER"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "scenarioPolicy": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "sourceConstraints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

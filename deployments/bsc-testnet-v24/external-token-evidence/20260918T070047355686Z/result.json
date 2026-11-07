@@ -1,0 +1,147 @@
+{
+  "observedAtUtc": "2026-09-18T07:00:53.230336+00:00",
+  "status": "UNRESOLVED_MATCH",
+  "scope": "Existing testnet-only external token candidates; not ATP deployment or issuer endorsement",
+  "chainId": 97,
+  "blockNumber": 131707071,
+  "blockHash": "0xbd15320fdd3a119ce6d2a52dc175f85fd521b195a4a12433ef56edac56252de3",
+  "runnerSha256": "aca4d0357631eba76480bf47515a986623b4952dfee9b92832aa8b2bebfbcdff",
+  "artifactSha256": "bc53ea48a821a53334f4c5b3e4d250b933120f6e0192cfc3328b534aebd98e57",
+  "compiler": {
+    "version": "0.8.24+commit.e11b9ed9"
+  },
+  "settings": {
+    "compilationTarget": {
+      "src/testnet/OrinaTestStablecoin.sol": "OrinaTestStablecoin"
+    },
+    "evmVersion": "cancun",
+    "libraries": {},
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "remappings": [
+      ":@chainlink/contracts/=lib/chainlink/contracts/",
+      ":@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+      ":@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+      ":chainlink/=lib/chainlink/contracts/",
+      ":ds-test/=lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/src/",
+      ":erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+      ":forge-std/=lib/forge-std/src/",
+      ":openzeppelin-contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/",
+      ":openzeppelin-contracts/=lib/openzeppelin-contracts/"
+    ],
+    "viaIR": true
+  },
+  "sources": [
+    {
+      "path": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "sha256": "478331c490a5bd4b63407f32e734b81bc928f05b895389791280a90faec464cd",
+      "metadataKeccak256": "0xa0e92d42942f4f57c5be50568dac11e9d00c93efcb458026e18d2d9b9b2e7308",
+      "match": "LF"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+      "sha256": "cb7aa825f8bb2dacb248ae5e62d31c603640fcce0923e07bcb5b8aa35bd7b430",
+      "metadataKeccak256": "0xb6b36edd6a2999fd243ff226d6cbf84bd71af2432bbd0dfe19392996a1d9cb41",
+      "match": "LF"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+      "sha256": "d359d25207164e9f98778435cefb04669e0413015a268b8c199ba65cdbbacd4d",
+      "metadataKeccak256": "0x60c65f701957fdd6faea1acb0bb45825791d473693ed9ecb34726fdfaa849dd7",
+      "match": "LF"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "sha256": "feca04c195742587658a0b227a48ef59359a3ddedeeb66e5d7ce393d5b30b3a3",
+      "metadataKeccak256": "0xc3e1fa9d1987f8d349dfb4d6fe93bf2ca014b52ba335cfac30bfe71e357e6f80",
+      "match": "LF"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "sha256": "cdf6a0bb3f7856dae8d86db8b1c16e27902452527990b5efb1ac5f89459df142",
+      "metadataKeccak256": "0xc6a8ff0ea489379b61faa647490411b80102578440ab9d84e9a957cc12164e70",
+      "match": "LF"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "sha256": "afa5ee4dd66617a8d61a3172b4dca2376386d9846fb550a1f4e15e819b75806d",
+      "metadataKeccak256": "0xaa761817f6cd7892fcf158b3c776b34551cde36f48ff9703d53898bc45a94ea2",
+      "match": "LF"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "sha256": "1d2f9cd76e0e0179dd8522aae8d0774b05d9a1902555ff5704ffa5e229047798",
+      "metadataKeccak256": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+      "match": "LF"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+      "sha256": "52dd80bc21c30697d6080e3aba42e4e51b3f9a670c75662cb491f7e714ac252b",
+      "metadataKeccak256": "0x9e8778b14317ba9e256c30a76fd6c32b960af621987f56069e1e819c77c6a133",
+      "match": "LF"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+      "sha256": "47fe4b9580584c9fc38afb02874f25ded21d1a15dce25ffe0eaec3a4423e53ed",
+      "metadataKeccak256": "0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b",
+      "match": "LF"
+    },
+    {
+      "path": "src/testnet/OrinaTestStablecoin.sol",
+      "sha256": "12dae1f1074f2289ec12cea84fd59a97ef28d035cfa6d6579514cd676ae8fb3c",
+      "metadataKeccak256": "0xeeac9fa8017920d618e1312b90935b078c63e214707a8e6389cc83d6a3423891",
+      "match": "raw"
+    }
+  ],
+  "tokens": [
+    {
+      "label": "USDT_TEST_MOCK",
+      "address": "0x8800279B4a5528628ef069698169C58B89377809",
+      "runtimeBytes": 2892,
+      "runtimeKeccak256": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd",
+      "decimals": 6,
+      "name": "Orina Test USDT",
+      "symbol": "USDT.t",
+      "fullRuntimeMatchesArtifactWithObservedDecimals": false,
+      "expectedDecimalsMatch": true,
+      "immutableReferences": {
+        "18698": [
+          {
+            "start": 1340,
+            "length": 32
+          }
+        ]
+      }
+    },
+    {
+      "label": "USDC_TEST_MOCK",
+      "address": "0xbdcA834A71F5BFF1420eb5D1B0491d58a33141E5",
+      "runtimeBytes": 2892,
+      "runtimeKeccak256": "0xd2be792617d7713157648c311fedadeba371b0b3088e03dced177847909f20fd",
+      "decimals": 6,
+      "name": "Orina Test USDC",
+      "symbol": "USDC.t",
+      "fullRuntimeMatchesArtifactWithObservedDecimals": false,
+      "expectedDecimalsMatch": true,
+      "immutableReferences": {
+        "18698": [
+          {
+            "start": 1340,
+            "length": 32
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "No fresh compiler replay of this legacy artifact in this lane.",
+    "Observed decimals patch is a conditional template match; constructor transactions and role histories are not reconstructed.",
+    "Public faucet mocks have mint authority and no production issuer backing; only TESTNET use is intended.",
+    "RPC provider correctness remains an assumption; block hash and chain were rechecked."
+  ]
+}

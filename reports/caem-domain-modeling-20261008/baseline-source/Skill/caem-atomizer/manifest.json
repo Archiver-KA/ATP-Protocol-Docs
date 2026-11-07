@@ -1,0 +1,23 @@
+{
+  "name": "caem-atomizer",
+  "version": "0.2.0",
+  "caemIrVersion": "0.2",
+  "domainReferences": 12,
+  "fixtures": 100,
+  "schemas": 10,
+  "researchSources": [
+    "OASIS UBL",
+    "UNCITRAL CISG",
+    "UNIDROIT Principles/Leasing",
+    "OpenAPI",
+    "AWS API/Compute SLA",
+    "Stripe metering",
+    "FIDIC",
+    "ACORD",
+    "NAIC",
+    "BIS",
+    "FSB/IOSCO",
+    "ILO"
+  ],
+  "sourceResearch": "CAEM_Domain_Research_Skill_Distillation_v0.1.md"
+}

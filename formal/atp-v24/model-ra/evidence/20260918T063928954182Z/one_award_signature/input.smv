@@ -1,0 +1,397 @@
+-- ATP v2.4 R-A finite conformance model, one funded ACTIVE atom.
+-- This model is not Solidity, EVM, signature, arithmetic or refinement proof.
+-- clock represents seconds relative to opening: 0, Tn-1, Tn, Tn+1,
+-- Tf-1, Tf, Tf+1, and an arbitrary later interval; Tf = Tn + 14 days.
+-- Tx inputs abstract supplied packages and external-call outcomes. A TICK
+-- is a separate environmental step. No fairness is imposed on safety.
+MODULE main
+
+IVAR
+  action : {IDLE, TICK, OPEN, TIMEOUT, ADVANCE, FILE_NOTICE, ATTEST,
+            BS, MIX_B, MIX_S, AWARD, DIRECT_CONSUME, SIGN_OFFCHAIN};
+  actor : {BUYER, SELLER, EXECUTOR, CASE_AUTHORITY, OTHER, ZERO};
+  first : {ROOT_B, ROOT_S, APPROVAL, M1, M2, M3, OUTSIDER, NO_SIGNER};
+  second : {ROOT_B, ROOT_S, APPROVAL, M1, M2, M3, OUTSIDER, NO_SIGNER};
+  first_signature_valid : boolean;
+  second_signature_valid : boolean;
+  canonical_proof : boolean;
+  bindings_match : boolean;
+  nonzero_hashes : boolean;
+  valid_economics : boolean;
+  expiry : {PAST, EXACT, FUTURE};
+  external_ok : boolean;
+  filing_reference : {BUYER_FILING, SELLER_FILING, UNKNOWN_FILING};
+  offered_outcome : {RELEASE, REFUND, SPLIT, INVALID_OUTCOME};
+
+VAR
+  core : {ACTIVE, DISPUTED, FINALIZED};
+  phase : {NO_CASE, NEGOTIATION, ARBITRATION, CONSUMED};
+  opening_enabled : boolean;
+  pre_clock : 0..3;
+  clock : 0..7;
+  buyer_filed : boolean;
+  seller_filed : boolean;
+  attested : boolean;
+  trace_sequence : 0..6;
+  source : {NO_SOURCE, BUYER_SELLER, SINERA_BUYER, SINERA_SELLER, ARBITRATION_AWARD};
+  final_route : {NO_ROUTE, ACTIVE_TIMEOUT, ROUTE_BS, ROUTE_MIX_B, ROUTE_MIX_S, ROUTE_AWARD};
+  outcome : {NO_OUTCOME, RELEASE, REFUND, SPLIT};
+  fee : {NO_FEE, ORDINARY_FEE, FIVE_PERCENT, FIFTEEN_PERCENT};
+  escrowed : boolean;
+  locked : boolean;
+  settled : boolean;
+  finalize_count : 0..2;
+  offchain_award : boolean;
+  last : {INITIAL, IDLED, TICKED, OPENED_BUYER, OPENED_SELLER, ADVANCED,
+          FILED_BUYER, FILED_SELLER, ATTESTED, COMMITTED_BS, COMMITTED_MIX_B,
+          COMMITTED_MIX_S, COMMITTED_AWARD, COMMITTED_TIMEOUT, REJECTED, OFFCHAIN_SIGNED};
+  last_clock : 0..7;
+  last_phase : {NO_CASE, NEGOTIATION, ARBITRATION, CONSUMED};
+  last_actor : {BUYER, SELLER, EXECUTOR, CASE_AUTHORITY, OTHER, ZERO};
+  last_quorum_pair : {NO_PAIR, PAIR_12, PAIR_13, PAIR_23, INVALID_PAIR};
+  last_had_filing : boolean;
+  last_had_attestation : boolean;
+  last_offchain_award : boolean;
+  last_expiry : {PAST, EXACT, FUTURE};
+  last_cutoff_rejection : boolean;
+  last_early_award_rejection : boolean;
+  last_expiry_rejection : boolean;
+  last_settlement_failure : boolean;
+  last_rejected_action : {NONE_REJECTED, OPEN_REJECTED, TIMEOUT_REJECTED,
+                         CONSENSUS_REJECTED, AWARD_REJECTED, DIRECT_REJECTED, OTHER_REJECTED};
+  bad_open : boolean;
+  bad_mixed_cutoff : boolean;
+  bad_award_cutoff : boolean;
+  bad_quorum : boolean;
+  bad_coalition : boolean;
+  bad_consensus_signature : boolean;
+  bad_caller : boolean;
+  bad_expiry : boolean;
+  bad_package : boolean;
+  bad_timeout_payout : boolean;
+  bad_revert_stutter : boolean;
+  bad_terminal_stability : boolean;
+  bad_proc_economics : boolean;
+  bad_auto_advance_trace : boolean;
+
+DEFINE
+  live := phase = NEGOTIATION | phase = ARBITRATION;
+  is_consensus := action = BS | action = MIX_B | action = MIX_S;
+  is_mixed := action = MIX_B | action = MIX_S;
+  first_member := first = M1 | first = M2 | first = M3;
+  second_member := second = M1 | second = M2 | second = M3;
+  exact_bs := (first = ROOT_B & second = ROOT_S) | (first = ROOT_S & second = ROOT_B);
+  exact_mb := (first = ROOT_B & second = APPROVAL) | (first = APPROVAL & second = ROOT_B);
+  exact_ms := (first = ROOT_S & second = APPROVAL) | (first = APPROVAL & second = ROOT_S);
+  exact_coalition := (action = BS & exact_bs) | (action = MIX_B & exact_mb) |
+                     (action = MIX_S & exact_ms);
+  correct_quorum := first_member & second_member & first != second &
+                    first_signature_valid & second_signature_valid & canonical_proof;
+  valid_outcome := offered_outcome = RELEASE | offered_outcome = REFUND |
+                   offered_outcome = SPLIT;
+  valid_package := bindings_match & nonzero_hashes & valid_economics & valid_outcome;
+
+  -- Mutations change these implementation guards; property oracles below stay fixed.
+  mixed_time_gate := clock < 2;
+  award_time_gate := clock >= 5;
+  award_quorum_gate := first_member & second_member & first != second & first_signature_valid & canonical_proof;
+  expiry_gate := expiry = FUTURE;
+  mixed_caller_gate := actor = EXECUTOR;
+  consensus_coalition_gate := exact_coalition;
+  bs_priority_gate := TRUE;
+  award_filing_gate := TRUE;
+  consume_core_gate := core = DISPUTED;
+  consume_phase_gate := live;
+
+  open_allowed := action = OPEN & core = ACTIVE & opening_enabled &
+                  (actor = BUYER | actor = SELLER) & (pre_clock = 1 | pre_clock = 2);
+  open_commit := open_allowed & external_ok;
+  consensus_allowed := is_consensus & consume_core_gate & consume_phase_gate &
+      (action = BS | mixed_time_gate) & actor != ZERO &
+      (!is_mixed | mixed_caller_gate) & valid_package & expiry_gate &
+      consensus_coalition_gate & first_signature_valid & second_signature_valid &
+      (action != BS | bs_priority_gate);
+  award_allowed := action = AWARD & consume_core_gate & consume_phase_gate &
+      award_time_gate & actor != ZERO & valid_package & expiry_gate &
+      award_quorum_gate & award_filing_gate;
+  consensus_commit := consensus_allowed & external_ok;
+  award_commit := award_allowed & external_ok;
+  active_timeout := action = TIMEOUT & core = ACTIVE & pre_clock = 3 & external_ok;
+  synthetic_timeout := FALSE;
+  economic_commit := consensus_commit | award_commit | active_timeout | synthetic_timeout;
+  advance_commit := (action = ADVANCE | (action = TIMEOUT & core = DISPUTED)) &
+                     phase = NEGOTIATION & clock >= 2;
+  buyer_file := action = FILE_NOTICE & phase = ARBITRATION & actor = BUYER &
+                 nonzero_hashes & !buyer_filed;
+  seller_file := action = FILE_NOTICE & phase = ARBITRATION & actor = SELLER &
+                  nonzero_hashes & !seller_filed;
+  attest_commit := action = ATTEST & phase = ARBITRATION & actor = CASE_AUTHORITY &
+      nonzero_hashes & !attested &
+      ((filing_reference = BUYER_FILING & buyer_filed) |
+       (filing_reference = SELLER_FILING & seller_filed));
+  onchain_action := action != IDLE & action != TICK & action != SIGN_OFFCHAIN;
+  rejected := onchain_action & !(open_commit | economic_commit | advance_commit |
+                               buyer_file | seller_file | attest_commit);
+  leaked_case_consumption := FALSE;
+
+  after_core := case open_commit : DISPUTED; economic_commit : FINALIZED; TRUE : core; esac;
+  after_phase := case
+      open_commit : NEGOTIATION;
+      consensus_commit | award_commit | synthetic_timeout | leaked_case_consumption : CONSUMED;
+      advance_commit : ARBITRATION;
+      TRUE : phase;
+    esac;
+  after_source := case
+      consensus_commit & action = BS : BUYER_SELLER;
+      consensus_commit & action = MIX_B : SINERA_BUYER;
+      consensus_commit & action = MIX_S : SINERA_SELLER;
+      award_commit : ARBITRATION_AWARD;
+      TRUE : source;
+    esac;
+  after_route := case
+      consensus_commit & action = BS : ROUTE_BS;
+      consensus_commit & action = MIX_B : ROUTE_MIX_B;
+      consensus_commit & action = MIX_S : ROUTE_MIX_S;
+      award_commit : ROUTE_AWARD;
+      active_timeout | synthetic_timeout : ACTIVE_TIMEOUT;
+      TRUE : final_route;
+    esac;
+  after_outcome := case
+      active_timeout | synthetic_timeout : RELEASE;
+      (consensus_commit | award_commit) & offered_outcome = RELEASE : RELEASE;
+      (consensus_commit | award_commit) & offered_outcome = REFUND : REFUND;
+      consensus_commit | award_commit : SPLIT;
+      TRUE : outcome;
+    esac;
+  after_fee := case
+      consensus_commit & action = BS : FIVE_PERCENT;
+      (consensus_commit & is_mixed) | award_commit : FIFTEEN_PERCENT;
+      active_timeout | synthetic_timeout : ORDINARY_FEE;
+      TRUE : fee;
+    esac;
+  trace_increment := case
+      open_commit | advance_commit | buyer_file | seller_file | attest_commit | consensus_commit : 1;
+      award_commit & phase = NEGOTIATION : 2;
+      award_commit : 1;
+      TRUE : 0;
+    esac;
+  after_trace := case trace_sequence + trace_increment <= 6 : trace_sequence + trace_increment;
+                     TRUE : 6; esac;
+  after_buyer_filed := buyer_filed | buyer_file;
+  after_seller_filed := seller_filed | seller_file;
+  after_attested := attested | attest_commit;
+  after_escrowed := escrowed & !economic_commit;
+  after_locked := locked & !economic_commit;
+  after_settled := settled | economic_commit;
+  after_count := case economic_commit & finalize_count < 2 : finalize_count + 1;
+                      TRUE : finalize_count; esac;
+  storage_stutter := after_core = core & after_phase = phase & after_source = source &
+      after_route = final_route & after_outcome = outcome & after_fee = fee &
+      after_trace = trace_sequence & after_buyer_filed = buyer_filed &
+      after_seller_filed = seller_filed & after_attested = attested &
+      after_escrowed = escrowed & after_locked = locked & after_settled = settled &
+      after_count = finalize_count;
+  good_consensus_except_time := is_consensus & core = DISPUTED & live & actor != ZERO &
+      (!is_mixed | actor = EXECUTOR) & valid_package & exact_coalition &
+      first_signature_valid & second_signature_valid & external_ok;
+  good_award_except_time := action = AWARD & core = DISPUTED & live & actor != ZERO &
+      valid_package & correct_quorum & external_ok;
+  economic_stutter := after_core = core & after_source = source & after_route = final_route &
+      after_outcome = outcome & after_fee = fee & after_escrowed = escrowed &
+      after_locked = locked & after_settled = settled & after_count = finalize_count;
+
+ASSIGN
+  init(core) := ACTIVE;
+  init(phase) := NO_CASE;
+  init(opening_enabled) := {TRUE, FALSE};
+  init(pre_clock) := 0;
+  init(clock) := 0;
+  init(buyer_filed) := FALSE;
+  init(seller_filed) := FALSE;
+  init(attested) := FALSE;
+  init(trace_sequence) := 0;
+  init(source) := NO_SOURCE;
+  init(final_route) := NO_ROUTE;
+  init(outcome) := NO_OUTCOME;
+  init(fee) := NO_FEE;
+  init(escrowed) := TRUE;
+  init(locked) := TRUE;
+  init(settled) := FALSE;
+  init(finalize_count) := 0;
+  init(offchain_award) := FALSE;
+  init(last) := INITIAL;
+  init(last_clock) := 0;
+  init(last_phase) := NO_CASE;
+  init(last_actor) := ZERO;
+  init(last_quorum_pair) := NO_PAIR;
+  init(last_had_filing) := FALSE;
+  init(last_had_attestation) := FALSE;
+  init(last_offchain_award) := FALSE;
+  init(last_expiry) := FUTURE;
+  init(last_cutoff_rejection) := FALSE;
+  init(last_early_award_rejection) := FALSE;
+  init(last_expiry_rejection) := FALSE;
+  init(last_settlement_failure) := FALSE;
+  init(last_rejected_action) := NONE_REJECTED;
+  init(bad_open) := FALSE;
+  init(bad_mixed_cutoff) := FALSE;
+  init(bad_award_cutoff) := FALSE;
+  init(bad_quorum) := FALSE;
+  init(bad_coalition) := FALSE;
+  init(bad_consensus_signature) := FALSE;
+  init(bad_caller) := FALSE;
+  init(bad_expiry) := FALSE;
+  init(bad_package) := FALSE;
+  init(bad_timeout_payout) := FALSE;
+  init(bad_revert_stutter) := FALSE;
+  init(bad_terminal_stability) := FALSE;
+  init(bad_proc_economics) := FALSE;
+  init(bad_auto_advance_trace) := FALSE;
+
+  next(core) := after_core;
+  next(phase) := after_phase;
+  next(opening_enabled) := opening_enabled;
+  next(pre_clock) := case action = TICK & core = ACTIVE & pre_clock < 3 : pre_clock + 1;
+                          TRUE : pre_clock; esac;
+  next(clock) := case action = TICK & core = DISPUTED & clock < 7 : clock + 1;
+                     TRUE : clock; esac;
+  next(buyer_filed) := after_buyer_filed;
+  next(seller_filed) := after_seller_filed;
+  next(attested) := after_attested;
+  next(trace_sequence) := after_trace;
+  next(source) := after_source;
+  next(final_route) := after_route;
+  next(outcome) := after_outcome;
+  next(fee) := after_fee;
+  next(escrowed) := after_escrowed;
+  next(locked) := after_locked;
+  next(settled) := after_settled;
+  next(finalize_count) := after_count;
+  next(offchain_award) := offchain_award | (action = SIGN_OFFCHAIN);
+  next(last) := case
+      open_commit & actor = BUYER : OPENED_BUYER;
+      open_commit & actor = SELLER : OPENED_SELLER;
+      consensus_commit & action = BS : COMMITTED_BS;
+      consensus_commit & action = MIX_B : COMMITTED_MIX_B;
+      consensus_commit & action = MIX_S : COMMITTED_MIX_S;
+      award_commit : COMMITTED_AWARD;
+      active_timeout | synthetic_timeout : COMMITTED_TIMEOUT;
+      advance_commit : ADVANCED;
+      buyer_file : FILED_BUYER;
+      seller_file : FILED_SELLER;
+      attest_commit : ATTESTED;
+      rejected : REJECTED;
+      action = TICK : TICKED;
+      action = SIGN_OFFCHAIN : OFFCHAIN_SIGNED;
+      TRUE : IDLED;
+    esac;
+  next(last_clock) := clock;
+  next(last_phase) := phase;
+  next(last_actor) := actor;
+  next(last_had_filing) := buyer_filed | seller_filed;
+  next(last_had_attestation) := attested;
+  next(last_offchain_award) := offchain_award;
+  next(last_expiry) := expiry;
+  next(last_cutoff_rejection) := rejected & good_consensus_except_time &
+      is_mixed & clock >= 2 & expiry = FUTURE;
+  next(last_early_award_rejection) := rejected & good_award_except_time & clock < 5 & expiry = FUTURE;
+  next(last_expiry_rejection) := rejected & expiry != FUTURE &
+      ((good_consensus_except_time & (action = BS | clock < 2)) |
+       (good_award_except_time & clock >= 5));
+  next(last_settlement_failure) := (consensus_allowed | award_allowed) & !external_ok;
+  next(last_quorum_pair) := case
+      !award_commit : NO_PAIR;
+      (first = M1 & second = M2) | (first = M2 & second = M1) : PAIR_12;
+      (first = M1 & second = M3) | (first = M3 & second = M1) : PAIR_13;
+      (first = M2 & second = M3) | (first = M3 & second = M2) : PAIR_23;
+      TRUE : INVALID_PAIR;
+    esac;
+  next(last_rejected_action) := case
+      !rejected : NONE_REJECTED;
+      action = OPEN : OPEN_REJECTED;
+      action = TIMEOUT : TIMEOUT_REJECTED;
+      is_consensus : CONSENSUS_REJECTED;
+      action = AWARD : AWARD_REJECTED;
+      action = DIRECT_CONSUME : DIRECT_REJECTED;
+      TRUE : OTHER_REJECTED;
+    esac;
+  next(bad_open) := open_commit & (!opening_enabled | core != ACTIVE |
+      !(actor = BUYER | actor = SELLER) | !(pre_clock = 1 | pre_clock = 2));
+  next(bad_mixed_cutoff) := consensus_commit & is_mixed & clock >= 2;
+  next(bad_award_cutoff) := award_commit & clock < 5;
+  next(bad_quorum) := award_commit & !correct_quorum;
+  next(bad_coalition) := consensus_commit & !exact_coalition;
+  next(bad_consensus_signature) := consensus_commit & !(first_signature_valid & second_signature_valid);
+  next(bad_caller) := (consensus_commit & is_mixed & actor != EXECUTOR) |
+                      ((consensus_commit | award_commit) & actor = ZERO) |
+                      (action = DIRECT_CONSUME & !storage_stutter);
+  next(bad_expiry) := (consensus_commit | award_commit) & expiry != FUTURE;
+  next(bad_package) := (consensus_commit | award_commit) & !valid_package;
+  next(bad_timeout_payout) := (action = TIMEOUT | action = ADVANCE) &
+                              core = DISPUTED & economic_commit;
+  next(bad_revert_stutter) := rejected & !storage_stutter;
+  next(bad_terminal_stability) := core = FINALIZED & !storage_stutter;
+  next(bad_proc_economics) := (advance_commit | buyer_file | seller_file | attest_commit) &
+                             !economic_stutter;
+  next(bad_auto_advance_trace) := award_commit & phase = NEGOTIATION & after_trace != trace_sequence + 2;
+
+-- Safety obligations; named output must be true for the unmodified model.
+CTLSPEC NAME P_OPEN_AUTH_TIME := AG !bad_open
+CTLSPEC NAME P_CORE_CASE_PAIR := AG ((core = DISPUTED) = (phase = NEGOTIATION | phase = ARBITRATION))
+CTLSPEC NAME P_CONSUMED_IS_TERMINAL := AG (phase = CONSUMED -> core = FINALIZED)
+CTLSPEC NAME P_FINALITY_AT_MOST_ONCE := AG (finalize_count <= 1)
+CTLSPEC NAME P_TERMINAL_IMMUTABLE := AG !bad_terminal_stability
+CTLSPEC NAME P_FINAL_ACCOUNTING := AG ((core = FINALIZED) = (!escrowed & !locked & settled & finalize_count = 1))
+CTLSPEC NAME P_LIVE_HAS_NO_ECONOMICS := AG (core != FINALIZED -> source = NO_SOURCE & final_route = NO_ROUTE & outcome = NO_OUTCOME & fee = NO_FEE)
+CTLSPEC NAME P_MIXED_TIMESTAMP_CUTOFF := AG !bad_mixed_cutoff
+CTLSPEC NAME P_AWARD_TIMESTAMP_CUTOFF := AG !bad_award_cutoff
+CTLSPEC NAME P_AWARD_EXACT_QUORUM := AG !bad_quorum
+CTLSPEC NAME P_CONSENSUS_EXACT_PAIR := AG !bad_coalition
+CTLSPEC NAME P_CONSENSUS_BOTH_SIGNATURES := AG !bad_consensus_signature
+CTLSPEC NAME P_EXACT_CALLERS := AG !bad_caller
+CTLSPEC NAME P_EXPIRY_STRICT := AG !bad_expiry
+CTLSPEC NAME P_PACKAGE_REQUIRED := AG !bad_package
+CTLSPEC NAME P_TIMEOUT_NO_DISPUTE_PAYOUT := AG !bad_timeout_payout
+CTLSPEC NAME P_REVERT_STORAGE_STUTTER := AG !bad_revert_stutter
+CTLSPEC NAME P_PROCEDURE_NO_ECONOMICS := AG !bad_proc_economics
+CTLSPEC NAME P_FEE_ROUTE := AG ((final_route = ROUTE_BS -> fee = FIVE_PERCENT) & ((final_route = ROUTE_MIX_B | final_route = ROUTE_MIX_S | final_route = ROUTE_AWARD) -> fee = FIFTEEN_PERCENT))
+CTLSPEC NAME P_SOURCE_ROUTE := AG (((source = BUYER_SELLER) = (final_route = ROUTE_BS)) & ((source = SINERA_BUYER) = (final_route = ROUTE_MIX_B)) & ((source = SINERA_SELLER) = (final_route = ROUTE_MIX_S)) & ((source = ARBITRATION_AWARD) = (final_route = ROUTE_AWARD)))
+CTLSPEC NAME P_TRACE_BOUND := AG (trace_sequence <= 6 & (phase = NO_CASE -> trace_sequence = 0) & (phase != NO_CASE -> trace_sequence >= 1))
+CTLSPEC NAME P_ATTEST_REQUIRES_FILING := AG (attested -> buyer_filed | seller_filed)
+CTLSPEC NAME P_BS_REMAINS_AVAILABLE := AG (core = DISPUTED -> EX (last = COMMITTED_BS & core = FINALIZED))
+CTLSPEC NAME P_AWARD_AVAILABLE_FROM_TF := AG (core = DISPUTED & clock >= 5 -> EX (last = COMMITTED_AWARD & core = FINALIZED))
+CTLSPEC NAME P_ADVANCE_AVAILABLE_FROM_TN := AG (core = DISPUTED & phase = NEGOTIATION & clock >= 2 -> EX (last = ADVANCED & core = DISPUTED & phase = ARBITRATION))
+CTLSPEC NAME P_AWARD_AUTO_ADVANCE_TRACE := AG !bad_auto_advance_trace
+CTLSPEC NAME P_RETRY_AFTER_SETTLEMENT_FAILURE := AG (last_settlement_failure -> EX (last = COMMITTED_BS & core = FINALIZED))
+CTLSPEC NAME P_DISABLED_HAS_NO_CASE := !opening_enabled -> AG (phase = NO_CASE)
+
+-- Non-vacuity and explicit conditional-liveness witnesses.
+CTLSPEC NAME W_OPEN_BUYER := opening_enabled -> EF (last = OPENED_BUYER)
+CTLSPEC NAME W_OPEN_SELLER := opening_enabled -> EF (last = OPENED_SELLER)
+CTLSPEC NAME W_DISABLED_TIMEOUT := !opening_enabled -> EF (!opening_enabled & last = COMMITTED_TIMEOUT)
+CTLSPEC NAME W_BS_NEGOTIATION := opening_enabled -> EF (last = COMMITTED_BS & last_phase = NEGOTIATION & last_clock = 1)
+CTLSPEC NAME W_BS_ARBITRATION := opening_enabled -> EF (last = COMMITTED_BS & last_phase = ARBITRATION & last_clock = 7)
+CTLSPEC NAME W_MIX_BUYER_TN_MINUS := opening_enabled -> EF (last = COMMITTED_MIX_B & last_clock = 1)
+CTLSPEC NAME W_MIX_SELLER_TN_MINUS := opening_enabled -> EF (last = COMMITTED_MIX_S & last_clock = 1)
+CTLSPEC NAME W_MIX_REJECTED_TN_STALE := opening_enabled -> EF (last_cutoff_rejection & last_clock = 2 & last_phase = NEGOTIATION)
+CTLSPEC NAME W_MIX_REJECTED_TN_PLUS := opening_enabled -> EF (last_cutoff_rejection & last_clock = 3)
+CTLSPEC NAME W_AWARD_REJECTED_TF_MINUS := opening_enabled -> EF (last_early_award_rejection & last_clock = 4)
+CTLSPEC NAME W_AWARD_TF_STALE_NO_FILING := opening_enabled -> EF (last = COMMITTED_AWARD & last_clock = 5 & last_phase = NEGOTIATION & !last_had_filing & !last_had_attestation)
+CTLSPEC NAME W_AWARD_TF_ARBITRATION := opening_enabled -> EF (last = COMMITTED_AWARD & last_clock = 5 & last_phase = ARBITRATION)
+CTLSPEC NAME W_AWARD_TF_PLUS_RELAYER := opening_enabled -> EF (last = COMMITTED_AWARD & last_clock = 6 & last_actor = OTHER)
+CTLSPEC NAME W_QUORUM_12 := opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_12)
+CTLSPEC NAME W_QUORUM_13 := opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_13)
+CTLSPEC NAME W_QUORUM_23 := opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_23)
+CTLSPEC NAME W_BS_BEATS_OFFCHAIN_AWARD := opening_enabled -> EF (last = COMMITTED_BS & last_offchain_award & last_clock >= 5)
+CTLSPEC NAME W_AWARD_WINS_THEN_BS_REJECTED := opening_enabled -> EF (final_route = ROUTE_AWARD & last_rejected_action = CONSENSUS_REJECTED)
+CTLSPEC NAME W_BS_WINS_THEN_AWARD_REJECTED := opening_enabled -> EF (final_route = ROUTE_BS & last_rejected_action = AWARD_REJECTED)
+CTLSPEC NAME W_ADVANCE_TN := opening_enabled -> EF (last = ADVANCED & last_clock = 2)
+CTLSPEC NAME W_FILING_AND_ATTESTATION := opening_enabled -> EF (buyer_filed & seller_filed & attested & core = DISPUTED)
+CTLSPEC NAME W_AWARD_RELEASE := opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = RELEASE)
+CTLSPEC NAME W_AWARD_REFUND := opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = REFUND)
+CTLSPEC NAME W_AWARD_SPLIT := opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = SPLIT)
+CTLSPEC NAME W_DIRECT_CONSUME_REJECTED := opening_enabled -> EF (last_rejected_action = DIRECT_REJECTED & core = DISPUTED)
+CTLSPEC NAME W_EXPIRY_EXACT_REJECTED := opening_enabled -> EF (last_expiry_rejection & last_expiry = EXACT)
+CTLSPEC NAME W_EXPIRY_PAST_REJECTED := opening_enabled -> EF (last_expiry_rejection & last_expiry = PAST)
+CTLSPEC NAME W_SETTLEMENT_FAILURE := opening_enabled -> EF (last_settlement_failure & core = DISPUTED)
+CTLSPEC NAME W_FINAL_STAGE_CAN_STALL := opening_enabled -> EF (core = DISPUTED & clock = 7 & EG (core = DISPUTED & clock = 7))

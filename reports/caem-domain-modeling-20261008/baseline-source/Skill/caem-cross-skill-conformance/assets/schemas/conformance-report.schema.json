@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CrossSkillConformanceReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reportId",
+    "suiteVersion",
+    "caemIrVersion",
+    "atpVersion",
+    "status",
+    "runtimeVerified",
+    "packageIdentityStatus",
+    "fixtureStatus",
+    "counts",
+    "blockers",
+    "warnings",
+    "assertions",
+    "authorityEffect"
+  ],
+  "properties": {
+    "reportId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "suiteVersion": {
+      "const": "0.1.0"
+    },
+    "caemIrVersion": {
+      "const": "0.2"
+    },
+    "atpVersion": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "BLOCKED",
+        "FAIL"
+      ]
+    },
+    "runtimeVerified": {
+      "const": false
+    },
+    "packageIdentityStatus": {
+      "enum": [
+        "PASS",
+        "BLOCKED",
+        "FAIL"
+      ]
+    },
+    "fixtureStatus": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixtures",
+        "fixturePasses",
+        "blockers",
+        "warnings",
+        "packageNames",
+        "packageRoots"
+      ],
+      "properties": {
+        "fixtures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixturePasses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blockers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packageNames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packageRoots": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

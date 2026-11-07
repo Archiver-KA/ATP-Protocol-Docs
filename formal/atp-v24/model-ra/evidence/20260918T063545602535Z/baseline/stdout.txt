@@ -1,0 +1,1365 @@
+*** This is NuSMV 2.7.0 (compiled on Fri Oct 25 17:21:01 2024)
+*** Enabled addons are: compass
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@list.fbk.eu>.
+*** Please report bugs to <Please report bugs to <nusmv-users@fbk.eu>>
+
+*** Copyright (c) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of NuSMV is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of NuSMV is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+-- specification AG (core = DISPUTED) = (phase = NEGOTIATION | phase = ARBITRATION)  is true
+-- specification AG (phase = CONSUMED -> core = FINALIZED)  is true
+-- specification EF ((core = DISPUTED & clock = 7) & EG (core = DISPUTED & clock = 7))  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 1.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification AG !bad_open  is true
+-- specification AG finalize_count <= 1  is true
+-- specification AG !bad_mixed_cutoff  is true
+-- specification AG !bad_award_cutoff  is true
+-- specification AG !bad_quorum  is true
+-- specification AG !bad_coalition  is true
+-- specification AG !bad_expiry  is true
+-- specification AG !bad_package  is true
+-- specification AG !bad_timeout_payout  is true
+-- specification AG ((final_route = ROUTE_BS -> fee = FIVE_PERCENT) & (((final_route = ROUTE_MIX_B | final_route = ROUTE_MIX_S) | final_route = ROUTE_AWARD) -> fee = FIFTEEN_PERCENT))  is true
+-- specification AG ((((source = BUYER_SELLER) = (final_route = ROUTE_BS) & (source = SINERA_BUYER) = (final_route = ROUTE_MIX_B)) & (source = SINERA_SELLER) = (final_route = ROUTE_MIX_S)) & (source = ARBITRATION_AWARD) = (final_route = ROUTE_AWARD))  is true
+-- specification EF (final_route = ROUTE_AWARD & outcome = RELEASE)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 2.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (final_route = ROUTE_AWARD & outcome = REFUND)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 3.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (final_route = ROUTE_AWARD & outcome = SPLIT)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 4.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification AG (core = FINALIZED) = (((!escrowed & !locked) & settled) & finalize_count = 1)  is true
+-- specification AG (core != FINALIZED -> (((source = NO_SOURCE & final_route = NO_ROUTE) & outcome = NO_OUTCOME) & fee = NO_FEE))  is true
+-- specification AG (attested -> (buyer_filed | seller_filed))  is true
+-- specification EF (((buyer_filed & seller_filed) & attested) & core = DISPUTED)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 5.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification AG ((trace_sequence <= 6 & (phase = NO_CASE -> trace_sequence = 0)) & (phase != NO_CASE -> trace_sequence >= 1))  is true
+-- specification AG (core = DISPUTED -> EX (last = COMMITTED_BS & core = FINALIZED))  is true
+-- specification AG ((core = DISPUTED & clock >= 5) -> EX (last = COMMITTED_AWARD & core = FINALIZED))  is true
+-- specification AG (((core = DISPUTED & phase = NEGOTIATION) & clock >= 2) -> EX ((last = ADVANCED & core = DISPUTED) & phase = ARBITRATION))  is true
+-- specification EF last = OPENED_BUYER  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 6.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF last = OPENED_SELLER  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 7.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (!opening_enabled & last = COMMITTED_TIMEOUT)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 8.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = TRUE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (last_rejected_action = DIRECT_REJECTED & core = DISPUTED)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 9.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (last = COMMITTED_MIX_B & last_clock = 1)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 10.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (last = COMMITTED_MIX_S & last_clock = 1)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 11.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (last_rejected_action = AWARD_REJECTED & last_clock = 4)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 12.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_12)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 13.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_13)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 14.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_23)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 15.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (final_route = ROUTE_AWARD & last_rejected_action = CONSENSUS_REJECTED)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 16.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (final_route = ROUTE_BS & last_rejected_action = AWARD_REJECTED)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 17.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF (last = ADVANCED & last_clock = 2)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 18.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF ((last = COMMITTED_BS & last_phase = NEGOTIATION) & last_clock = 1)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 19.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF ((last = COMMITTED_BS & last_phase = ARBITRATION) & last_clock = 7)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 20.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF ((last_rejected_action = CONSENSUS_REJECTED & last_clock = 2) & last_phase = NEGOTIATION)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 21.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF ((last = COMMITTED_AWARD & last_clock = 5) & last_phase = ARBITRATION)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 22.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF ((last = COMMITTED_AWARD & last_clock = 6) & last_actor = OTHER)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 23.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF ((last = COMMITTED_BS & last_offchain_award) & last_clock >= 5)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 24.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification EF ((((last = COMMITTED_AWARD & last_clock = 5) & last_phase = NEGOTIATION) & !last_had_filing) & !last_had_attestation)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 25.1 <-
+    core = ACTIVE
+    phase = NO_CASE
+    opening_enabled = FALSE
+    pre_clock = 0
+    clock = 0
+    buyer_filed = FALSE
+    seller_filed = FALSE
+    attested = FALSE
+    trace_sequence = 0
+    source = NO_SOURCE
+    final_route = NO_ROUTE
+    outcome = NO_OUTCOME
+    fee = NO_FEE
+    escrowed = TRUE
+    locked = TRUE
+    settled = FALSE
+    finalize_count = 0
+    offchain_award = FALSE
+    last = INITIAL
+    last_clock = 0
+    last_phase = NO_CASE
+    last_actor = ZERO
+    last_quorum_pair = NO_PAIR
+    last_had_filing = FALSE
+    last_had_attestation = FALSE
+    last_offchain_award = FALSE
+    last_rejected_action = NONE_REJECTED
+    bad_open = FALSE
+    bad_mixed_cutoff = FALSE
+    bad_award_cutoff = FALSE
+    bad_quorum = FALSE
+    bad_coalition = FALSE
+    bad_caller = FALSE
+    bad_expiry = FALSE
+    bad_package = FALSE
+    bad_timeout_payout = FALSE
+    bad_revert_stutter = FALSE
+    bad_terminal_stability = FALSE
+    bad_proc_economics = FALSE
+    leaked_case_consumption = FALSE
+    synthetic_timeout = FALSE
+    consume_phase_gate = FALSE
+    consume_core_gate = FALSE
+    award_filing_gate = TRUE
+    bs_priority_gate = TRUE
+    award_time_gate = FALSE
+    mixed_time_gate = TRUE
+    live = FALSE
+-- specification AG !bad_proc_economics  is true
+-- specification AG !bad_terminal_stability  is true
+-- specification AG !bad_caller  is true
+-- specification AG !bad_revert_stutter  is true

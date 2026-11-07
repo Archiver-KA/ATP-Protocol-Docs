@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinera.example/schemas/caem-dispute-assurance/resolution-evidence-package.schema.json",
+  "title": "Resolution Evidence Package",
+  "type": "object",
+  "required": [
+    "caseId",
+    "scope",
+    "claims",
+    "evidenceIndex",
+    "verificationEvents",
+    "contradictions",
+    "findings",
+    "openQuestions",
+    "expertEscalations",
+    "legalIssues",
+    "resolverInputs",
+    "prohibitedEffects",
+    "status"
+  ],
+  "properties": {
+    "caseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "atomId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claims": {
+      "type": "array"
+    },
+    "evidenceIndex": {
+      "type": "array"
+    },
+    "verificationEvents": {
+      "type": "array"
+    },
+    "contradictions": {
+      "type": "array"
+    },
+    "findings": {
+      "type": "array"
+    },
+    "openQuestions": {
+      "type": "array"
+    },
+    "expertEscalations": {
+      "type": "array"
+    },
+    "legalIssues": {
+      "type": "array"
+    },
+    "resolverInputs": {
+      "type": "array"
+    },
+    "prohibitedEffects": {
+      "type": "array",
+      "contains": {
+        "const": "NO_DIRECT_ATP_STATE_MUTATION"
+      },
+      "minItems": 3
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "COLLECTING",
+        "VERIFYING",
+        "READY_FOR_REVIEW",
+        "READY_FOR_RESOLVER",
+        "CLOSED"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

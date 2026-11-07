@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "status": "RESTORED_AFTER_CURRENT_SOURCE_VERIFICATION",
+  "normalization": "CRLF to LF only; all other bytes unchanged",
+  "sourceArtifact": ".audit-tools/v24-ci-out/AssetConservationInvariant.t.sol/AssetRegistryHandler.json",
+  "artifactSHA256": "1e58e70450970555ac8113ec11e71a0bb76098123438f9a40a714a41efe4351d",
+  "destination": "out/AssetConservationInvariant.t.sol/AssetRegistryHandler.json",
+  "originalABIOnlySHA256": "7f0bd0f24ee90cffe5c13734e024ac5cc61babc7c8ce97297287572bd452a3bf",
+  "backup": "deployments/bsc-testnet-20261008/local-validation/abi-only-artifact-backup/AssetConservationInvariant.t.sol/AssetRegistryHandler.json",
+  "compiler": {
+    "version": "0.8.24+commit.e11b9ed9"
+  },
+  "settings": {
+    "remappings": [
+      "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+      "ds-test/=lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/src/",
+      "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+      "forge-std/=lib/forge-std/src/",
+      "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+      "openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 500
+    },
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "compilationTarget": {
+      "test/invariant/AssetConservationInvariant.t.sol": "AssetRegistryHandler"
+    },
+    "evmVersion": "cancun",
+    "libraries": {},
+    "viaIR": true
+  },
+  "sources": [
+    {
+      "path": "lib/forge-std/src/Base.sol",
+      "keccak256": "0x926f1c9907b7dadb56dc920ae80dc473070989ab1f09b63e207ddc2d37110faa",
+      "rawSHA256": "608b2a4200d4818f616dd767f0689d3dd26b4c87f5abb1950cc38f3424b6caba",
+      "normalizedSHA256": "76b05dda37981797d3d403f29fc6cad79b46e2fc11da47d649ff13acb69158b2"
+    },
+    {
+      "path": "lib/forge-std/src/StdAssertions.sol",
+      "keccak256": "0x3e67a5e5023520a58889fc41e96326340f5091404c7fa0295a5bcd9fcaeec0ab",
+      "rawSHA256": "a8abc9f6c12a732d841be706f763ed72ad6ddac2d13717687b75d80b43167967",
+      "normalizedSHA256": "9d5f9c6ac7ccf52a3979ed1c25ff3ce4e4c89da9fe0b7634bad00f3e96e94a78"
+    },
+    {
+      "path": "lib/forge-std/src/StdChains.sol",
+      "keccak256": "0xf1d63081e75349b88dbedfa4a86c352ea1d836c47f16cb88bd2369a3d4856435",
+      "rawSHA256": "3ad474edc08901fd1ad32847132c0a1338a6c4afa3fd5ce1bd496306b7ae99f3",
+      "normalizedSHA256": "273ba7c55b98bb1582eac313d1cd6aba1309a6850b8ca6fa3b94b190e16b4ac1"
+    },
+    {
+      "path": "lib/forge-std/src/StdCheats.sol",
+      "keccak256": "0x8fe4ebe49192e4dd929758bf7766eb3440271f527b1432c63a45c3b749f95480",
+      "rawSHA256": "9a5937f6974894a4e3c0af619f6c57184352ea879641e963b0c6ff06f2156013",
+      "normalizedSHA256": "e8961bf529cc4be9a93711d5e7cdfca5cec3e20f74c79483211a53ab2b74e5d8"
+    },
+    {
+      "path": "lib/forge-std/src/StdConstants.sol",
+      "keccak256": "0xdee8966717b8a40d2b0c365441a89c89120c3e193c84c2ebc99d0e60c5593878",
+      "rawSHA256": "572e3c3c4d1f9754e3edc7af5157115235d3ade025a31a9bb4e0429d69602551",
+      "normalizedSHA256": "17dfd996881264de1e6af6697a3dc7a56ae8ff0717e4cb4f1685bd7fb3a45147"
+    },
+    {
+      "path": "lib/forge-std/src/StdError.sol",
+      "keccak256": "0x1274b8ec8ed37e420f0e9f64487b22abb8270d3e23402b24c6f3427aadd2bbf5",
+      "rawSHA256": "0c7c0c86d792d1669bfc567d6b44c2a3981f6fa1824f774a67ac66158233ddb4",
+      "normalizedSHA256": "26101226d3cfd90ef839531ba9e19534c6321f8f416e08f99880906f27eefecb"
+    },
+    {
+      "path": "lib/forge-std/src/StdInvariant.sol",
+      "keccak256": "0xf041816602eb2a57616311dabdf354c3a0063b897c2a0a97f1ad326cacd4e62c",
+      "rawSHA256": "e3ef8920368590987d717ac09748a3c4672baf5ec1bc36e3c78dcdc900461ea4",
+      "normalizedSHA256": "f950f2d4254b441ff856406c69c22af5ebcab0306076fe73b3c2f58c96c21e42"
+    },
+    {
+      "path": "lib/forge-std/src/StdJson.sol",
+      "keccak256": "0xce13663a643b3a1db69a03865bb0c97cd79d392074b2ee2f0bd8e2c808087a52",
+      "rawSHA256": "0e4f368d838aacf6c42b336007ffb136a760b99a176f132a45feeabbd9417164",
+      "normalizedSHA256": "95c69f1c24a366a2d90e7c301ed61d165ccc42f9ccd6c468e5ede2950712c9fb"
+    },
+    {
+      "path": "lib/forge-std/src/StdMath.sol",
+      "keccak256": "0x5aaf49ec4cf5498a723390c0f3c62ce28afe8ba02b570c3e224d7c5efe08fde5",
+      "rawSHA256": "c814f55759c04dcca0a2bd6fbc7800148aead85d69b7309bb028fbfc9282b434",
+      "normalizedSHA256": "fcbc863654bf85df25a3af051491c7bb40fcda83dea1bca58a69e5fe3dd772fa"
+    },
+    {
+      "path": "lib/forge-std/src/StdStorage.sol",
+      "keccak256": "0x29e6b935856e69c9130fcf8c6082168954600e57fe36d556fb4856ecc8b5f47a",
+      "rawSHA256": "a4ab3408067ed7afbd425cd302dd774aaaeb5996b2e23f542a196d154d2abc85",
+      "normalizedSHA256": "cdce61f2fd656edcaf4015d7f7d5e810636142611ce523829a6589331c602367"
+    },
+    {
+      "path": "lib/forge-std/src/StdStyle.sol",
+      "keccak256": "0x07d838e46fca86930c9a4060dcaeb5e6a4494de77af5bfbff485f0a8ea7decdc",
+      "rawSHA256": "32dc7c001ebebf0a96a1923d4ef5884acd9b639eb85f8a0757355b86f46ba2b2",
+      "normalizedSHA256": "3803f5f2ef9a9a7f07342ee3a0522a615834d13130aeeeb9c1ef0444520fbc17"
+    },
+    {
+      "path": "lib/forge-std/src/StdToml.sol",
+      "keccak256": "0xb26c07034a3eb5d708c0f3ce792d698e96e627d5fb7b40fa28f3c2edaf215dad",
+      "rawSHA256": "bb5d0d38c815d332c9778dd1d8d441ab3dd2ce629bb7d05745deb049eba493c1",
+      "normalizedSHA256": "e1f446a35b80cb98893d72dd9613bb032c88766804f0986fb35e710569efa955"
+    },
+    {
+      "path": "lib/forge-std/src/StdUtils.sol",
+      "keccak256": "0x3e89e75f6fe9d8280d43ee990ffb6089cca508c779c1d0776aef49658d0775c4",
+      "rawSHA256": "4acebdbd45eb30e7ffcd8758af3ebb4cf0ff2067bceb9276d4b46c8148070dc1",
+      "normalizedSHA256": "fa2dedd201f5c764d19287950428f026d7247de7d57ff5c6103418d26978bb9e"
+    },
+    {
+      "path": "lib/forge-std/src/Test.sol",
+      "keccak256": "0x85ec743febe9bc173a5382cab22334b44daa3fb19615f4bf2bf9000525d74a81",
+      "rawSHA256": "4e2481d824da48272897c41688af8bc80a13f0de2de59297210335144e36f8db",
+      "normalizedSHA256": "2e69383110d088b4c413edf79bb71f9d05e4791625fb7fa53429d34440ea50dd"
+    },
+    {
+      "path": "lib/forge-std/src/Vm.sol",
+      "keccak256": "0x84e4392db5923ba590b6669af53418a9aad8c96bbf50d4622a5f813d29eddaea",
+      "rawSHA256": "86d07d4b3162d3f5cdaab1cf41dad056f15b2380c7c95ca39b9102ea6389cf07",
+      "normalizedSHA256": "956a724e1a9971692974448aa897d179a382f6a7453275fe3d67ebd267ee3d7a"
+    },
+    {
+      "path": "lib/forge-std/src/console.sol",
+      "keccak256": "0x34ab72d2cb477b3936063ba4b12dee8bb90f8e4546ea69d28786263e5474127d",
+      "rawSHA256": "8d00df4c00184ff0ca57401eeb784590a7c257c1b4bd5c997a7c81363fbbfe85",
+      "normalizedSHA256": "576b1781bbbf2ab8ca366622689ca989d075286936ca0d7341ce1dee3bb9f389"
+    },
+    {
+      "path": "lib/forge-std/src/console2.sol",
+      "keccak256": "0x27ce53a34b674228d19bd57c1a38f20818b5f88fccd0a69c88cdd086a0ded1d6",
+      "rawSHA256": "a675b2d87278d46a787546099c20133fa5ec191f293d33bab103b6edcb0bd74e",
+      "normalizedSHA256": "62d8ccbd118fec4f99c5e847322d6ca0d7fbe6a0a16e5a26b0590869fcd69357"
+    },
+    {
+      "path": "lib/forge-std/src/interfaces/IMulticall3.sol",
+      "keccak256": "0x946a8ca9f2e2c69d9d70280de4b599b6396c18770d290bc0506572e66a316e42",
+      "rawSHA256": "9f6f91c8678ebc879f822911013b3eab7e5afba915f931659102c42c3e8fb98d",
+      "normalizedSHA256": "890a5b361034daa6006b3ba2275e743cd6197c4d81e3df5732cdce731d3c0868"
+    },
+    {
+      "path": "lib/forge-std/src/safeconsole.sol",
+      "keccak256": "0xfe5517cddd00783f6d2e1c1c17accb3f431c528ad54aef41369be603afbc784a",
+      "rawSHA256": "22bb9e3835a13ed2be569f035eb26c915275fd886cf58f1cb1d318a229cb5aff",
+      "normalizedSHA256": "fd74d8ed377e1470217cd6dce7699dcbc4e79b3893f17ae2a298c0e7e4418181"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "keccak256": "0xa0e92d42942f4f57c5be50568dac11e9d00c93efcb458026e18d2d9b9b2e7308",
+      "rawSHA256": "478331c490a5bd4b63407f32e734b81bc928f05b895389791280a90faec464cd",
+      "normalizedSHA256": "1086a1ad3788972b885ff3f209da510615dde6214d46b29e1cd2a4924f66c06d"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+      "keccak256": "0xb6b36edd6a2999fd243ff226d6cbf84bd71af2432bbd0dfe19392996a1d9cb41",
+      "rawSHA256": "cb7aa825f8bb2dacb248ae5e62d31c603640fcce0923e07bcb5b8aa35bd7b430",
+      "normalizedSHA256": "1d6ef09193265172824fa1139e85cba422117ca918961183f080e692489d8c3b"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "keccak256": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+      "rawSHA256": "1d2f9cd76e0e0179dd8522aae8d0774b05d9a1902555ff5704ffa5e229047798",
+      "normalizedSHA256": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+      "keccak256": "0x9e8778b14317ba9e256c30a76fd6c32b960af621987f56069e1e819c77c6a133",
+      "rawSHA256": "52dd80bc21c30697d6080e3aba42e4e51b3f9a670c75662cb491f7e714ac252b",
+      "normalizedSHA256": "99348354365cbdeb90157e2903334b861a00d69faab7720ae542d911d5c70d87"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+      "keccak256": "0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b",
+      "rawSHA256": "47fe4b9580584c9fc38afb02874f25ded21d1a15dce25ffe0eaec3a4423e53ed",
+      "normalizedSHA256": "07ae1ac964ab74dedada999e2dfc642031a6495469cffc0bf715daa4f1e4f904"
+    },
+    {
+      "path": "src/asset/AssetRegistry.sol",
+      "keccak256": "0x7d7bf747d2bd9a4956dadd880eb7fd7065c85f6f4936c0523b22d490afe309c1",
+      "rawSHA256": "7f291feacc73e15506182b82d1b9bc0af64661fa0c3e0f3115ef2322a1355658",
+      "normalizedSHA256": "7f291feacc73e15506182b82d1b9bc0af64661fa0c3e0f3115ef2322a1355658"
+    },
+    {
+      "path": "src/interfaces/IAssetRegistry.sol",
+      "keccak256": "0xbb27febfd31d38b04b28029a7a15de77221b1309cb67bc215e472f23d3de5da6",
+      "rawSHA256": "1f91821a57b9ecae709652642f8cc02cda4f6032869e3011e66f7cf0c5776766",
+      "normalizedSHA256": "1f91821a57b9ecae709652642f8cc02cda4f6032869e3011e66f7cf0c5776766"
+    },
+    {
+      "path": "src/interfaces/IProtocolModule.sol",
+      "keccak256": "0xce73c7f126eb135b76b7247ae3ca541bb246f7cf1539fa390443032a8701c278",
+      "rawSHA256": "bf6ef937268117d2871a053c2b92f6fd784287fbfa57308550f5ff18e139114e",
+      "normalizedSHA256": "bf6ef937268117d2871a053c2b92f6fd784287fbfa57308550f5ff18e139114e"
+    },
+    {
+      "path": "src/libraries/ATPConstants.sol",
+      "keccak256": "0xd92f20a7e3deb2caa8876d0da104b4f0874897328c3038aa3f8b93abc8395373",
+      "rawSHA256": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed",
+      "normalizedSHA256": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed"
+    },
+    {
+      "path": "src/types/ATPTypes.sol",
+      "keccak256": "0x76456592571c21915c1d5dfde5ed0bef4eac8bc869473a912570febe136fe85c",
+      "rawSHA256": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376",
+      "normalizedSHA256": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376"
+    },
+    {
+      "path": "test/invariant/AssetConservationInvariant.t.sol",
+      "keccak256": "0x99db58b5281d23672681a171f35cfb70d0e7c8fc9dcc8be1937913a42a23456d",
+      "rawSHA256": "7a40e8374d356eef47b776183655e7081d77a9c21b6e9ddd11ea6ba7e7cbeab0",
+      "normalizedSHA256": "7a40e8374d356eef47b776183655e7081d77a9c21b6e9ddd11ea6ba7e7cbeab0"
+    }
+  ]
+}

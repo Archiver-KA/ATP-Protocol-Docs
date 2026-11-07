@@ -1,0 +1,10 @@
+{
+  "reason": "Archive exact runner bytes before preparation-binding correction",
+  "allArchivedRunnerHashesMatchExecutedBaseline": true,
+  "files": {
+    "source-proof-runner.py": true,
+    "source-proof-worker.py": true,
+    "source-proof-observer.py": true,
+    "source-proof-entry.sh": true
+  }
+}

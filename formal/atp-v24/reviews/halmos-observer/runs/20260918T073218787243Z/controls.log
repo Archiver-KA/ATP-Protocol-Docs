@@ -1,0 +1,19 @@
+test_arithmetic_refinement_preserves_hash_and_evm_zero_division (__main__.main.<locals>.Controls.test_arithmetic_refinement_preserves_hash_and_evm_zero_division) ... ok
+test_cached_or_parallel_witness_mode_rejected (__main__.main.<locals>.Controls.test_cached_or_parallel_witness_mode_rejected) ... ok
+test_complete_top_level_uses_actual_uncached_constraints (__main__.main.<locals>.Controls.test_complete_top_level_uses_actual_uncached_constraints) ... ok
+test_mismatched_selected_message_rejected (__main__.main.<locals>.Controls.test_mismatched_selected_message_rejected) ... ok
+test_nested_or_prior_transaction_endpoint_rejected (__main__.main.<locals>.Controls.test_nested_or_prior_transaction_endpoint_rejected) ... ok
+test_non_return_non_stop_rejected (__main__.main.<locals>.Controls.test_non_return_non_stop_rejected) ... ok
+test_panic_and_global_fail_precede_normal_endpoint (__main__.main.<locals>.Controls.test_panic_and_global_fail_precede_normal_endpoint) ... ok
+test_path_serialization_retains_false_flag_conditions (__main__.main.<locals>.Controls.test_path_serialization_retains_false_flag_conditions) ... ok
+test_revert_never_becomes_normal_witness (__main__.main.<locals>.Controls.test_revert_never_becomes_normal_witness) ... ok
+test_solver_status_parser_fails_closed (__main__.main.<locals>.Controls.test_solver_status_parser_fails_closed) ... ok
+test_stuck_precedes_error_terminal (__main__.main.<locals>.Controls.test_stuck_precedes_error_terminal) ... ok
+test_unknown_model_cannot_set_sat_witness (__main__.main.<locals>.Controls.test_unknown_model_cannot_set_sat_witness) ... ok
+test_unresolved_arithmetic_abstraction_rejected (__main__.main.<locals>.Controls.test_unresolved_arithmetic_abstraction_rejected) ... ok
+test_worker_assertion_counterexample_unknown_loop_filters (__main__.main.<locals>.Controls.test_worker_assertion_counterexample_unknown_loop_filters) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.252s
+
+OK

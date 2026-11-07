@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-20",
+  "status": "PREPARATION_AND_BOUNDED_INDEPENDENT_REVIEW_COMPLETE",
+  "files": {
+    "deploy_driver.py": "a53d908ef541973d9ff073f0b26517964e42cb65dcca3fc09e70cdf71d606026",
+    "test_deploy_driver.py": "a4f723e0dba643c88ecf3f70c517b6f319fb6e577d1d1458140a98edb476e149",
+    "DEPLOY_DRIVER.md": "83dc47fbf652f6e6aba2eac2ff422037e21ecb9f0789cb987cb9f9858e38fb94"
+  },
+  "validation": {
+    "command": "python -m unittest discover -s deployments/bsc-testnet-v24 -p test_deploy_driver.py -v",
+    "tests": 25,
+    "exitCode": 0,
+    "result": "PASS",
+    "kind": "local fake-only boundary controls; no actual secret access, signing, RPC, Forge execution, simulation or broadcast by the author"
+  },
+  "independentReview": {
+    "report": "formal/atp-v24/reviews/deployment-driver/REVIEW.md",
+    "reportSHA256": "81afd875ec07808abe31641de78e5de489ae4836a78a34b1e4fa37c1f51458f2",
+    "result": "formal/atp-v24/reviews/deployment-driver/runs/20260920T145152439690Z/result.json",
+    "resultSHA256": "3860879be7507e46c6be24f4a94fad05e6d3842c72b8ae256a10cdff837745e9",
+    "outcome": "All 25 authored fake tests and 7 independent controls passed; both final hardenings independently rejected negative fixtures; bound source hashes unchanged; no remaining blocker found within the bounded local logic review."
+  },
+  "changesSinceReceiptRevision": [
+    "Reject malformed or out-of-scope prepared public input paths before repository hash reads; helper stages require a null path.",
+    "Require legacy receipt effectiveGasPrice to equal the mined transaction gasPrice.",
+    "Print fixed driver Stop messages while keeping provider and arbitrary exceptions generic.",
+    "Document that a separate Forge broadcast invocation reruns the script and its exact signed bytes are not mechanically gated before transmission."
+  ],
+  "coordinatorEvidence": {
+    "priorDriverSHA256": "f0f76a1e8ba8edc049154d9909b8eb85d55fdd4ff1d750dfa4701b3851ca1556",
+    "priorSimulation": "driver-evidence/20260920T144852191513Z-simulate-helpers.json",
+    "priorSimulationSHA256": "0827da9488cdfad044ae72b868354a8bcfa2a9cffa82a8d0ace692120620e84d",
+    "scope": "Parent reported successful helper simulation, no broadcast. This source revision requires fresh preparation and simulation; the prior report is preserved and cannot authorize the new revision."
+  },
+  "remainingExecutionLimits": [
+    "Actual broadcast, receipt finality and helper owner/runtime readback still require execution evidence.",
+    "Full compiler input/output/AST and complete runtime/constructor equivalence are separate verification gates.",
+    "Protocol state, deployment role history, canary/soak and governance unpause remain separate gates.",
+    "Address derivation trusts the pre-existing local eth_account dependencies; only the interpreter binary is hash-bound.",
+    "Local administrator and concurrent users of the same broadcaster remain outside the driver isolation model."
+  ]
+}

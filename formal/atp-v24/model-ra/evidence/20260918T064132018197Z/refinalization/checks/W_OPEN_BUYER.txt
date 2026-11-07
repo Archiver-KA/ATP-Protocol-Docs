@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF last = OPENED_BUYER)  is true

@@ -1,0 +1,11 @@
+{
+  "id": "O150_refund",
+  "description": "Ordinary full refund charges zero Seller-gross fees",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "1849476247e0325e7bf5f36fa3544d066eb42408aa21722c7787f849b39fb344",
+  "statistics": "(:max-memory   18.30\n :memory       17.30\n :num-allocs   30523253\n :rlimit-count 19805\n :time         0.00)",
+  "expectationMet": true
+}

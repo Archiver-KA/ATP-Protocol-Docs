@@ -1,0 +1,29 @@
+{
+  "status": "LOCAL_TOOL_TESTS_PASS",
+  "startedAtUtc": "2026-09-18T08:20:27.987946+00:00",
+  "endedAtUtc": "2026-09-18T08:20:28.877889+00:00",
+  "command": [
+    "C:\\Users\\proje\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "deployments/bsc-testnet-v24",
+    "-p",
+    "test_verify_role_history.py",
+    "-v"
+  ],
+  "exitCode": 0,
+  "inputs": {
+    "deployments/bsc-testnet-v24/verify_role_history.py": "f9ba25b07d0d98497e472b289e132d8e04f2367f92e1b6c7f2fdd793730b5de5",
+    "deployments/bsc-testnet-v24/test_verify_role_history.py": "7778337e46b2788f1f23469664157b1a5e854486097e82de70f50a7bede766dc",
+    "deployments/bsc-testnet-v24/verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "script/DeployATP.s.sol": "3672e509d516668abc52ed4d6692e941422af5de9d7642b3125a1cba64c645ce"
+  },
+  "pythonVersion": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pythonSha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "502b8061b63dfbd7850bc98cb4f292eaff2a9bd2d63cc81be315697aa7e570e6",
+  "scope": "25 local parser/replay/binding controls; no RPC or cast process, no Solidity compiler/test or prover, no signer/broadcast."
+}

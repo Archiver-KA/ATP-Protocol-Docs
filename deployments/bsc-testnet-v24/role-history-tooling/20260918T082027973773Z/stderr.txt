@@ -1,0 +1,30 @@
+test_admin_chain_requires_previous_admin (test_verify_role_history.RoleHistoryTests.test_admin_chain_requires_previous_admin) ... ok
+test_bound_encoder_explicit_path_scrubbed_environment_and_hash_drift (test_verify_role_history.RoleHistoryTests.test_bound_encoder_explicit_path_scrubbed_environment_and_hash_drift) ... ok
+test_bound_encoder_rejects_network_signing_and_malformed_output (test_verify_role_history.RoleHistoryTests.test_bound_encoder_rejects_network_signing_and_malformed_output) ... ok
+test_canonical_block_number_is_checked_with_hash (test_verify_role_history.RoleHistoryTests.test_canonical_block_number_is_checked_with_hash) ... ok
+test_dirty_address_padding_rejected (test_verify_role_history.RoleHistoryTests.test_dirty_address_padding_rejected) ... ok
+test_duplicate_grant_rejected (test_verify_role_history.RoleHistoryTests.test_duplicate_grant_rejected) ... ok
+test_duplicate_log_location_rejected_across_modules (test_verify_role_history.RoleHistoryTests.test_duplicate_log_location_rejected_across_modules) ... ok
+test_grant_revoke_regrant_ordered_by_chain_location (test_verify_role_history.RoleHistoryTests.test_grant_revoke_regrant_ordered_by_chain_location) ... ok
+test_handoff_removes_deployer_and_retains_new_admin (test_verify_role_history.RoleHistoryTests.test_handoff_removes_deployer_and_retains_new_admin) ... ok
+test_history_checks_use_only_supplied_bound_encoder (test_verify_role_history.RoleHistoryTests.test_history_checks_use_only_supplied_bound_encoder) ... ok
+test_inconsistent_block_or_transaction_rejected (test_verify_role_history.RoleHistoryTests.test_inconsistent_block_or_transaction_rejected) ... ok
+test_malformed_address_type_is_verification_error (test_verify_role_history.RoleHistoryTests.test_malformed_address_type_is_verification_error) ... ok
+test_malformed_or_removed_log_rejected (test_verify_role_history.RoleHistoryTests.test_malformed_or_removed_log_rejected) ... ok
+test_missing_grant_rejected (test_verify_role_history.RoleHistoryTests.test_missing_grant_rejected) ... ok
+test_receipt_additional_role_log_is_preserved_for_missing_event_check (test_verify_role_history.RoleHistoryTests.test_receipt_additional_role_log_is_preserved_for_missing_event_check) ... ok
+test_receipt_duplicate_or_reversed_log_order_rejected (test_verify_role_history.RoleHistoryTests.test_receipt_duplicate_or_reversed_log_order_rejected) ... ok
+test_receipt_inner_identity_mismatch_rejected_including_unrelated_logs (test_verify_role_history.RoleHistoryTests.test_receipt_inner_identity_mismatch_rejected_including_unrelated_logs) ... ok
+test_receipt_outer_identity_matches_all_original_events (test_verify_role_history.RoleHistoryTests.test_receipt_outer_identity_matches_all_original_events) ... ok
+test_receipt_outer_identity_mismatch_rejected (test_verify_role_history.RoleHistoryTests.test_receipt_outer_identity_mismatch_rejected) ... ok
+test_rpc_allowlist_has_no_mutations (test_verify_role_history.RoleHistoryTests.test_rpc_allowlist_has_no_mutations) ... ok
+test_transaction_indices_cannot_reverse_global_log_order (test_verify_role_history.RoleHistoryTests.test_transaction_indices_cannot_reverse_global_log_order) ... ok
+test_two_transaction_hashes_cannot_share_block_index (test_verify_role_history.RoleHistoryTests.test_two_transaction_hashes_cannot_share_block_index) ... ok
+test_unknown_admin_only_role_is_retained (test_verify_role_history.RoleHistoryTests.test_unknown_admin_only_role_is_retained) ... ok
+test_unknown_role_survives_reconstruction_for_allowlist_failure (test_verify_role_history.RoleHistoryTests.test_unknown_role_survives_reconstruction_for_allowlist_failure) ... ok
+test_valid_log_decodes_exact_addresses (test_verify_role_history.RoleHistoryTests.test_valid_log_decodes_exact_addresses) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.034s
+
+OK

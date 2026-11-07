@@ -1,0 +1,10 @@
+{
+  "status": "NINE_ALIAS_CLASSIFIER_CONTROLS_PASS",
+  "command": "python -B -m unittest test_artifact_alias.py -v",
+  "testsRun": 9,
+  "observedDurationSeconds": 13.188,
+  "testSourceSha256": "d3b07d54b882976d8add837802db54bd54b5458976f01245102a689d14d91507",
+  "validatorSourceSha256": "cafa5db2ba9d83e043a787828f519a1f4f29b5997fd9a553ace3543c4c74aa59",
+  "compiledOrExecutedEvm": false,
+  "recordedAtUtc": "2026-09-20T14:27:36.241874+00:00"
+}

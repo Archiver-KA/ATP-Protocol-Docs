@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_PYTHON_CHECKED_NO_LIVE_RPC",
+  "atUTC": "2026-09-20T15:00:07.725760+00:00",
+  "hashes": {
+    "deployments/bsc-testnet-v24/verify_runtime_linkage.py": "7bb8ba6eb5226fc20d1c70fff47b8585708409c2ae256d261a08d740847bac17",
+    "deployments/bsc-testnet-v24/test_verify_runtime_linkage.py": "87d5bb914bd215db203fff21dfb671b50c6b1e9172d15c96614b89498f98aa3d",
+    "deployments/bsc-testnet-v24/RUNTIME_LINKAGE.md": "dd0d921f945f7c2c0fd8d9012e31a9f943401018443dd2827439f47b82072cde",
+    "deployments/bsc-testnet-v24/helper-runtime-manifest.example.json": "007daeca2894ec2fd771807d65db726e9c345748dc1e43d2421bc430662ab96a",
+    "deployments/bsc-testnet-v24/runtime-artifact-bundle.example.json": "6d018a9a8354d9af6c4d5d7a4d0f3dc9612c3a5fe10bd5562a47556dcc424570",
+    "deployments/bsc-testnet-v24/verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+    "src/libraries/ATPConstants.sol": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed",
+    "src/libraries/ATPHashing.sol": "ab990d69f2ef4af4b44674f9c455314e1628cb0c7b0180a31173148e382a163c",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol": "7c0573934f50e5a00941fe282d55a58eaacd92ff33a38fb72349f0fa1dff81ab",
+    "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol": "c74cdc38c94d6e89add366f760bba1f7075b8bf9860b07ee122e3f676d672963"
+  },
+  "pythonTestsPassed": 20,
+  "pythonTestCommand": [
+    "python",
+    "-B",
+    "formal/atp-v24/reviews/runtime-linkage/review_controls.py"
+  ],
+  "actualFrozenSupportResultSHA256": "ca652a0cf77186fb5a8054ece812a23962d65b354a0bac1740c508ce1b359b06",
+  "scopeCounts": {
+    "helperOnly": 3,
+    "helperAndProtocol": 19
+  },
+  "compilerInvocations": 0,
+  "evmTestInvocations": 0,
+  "solverInvocations": 0,
+  "realRpcCalls": 0,
+  "privateKeysRead": 0,
+  "signingOperations": 0,
+  "broadcastTransactions": 0,
+  "remaining": [
+    "driver frozen artifact selection and full AST validation",
+    "actual finalized runtime invocation after deployment",
+    "separate constructor/internal-CREATE provenance and storage/control evidence"
+  ],
+  "independentReview": "formal/atp-v24/reviews/runtime-linkage/REVIEW.md",
+  "reviewControls": {
+    "path": "formal/atp-v24/reviews/runtime-linkage/runs/20260920T145914223398Z/result.json",
+    "sha256": "70f8019e9ec51063a6a6190be3fd8a229a758602ea8fab613cf6264c2bddc6ef"
+  },
+  "previousPreparationPreserved": "formal/atp-v24/reviews/runtime-linkage/original-21c5ef2/runtime-linkage-preparation.json"
+}

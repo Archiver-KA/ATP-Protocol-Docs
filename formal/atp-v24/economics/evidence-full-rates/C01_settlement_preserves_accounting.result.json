@@ -1,0 +1,11 @@
+{
+  "id": "C01_settlement_preserves_accounting",
+  "description": "Arbitrary aggregate exact-token settlement preserves principal/fee liabilities",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.016,
+  "timeoutMs": 15000,
+  "querySha256": "86dc047131ee0f54015fccbc9fa8efe8eee4de307e564abc7326f31954a7a76e",
+  "statistics": "(:arith-bound-propagations-lp 1\n :arith-conflicts             2\n :arith-lower                 4\n :arith-make-feasible         4\n :arith-max-columns           15\n :arith-max-rows              6\n :arith-upper                 8\n :conflicts                   2\n :decisions                   1\n :max-memory                  18.41\n :memory                      18.02\n :mk-bool-var                 11\n :mk-clause                   1\n :mk-clause-binary            1\n :num-allocs                  44511393\n :num-checks                  1\n :propagations                1\n :rlimit-count                24512\n :solve-eqs-elim-vars         1\n :solve-eqs-steps             2\n :time                        0.01)",
+  "expectationMet": true
+}

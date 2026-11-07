@@ -1,0 +1,1 @@
+-- specification AG (phase = CONSUMED -> core = FINALIZED)  is true

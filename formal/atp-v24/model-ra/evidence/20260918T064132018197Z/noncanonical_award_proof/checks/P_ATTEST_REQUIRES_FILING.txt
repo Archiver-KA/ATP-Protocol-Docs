@@ -1,0 +1,1 @@
+-- specification AG (attested -> (buyer_filed | seller_filed))  is true

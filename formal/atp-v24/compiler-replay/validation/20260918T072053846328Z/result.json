@@ -1,0 +1,73 @@
+{
+  "activeCompilerInput": {
+    "path": "formal/atp-v24/compiler-replay/derived-standard-json/input.solc-standard-json.json",
+    "sha256": "70330c19d4e90c1ab36395c4b2e279a22179cd281ed3da2687c76a9d99d3a43f"
+  },
+  "capturedFiles": [
+    {
+      "bytes": 23417,
+      "path": "formal/atp-v24/compiler-replay/validation/20260918T072053846328Z/bindings-after.json",
+      "sha256": "135daf910e5fedb5ee8eaf65f7f286d50231c0dca96286604f846a50e9dbc8ce"
+    },
+    {
+      "bytes": 23417,
+      "path": "formal/atp-v24/compiler-replay/validation/20260918T072053846328Z/bindings-before.json",
+      "sha256": "135daf910e5fedb5ee8eaf65f7f286d50231c0dca96286604f846a50e9dbc8ce"
+    },
+    {
+      "bytes": 82090,
+      "path": "formal/atp-v24/compiler-replay/validation/20260918T072053846328Z/retained-static-production-comparison.json",
+      "sha256": "ad0c542d4abb18079269e07b2e69620e38118c9bfe41bb09a53a43e564f8f335"
+    },
+    {
+      "bytes": 11603,
+      "path": "formal/atp-v24/compiler-replay/validation/20260918T072053846328Z/sources-after.json",
+      "sha256": "d8641d97613810b0f4aed8de8677e7ef7fc115757a2f983c3d3e19b22dfdd751"
+    },
+    {
+      "bytes": 20969,
+      "path": "formal/atp-v24/compiler-replay/validation/20260918T072053846328Z/sources-before.json",
+      "sha256": "e10cca412598406d3459e9fa929ec919e1417263b29098557b65104533776ca4"
+    }
+  ],
+  "compilationStarted": false,
+  "extraction": {
+    "path": "formal/atp-v24/compiler-replay/derived-standard-json/extraction.json",
+    "sha256": "4d3a5dbc8a99f6b216d36844a32207f1daf2a735a9fc739497b0b0f9b9fe6e01"
+  },
+  "finishedAtUtc": "2026-09-18T07:20:54.904619+00:00",
+  "inputChangesDuringRun": [],
+  "inputKind": "DERIVED_STANDARD_JSON_FROM_FOUNDRY_ENVELOPE",
+  "limitations": [
+    "Per-process RLIMIT_AS caps compiler virtual address space at 2.5 GiB; this is not a WSL-wide cgroup or aggregate-RSS limit.",
+    "Exact bytecode comparison includes the entire CBOR trailer and immutable placeholder bytes; nothing is normalized away.",
+    "Only an optional 0x bytecode transport prefix is decoded. JSON objects compare by keys/values; no missing/empty ABI field reconciliation occurs.",
+    "The scheduler flag is explicit caller intent, not an automatic check that unrelated jobs are stopped.",
+    "Successful replay does not establish constructor arguments, immutable deployment substitution, deployed addresses, onchain bytecode or G7."
+  ],
+  "mode": "validate-only",
+  "pythonVersion": "3.12.10",
+  "schema": "atp-v24-exact-compiler-replay-v2",
+  "scope": "Exact candidate compiler replay; not compiler correctness, constructor execution or deployed-runtime proof",
+  "selectedModules": [
+    "AtomCore",
+    "IntentValidator",
+    "ProtocolConfigRegistry",
+    "ArbitrationCaseManager",
+    "ArbitrationAwardAuthority",
+    "EscrowVault",
+    "SettlementEngine",
+    "SettlementFeePolicy",
+    "AssetRegistry",
+    "DelegationManager",
+    "SessionExecutor",
+    "SessionExecutorFactory",
+    "ATPReceipt",
+    "ATPMetadataRegistry",
+    "TimeExecutor",
+    "SIN"
+  ],
+  "sourceCount": 67,
+  "startedAtUtc": "2026-09-18T07:20:53.850842+00:00",
+  "status": "INPUTS_VALIDATED_NO_WSL_NO_COMPILATION"
+}

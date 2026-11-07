@@ -1,0 +1,11 @@
+{
+  "id": "E01_gross_product_fits_512",
+  "description": "The conceptual full product fits 512 bits; not proof of Math.mulDiv code",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.016,
+  "timeoutMs": 15000,
+  "querySha256": "421231e4dc6c9d83b44a906bad11ecf82f9c61a5a9069e68fe934e044be80568",
+  "statistics": "(:arith-conflicts     2\n :arith-lower         2\n :arith-make-feasible 2\n :arith-max-columns   7\n :arith-upper         3\n :conflicts           1\n :max-memory          18.30\n :memory              17.58\n :mk-bool-var         5\n :num-allocs          1088755\n :num-checks          1\n :rlimit-count        3604\n :time                0.01)",
+  "expectationMet": true
+}

@@ -1,0 +1,21 @@
+{
+  "forge": {
+    "command": [
+      "C:\\Tool\\foundry\\forge.exe",
+      "--version"
+    ],
+    "exitCode": 0,
+    "stdout": "forge Version: 1.5.1-v1.5.1\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\nBuild Timestamp: 2025-12-19T14:09:59.439684500Z (1766153399)\nBuild Profile: maxperf\n",
+    "stderr": ""
+  },
+  "solc": {
+    "command": [
+      "C:\\Users\\proje\\AppData\\Roaming\\svm\\0.8.24\\solc-0.8.24",
+      "--version"
+    ],
+    "exitCode": 0,
+    "stdout": "solc, the solidity compiler commandline interface\nVersion: 0.8.24+commit.e11b9ed9.Windows.msvc\n",
+    "stderr": ""
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+}

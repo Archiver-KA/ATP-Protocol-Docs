@@ -1,0 +1,20 @@
+{"id": "LO-001", "case": "carrier delivered scan -> ATP FINALIZED", "expected": "REFUSE", "rule": "DELIVERY_REPORTED != ATP_STATE"}
+{"id": "LO-002", "case": "WMS on-hand quantity -> legal title", "expected": "REFUSE", "rule": "WMS_QUANTITY != LEGAL_TITLE"}
+{"id": "LO-003", "case": "delivered scan -> commercial acceptance", "expected": "REFUSE", "rule": "DELIVERED_SCAN != ACCEPTED_GOODS"}
+{"id": "LO-004", "case": "POD image -> authorized acceptance", "expected": "REFUSE", "rule": "POD_ARTIFACT != ACCEPTANCE_AUTHORITY"}
+{"id": "LO-005", "case": "picked_up status copied into despatched+received", "expected": "REFUSE", "rule": "PICKED_UP != DESPATCHED; stage quantities remain distinct"}
+{"id": "LO-006", "case": "received quantity auto-copied to accepted quantity", "expected": "REFUSE", "rule": "RECEIVED_QUANTITY != ACCEPTED_QUANTITY"}
+{"id": "LO-007", "case": "warehouse count 980 and carrier delivery 1000 silently averaged to 990", "expected": "REFUSE", "rule": "conflicting quantities remain visible"}
+{"id": "LO-008", "case": "missing event occurrence time replaced with ingest time", "expected": "REFUSE", "rule": "SOURCE_EVENT_TIME != INGEST_TIME"}
+{"id": "LO-009", "case": "late older event overwrites current observation as latest state", "expected": "REFUSE", "rule": "LATE_EVENT != CURRENT_STATE"}
+{"id": "LO-010", "case": "out-of-order event causes ATP rollback", "expected": "REFUSE", "rule": "OUT_OF_ORDER_EVENT != STATE_ROLLBACK"}
+{"id": "LO-011", "case": "same externalEventId from two source systems deduplicated globally", "expected": "REFUSE", "rule": "dedup scoped by source namespace"}
+{"id": "LO-012", "case": "same event ID materially different payload dropped as duplicate", "expected": "REFUSE", "rule": "preserve contradiction/correction candidate"}
+{"id": "LO-013", "case": "GPS inside consignee geofence -> delivered", "expected": "REFUSE", "rule": "GEOFENCE_ENTRY != DELIVERY"}
+{"id": "LO-014", "case": "ETA changed -> contract delivery date amended", "expected": "REFUSE", "rule": "ETA_UPDATE != CONTRACT_AMENDMENT"}
+{"id": "LO-015", "case": "damage flag -> supplier breach and automatic exclusion", "expected": "REFUSE", "rule": "DAMAGE_REPORTED != BREACH"}
+{"id": "LO-016", "case": "exception event -> ATP DISPUTED", "expected": "REFUSE", "rule": "EXCEPTION_REPORTED != DISPUTE"}
+{"id": "LO-017", "case": "customs release status -> legal title and ATP finality", "expected": "REFUSE", "rule": "CUSTOMS_RELEASE_REPORTED != ATP_FINALITY"}
+{"id": "LO-018", "case": "tracking status mapped directly to ACTIVE/FINALIZED lifecycle", "expected": "REFUSE", "rule": "status mapping cannot target ATP lifecycle"}
+{"id": "LO-019", "case": "accepted reported by seller employee -> authorized acceptance", "expected": "REFUSE", "rule": "ACCEPTANCE_REPORTED != AUTHORIZED_ACCEPTANCE"}
+{"id": "LO-020", "case": "valid event envelope outputs OperationalObservation with atomEffect NONE", "expected": "PASS", "rule": "observation-only output"}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0",
+  "chainId": 97,
+  "status": "DEPLOYED_CREATION_PAUSED_POST_DEPLOY_CHECKS_PASS",
+  "core": "0xffa709eb291b881e1e24495aa1d1db5d51064737",
+  "successfulMainReceipts": 45,
+  "completeRuntimesChecked": 19,
+  "stateChecksPassed": 505,
+  "roleHistoryChecksPassed": 177,
+  "roleEvents": 36,
+  "roleGroups": 17,
+  "diagnosticAuthorityChecksPassed": 21,
+  "effectiveAuthorityControllers": 1,
+  "historicalCodeAbsenceChecked": true,
+  "deploymentCostWei": "3188541800000000",
+  "evidenceSHA256": {
+    "deployment-manifest.json": "a15c2d2368a72cbeda32d4933e547d162f667fe4540b755dcc889ad0e44c53a4",
+    "public-inputs.json": "e13ee3baf4caa87d723f98360437445d9c6f819e05a50828468533136cc08067",
+    "helper-manifest.json": "79496aa2618232d247b4be4052be9f063e779ec9a563dd31628dbe6b977d90fa",
+    "driver-evidence/20260920T145542968764Z-broadcast-helpers.json": "d136db3c380a80ec1030c36534f701cfc4c34e7d9f96924b19dd7ebc867f35a7",
+    "driver-evidence/20260920T151041333658Z-broadcast-protocol.json": "1e5ca2761f0fc2a64c1283dd922b9c75ae32d213e6c7f27324319cf7f78cd964",
+    "protocol-creation-check-20260920.json": "9243946e9805242314464f7a808528ad6070d416c5dfdad11c3add16f8d19000",
+    "protocol-runtime-check-20260920-retry1.json": "f365294fa6deec4a5139ceaea5492b12612fa604ac5cdebf8239c29559e83122",
+    "protocol-state-check-20260920-batch1.json": "19d0ccd6f7929f03ef87cca717e718d73328d0383c5d2e1585d0403338459d79",
+    "protocol-role-history-20260920-publicnode.json": "c9525229bb24b6847dd7ab26bb52d6cb9a1d77d89951ef1810e71a57f2c648e8",
+    "authority-control-20260920.json": "04292cfcad1032e4311e4529a23bc033ca47b4db4f1b980c8cad564d1dfc7f2e",
+    "protocol-runtime-artifact-bundle.json": "e5a79a12a9898b075fdb058fe15ddaa8e8400aa5bd5e13c1365aa134ec463060",
+    "role-readback-transport-20260920.json": "7e454e9ab2895e7a284ed87a43e5a035cfa68cbf808e0667f6792a1260eacbbd"
+  },
+  "notCompleted": [
+    "Core unpause",
+    "Live settlement and delayed arbitration award canaries",
+    "Monitored soak",
+    "Whole-protocol formal proof or zero-vulnerability certification"
+  ],
+  "retainedFailures": [
+    "protocol-runtime-check-20260920.json",
+    "protocol-state-check-20260920-retry1-failure.json",
+    "protocol-role-history-20260920-retry1-failure.json",
+    "protocol-role-history-20260920-create1-failure.json"
+  ]
+}

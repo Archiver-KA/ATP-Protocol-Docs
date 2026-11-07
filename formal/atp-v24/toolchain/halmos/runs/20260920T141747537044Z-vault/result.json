@@ -1,0 +1,24 @@
+{
+    "exitcode": 0,
+    "test_results": {
+        "formal/atp-v24/source-proof-vault/EscrowVaultV24SourceProof.t.sol:EscrowVaultV24SourceProof": [
+            {
+                "name": "check_WrongEngineCannotSettle(uint256)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    1,
+                    1,
+                    0
+                ],
+                "time": [
+                    1.6698251029999938,
+                    1.6697489029999986,
+                    5.810000000394666e-05
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

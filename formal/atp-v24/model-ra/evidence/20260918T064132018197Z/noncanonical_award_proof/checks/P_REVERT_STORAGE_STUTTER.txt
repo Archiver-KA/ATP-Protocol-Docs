@@ -1,0 +1,1 @@
+-- specification AG !bad_revert_stutter  is true

@@ -1,0 +1,11 @@
+{
+  "id": "C02_claim_preserves_accounting",
+  "description": "Paying a recorded claim preserves aggregate solvency and liabilities",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.032,
+  "timeoutMs": 15000,
+  "querySha256": "c8e810330dc0b0c2b9f5dbfd4151446ce009c5cbd1e2e74ec48122fefe7dab09",
+  "statistics": "(:arith-assert-lower        4\n :arith-assert-upper        3\n :arith-conflicts           1\n :arith-num-rows            4\n :arith-pivots              2\n :arith-row-summations      2\n :arith-tableau-max-columns 8\n :arith-tableau-max-rows    4\n :conflicts                 1\n :max-memory                18.41\n :memory                    18.07\n :mk-bool-var               7\n :num-allocs                30807369\n :num-checks                1\n :rlimit-count              19791\n :solve-eqs-elim-vars       1\n :solve-eqs-steps           2\n :time                      0.02)",
+  "expectationMet": true
+}

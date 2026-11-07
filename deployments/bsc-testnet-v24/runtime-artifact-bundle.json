@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "helper": {
+    "artifact": "artifacts/helpers/BscTestnetAuthorityWallet.json",
+    "artifactSHA256": "3363e916f61c71d36983d716df8418dd22d58e725b0fe128bd5080ba368c9cf7",
+    "buildInfo": "artifacts/helpers/build-info.json",
+    "buildInfoSHA256": "3b1020d8c0c1ddcf61e920ae15e5678a0e74805ea094c2fe12d8bd6e1524c168"
+  },
+  "modules": {}
+}

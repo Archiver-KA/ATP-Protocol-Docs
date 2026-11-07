@@ -1,0 +1,12 @@
+{
+  "comparisonSha256": "0ce050f2c02d91b871d39cbae65dc2d0a3f4f268f830679d44207867be17da63",
+  "errors": 0,
+  "failures": 0,
+  "finishedAtUtc": "2026-09-18T07:21:56.218247+00:00",
+  "logSha256": "22da6cc432cd226990eea70972bf928231d8196c8998b2b7dbf77f8ff1333277",
+  "passed": true,
+  "scope": "Synthetic pure comparison helper tests; no compiler, WSL, network or protocol execution",
+  "startedAtUtc": "2026-09-18T07:21:56.204829+00:00",
+  "testSha256": "f1e27492857a0c9a66974a348b022dfa0cfd5f5db3f51c66155d5c2acc489458",
+  "testsRun": 14
+}

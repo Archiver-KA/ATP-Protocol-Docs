@@ -1,0 +1,197 @@
+*** This is NuSMV 2.7.0 (compiled on Fri Oct 25 17:21:01 2024)
+*** Enabled addons are: compass
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@list.fbk.eu>.
+*** Please report bugs to <Please report bugs to <nusmv-users@fbk.eu>>
+
+*** Copyright (c) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of NuSMV is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of NuSMV is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+
+##########################################################
+The transition relation is total: No deadlock state exists
+##########################################################
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_OPEN_AUTH_TIME.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_CORE_CASE_PAIR.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_CONSUMED_IS_TERMINAL.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_FINALITY_AT_MOST_ONCE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_TERMINAL_IMMUTABLE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_FINAL_ACCOUNTING.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_LIVE_HAS_NO_ECONOMICS.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_MIXED_TIMESTAMP_CUTOFF.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_AWARD_TIMESTAMP_CUTOFF.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_AWARD_EXACT_QUORUM.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_CONSENSUS_EXACT_PAIR.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_CONSENSUS_BOTH_SIGNATURES.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_EXACT_CALLERS.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_EXPIRY_STRICT.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_PACKAGE_REQUIRED.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_TIMEOUT_NO_DISPUTE_PAYOUT.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_REVERT_STORAGE_STUTTER.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_PROCEDURE_NO_ECONOMICS.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_FEE_ROUTE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_SOURCE_ROUTE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_TRACE_BOUND.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_ATTEST_REQUIRES_FILING.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_BS_REMAINS_AVAILABLE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_AWARD_AVAILABLE_FROM_TF.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_ADVANCE_AVAILABLE_FROM_TN.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_AWARD_AUTO_ADVANCE_TRACE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_RETRY_AFTER_SETTLEMENT_FAILURE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/P_DISABLED_HAS_NO_CASE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_OPEN_BUYER.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_OPEN_SELLER.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_DISABLED_TIMEOUT.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_BS_NEGOTIATION.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_BS_ARBITRATION.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_MIX_BUYER_TN_MINUS.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_MIX_SELLER_TN_MINUS.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_MIX_REJECTED_TN_STALE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_MIX_REJECTED_TN_PLUS.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_AWARD_REJECTED_TF_MINUS.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_AWARD_TF_STALE_NO_FILING.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_AWARD_TF_ARBITRATION.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_AWARD_TF_PLUS_RELAYER.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_QUORUM_12.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_QUORUM_13.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_QUORUM_23.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_BS_BEATS_OFFCHAIN_AWARD.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_AWARD_WINS_THEN_BS_REJECTED.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_BS_WINS_THEN_AWARD_REJECTED.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_ADVANCE_TN.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_FILING_AND_ATTESTATION.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_AWARD_RELEASE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_AWARD_REFUND.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_AWARD_SPLIT.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_DIRECT_CONSUME_REJECTED.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_EXPIRY_EXACT_REJECTED.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_EXPIRY_PAST_REJECTED.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_SETTLEMENT_FAILURE.txt
+Output to file: /mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T063928954182Z/filing_vetoes_award/checks/W_FINAL_STAGE_CAN_STALL.txt
+**** PROPERTY LIST [ Type, Status, Counter-example Number, Name ] ****
+--------------------------  PROPERTY LIST  -------------------------
+000 :AG !bad_open 
+  [CTL            True           N/A    P_OPEN_AUTH_TIME]
+001 :AG (core = DISPUTED) = (phase = NEGOTIATION | phase = ARBITRATION) 
+  [CTL            True           N/A    P_CORE_CASE_PAIR]
+002 :AG (phase = CONSUMED -> core = FINALIZED) 
+  [CTL            True           N/A    P_CONSUMED_IS_TERMINAL]
+003 :AG finalize_count <= 1 
+  [CTL            True           N/A    P_FINALITY_AT_MOST_ONCE]
+004 :AG !bad_terminal_stability 
+  [CTL            True           N/A    P_TERMINAL_IMMUTABLE]
+005 :AG (core = FINALIZED) = (((!escrowed & !locked) & settled) & finalize_count = 1) 
+  [CTL            True           N/A    P_FINAL_ACCOUNTING]
+006 :AG (core != FINALIZED -> (((source = NO_SOURCE & final_route = NO_ROUTE) & outcome = NO_OUTCOME) & fee = NO_FEE)) 
+  [CTL            True           N/A    P_LIVE_HAS_NO_ECONOMICS]
+007 :AG !bad_mixed_cutoff 
+  [CTL            True           N/A    P_MIXED_TIMESTAMP_CUTOFF]
+008 :AG !bad_award_cutoff 
+  [CTL            True           N/A    P_AWARD_TIMESTAMP_CUTOFF]
+009 :AG !bad_quorum 
+  [CTL            True           N/A    P_AWARD_EXACT_QUORUM]
+010 :AG !bad_coalition 
+  [CTL            True           N/A    P_CONSENSUS_EXACT_PAIR]
+011 :AG !bad_consensus_signature 
+  [CTL            True           N/A    P_CONSENSUS_BOTH_SIGNATURES]
+012 :AG !bad_caller 
+  [CTL            True           N/A    P_EXACT_CALLERS]
+013 :AG !bad_expiry 
+  [CTL            True           N/A    P_EXPIRY_STRICT]
+014 :AG !bad_package 
+  [CTL            True           N/A    P_PACKAGE_REQUIRED]
+015 :AG !bad_timeout_payout 
+  [CTL            True           N/A    P_TIMEOUT_NO_DISPUTE_PAYOUT]
+016 :AG !bad_revert_stutter 
+  [CTL            True           N/A    P_REVERT_STORAGE_STUTTER]
+017 :AG !bad_proc_economics 
+  [CTL            True           N/A    P_PROCEDURE_NO_ECONOMICS]
+018 :AG ((final_route = ROUTE_BS -> fee = FIVE_PERCENT) & (((final_route = ROUTE_MIX_B | final_route = ROUTE_MIX_S) | final_route = ROUTE_AWARD) -> fee = FIFTEEN_PERCENT)) 
+  [CTL            True           N/A    P_FEE_ROUTE]
+019 :AG ((((source = BUYER_SELLER) = (final_route = ROUTE_BS) & (source = SINERA_BUYER) = (final_route = ROUTE_MIX_B)) & (source = SINERA_SELLER) = (final_route = ROUTE_MIX_S)) & (source = ARBITRATION_AWARD) = (final_route = ROUTE_AWARD)) 
+  [CTL            True           N/A    P_SOURCE_ROUTE]
+020 :AG ((trace_sequence <= 6 & (phase = NO_CASE -> trace_sequence = 0)) & (phase != NO_CASE -> trace_sequence >= 1)) 
+  [CTL            True           N/A    P_TRACE_BOUND]
+021 :AG (attested -> (buyer_filed | seller_filed)) 
+  [CTL            True           N/A    P_ATTEST_REQUIRES_FILING]
+022 :AG (core = DISPUTED -> EX (last = COMMITTED_BS & core = FINALIZED)) 
+  [CTL            True           N/A    P_BS_REMAINS_AVAILABLE]
+023 :AG ((core = DISPUTED & clock >= 5) -> EX (last = COMMITTED_AWARD & core = FINALIZED)) 
+  [CTL            False          1      P_AWARD_AVAILABLE_FROM_TF]
+024 :AG (((core = DISPUTED & phase = NEGOTIATION) & clock >= 2) -> EX ((last = ADVANCED & core = DISPUTED) & phase = ARBITRATION)) 
+  [CTL            True           N/A    P_ADVANCE_AVAILABLE_FROM_TN]
+025 :AG !bad_auto_advance_trace 
+  [CTL            True           N/A    P_AWARD_AUTO_ADVANCE_TRACE]
+026 :AG (last_settlement_failure -> EX (last = COMMITTED_BS & core = FINALIZED)) 
+  [CTL            True           N/A    P_RETRY_AFTER_SETTLEMENT_FAILURE]
+027 :(!opening_enabled -> AG phase = NO_CASE) 
+  [CTL            True           N/A    P_DISABLED_HAS_NO_CASE]
+028 :(opening_enabled -> EF last = OPENED_BUYER) 
+  [CTL            True           N/A    W_OPEN_BUYER]
+029 :(opening_enabled -> EF last = OPENED_SELLER) 
+  [CTL            True           N/A    W_OPEN_SELLER]
+030 :(!opening_enabled -> EF (!opening_enabled & last = COMMITTED_TIMEOUT)) 
+  [CTL            True           N/A    W_DISABLED_TIMEOUT]
+031 :(opening_enabled -> EF ((last = COMMITTED_BS & last_phase = NEGOTIATION) & last_clock = 1)) 
+  [CTL            True           N/A    W_BS_NEGOTIATION]
+032 :(opening_enabled -> EF ((last = COMMITTED_BS & last_phase = ARBITRATION) & last_clock = 7)) 
+  [CTL            True           N/A    W_BS_ARBITRATION]
+033 :(opening_enabled -> EF (last = COMMITTED_MIX_B & last_clock = 1)) 
+  [CTL            True           N/A    W_MIX_BUYER_TN_MINUS]
+034 :(opening_enabled -> EF (last = COMMITTED_MIX_S & last_clock = 1)) 
+  [CTL            True           N/A    W_MIX_SELLER_TN_MINUS]
+035 :(opening_enabled -> EF ((last_cutoff_rejection & last_clock = 2) & last_phase = NEGOTIATION)) 
+  [CTL            True           N/A    W_MIX_REJECTED_TN_STALE]
+036 :(opening_enabled -> EF (last_cutoff_rejection & last_clock = 3)) 
+  [CTL            True           N/A    W_MIX_REJECTED_TN_PLUS]
+037 :(opening_enabled -> EF (last_early_award_rejection & last_clock = 4)) 
+  [CTL            True           N/A    W_AWARD_REJECTED_TF_MINUS]
+038 :(opening_enabled -> EF ((((last = COMMITTED_AWARD & last_clock = 5) & last_phase = NEGOTIATION) & !last_had_filing) & !last_had_attestation)) 
+  [CTL            False          2      W_AWARD_TF_STALE_NO_FILING]
+039 :(opening_enabled -> EF ((last = COMMITTED_AWARD & last_clock = 5) & last_phase = ARBITRATION)) 
+  [CTL            True           N/A    W_AWARD_TF_ARBITRATION]
+040 :(opening_enabled -> EF ((last = COMMITTED_AWARD & last_clock = 6) & last_actor = OTHER)) 
+  [CTL            True           N/A    W_AWARD_TF_PLUS_RELAYER]
+041 :(opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_12)) 
+  [CTL            True           N/A    W_QUORUM_12]
+042 :(opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_13)) 
+  [CTL            True           N/A    W_QUORUM_13]
+043 :(opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_23)) 
+  [CTL            True           N/A    W_QUORUM_23]
+044 :(opening_enabled -> EF ((last = COMMITTED_BS & last_offchain_award) & last_clock >= 5)) 
+  [CTL            True           N/A    W_BS_BEATS_OFFCHAIN_AWARD]
+045 :(opening_enabled -> EF (final_route = ROUTE_AWARD & last_rejected_action = CONSENSUS_REJECTED)) 
+  [CTL            True           N/A    W_AWARD_WINS_THEN_BS_REJECTED]
+046 :(opening_enabled -> EF (final_route = ROUTE_BS & last_rejected_action = AWARD_REJECTED)) 
+  [CTL            True           N/A    W_BS_WINS_THEN_AWARD_REJECTED]
+047 :(opening_enabled -> EF (last = ADVANCED & last_clock = 2)) 
+  [CTL            True           N/A    W_ADVANCE_TN]
+048 :(opening_enabled -> EF (((buyer_filed & seller_filed) & attested) & core = DISPUTED)) 
+  [CTL            True           N/A    W_FILING_AND_ATTESTATION]
+049 :(opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = RELEASE)) 
+  [CTL            True           N/A    W_AWARD_RELEASE]
+050 :(opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = REFUND)) 
+  [CTL            True           N/A    W_AWARD_REFUND]
+051 :(opening_enabled -> EF (final_route = ROUTE_AWARD & outcome = SPLIT)) 
+  [CTL            True           N/A    W_AWARD_SPLIT]
+052 :(opening_enabled -> EF (last_rejected_action = DIRECT_REJECTED & core = DISPUTED)) 
+  [CTL            True           N/A    W_DIRECT_CONSUME_REJECTED]
+053 :(opening_enabled -> EF (last_expiry_rejection & last_expiry = EXACT)) 
+  [CTL            True           N/A    W_EXPIRY_EXACT_REJECTED]
+054 :(opening_enabled -> EF (last_expiry_rejection & last_expiry = PAST)) 
+  [CTL            True           N/A    W_EXPIRY_PAST_REJECTED]
+055 :(opening_enabled -> EF (last_settlement_failure & core = DISPUTED)) 
+  [CTL            True           N/A    W_SETTLEMENT_FAILURE]
+056 :(opening_enabled -> EF ((core = DISPUTED & clock = 7) & EG (core = DISPUTED & clock = 7))) 
+  [CTL            True           N/A    W_FINAL_STAGE_CAN_STALL]
+######################################################################
+system diameter: 18
+reachable states: 168306 (2^17.3607) out of 6.70305e+20 (2^69.1834)
+######################################################################

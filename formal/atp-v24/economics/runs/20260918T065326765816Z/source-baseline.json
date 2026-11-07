@@ -1,0 +1,10 @@
+{
+  "purpose": "Manually reviewed current v2.4 arithmetic source baseline; changes require renewed translation review",
+  "sourceHashes": {
+    "src/settlement/SettlementEngine.sol": "6a146c591fba991172335951228be0afa6c173abdb169467f92081a57ddc4ba9",
+    "src/settlement/EscrowVault.sol": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+    "src/settlement/SettlementFeePolicy.sol": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895",
+    "src/types/ATPTypes.sol": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376",
+    "lib/openzeppelin-contracts/contracts/utils/math/Math.sol": "b604cdbc4cf26ab017770274674cc5c8722f677bd4ce3db60eb470f30f117c63"
+  }
+}

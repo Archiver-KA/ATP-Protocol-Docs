@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RiskIndicator",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "indicatorId",
+    "subjectRef",
+    "category",
+    "metricName",
+    "basisRefs",
+    "value",
+    "scale",
+    "severity",
+    "probabilityInterpretation",
+    "probabilityBasisRefs",
+    "confidence",
+    "unknowns",
+    "assumptions",
+    "authorityEffect"
+  ],
+  "properties": {
+    "indicatorId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "FINANCIAL",
+        "OPERATIONAL",
+        "LOGISTICS",
+        "QUALITY",
+        "CONCENTRATION",
+        "GEOGRAPHIC",
+        "GEOPOLITICAL",
+        "MARKET",
+        "CYBER",
+        "COMPLIANCE_SIGNAL",
+        "REPUTATIONAL_SIGNAL",
+        "N_TIER_DEPENDENCY",
+        "OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "metricName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "basisRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "value": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "scale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL",
+        "UNKNOWN"
+      ]
+    },
+    "probabilityInterpretation": {
+      "enum": [
+        "NOT_A_PROBABILITY",
+        "MODEL_DERIVED_ESTIMATE",
+        "SOURCE_STATED_ESTIMATE"
+      ]
+    },
+    "probabilityBasisRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "observedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "validAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "probabilityInterpretation": {
+            "enum": [
+              "MODEL_DERIVED_ESTIMATE",
+              "SOURCE_STATED_ESTIMATE"
+            ]
+          }
+        },
+        "required": [
+          "probabilityInterpretation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "probabilityBasisRefs": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

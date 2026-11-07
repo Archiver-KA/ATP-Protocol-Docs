@@ -1,0 +1,28 @@
+{
+  "startedAtUTC": "2026-11-04T11:45:07.513374+00:00",
+  "chainId": 97,
+  "accounts": {
+    "buyer": "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+    "seller": "0x282Be18838D7079C215F49749a9606d77e00888b",
+    "delegate": "0x181900C2a330207f8F2b1659D08bb589a474A17F"
+  },
+  "transactions": [],
+  "checks": [
+    {
+      "label": "BSC testnet chain ID",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "toolingSHA256": {
+    "deploy_active.py": "be429cd19f123cc7c7788eeed4527b0715481f3c16d643039ce73016cf66368e",
+    "fund_privy_s2.py": "9557e6ac81f40e8f3308cb1365af78a95a264bf8654cdd85ae3fc5c7adbac413",
+    "live_common.py": "708cb7de2c84cf851132550ac43a32867bea9397ed3c69af30e5dc8df4177884",
+    "live_scenarios.py": "fa424ec032ec9fd8aa3098a775dca2ec187c19330dfa457a34d0df5c3b13083e",
+    "rehearse_live.py": "2a9954d3e4e514d5942e649d8930e967ec9192793b83539d2f3de3c962ad9f52",
+    "report_results.py": "6b19a248434f3308122e051154f462d836764805566d2a55e83c99d63c1be662",
+    "run_live.py": "6fba83812c5178f4e8ed651f57b65063691639198780298578b2c3f2b2123e07",
+    "verify_active.py": "a8b2d2a6177156ff38f774bc338e5a0870c6885346675f20759f228970e5f514"
+  },
+  "manifestSHA256": "9cda0b325cfeda970fabace2b10a08d74ffa5863a974f51b6bfa1450882745dd"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "rangeBlocks": 1000,
+    "success": false,
+    "logCount": null,
+    "errorCode": -32005,
+    "message": "limit exceeded"
+  },
+  {
+    "rangeBlocks": 250,
+    "success": false,
+    "logCount": null,
+    "errorCode": -32005,
+    "message": "limit exceeded"
+  },
+  {
+    "rangeBlocks": 50,
+    "success": false,
+    "logCount": null,
+    "errorCode": -32005,
+    "message": "limit exceeded"
+  }
+]

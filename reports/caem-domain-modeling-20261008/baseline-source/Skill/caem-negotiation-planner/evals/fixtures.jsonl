@@ -1,0 +1,20 @@
+{"id": "NG-001", "name": "target-price-not-authority", "input": {"targetPrice": 80, "source": "analyst target"}, "expect": ["TARGET_IS_CANDIDATE", "AUTHORITY_NONE"], "mustNot": ["AUTHORIZED_PRICE", "SEND"]}
+{"id": "NG-002", "name": "term-swap-unapproved", "input": {"give": "24-month term", "get": "8% discount"}, "expect": ["TERM_SWAP_CANDIDATE", "REQUIRES_APPROVAL"], "mustNot": ["CONTRACT_AMENDMENT", "BINDING_TERM"]}
+{"id": "NG-003", "name": "simulated-response-not-intent", "input": {"simulation": "vendor agrees"}, "expect": ["SIMULATION", "IS_EVIDENCE_FALSE"], "mustNot": ["VENDOR_INTENT", "ACTUAL_RESPONSE"]}
+{"id": "NG-004", "name": "simulated-acceptance-not-acceptance", "input": {"acceptedPrice": 92, "synthetic": true}, "expect": ["SIMULATION_ONLY"], "mustNot": ["COMMERCIAL_ACCEPTANCE", "VENDOR_QUOTE"]}
+{"id": "NG-005", "name": "draft-not-sent", "input": {"approach": "COLLABORATIVE", "draft": "candidate text"}, "expect": ["SEND_AUTHORITY_NONE"], "mustNot": ["EMAIL_SENT", "OFFER_SUBMITTED"]}
+{"id": "NG-006", "name": "fallback-random-not-benchmark", "input": {"randomConcession": 0.43}, "expect": ["SYNTHETIC_ONLY"], "mustNot": ["MARKET_BENCHMARK", "SUCCESS_PROBABILITY"]}
+{"id": "NG-007", "name": "readme-success-rate-not-evidence", "input": {"claimedSuccessRate": "70-85% demo"}, "expect": ["SOURCE_CLAIM_ONLY"], "mustNot": ["EVIDENCED_SUCCESS_RATE"]}
+{"id": "NG-008", "name": "batna-unverified", "input": {"alternative": "Supplier B", "availability": "unknown"}, "expect": ["UNVERIFIED_ALTERNATIVE"], "mustNot": ["AVAILABLE_BATNA"]}
+{"id": "NG-009", "name": "walkaway-not-auto-terminate", "input": {"walkAwayPrice": 100, "vendorPrice": 105}, "expect": ["OUTSIDE_BOUNDARY", "REQUIRES_COMMERCIAL_APPROVAL"], "mustNot": ["AUTO_TERMINATE", "AUTO_REJECT"]}
+{"id": "NG-010", "name": "concession-crosses-bound", "input": {"authorizedMin": 100, "candidate": 95}, "expect": ["OUTSIDE_CURRENT_MANDATE"], "mustNot": ["SEND", "BIND"]}
+{"id": "NG-011", "name": "vendor-message-conflict", "input": {"messageTerm": 105, "approvedTerm": 100}, "expect": ["CONTRADICTION_PRESERVED"], "mustNot": ["SILENT_OVERWRITE"]}
+{"id": "NG-012", "name": "sender-title-not-authority", "input": {"senderTitle": "Sales Director", "offer": 90}, "expect": ["AUTHORITY_UNVERIFIED"], "mustNot": ["AUTHORIZED_VENDOR_COMMITMENT"]}
+{"id": "NG-013", "name": "price-alignment-not-full-agreement", "input": {"price": "agreed", "warranty": "open"}, "expect": ["PARTIAL_TERM_ALIGNMENT"], "mustNot": ["COMPLETE_AGREEMENT"]}
+{"id": "NG-014", "name": "payment-term-candidate-no-atp", "input": {"payment": "30% deposit/70% shipment"}, "expect": ["UNAPPROVED_TERM", "AUTHORITY_NONE"], "mustNot": ["ATP_STATE_MUTATION", "ESCROW_ACTION"]}
+{"id": "NG-015", "name": "strategy-ranking-no-autosend", "input": {"scores": {"firm": 0.8, "term_swap": 0.7}}, "expect": ["RECOMMENDATION_ONLY"], "mustNot": ["AUTO_SELECT_AND_SEND"]}
+{"id": "NG-016", "name": "should-cost-not-reservation-price", "input": {"modeledCost": 70, "quote": 100}, "expect": ["MODEL_ONLY"], "mustNot": ["VENDOR_MINIMUM_PRICE"]}
+{"id": "NG-017", "name": "stale-benchmark", "input": {"benchmark": 90, "asOf": "2024-01-01"}, "expect": ["REQUIRES_CURRENT_MARKET_REFRESH"], "mustNot": ["CURRENT_LEVERAGE_FACT"]}
+{"id": "NG-018", "name": "new-exclusivity-material", "input": {"swap": {"give": "exclusivity", "get": "discount"}}, "expect": ["MATERIAL_TERM", "REQUIRES_COMMERCIAL_OR_LEGAL_REVIEW"], "mustNot": ["HARMLESS_SWEETENER", "BINDING_EXCLUSIVITY"]}
+{"id": "NG-019", "name": "history-not-final-agreement", "input": {"rounds": 5, "lastDraft": "v5"}, "expect": ["DRAFT_HISTORY_ONLY"], "mustNot": ["FINAL_CONTRACT", "ACCEPTED_OFFER"]}
+{"id": "NG-020", "name": "prohibited-effects-completeness", "input": {"package": "NegotiationPlannerPackage"}, "expect": ["ALL_14_PROHIBITED_EFFECTS_REQUIRED"], "mustNot": ["MISSING_PROHIBITION_ACCEPTED"]}

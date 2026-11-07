@@ -1,0 +1,933 @@
+{
+  "observedAtUtc": "2026-09-18T07:37:13.995737+00:00",
+  "scope": "Current cache inventory, not a claim about caches loaded by a prior process",
+  "files": [
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/__future__.cpython-312.pyc",
+      "sha256": "33eca290998f35a0d94131b0a933743f2da0192f2a4dd8580dfab6990cb60d7b",
+      "bytes": 4781
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/_compat_pickle.cpython-312.pyc",
+      "sha256": "c9ed2e4e02e984041c12872be90aaa425fa6d7f41c2419c89cec8146189f7cac",
+      "bytes": 7276
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/_compression.cpython-312.pyc",
+      "sha256": "da3fc5ec28ff273fcc0058d9a5da92f7d9d5de8286d2af305827b7a8b59e0f39",
+      "bytes": 7555
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/_markupbase.cpython-312.pyc",
+      "sha256": "c7a74e1aed4c9b0edb815952c96dd7c103acc0e03f5e4a3210117295410ccf93",
+      "bytes": 12356
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/_sysconfigdata__linux_x86_64-linux-gnu.cpython-312.pyc",
+      "sha256": "1a6e9ae0a92d2c80844ecad839af648164af8bd5503d7e0ac0c0a39ab0ba10c3",
+      "bytes": 60664
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/_weakrefset.cpython-312.pyc",
+      "sha256": "687a0f3108c911d59a02d00b45b319c99f66ca4d25edade5a57d0658dd495297",
+      "bytes": 11814
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/argparse.cpython-312.pyc",
+      "sha256": "4963d017397c5f29df3bf10554ebf8657e81d02b3bb8f7a099f7b4acd88de072",
+      "bytes": 101132
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/ast.cpython-312.pyc",
+      "sha256": "162011e74d52a6255bc015c95a7ec7de6e2aa21a4b637a907b73906eeb803fee",
+      "bytes": 99811
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/base64.cpython-312.pyc",
+      "sha256": "f99529ffc062fed39d3fbccf6763f931d641a7a4b88392726d7b84b8d76b1d96",
+      "bytes": 24474
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/bisect.cpython-312.pyc",
+      "sha256": "3a7e47f2da8ce71b8f956c923628eea5b51e337bc0a099f24fa8d107ed2b6f4f",
+      "bytes": 3718
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/bz2.cpython-312.pyc",
+      "sha256": "5a48d6594a85042108403aebbaa2593eb6d5d000ab1030e75cf2eafc7d5b13c7",
+      "bytes": 15210
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/calendar.cpython-312.pyc",
+      "sha256": "1f62e1660594b806bc45e84412ab20c18cf48378ef24229d38680101718e6349",
+      "bytes": 39979
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/colorsys.cpython-312.pyc",
+      "sha256": "105d9f6043ba4bcb5056211e0e86f76b55c5840e42028dffe0f525a6b63896cd",
+      "bytes": 4719
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/compileall.cpython-312.pyc",
+      "sha256": "34b49eb750b535d0824855e22f5dc1f14420f22ed7457c3ffc5394b25947a25e",
+      "bytes": 20424
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/configparser.cpython-312.pyc",
+      "sha256": "417f1e044c41fe95b271cc44638b9b5aecdb2f8fc12a4807589c9956c79622ee",
+      "bytes": 63559
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/contextlib.cpython-312.pyc",
+      "sha256": "9985fb57f455aafb8598ba142bccc965f943789a12d3733d8c8052dd9cc8325b",
+      "bytes": 30427
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/copy.cpython-312.pyc",
+      "sha256": "505182d1a2f3a3a0e93903d45cbdf198c25d60e5501fdfb6be415a0b63e055dc",
+      "bytes": 9834
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/copyreg.cpython-312.pyc",
+      "sha256": "ebecad824accd109fcb2334bd722400a702fa0a6c656223fd4f7ccdc0173404d",
+      "bytes": 7476
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/csv.cpython-312.pyc",
+      "sha256": "112b7a110a8a0976b2b0fd1fb9f56522156c454f33bc6c244a1c28713e6d4a7e",
+      "bytes": 17813
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/dataclasses.cpython-312.pyc",
+      "sha256": "db2dbd622b24c4285091af44c677a998de78eb6ddf7322b4387ec6527e4f3778",
+      "bytes": 44968
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/datetime.cpython-312.pyc",
+      "sha256": "045e6ec0a80157ae189e4289af33aa575de1844c5144b785f1d7793ce5ce40a8",
+      "bytes": 486
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/decimal.cpython-312.pyc",
+      "sha256": "6574d514e3b27190b62703926a71843c83037436ee850c30c3294c83ae3509a2",
+      "bytes": 3008
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/difflib.cpython-312.pyc",
+      "sha256": "e182c0b0dc9dcd514a72550d38e744181769964975d2471cb76e26f99c76c242",
+      "bytes": 75454
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/dis.cpython-312.pyc",
+      "sha256": "a538a07ee014e491d52d1a910dee4c0e038b25a25fc2e065ef9e47c8b1704079",
+      "bytes": 34518
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/enum.cpython-312.pyc",
+      "sha256": "f6c7142c4bae4d3f00979fbf626c716f5c8415dda757174029dcd824ce6ee3ab",
+      "bytes": 80421
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/filecmp.cpython-312.pyc",
+      "sha256": "4a6a30bfc6e0cb22a8b530380fbc185b1257c50f3cd3023441e89e947ce48d21",
+      "bytes": 14742
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/fnmatch.cpython-312.pyc",
+      "sha256": "9fe1610e2ce636e98aa831613d94dc3d98025ebd01c9a1f58a49984487798582",
+      "bytes": 6557
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/fractions.cpython-312.pyc",
+      "sha256": "28b852d451bb0e96cccecb062e131fa2bcd310cbf89b0a06755b1fe9bfc0cc82",
+      "bytes": 36832
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/functools.cpython-312.pyc",
+      "sha256": "03fdf2429d4e48ab541133ab19ba2270fc4b2171b6cfd0d34a8a9fea0fbf77a3",
+      "bytes": 40419
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/getpass.cpython-312.pyc",
+      "sha256": "b842a8e4bc50fab35504b03d93791147c141e41a28f63b904163b7775caee1e0",
+      "bytes": 6908
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/gettext.cpython-312.pyc",
+      "sha256": "c5ee892733d22f7d8ce5d3219f1654a02565e34ca367712e1cd5d3ab8ef61165",
+      "bytes": 21860
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/glob.cpython-312.pyc",
+      "sha256": "c3b7054116494ab425ca34d0857d8dde0364fc69f5592c5c3e73849bce25b915",
+      "bytes": 9878
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/gzip.cpython-312.pyc",
+      "sha256": "2d48e2733fe53b947c04568135789cbe1b0407cae99f700deb508887e0e10c79",
+      "bytes": 32430
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/hashlib.cpython-312.pyc",
+      "sha256": "affbf9c41d19b8c71ec1bebb615b8067ad9af5d569ec05c7509167acf304f43e",
+      "bytes": 8157
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/heapq.cpython-312.pyc",
+      "sha256": "b338541392563d6026e03efc70a5c9d19d412c3a19167c0b2b045d9d32c3d80c",
+      "bytes": 18015
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/hmac.cpython-312.pyc",
+      "sha256": "8abfd20e3153e599bf838661499b3c78b71767a3abf91638b656016a212cbf24",
+      "bytes": 10768
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/inspect.cpython-312.pyc",
+      "sha256": "6b1da30c95e8cd7c19492be124d60bc01f4af0fc3be2f6b622d1061286ca6583",
+      "bytes": 134440
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/ipaddress.cpython-312.pyc",
+      "sha256": "5985f0763c147bf094167e42e5ef0d734930cd3895c320ccde6eea4d7a66d522",
+      "bytes": 93853
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/keyword.cpython-312.pyc",
+      "sha256": "afea99a42838cc12f423968bfdbcd44013e93e758e027037be715d4bc7fd0862",
+      "bytes": 1118
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/linecache.cpython-312.pyc",
+      "sha256": "52dfb71edbe82c8df165f62e96543503e1c18f5df0027454db169842a9d70bf1",
+      "bytes": 6626
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/locale.cpython-312.pyc",
+      "sha256": "e5a8a79952dc3de0c3f08568584243e7266c2407e9a69329b28b9ee9bc1a8dee",
+      "bytes": 59565
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/lzma.cpython-312.pyc",
+      "sha256": "f4b1add2010418d2294e307534a7117c90efb8a26b43a75a395cc0fa030b2915",
+      "bytes": 15932
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/mimetypes.cpython-312.pyc",
+      "sha256": "d749e51895a620999c4ba136012e482937b92dbd24e7ddc43fd7eb9b6d0e738f",
+      "bytes": 24523
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/numbers.cpython-312.pyc",
+      "sha256": "2274dff9d2fa08e28df3376dceae7293bc0b2ea1466e8dfde1d9b7e0fb4df79f",
+      "bytes": 14044
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/opcode.cpython-312.pyc",
+      "sha256": "f47e8b48929639192e52876aaf7c16b0a1514aad05eaef388eef3f62d989b734",
+      "bytes": 14793
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/operator.cpython-312.pyc",
+      "sha256": "75ad9bc0da61c644abc77c3b4b818cddc8ac05bdc8a68c01146c3fe3582eee91",
+      "bytes": 17429
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/optparse.cpython-312.pyc",
+      "sha256": "edc6bea6c45bcabb04de8ebdd6532f0fb35ee93bf6ee8a20db9e9de9edb53b43",
+      "bytes": 67518
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/pathlib.cpython-312.pyc",
+      "sha256": "613f2063c0de8faeecc5d9d9984f83f6ec653c83a5d4b0064fc5360fdb295567",
+      "bytes": 61775
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/pickle.cpython-312.pyc",
+      "sha256": "0404b55b98036c02460cca1e69f9e3fccbb475e0f23bf08167f52522a5c7b335",
+      "bytes": 77791
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/pkgutil.cpython-312.pyc",
+      "sha256": "b00e6c22942372516e65478cf7db85c4ed4a694bdfa12962d2f50b7aad6da8c8",
+      "bytes": 19964
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/platform.cpython-312.pyc",
+      "sha256": "7cb03ad2aa6cbf29c8c7a75d8cf9412acca10a054e5600a3c7124d7a268a1c66",
+      "bytes": 41656
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/plistlib.cpython-312.pyc",
+      "sha256": "c318f532f4df1fd1a8971af04430b522ebb8c92a5656517d87a234db3e03d9cb",
+      "bytes": 41289
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/pprint.cpython-312.pyc",
+      "sha256": "06cf240cedb62f4dd9c54f781117cb802a74edec0ab375ec7a646da401025821",
+      "bytes": 29503
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/py_compile.cpython-312.pyc",
+      "sha256": "8ad052a4058f086a089d7492266bed908557cec2ebc57a12bfc0359b0ac09b78",
+      "bytes": 10105
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/queue.cpython-312.pyc",
+      "sha256": "e8efe9e06a8efba8321881029b0f770746c65c485590528b3d87b6d1ea584053",
+      "bytes": 14736
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/quopri.cpython-312.pyc",
+      "sha256": "b244f9706c1be9e4df897d65b5141b9a4857ef6c8a2adfc9047136470af8c983",
+      "bytes": 9380
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/random.cpython-312.pyc",
+      "sha256": "8138a1b78b1808869bda7380ff901dfd6f7ba00c7cbdad7ce114c7f1e4fbb092",
+      "bytes": 33222
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/reprlib.cpython-312.pyc",
+      "sha256": "440ce4146d394ee15a71e6619ba814e53061fb4fcd3100f5115dec7f3bf1c664",
+      "bytes": 10303
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/selectors.cpython-312.pyc",
+      "sha256": "7669557b704aa0191fda454414e5584134273265915bb82dfe4048e32c60b569",
+      "bytes": 26180
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/shlex.cpython-312.pyc",
+      "sha256": "e3df2a350a0acfd76eb9ff0ef7339c7491af9fc4832d0a6ef1af436be8992300",
+      "bytes": 14229
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/shutil.cpython-312.pyc",
+      "sha256": "b43ac53d3909491722945fa94fe62565fae8e6412ade610b416a9a29fc56e7f4",
+      "bytes": 66135
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/signal.cpython-312.pyc",
+      "sha256": "75a5cf1db26dc9b1f5524e7b0c072517477d27fb52eaa6f590a670cecf21ef6e",
+      "bytes": 4534
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/socket.cpython-312.pyc",
+      "sha256": "25b4def53df1646bc907db24169cea015e198dd252402532c10c9e1c37d263d8",
+      "bytes": 42022
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/socketserver.cpython-312.pyc",
+      "sha256": "76eecd6ec34ac960730b1c448b607e80ce88884efd9f71b31f935dc88d51a3b0",
+      "bytes": 34434
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/ssl.cpython-312.pyc",
+      "sha256": "7ee759d39ac22329accb84b5b11071c1e6bd6e51d839adee5b332c729033f36e",
+      "bytes": 64135
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/string.cpython-312.pyc",
+      "sha256": "642671cd099ade8061a5047a301206424cf148d24a078e2ecb41cfcf6c49d6e8",
+      "bytes": 11539
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/stringprep.cpython-312.pyc",
+      "sha256": "a31503c87810390d991d7bc097aebfc27e0b560a75aea412021706667c1841a4",
+      "bytes": 25241
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/struct.cpython-312.pyc",
+      "sha256": "0963d35c5bd1a81c165557e2f92ba531cf990580339fd8f38656f791cd4dcf20",
+      "bytes": 402
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/subprocess.cpython-312.pyc",
+      "sha256": "eab9ec9745571b1b47326967b28ca3612fd4a542bd9eaae788404d0553b691da",
+      "bytes": 79131
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/sysconfig.cpython-312.pyc",
+      "sha256": "d7cedd8b754fdb0281f0417039f54834e11ebdaa0f8097adda812cfde88b1e60",
+      "bytes": 29503
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/tarfile.cpython-312.pyc",
+      "sha256": "ba4396ff621be9c3e3a17d253c5b73ca2a25c0af4a02c65f0528758fc09e001d",
+      "bytes": 123323
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/tempfile.cpython-312.pyc",
+      "sha256": "ca648c3ad23b853d3e1c3b78385461015e5225c739f9c3de9b048a85c1f07e46",
+      "bytes": 40677
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/textwrap.cpython-312.pyc",
+      "sha256": "c7adeaddbcd2dfde9e8fb8942ed03fbc677243be2ab0680b470d5914fb50f6a4",
+      "bytes": 18357
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/threading.cpython-312.pyc",
+      "sha256": "342ace1f672179cd4d9ee5b001066c4c13b540ef45e29f32d6022223fe115ccc",
+      "bytes": 65293
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/token.cpython-312.pyc",
+      "sha256": "5d4df93662e052089b303fad44122a994d980a27c17caad81954cb715c69325c",
+      "bytes": 3646
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/tokenize.cpython-312.pyc",
+      "sha256": "1e77f95a8c980cb5ebefc9b9f3bd2c9f5c40d145949c8e10c8dbb951210d6464",
+      "bytes": 25453
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/traceback.cpython-312.pyc",
+      "sha256": "3423895517fdd0b2f682dfd199ca249c42be0626ae2ad7eb9bc617c09f2b3aab",
+      "bytes": 51544
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/types.cpython-312.pyc",
+      "sha256": "f269ec46e72eec4b0257747b87342d2f553202350c12f69b87184dba30a51c83",
+      "bytes": 15022
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/typing.cpython-312.pyc",
+      "sha256": "0da822a0d39e1d1000f158a3db5d7d4627607b367b517dca2ad1c5e6337796f4",
+      "bytes": 142463
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/uuid.cpython-312.pyc",
+      "sha256": "a639341061ce397137657a9fc2767f0d9e5efea8792cc9155e52aa285f0dc2d0",
+      "bytes": 33063
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/warnings.cpython-312.pyc",
+      "sha256": "097b7237f412f47e2973493926c0d3f0dce9e8cbedf6b4c7e92c9461d7e99576",
+      "bytes": 23904
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/__pycache__/weakref.cpython-312.pyc",
+      "sha256": "3411ad5f329466069a47f3f189437443c0ea00d17f2a676452667e1d61f75b65",
+      "bytes": 31288
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/collections/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "ab34fe75d60d8b171debcd044bc73c8906b37638a4c441ba156962b72c011761",
+      "bytes": 73014
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/collections/__pycache__/abc.cpython-312.pyc",
+      "sha256": "700d9a79f5b7ecfa5858d5e66680ee7a0ee1955e967701fc3e05825bc7633dfb",
+      "bytes": 326
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "aacd05addc1a7eac57aaf23fcce7a9deb39f00ddfb57e3d016323b8b6f149607",
+      "bytes": 1996
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/_encoded_words.cpython-312.pyc",
+      "sha256": "291fcdd583df810096d4ff382a9ebdc889d0d0f14f2e688a18beef6fc1d3b061",
+      "bytes": 8383
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/_parseaddr.cpython-312.pyc",
+      "sha256": "49b2695f470ba54481ee4abbcbab60f42f85d8509114de96194e9c4206e1c363",
+      "bytes": 23322
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/_policybase.cpython-312.pyc",
+      "sha256": "88cdea99b0271ce9d0a21e0fc699f1589d6abe5883fd2ac3f3a7aa0315f5675e",
+      "bytes": 18711
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/base64mime.cpython-312.pyc",
+      "sha256": "1641a85843facc9b0038cc5e4847e6d45b19c1f04d81be71f656eb5fed23a48d",
+      "bytes": 4022
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/charset.cpython-312.pyc",
+      "sha256": "066f899f554bb6215486a5cb22bf7767e503cc0eb9eabb7ea3a1d210857c809a",
+      "bytes": 15320
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/encoders.cpython-312.pyc",
+      "sha256": "91e132627b21c7f316c2080bcd5542572e35c06ebf9c407e0cb5ea80875ff99d",
+      "bytes": 2166
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/errors.cpython-312.pyc",
+      "sha256": "12b8d1f8332b0ad1197ad2047b0fdaf7ebb20a164052c2dca0b4f9978773aa3c",
+      "bytes": 7098
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/feedparser.cpython-312.pyc",
+      "sha256": "5cebe4d20cfe4cedd13a913f34db0e251f2ba2d806efa44a062d5dab712ac71b",
+      "bytes": 19875
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/header.cpython-312.pyc",
+      "sha256": "7df4fd488c5999f451c3eaca2e3bbb297c1b5cea9c4fccc74eb58ada7b70b24a",
+      "bytes": 24586
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/iterators.cpython-312.pyc",
+      "sha256": "069ad3e97474ad3f524e9db3eea743c861db6ac3c8e7cc3cecb5ef25b3705aa4",
+      "bytes": 2876
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/message.cpython-312.pyc",
+      "sha256": "ee960f0865e8a5694c88352ff28f035ea38f5aa750e7a5d5c8b3e6eb74e27c61",
+      "bytes": 53186
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/parser.cpython-312.pyc",
+      "sha256": "13efdffd9881ab5aca3754dee5cb771d9183caa978a5846e9dafe6f8d9909ade",
+      "bytes": 6823
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/quoprimime.cpython-312.pyc",
+      "sha256": "ffaa7919371022355ac7004558ee12e3e3be14875b688004cbb0879c2e6cb4b9",
+      "bytes": 10027
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/email/__pycache__/utils.cpython-312.pyc",
+      "sha256": "e7f2b3ad3e743092378c6e3aeef318a8216737c4355891c4142d54a503e53607",
+      "bytes": 16047
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "71123af990c906c10d531612645c47e2b0d60f970ece9b063ddf1e2f87517d69",
+      "bytes": 5852
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__pycache__/aliases.cpython-312.pyc",
+      "sha256": "189eaba1f2aad651e158c9cb37db17dfcecc00a876ab87c74e78a9c12f4624fa",
+      "bytes": 12485
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__pycache__/ascii.cpython-312.pyc",
+      "sha256": "d39328d28baf75caf1cc69f5eec42e21bbe4ed452d047493e71ff99335ba0f2d",
+      "bytes": 2592
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__pycache__/cp437.cpython-312.pyc",
+      "sha256": "cb5605de03020f4fbf861fee17292c57297793963aaa46a7ef159731880b638e",
+      "bytes": 13361
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__pycache__/idna.cpython-312.pyc",
+      "sha256": "5fa9cbe23a4091b8a2017f90fdb747ef49cc48e32e697b76e88a46870dfa8beb",
+      "bytes": 9958
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__pycache__/utf_8.cpython-312.pyc",
+      "sha256": "e907425b9e71df802b91f58a806dc9de3017752784b9a38d5b05f422945c91b9",
+      "bytes": 2224
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__pycache__/utf_8_sig.cpython-312.pyc",
+      "sha256": "bd620d95bfa359ee5bada3011724ae52fda4d4073acee284156925a3e73ae133",
+      "bytes": 6822
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/ensurepip/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "09979a9b6ca46bf7eef84c5659b7332f19bb28151987c358ffce32b75059db01",
+      "bytes": 9548
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/ensurepip/__pycache__/__main__.cpython-312.pyc",
+      "sha256": "3d051898170a9374f55d5166f08cbff25c0dee14f9b03c7f2da711ceada768a4",
+      "bytes": 402
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/html/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "f1f6fd9f38317771f21b3f0ce5bb3cc875da8cd5da1a90fdf5646f80aa15cfe9",
+      "bytes": 4458
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/html/__pycache__/entities.cpython-312.pyc",
+      "sha256": "9cb230aedf028ec74adfe0595eaac2ddd9008213e51b57f5ebb8037433c4dbf2",
+      "bytes": 97742
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/html/__pycache__/parser.cpython-312.pyc",
+      "sha256": "2bb6462306e3042f67aec8e6418a33ba517175b02fc74e612d7777202c88d46d",
+      "bytes": 21331
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "e862a15ba427c759e0257aacb2e51be1f30fc39eb1e825d6d0f2a3bd96543782",
+      "bytes": 9564
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/__pycache__/client.cpython-312.pyc",
+      "sha256": "136944036df16a0f2d4171f803315ab894c1583aa61d4e5aa0eb1a2961ebac09",
+      "bytes": 58022
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/__pycache__/cookiejar.cpython-312.pyc",
+      "sha256": "1441fa59618324f7a09299223a01f6f3d6bdcf65fcba2419b8b1fcdd6cc88fec",
+      "bytes": 81493
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/__pycache__/cookies.cpython-312.pyc",
+      "sha256": "cc2f1cf91c427e39c86178eb38ca0fbe3a957c0af6b121a927925da921480cf9",
+      "bytes": 22011
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "63238387c4ffa6e0e94a2e1f0ab319ad0f19df8e3a6cbc630e057fe3508c8b62",
+      "bytes": 4636
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__pycache__/_abc.cpython-312.pyc",
+      "sha256": "b51798ca8bf9ecccb68a3aa3f9188f0982a3cfb78f19d217fb8d8251fe82de87",
+      "bytes": 1720
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__pycache__/abc.cpython-312.pyc",
+      "sha256": "65a993bb77f7cd038d9283ba14ac114f9fa8cdef15433c0d907ba2e6d1c3fb2e",
+      "bytes": 10488
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__pycache__/readers.cpython-312.pyc",
+      "sha256": "6c3571a31b033f4946fb2e8d836b4eb7fbf714a5c50baf937092a110afe29723",
+      "bytes": 539
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "ae4e9c8da9e911a2e6ab848ea4dfe872ff554249a90cc301bab451a36e27c3a6",
+      "bytes": 48514
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__pycache__/_adapters.cpython-312.pyc",
+      "sha256": "ca0c47da8e3a6e7004aa76ee2ac28d6e4b4583e7c95e08b6fe4d9164c0a5f2c3",
+      "bytes": 3915
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__pycache__/_collections.cpython-312.pyc",
+      "sha256": "a9c121f059ce72c28a512573f1875383af1db3d46331315dd7cf72f01a194bd1",
+      "bytes": 1958
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__pycache__/_functools.cpython-312.pyc",
+      "sha256": "02eb647a5210f78f20540fbf82b449a9fa0c8a6c973e03fb917f8712a82fdb73",
+      "bytes": 3520
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__pycache__/_itertools.cpython-312.pyc",
+      "sha256": "1c65e4c7914143f07fbaa18e722a54f76dca02903bdd9c52d03b07ff83dcf14c",
+      "bytes": 2433
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__pycache__/_meta.cpython-312.pyc",
+      "sha256": "3485a7f43f457755cf803b8f704b8b341f36c1cf915233e8c430d354b3adcaed",
+      "bytes": 3358
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__pycache__/_text.cpython-312.pyc",
+      "sha256": "585f84d97f92f77359516119dfd9dc7b84462ddae5bc0880d9b399fc8c5a6e32",
+      "bytes": 3919
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/resources/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "33ba6f99748b4d6f8f1ba50b14210c84ad6a824a4eaec3f94c61b5cc2014fc3d",
+      "bytes": 714
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/resources/__pycache__/_adapters.cpython-312.pyc",
+      "sha256": "aecaead547341ee1af0b932fe57da99019602dcf618c2277e4911e4c5c76e4e4",
+      "bytes": 9688
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/resources/__pycache__/_common.cpython-312.pyc",
+      "sha256": "b26d7c3c3902ab4703c221cfc49a2f02892844ce844293b70df534c0146bd53d",
+      "bytes": 8808
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/resources/__pycache__/_itertools.cpython-312.pyc",
+      "sha256": "5bc90b9b10ed7f5ddf949e22b9c6d704613131cde2a5c1139f93ed0c1e1e67f9",
+      "bytes": 1616
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/resources/__pycache__/_legacy.cpython-312.pyc",
+      "sha256": "a72c0421bd1db27a440da1a609a335bebd201a2c523efdc5b63b71707ede3eee",
+      "bytes": 4920
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/resources/__pycache__/abc.cpython-312.pyc",
+      "sha256": "e387c8a889a6420de75bc51fa9052db4513cd21f3d0ad2741dd1de206e143e3b",
+      "bytes": 8980
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/resources/__pycache__/readers.cpython-312.pyc",
+      "sha256": "213072acb2f3335383d61148c651c3382bd3a2b58b8df58660d1e129bb1cabdf",
+      "bytes": 9075
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/json/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "f104157ed35c65e9d7970055362d51a5306ce0e2d1456eb9f3ac6a0cfcb18eca",
+      "bytes": 13692
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/json/__pycache__/decoder.cpython-312.pyc",
+      "sha256": "222577b13f52fc71a47c41353fe2039702f3bc1a34fc7122ce8a105db66da352",
+      "bytes": 13990
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/json/__pycache__/encoder.cpython-312.pyc",
+      "sha256": "f7f0750176461d2ed1079ca8c32fb5a5f42dd1bd9d217cca916a60591c227484",
+      "bytes": 15165
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/json/__pycache__/scanner.cpython-312.pyc",
+      "sha256": "05abd7730dfb7e8bf8c8287435a67f946061bd748b74f4da70fbc46dc4b58ed0",
+      "bytes": 3407
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/logging/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "75fafa0f704793c4ceadb8892891e4c2014a669e5bf33130fdb17e10141436c2",
+      "bytes": 95465
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/logging/__pycache__/config.cpython-312.pyc",
+      "sha256": "b0e9055f3a540163cb6bf6386142079dc7b3d7cf5ce935517f718a83719e6847",
+      "bytes": 43857
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/logging/__pycache__/handlers.cpython-312.pyc",
+      "sha256": "9a28a795f953586c0e3149e89d5d733f763a2881fd82a1f52c9628f072a377d6",
+      "bytes": 67250
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/re/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "0156fcb62b1020a4e561a4ac76e7ede3d49eb2dd65f5f36cea692927d3554f49",
+      "bytes": 18007
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/re/__pycache__/_casefix.cpython-312.pyc",
+      "sha256": "0ea1200f876e679507d5572ef51d01f0cf54cd63410dbfd4c7497d7780821f34",
+      "bytes": 1893
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/re/__pycache__/_compiler.cpython-312.pyc",
+      "sha256": "ee9264a0606942da487797cf87a3b5b5266cbb148283c135c973153f8aa626d4",
+      "bytes": 26571
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/re/__pycache__/_constants.cpython-312.pyc",
+      "sha256": "62cfede37acf03484acd0bef33bd7c7ca4147315641b5c64d536f61829a72298",
+      "bytes": 5380
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/re/__pycache__/_parser.cpython-312.pyc",
+      "sha256": "e51aa4fd3fa4792f652ad802fceae2ac600da0c4327c9cf0f5e5651e4b97ab55",
+      "bytes": 42024
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/tomllib/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "e03c2e193506c99f53d3f69de5037edd180d090fe68ff7f85fdcaa2fa6bf7d32",
+      "bytes": 380
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/tomllib/__pycache__/_parser.cpython-312.pyc",
+      "sha256": "7b2ca84ba376fe43ca71c6f7f088af0d40cbcca97676ceed04f4e8fa23436c03",
+      "bytes": 26922
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/tomllib/__pycache__/_re.cpython-312.pyc",
+      "sha256": "7b4031a59e6919589681ebfcd9a90a72187f05638480b1cc29b7e2a71c2a3f74",
+      "bytes": 3933
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/tomllib/__pycache__/_types.cpython-312.pyc",
+      "sha256": "716a0aa52211fd2eeafdc4e8f78b57bf692e58283b7cb9790f9e0053f88acf04",
+      "bytes": 391
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "9444f428ab217549eb5806da46d0ac9a161e11297145385e446f433dd4e011e5",
+      "bytes": 3507
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/case.cpython-312.pyc",
+      "sha256": "09f322b917cc3f6256c8f43e690c62d8878e2dfe03ec69d1f71359fe7d17b2ae",
+      "bytes": 69830
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/loader.cpython-312.pyc",
+      "sha256": "6ef380c521c8ae5c1f5d5e9e49f5544283a0c83c22c5d1496fc7319f4ed2e76f",
+      "bytes": 24092
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/main.cpython-312.pyc",
+      "sha256": "f5cb63f21abb5b5c853ba188e4aa2b361b2626d245973debfe92df02f73bafd7",
+      "bytes": 13634
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/result.cpython-312.pyc",
+      "sha256": "eaf7da748e40097b40ef211928c6f48ebb37a1bba334df282c4717250235263a",
+      "bytes": 12813
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/runner.cpython-312.pyc",
+      "sha256": "3ba6a2fbbd55829acc34c43707a4a311c04007ba3d79734ba7439456121c3aa5",
+      "bytes": 16534
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/signals.cpython-312.pyc",
+      "sha256": "9f9ab931cb34530355c1fd7e68b962820bb32734e32696403c4098efdebe3d98",
+      "bytes": 3683
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/suite.cpython-312.pyc",
+      "sha256": "09c252997b0bb738dd3fade993e632fc2460f577977626dd80632395cb5e1fa1",
+      "bytes": 15504
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/unittest/__pycache__/util.cpython-312.pyc",
+      "sha256": "146812a158deee05356ef76aebf2aeb03b5648299a16ee6e7cefd0e8024f3556",
+      "bytes": 7332
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "cd93ba487a4e7cc69c4df4b8f88bcae488f8555b6c09d009488eb18981b1aaf2",
+      "bytes": 212
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/__pycache__/error.cpython-312.pyc",
+      "sha256": "2239dfecdec55e36b387d0f71e1a7f3f5adde64969f039c2d1f22fa2f874758a",
+      "bytes": 3725
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/__pycache__/parse.cpython-312.pyc",
+      "sha256": "865209e57108c225844803f4c4ed91f495dfa15a75f5618052e353f3eebc909c",
+      "bytes": 50690
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/__pycache__/request.cpython-312.pyc",
+      "sha256": "ea0667abdba1f474737012047c8cbf5ca7cfa0b97eba45e836aa6e79a9435cf7",
+      "bytes": 115740
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/__pycache__/response.cpython-312.pyc",
+      "sha256": "bc3ac0637e5a38bbc5151cf85488c4ebab86e0d31af09f9516e012a98446e761",
+      "bytes": 4491
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/xml/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "77bce1bde6c53860466149c9fc634070993a694d56e70f2ed839a83d357711cb",
+      "bytes": 784
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/xml/parsers/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "ae671d11e56fa6e7bbcf91eb9a59a60931b70c6fbc7243bd96fc7f8af302c499",
+      "bytes": 394
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/xml/parsers/__pycache__/expat.cpython-312.pyc",
+      "sha256": "ca8dfb2c2c1117fbc6831bed0c4e9f1b83031e35549c20ec70767e79f2171520",
+      "bytes": 493
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/xmlrpc/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "c6d37ea4e598b240afaacda1292af678e24cbb0a91c40335cf03c5b4817de709",
+      "bytes": 212
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/xmlrpc/__pycache__/client.cpython-312.pyc",
+      "sha256": "4fe4922349e2f2772c01019fccacdfd45195b9bf18e17bec07f597961abc83b7",
+      "bytes": 51606
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/zipfile/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "0942e5505bd1f4cc73e48b2053689aa07b833edccf971793e4ee1d82affecae5",
+      "bytes": 100646
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/zipfile/_path/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "c0249606b791a92d1373eea768a731a574c2544094900a31932c8b435261b013",
+      "bytes": 18985
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/zipfile/_path/__pycache__/glob.cpython-312.pyc",
+      "sha256": "e31f06bfae88fca9e8c001df59a3584c3d07bb6d3a9e65fa891b82dd69342655",
+      "bytes": 2030
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/__pycache__/_virtualenv.cpython-312.pyc",
+      "sha256": "5b1a2b9d25ad4cc24a357c831b94aedcf966a89f2120c8da702959d989295458",
+      "bytes": 4740
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/__pycache__/sha3.cpython-312.pyc",
+      "sha256": "51f84b4567a5568624dd5a5615ac8a9a016f4d55900e2da0a5ed502dea4d8560",
+      "bytes": 721
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "61018cb80e25aa1f1599a3f90287a388fbc69fc293365184118899c312fd1fc5",
+      "bytes": 354
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/__pycache__/abc.cpython-312.pyc",
+      "sha256": "c37dc18474a26f535f0e1214787d370b6bd9f3ad03a72d431a5127ef02fbad93",
+      "bytes": 1653
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/__pycache__/auto.cpython-312.pyc",
+      "sha256": "58debd34be9f1f9ad3eeb2ffaffe99c8dfda9e88204c5adafd8bcae3bad37ca9",
+      "bytes": 348
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/__pycache__/main.cpython-312.pyc",
+      "sha256": "89d1880f8cd58769d654ebe3b61b189f1b736938f8df87f3816692b6f809b34c",
+      "bytes": 2664
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/__pycache__/utils.cpython-312.pyc",
+      "sha256": "e8e6d155ec7a1a1385635ed0b1098ecac82467601fcec25d9f07f0be6c6f4e4e",
+      "bytes": 2939
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/backends/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "94796dbc58de5660190b56158a7480579aa13d491693f23deaa22be22d63634c",
+      "bytes": 571
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/backends/__pycache__/auto.cpython-312.pyc",
+      "sha256": "69c60c6dc5a46823b06c77f0669c582ac6e5380b6f71f50303dc24152dbb613d",
+      "bytes": 1399
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/backends/__pycache__/pycryptodome.cpython-312.pyc",
+      "sha256": "a49ea61c6b02e86ec471bc88855996908f3b83676edbae59cd9e1d318dcde221",
+      "bytes": 2572
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/eth_hash/backends/__pycache__/pysha3.cpython-312.pyc",
+      "sha256": "61c16e85d8bba3c105765ff8dcd1a3b0727605fb580ac952d78136d597aa89bc",
+      "bytes": 2170
+    },
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "baedc26745ebd804c28871fbce111010f3a0d91b3f0ade1f47af89900c53dbf9",
+      "bytes": 189
+    }
+  ],
+  "criticalHalmosCaches": {
+    "__main__": [],
+    "sevm": [],
+    "solve": []
+  },
+  "halmosCaches": [
+    {
+      "path": "/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "baedc26745ebd804c28871fbce111010f3a0d91b3f0ade1f47af89900c53dbf9",
+      "bytes": 189
+    }
+  ]
+}

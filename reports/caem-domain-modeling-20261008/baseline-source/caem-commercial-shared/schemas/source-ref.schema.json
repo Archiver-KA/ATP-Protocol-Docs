@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SourceRef",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sourceRefId",
+    "sourceType",
+    "locator",
+    "retrievedAt",
+    "controlClass"
+  ],
+  "properties": {
+    "sourceRefId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceType": {
+      "enum": [
+        "OFFICIAL_REGISTRY",
+        "GOVERNMENT_DATA",
+        "CUSTOMS_DATA",
+        "EXCHANGE_MARKET_DATA",
+        "COMPANY_PRIMARY",
+        "INDUSTRY_SOURCE",
+        "RESEARCH_SOURCE",
+        "PARTY_PROVIDED",
+        "OTHER"
+      ]
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retrievedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "publishedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "controlClass": {
+      "enum": [
+        "INDEPENDENT",
+        "PARTY_CONTROLLED",
+        "SELF_PUBLISHED",
+        "SPONSORED",
+        "UNKNOWN"
+      ]
+    },
+    "contentHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

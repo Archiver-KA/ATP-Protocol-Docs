@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF ((last = COMMITTED_BS & last_offchain_award) & last_clock >= 5))  is true

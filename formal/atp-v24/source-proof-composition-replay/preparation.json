@@ -1,0 +1,10 @@
+{
+  "schema": "atp-v24-concrete-composition-companion-preparation-v1",
+  "status": "PREPARED_NOT_COMPILED_OR_EXECUTED",
+  "manifest": "preparations/20260920T142735923286Z/manifest.json",
+  "manifestSha256": "228900b6546888bf5348cc9ed02eba551db916ad6715ee47519d99efc4273d99",
+  "testCount": 25,
+  "compilerInvocations": 0,
+  "testInvocations": 0,
+  "proofInvocations": 0
+}

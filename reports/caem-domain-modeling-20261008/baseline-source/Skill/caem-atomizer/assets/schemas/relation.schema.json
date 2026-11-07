@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "relation.schema.json",
+  "title": "CAEM Relation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "fromRef",
+    "toRef"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "REQUIRES",
+        "RECIPROCAL_WITH",
+        "SETTLES_WITH",
+        "MATERIALIZES_AFTER",
+        "SPLIT_FROM",
+        "RECOVERY_OF"
+      ]
+    },
+    "fromRef": {
+      "type": "string"
+    },
+    "toRef": {
+      "type": "string"
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

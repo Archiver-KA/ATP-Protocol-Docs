@@ -1,0 +1,1 @@
+-- specification AG (core != FINALIZED -> (((source = NO_SOURCE & final_route = NO_ROUTE) & outcome = NO_OUTCOME) & fee = NO_FEE))  is true

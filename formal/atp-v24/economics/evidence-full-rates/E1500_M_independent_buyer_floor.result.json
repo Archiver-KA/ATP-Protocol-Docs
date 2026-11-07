@@ -1,0 +1,15 @@
+{
+  "id": "E1500_M_independent_buyer_floor",
+  "description": "Counterexample if Buyer pays separate floor, losing the fee remainder",
+  "expected": "sat",
+  "result": "sat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "b6b72133533ec5cd4b9f4d226f517d8fe2d5194a47806743bd931b26607be7cc",
+  "statistics": "(:added-eqs             12\n :arith-eq-adapter      3\n :arith-branch          1\n :arith-dio-calls       1\n :arith-lower           7\n :arith-make-feasible   5\n :arith-max-columns     25\n :arith-max-rows        11\n :arith-patches         2\n :arith-patches-success 1\n :arith-upper           11\n :binary-propagations   1\n :decisions             2\n :final-checks          2\n :max-memory            18.30\n :memory                17.35\n :mk-bool-var           22\n :mk-clause             12\n :mk-clause-binary      2\n :num-allocs            22247533\n :num-checks            1\n :propagations          7\n :rlimit-count          16743\n :time                  0.01)",
+  "witness": {
+    "seller_gross": "13",
+    "escrow_value": "20"
+  },
+  "expectationMet": true
+}

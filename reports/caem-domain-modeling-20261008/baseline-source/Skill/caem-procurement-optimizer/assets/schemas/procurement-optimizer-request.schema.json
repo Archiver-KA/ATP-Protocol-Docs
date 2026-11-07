@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProcurementOptimizerRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "demandRefs",
+    "sourcingPackageRef",
+    "offerAnalysisPackageRefs",
+    "candidateSupplierRefs",
+    "planningHorizon",
+    "productOrServiceScope",
+    "unitBasis",
+    "objectiveSpec",
+    "hardConstraints",
+    "softConstraints",
+    "scenarioAssumptions"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "demandRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "sourcingPackageRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "offerAnalysisPackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "candidateSupplierRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "planningHorizon": {
+      "type": "string",
+      "minLength": 1
+    },
+    "productOrServiceScope": {
+      "type": "object"
+    },
+    "unitBasis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currencyBasis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "objectiveSpec": {
+      "type": "object"
+    },
+    "hardConstraints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "softConstraints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "scenarioAssumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "solverPreferences": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

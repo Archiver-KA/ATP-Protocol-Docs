@@ -1,0 +1,29 @@
+{
+  "name": "caem-sales-planning",
+  "version": "0.1.0",
+  "caemIrVersion": "0.2",
+  "atpVersion": "1.0.0",
+  "shared": "caem-commercial-shared@0.1.0",
+  "marketIntelligence": "caem-market-intelligence@0.1.0",
+  "counterpartyResearch": "caem-counterparty-research@0.1.0",
+  "commercialOfferAnalyzer": "caem-commercial-offer-analyzer@0.1.0",
+  "supplyRiskAnalytics": "caem-supply-risk-analytics@0.1.0",
+  "logisticsObserver": "caem-logistics-observer@0.1.0",
+  "procurementOptimizer": "caem-procurement-optimizer@0.1.0",
+  "b2bEngagement": "caem-b2b-engagement@0.1.0",
+  "negotiationPlanner": "caem-negotiation-planner@0.1.0",
+  "caemAtomizer": "caem-atomizer@0.2.0",
+  "status": "research-derived",
+  "references": 5,
+  "schemas": 3,
+  "fixtures": 20,
+  "authorityEffect": "NONE",
+  "atpDependencyState": "PENDING_ATP",
+  "researchInputs": [
+    "Salesforce Sales Planning / Quota Planning / Pipeline Forecasting documentation (patterns only)",
+    "Microsoft Dynamics 365 Sales forecasting and predictive lead scoring documentation (patterns only)",
+    "Oracle Sales Planning / Sales Quotas / Global Order Promising documentation (patterns only)",
+    "SAP Integrated Business Planning and advanced ATP product allocation / supply protection documentation (patterns only)",
+    "Sinera: existing CAEM commercial skills and cross-skill authority contracts"
+  ]
+}

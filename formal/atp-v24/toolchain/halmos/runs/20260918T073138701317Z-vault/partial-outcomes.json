@@ -1,0 +1,154 @@
+{
+  "status": "INCOMPLETE_OR_FAILED",
+  "wholeRunPass": false,
+  "rawEvidenceOnly": true,
+  "normalWitnessDoesNotImplyAssertionPass": true,
+  "processExitCode": 124,
+  "halmosExitCode": 143,
+  "wallTimeoutSeconds": 3600,
+  "checks": [
+    {
+      "name": "check_CoreDepositStillNeedsAdmissionRole",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_CoreDepositStillNeedsAdmissionRole(uint256) (paths: 1, time: 1.16s (paths: 1.16s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_DepositRequiresExactCore",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_DepositRequiresExactCore(uint256) (paths: 1, time: 0.62s (paths: 0.62s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_ExactEngineSettlesAfterRoleRevocation",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_ExactEngineSettlesAfterRoleRevocation(uint256,uint256) (paths: 2, time: 3.81s (paths: 3.81s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_FailedClaimPreservesLiabilityAndPrincipal",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_FailedClaimPreservesLiabilityAndPrincipal(uint256,uint256,uint8) (paths: 7, time: 54.52s (paths: 54.52s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 6,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      }
+    },
+    {
+      "name": "check_FeeClaimAtMostOnce",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_FeeClaimAtMostOnce(uint256,uint256,uint8) (paths: 7, time: 37.71s (paths: 37.71s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 6,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      }
+    },
+    {
+      "name": "check_HeldFeeIsNotWithdrawableExcess",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_HeldFeeIsNotWithdrawableExcess(uint256,uint256) (paths: 2, time: 4.39s (paths: 4.39s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_MandatoryPayoutFailureIsStutter",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_MandatoryPayoutFailureIsStutter(uint256,uint256,uint256) (paths: 4, time: 40.67s (paths: 17.87s, models: 22.80s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 3,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_OverdistributionRejected",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_OverdistributionRejected(uint256) (paths: 2, time: 1.01s (paths: 1.01s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 1,
+        "panicOrGlobalFailCandidates": 1,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_PermissionlessClaimHasFixedRecipient",
+      "rawVerdict": "PASS",
+      "rawLineWithoutAnsi": "[PASS] check_PermissionlessClaimHasFixedRecipient(uint256,uint256,uint8,address) (paths: 20, time: 52.72s (paths: 52.72s, models: 0.00s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 18,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 2
+      }
+    },
+    {
+      "name": "check_PrincipalAndThreeFeeLegsConserve",
+      "rawVerdict": "TIMEOUT",
+      "rawLineWithoutAnsi": "[TIMEOUT] check_PrincipalAndThreeFeeLegsConserve(uint256,uint256,uint256,uint256,uint256) (paths: 181, time: 2046.37s (paths: 862.15s, models: 1184.23s), bounds: [])",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 33,
+        "panicOrGlobalFailCandidates": 148,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 0
+      }
+    },
+    {
+      "name": "check_TwoAtomSharedLiabilityIsolation",
+      "rawVerdict": "NO_COMPLETED_VERDICT",
+      "normalModelSatObserved": true,
+      "observedEndpoints": {
+        "normalCandidates": 24,
+        "panicOrGlobalFailCandidates": 74,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "executionObservation": "STARTED_BUT_INTERRUPTED"
+    },
+    {
+      "name": "check_WrongEngineCannotSettle",
+      "rawVerdict": "NO_COMPLETED_VERDICT",
+      "normalModelSatObserved": false,
+      "observedEndpoints": null,
+      "executionObservation": "NOT_OBSERVED"
+    }
+  ],
+  "rawOutputSha256": "85df49533febf1cbc7592dbde6e0ff2bb2af2e4c63047b6ecd0c1509807a0341",
+  "resultJsonSha256": "0b58d0fedad891c0bb42f731507985c26bebb294f8ae272f69ba2402d13649f1",
+  "witnessReportSha256": "9bb9c48de4fb0a4e8b5a123658021f80b565d258b3287daae0844d7109801720",
+  "limitation": "SIGTERM flushed nine PASS lines and one TIMEOUT line. The in-progress contract has no suite in Halmos JSON; no complete per-function structured TestResult survives for this run."
+}

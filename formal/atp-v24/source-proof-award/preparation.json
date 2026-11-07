@@ -1,0 +1,108 @@
+{
+  "schema": "atp-v24-award-source-harness-preparation-v1",
+  "createdAtUtc": "2026-09-18T06:52:27.534606+00:00",
+  "status": "PREPARED_NOT_COMPILED_OR_PROVED",
+  "target": "src/resolution/ArbitrationAwardAuthority.sol",
+  "contract": "ArbitrationAwardAuthoritySourceProof",
+  "predicateCount": 13,
+  "predicates": [
+    {
+      "name": "check_DistinctMemberPairAndReverse",
+      "parameters": "bytes32 digest, uint8 pair",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_DuplicateMemberRejected",
+      "parameters": "bytes32 digest, uint8 memberIndex",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_ApprovingOutsiderRejected",
+      "parameters": "bytes32 digest, uint8 memberIndex",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_MissingSecondSignatureRejected",
+      "parameters": "bytes32 digest",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_SingleTupleProofRejected",
+      "parameters": "bytes32 digest",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_DigestBinding",
+      "parameters": "bytes32 agreedDigest, bytes32 differentDigest",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_MemberSignatureBinding",
+      "parameters": "bytes32 digest, bytes32 wrongToken",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_WrongMagicFailsClosed",
+      "parameters": "bytes32 digest, bool denyFirst",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_RevertingMemberFailsClosed",
+      "parameters": "bytes32 digest, bool revertFirst",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_TruncatedMagicFailsClosed",
+      "parameters": "bytes32 digest, bool truncateFirst",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_TrailingByteRejected",
+      "parameters": "bytes32 digest, uint8 suffix",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_ArbitraryCallerHasNoImplicitVote",
+      "parameters": "bytes32 digest, address caller",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "check_SwappedSignatureTokensRejected",
+      "parameters": "bytes32 digest",
+      "status": "NOT_RUN"
+    }
+  ],
+  "files": [
+    {
+      "path": "formal/atp-v24/source-proof-award/ArbitrationAwardAuthoritySourceProof.t.sol",
+      "sha256": "531268db6a1144c62e5950f6c555bb0cce77c4ca44d3a187cab912cdc9b81bbc",
+      "bytes": 11226
+    },
+    {
+      "path": "formal/atp-v24/source-proof-award/README.md",
+      "sha256": "77311b986eb49aaf2b9b2b711864fd4087eeaa8105b77a25c764e0f5ba2b39f7",
+      "bytes": 6501
+    },
+    {
+      "path": "src/resolution/ArbitrationAwardAuthority.sol",
+      "sha256": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c",
+      "bytes": 4597
+    },
+    {
+      "path": "src/interfaces/IArbitrationCaseManager.sol",
+      "sha256": "35b1db3042ad71caafec1ac1e71979e508bc764dfc9f3e85f4dab4fa3a775969",
+      "bytes": 5907
+    },
+    {
+      "path": "src/interfaces/IArbitrationAwardAuthority.sol",
+      "sha256": "7b36e57b80ad3aac55e846c2a19d69811dae6c8bac4c02cd6919994b3339360e",
+      "bytes": 946
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "sha256": "9b6a003f5231c7c0ce500d8eb157e2154c1a0e040ac8a99e9c0c3c15d1d1e40f",
+      "bytes": 2322
+    }
+  ],
+  "scope": "Deterministic ERC1271 members, no ECDSA/ACM/settlement proof"
+}

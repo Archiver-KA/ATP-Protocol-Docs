@@ -1,0 +1,1573 @@
+{
+  "createdAtUtc": "2026-09-18T06:52:26.398134+00:00",
+  "scope": "Source/settings applicability evidence; not absence-of-bugs or compiler-correctness proof",
+  "runnerSha256": "001bac1d6c6a07903eefd76be470959fa6d40c70f7d4182b1ce730589c510f4b",
+  "retrievalManifestSha256": "865c4519eae25e06d6e5c6cf5e8449e1669584d2cd16dcefcbc39b35c01acb34",
+  "publicInputHashes": {
+    "solidity-bugs.json": "bb504a299e08cde52a48fb6a158a9ce61e2a70a8bea676550edbd6e89718ef2b",
+    "openzeppelin-advisories.json": "0ecca9b02f959cf9bf62b0da5700a3030b94e4709fc0e6d6f661de215c2d1e1c",
+    "z3-pypi.json": "af20b299aed93b062b90151942981e5f26f055d5e878d83da82f5a269d30bdc0",
+    "openzeppelin-contracts-v5.0.2.zip": "ca49e0776066328da0087977864dfaef0d5e54a0ea9859236a7cd9ad02abb9e5"
+  },
+  "compiler": "0.8.24",
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 500
+    },
+    "viaIR": true,
+    "evmVersion": "cancun"
+  },
+  "boundCompilerInputSha256": "f6c312fc1220bb85cb7690b49baf8e3ff51bc910bcc9cfb20058587658ab17ff",
+  "astBuildInfoSha256": "d6ca1e9086d9970caa0e8fe781851d2c3e1753547c73bb3124bec8ce1d7362ad",
+  "sources": [
+    {
+      "path": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "sha256": "478331c490a5bd4b63407f32e734b81bc928f05b895389791280a90faec464cd"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+      "sha256": "cb7aa825f8bb2dacb248ae5e62d31c603640fcce0923e07bcb5b8aa35bd7b430"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+      "sha256": "3c7e5bdc49abd181f865a7f46e66377d96975f580768085d9c4e5b0af28fc9d7"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+      "sha256": "cfe67e3219c154cca752a2eb433687dc4165397d1f97e716e7fa0496a0a94c1e"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+      "sha256": "d359d25207164e9f98778435cefb04669e0413015a268b8c199ba65cdbbacd4d"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/proxy/Clones.sol",
+      "sha256": "985ede7b87c8b1e14be3f5e776501c6d2acf2980fbb9000630d8f90128aaa93c"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "sha256": "feca04c195742587658a0b227a48ef59359a3ddedeeb66e5d7ce393d5b30b3a3"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "sha256": "cdf6a0bb3f7856dae8d86db8b1c16e27902452527990b5efb1ac5f89459df142"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "sha256": "12f69c18fb614ad021a9bac7b89d91073343e9ba8b870d21b838d9f5ad17235f"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "sha256": "afa5ee4dd66617a8d61a3172b4dca2376386d9846fb550a1f4e15e819b75806d"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+      "sha256": "9c6097af8a256057954cfd057e223d637458181b8eb0b7c263e5d9d49387184c"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "sha256": "8b407154bd72f635d18ceaab9fa4ee0b484343d47649c980f028ec31ab168c2d"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "sha256": "f3d7b60288b2ce86144142393ecf6ef82d51fda34f17d969937169546dba81e1"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+      "sha256": "81c4ea772dbd602117e313491a3ece4abfc4db95b24cb8ed3c8a1210d7c6f00e"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+      "sha256": "4497b7744407d6eedb35cddbe0ea309455aa41a2bd148163833d7f043082c92d"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+      "sha256": "09f145e1466aa07078447be26c4590c204579733d960a52da8c4c67eb139d463"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "sha256": "45ff28c7580ecc75fed86ff83e503d7ead0b757dd6febddd7ff9b634a7b3d447"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Base64.sol",
+      "sha256": "6bd8e37d698db0d7a2f1e83a0ea32ab4cd7c02d33129c888751c8cdc726460f3"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "sha256": "1d2f9cd76e0e0179dd8522aae8d0774b05d9a1902555ff5704ffa5e229047798"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Nonces.sol",
+      "sha256": "31b98a996a6daedbcc4cff10c5e74f2604c6236defa33fcaf6f89ec52bb796d8"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+      "sha256": "4f3f2fef1a0a0514628c7bbce58e7ee03ba93eabc65db66ba36c652a992a4a9e"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "sha256": "5a3c1b4405812d6254f27b32772d9b5e6ac9b8ce1adb7933bc60ed891418dec3"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+      "sha256": "c74cdc38c94d6e89add366f760bba1f7075b8bf9860b07ee122e3f676d672963"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "sha256": "9bcf11ab590bcc5500193562a668323e1f84401cd75ca65d8da632e6d17f1690"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "sha256": "5988461c09bda34311c3596a07a031b2d3d378c121b29cc9d1a8dd9bb2eed1a4"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "sha256": "3ee4a67ad61ff87af3f3affec2a4ceed9c81c2c0d3d35caadf1353929979b37a"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "sha256": "7c0573934f50e5a00941fe282d55a58eaacd92ff33a38fb72349f0fa1dff81ab"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+      "sha256": "ae78c8d0110613c87db6a011985200f12b619c34bd7cd339ad8282a5d2c2e7b1"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+      "sha256": "9b6a003f5231c7c0ce500d8eb157e2154c1a0e040ac8a99e9c0c3c15d1d1e40f"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+      "sha256": "52dd80bc21c30697d6080e3aba42e4e51b3f9a670c75662cb491f7e714ac252b"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+      "sha256": "47fe4b9580584c9fc38afb02874f25ded21d1a15dce25ffe0eaec3a4423e53ed"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+      "sha256": "b604cdbc4cf26ab017770274674cc5c8722f677bd4ce3db60eb470f30f117c63"
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+      "sha256": "ec261b15ae4d5d2d9ef07675fe0a600e9bbe5d9a51490950819a6bb9bff80ee8"
+    },
+    {
+      "path": "src/asset/AssetRegistry.sol",
+      "sha256": "7f291feacc73e15506182b82d1b9bc0af64661fa0c3e0f3115ef2322a1355658"
+    },
+    {
+      "path": "src/automation/TimeExecutor.sol",
+      "sha256": "49501e3fc21f27cd1375651668a4b49a0d033701f27c920b5f7eaa9736611d6b"
+    },
+    {
+      "path": "src/config/ProtocolConfigRegistry.sol",
+      "sha256": "a6af75605a3af28653174bd70ef5e6d19698819e54da148a472349b7da65b4f7"
+    },
+    {
+      "path": "src/core/AtomCore.sol",
+      "sha256": "93d4254afc2d83a522a7406aceb803aa95c0129058df212d164f110c299801fc"
+    },
+    {
+      "path": "src/core/IdentityValidator.sol",
+      "sha256": "70ae143a56b045e2b2c8cdb310b2d1b40ada21e720aea768b8c40464647f9093"
+    },
+    {
+      "path": "src/core/IntentValidator.sol",
+      "sha256": "9d798ae5903485d6f81f94bcfc8ce1b69425f80a369a763f91f933a763327038"
+    },
+    {
+      "path": "src/delegation/DelegationManager.sol",
+      "sha256": "7e52cbb21707339b19d20d6d69539be0a4cc00a893ff095902e86aa07ac12db2"
+    },
+    {
+      "path": "src/delegation/SessionExecutor.sol",
+      "sha256": "2d1b46506862d5fd56ccd77ff34d11bd2e1ba15f2129cb1df13760b075841d5f"
+    },
+    {
+      "path": "src/delegation/SessionExecutorFactory.sol",
+      "sha256": "657a1730217d8ebdef0963411dc36574f6262497718bd0ea73f1e0c9b28eafce"
+    },
+    {
+      "path": "src/interfaces/IATPMetadataRegistry.sol",
+      "sha256": "020fb3e8fe1225e8e337e8e0bbb2f48fbbeeb70bb5ba9eec881baff7b007de8c"
+    },
+    {
+      "path": "src/interfaces/IArbitrationAwardAuthority.sol",
+      "sha256": "7b36e57b80ad3aac55e846c2a19d69811dae6c8bac4c02cd6919994b3339360e"
+    },
+    {
+      "path": "src/interfaces/IArbitrationCaseManager.sol",
+      "sha256": "35b1db3042ad71caafec1ac1e71979e508bc764dfc9f3e85f4dab4fa3a775969"
+    },
+    {
+      "path": "src/interfaces/IAssetRegistry.sol",
+      "sha256": "1f91821a57b9ecae709652642f8cc02cda4f6032869e3011e66f7cf0c5776766"
+    },
+    {
+      "path": "src/interfaces/IAtomCore.sol",
+      "sha256": "c018dc734b35602cb339ac470222ebf2613239958d53ab7cbdd100d356b14ce5"
+    },
+    {
+      "path": "src/interfaces/IDelegationManager.sol",
+      "sha256": "c488c96dcb089dd69eda853830f9525378b34a9cade79f07c4f89bbaf7bf46b0"
+    },
+    {
+      "path": "src/interfaces/IEscrowVault.sol",
+      "sha256": "c37f6df776c3362ee70acee0ab22b594b019ff5b78f34bfb61e95e92001af9d5"
+    },
+    {
+      "path": "src/interfaces/IIntentValidator.sol",
+      "sha256": "7e1a6775db806efdd53231365ddd2760e175c84b588fd1d8c07cb792c2005225"
+    },
+    {
+      "path": "src/interfaces/IProtocolConfigRegistry.sol",
+      "sha256": "6d8c3e289820b80bb49da1a396062eb6b98b1013a168728925a5fc27aa7d3a5a"
+    },
+    {
+      "path": "src/interfaces/IProtocolModule.sol",
+      "sha256": "bf6ef937268117d2871a053c2b92f6fd784287fbfa57308550f5ff18e139114e"
+    },
+    {
+      "path": "src/interfaces/IResolutionManager.sol",
+      "sha256": "ae86bb5029f63d846f22c1c884243c6b5de3400a3872695c96f7d49140af96a8"
+    },
+    {
+      "path": "src/interfaces/ISettlementEngine.sol",
+      "sha256": "a7361ac03d26873ab4bcb5378f91f0e6689275434f3361ee802caff18319c6a0"
+    },
+    {
+      "path": "src/interfaces/ISettlementFeePolicy.sol",
+      "sha256": "8d2c44f4bdd3574a901b55a6464f2adb4eabed5367292e8a363b1875e5a600b0"
+    },
+    {
+      "path": "src/libraries/ATPConstants.sol",
+      "sha256": "a76387860d2c4a13776efd54c48214942858627d7665d2af4c45978e5c5f4eed"
+    },
+    {
+      "path": "src/libraries/ATPHashing.sol",
+      "sha256": "ab990d69f2ef4af4b44674f9c455314e1628cb0c7b0180a31173148e382a163c"
+    },
+    {
+      "path": "src/metadata/ATPMetadataRegistry.sol",
+      "sha256": "428338358fe58cade446958dd422fa01ce06e50c4bf1fe95dcbf9f2c3b9c005e"
+    },
+    {
+      "path": "src/receipt/ATPReceipt.sol",
+      "sha256": "6b6970e2147bc77fc5ea9011ecffc59612a5202909be0a8f9e0fc43d05a6542e"
+    },
+    {
+      "path": "src/resolution/ArbitrationAwardAuthority.sol",
+      "sha256": "96e756f609565304ba5063818be64faaae5ef5e791238c0f9cf832c73b00464c"
+    },
+    {
+      "path": "src/resolution/ArbitrationCaseManager.sol",
+      "sha256": "63316ee0760a45fae2d8201d2c6d67d7f7e560a17a658626cf9b3c958355a741"
+    },
+    {
+      "path": "src/resolution/ResolutionManager.sol",
+      "sha256": "a1989b280f613181da5c5ceff45ecd457013a09cfa9f67d9780dd2b1ca1f1b0d"
+    },
+    {
+      "path": "src/settlement/EscrowVault.sol",
+      "sha256": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c"
+    },
+    {
+      "path": "src/settlement/SettlementEngine.sol",
+      "sha256": "6a146c591fba991172335951228be0afa6c173abdb169467f92081a57ddc4ba9"
+    },
+    {
+      "path": "src/settlement/SettlementFeePolicy.sol",
+      "sha256": "4f092a871b0558f553c669c595e89f1c70f72df5c9386e9565f5f1b55d226895"
+    },
+    {
+      "path": "src/token/SIN.sol",
+      "sha256": "d9466cca0854c37f98fea964cded48439760e892a23854993b6fcdbe6f8a0b46"
+    },
+    {
+      "path": "src/types/ATPTypes.sol",
+      "sha256": "239c0e51b59f566c2ae90f69e71dddac97083ee69b45da5c7e1f78fbbae45376"
+    }
+  ],
+  "functionCountWithBodies": 433,
+  "resolvedCallEdges": 491,
+  "externalCallEdgesExcluded": 109,
+  "internalCallCycles": [],
+  "graphIncludesModifiersAndPossibleOverrides": true,
+  "recursiveStructTypes": [],
+  "unresolvedInternalCalls": [],
+  "inlineAssemblyBlocks": 25,
+  "inlineAssemblyFunctionCycles": [],
+  "storageSlotAssignments": [
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "src": "1844:14:23",
+      "node": {
+        "nativeSrc": "1844:14:23",
+        "nodeType": "YulAssignment",
+        "src": "1844:14:23",
+        "value": {
+          "name": "slot",
+          "nativeSrc": "1854:4:23",
+          "nodeType": "YulIdentifier",
+          "src": "1854:4:23"
+        },
+        "variableNames": [
+          {
+            "name": "r.slot",
+            "nativeSrc": "1844:6:23",
+            "nodeType": "YulIdentifier",
+            "src": "1844:6:23"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "src": "2132:14:23",
+      "node": {
+        "nativeSrc": "2132:14:23",
+        "nodeType": "YulAssignment",
+        "src": "2132:14:23",
+        "value": {
+          "name": "slot",
+          "nativeSrc": "2142:4:23",
+          "nodeType": "YulIdentifier",
+          "src": "2142:4:23"
+        },
+        "variableNames": [
+          {
+            "name": "r.slot",
+            "nativeSrc": "2132:6:23",
+            "nodeType": "YulIdentifier",
+            "src": "2132:6:23"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "src": "2420:14:23",
+      "node": {
+        "nativeSrc": "2420:14:23",
+        "nodeType": "YulAssignment",
+        "src": "2420:14:23",
+        "value": {
+          "name": "slot",
+          "nativeSrc": "2430:4:23",
+          "nodeType": "YulIdentifier",
+          "src": "2430:4:23"
+        },
+        "variableNames": [
+          {
+            "name": "r.slot",
+            "nativeSrc": "2420:6:23",
+            "nodeType": "YulIdentifier",
+            "src": "2420:6:23"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "src": "2708:14:23",
+      "node": {
+        "nativeSrc": "2708:14:23",
+        "nodeType": "YulAssignment",
+        "src": "2708:14:23",
+        "value": {
+          "name": "slot",
+          "nativeSrc": "2718:4:23",
+          "nodeType": "YulIdentifier",
+          "src": "2718:4:23"
+        },
+        "variableNames": [
+          {
+            "name": "r.slot",
+            "nativeSrc": "2708:6:23",
+            "nodeType": "YulIdentifier",
+            "src": "2708:6:23"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "src": "2993:14:23",
+      "node": {
+        "nativeSrc": "2993:14:23",
+        "nodeType": "YulAssignment",
+        "src": "2993:14:23",
+        "value": {
+          "name": "slot",
+          "nativeSrc": "3003:4:23",
+          "nodeType": "YulIdentifier",
+          "src": "3003:4:23"
+        },
+        "variableNames": [
+          {
+            "name": "r.slot",
+            "nativeSrc": "2993:6:23",
+            "nodeType": "YulIdentifier",
+            "src": "2993:6:23"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "src": "3301:20:23",
+      "node": {
+        "nativeSrc": "3301:20:23",
+        "nodeType": "YulAssignment",
+        "src": "3301:20:23",
+        "value": {
+          "name": "store.slot",
+          "nativeSrc": "3311:10:23",
+          "nodeType": "YulIdentifier",
+          "src": "3311:10:23"
+        },
+        "variableNames": [
+          {
+            "name": "r.slot",
+            "nativeSrc": "3301:6:23",
+            "nodeType": "YulIdentifier",
+            "src": "3301:6:23"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "src": "3589:14:23",
+      "node": {
+        "nativeSrc": "3589:14:23",
+        "nodeType": "YulAssignment",
+        "src": "3589:14:23",
+        "value": {
+          "name": "slot",
+          "nativeSrc": "3599:4:23",
+          "nodeType": "YulIdentifier",
+          "src": "3599:4:23"
+        },
+        "variableNames": [
+          {
+            "name": "r.slot",
+            "nativeSrc": "3589:6:23",
+            "nodeType": "YulIdentifier",
+            "src": "3589:6:23"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "src": "3892:20:23",
+      "node": {
+        "nativeSrc": "3892:20:23",
+        "nodeType": "YulAssignment",
+        "src": "3892:20:23",
+        "value": {
+          "name": "store.slot",
+          "nativeSrc": "3902:10:23",
+          "nodeType": "YulIdentifier",
+          "src": "3902:10:23"
+        },
+        "variableNames": [
+          {
+            "name": "r.slot",
+            "nativeSrc": "3892:6:23",
+            "nodeType": "YulIdentifier",
+            "src": "3892:6:23"
+          }
+        ]
+      }
+    }
+  ],
+  "stateVariableTypes": [
+    {
+      "source": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "name": "_roles",
+      "type": "mapping(bytes32 => struct AccessControl.RoleData)"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "name": "DEFAULT_ADMIN_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "name": "_balances",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "name": "_allowances",
+      "type": "mapping(address => mapping(address => uint256))"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "name": "_totalSupply",
+      "type": "uint256"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "name": "_name",
+      "type": "string"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "name": "_symbol",
+      "type": "string"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "name": "PERMIT_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "name": "_name",
+      "type": "string"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "name": "_symbol",
+      "type": "string"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "name": "_owners",
+      "type": "mapping(uint256 => address)"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "name": "_balances",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "name": "_tokenApprovals",
+      "type": "mapping(uint256 => address)"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+      "name": "_operatorApprovals",
+      "type": "mapping(address => mapping(address => bool))"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Base64.sol",
+      "name": "_TABLE",
+      "type": "string"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Nonces.sol",
+      "name": "_nonces",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+      "name": "_paused",
+      "type": "bool"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "name": "NOT_ENTERED",
+      "type": "uint256"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "name": "ENTERED",
+      "type": "uint256"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+      "name": "_status",
+      "type": "uint256"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+      "name": "FALLBACK_SENTINEL",
+      "type": "bytes32"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "name": "HEX_DIGITS",
+      "type": "bytes16"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "name": "ADDRESS_LENGTH",
+      "type": "uint8"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "TYPE_HASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_cachedDomainSeparator",
+      "type": "bytes32"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_cachedChainId",
+      "type": "uint256"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_cachedThis",
+      "type": "address"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_hashedName",
+      "type": "bytes32"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_hashedVersion",
+      "type": "bytes32"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_name",
+      "type": "ShortString"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_version",
+      "type": "ShortString"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_nameFallback",
+      "type": "string"
+    },
+    {
+      "source": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "name": "_versionFallback",
+      "type": "string"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "ASSET_ID_V1",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "ISSUER_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "RESERVER_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "SETTLER_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "_assets",
+      "type": "mapping(bytes32 => struct AssetRegistry.AssetView)"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "_locks",
+      "type": "mapping(bytes32 => struct AssetRegistry.LockView)"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "activeLocksForConfig",
+      "type": "mapping(bytes32 => uint256)"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "entitlementOf",
+      "type": "mapping(bytes32 => mapping(address => uint256))"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "consumedFor",
+      "type": "mapping(bytes32 => mapping(address => uint256))"
+    },
+    {
+      "source": "src/asset/AssetRegistry.sol",
+      "name": "atomCore",
+      "type": "address"
+    },
+    {
+      "source": "src/automation/TimeExecutor.sol",
+      "name": "atomCore",
+      "type": "contract IAtomCore"
+    },
+    {
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "name": "GOVERNANCE_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "name": "PAUSER_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "name": "CONFIG_ID_DOMAIN",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "name": "_configs",
+      "type": "mapping(bytes32 => struct IProtocolConfigRegistry.ModuleConfig)"
+    },
+    {
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "name": "activeConfigId",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/config/ProtocolConfigRegistry.sol",
+      "name": "atomCore",
+      "type": "address"
+    },
+    {
+      "source": "src/core/AtomCore.sol",
+      "name": "SETTLEMENT_DECISION_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/core/AtomCore.sol",
+      "name": "_atoms",
+      "type": "mapping(bytes32 => struct AtomCore.Atom)"
+    },
+    {
+      "source": "src/core/AtomCore.sol",
+      "name": "consumedIntent",
+      "type": "mapping(bytes32 => bool)"
+    },
+    {
+      "source": "src/core/AtomCore.sol",
+      "name": "activeAtomsForConfig",
+      "type": "mapping(bytes32 => uint256)"
+    },
+    {
+      "source": "src/core/AtomCore.sol",
+      "name": "configRegistry",
+      "type": "contract IProtocolConfigRegistry"
+    },
+    {
+      "source": "src/core/AtomCore.sol",
+      "name": "intentValidator",
+      "type": "contract IIntentValidator"
+    },
+    {
+      "source": "src/core/IntentValidator.sol",
+      "name": "EIP712_DOMAIN_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/core/IntentValidator.sol",
+      "name": "NAME_HASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/core/IntentValidator.sol",
+      "name": "VERSION_HASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "CONSUMER_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "SESSION_ID_V1",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "ALL_DELEGATED_ACTIONS",
+      "type": "uint256"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "_sessions",
+      "type": "mapping(bytes32 => struct DelegationManager.Session)"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "rootEpoch",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "nextSessionNonce",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "lifetimeSpent",
+      "type": "mapping(bytes32 => uint256)"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "spentByPeriod",
+      "type": "mapping(bytes32 => mapping(uint256 => uint256))"
+    },
+    {
+      "source": "src/delegation/DelegationManager.sol",
+      "name": "atomCore",
+      "type": "address"
+    },
+    {
+      "source": "src/delegation/SessionExecutor.sol",
+      "name": "CREATE_AND_ESCROW_WITH_SESSION_SELECTOR",
+      "type": "bytes4"
+    },
+    {
+      "source": "src/delegation/SessionExecutor.sol",
+      "name": "root",
+      "type": "address"
+    },
+    {
+      "source": "src/delegation/SessionExecutor.sol",
+      "name": "operator",
+      "type": "address"
+    },
+    {
+      "source": "src/delegation/SessionExecutor.sol",
+      "name": "core",
+      "type": "address"
+    },
+    {
+      "source": "src/delegation/SessionExecutor.sol",
+      "name": "settlementToken",
+      "type": "contract IERC20"
+    },
+    {
+      "source": "src/delegation/SessionExecutor.sol",
+      "name": "sessionId",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/delegation/SessionExecutor.sol",
+      "name": "_initialized",
+      "type": "bool"
+    },
+    {
+      "source": "src/delegation/SessionExecutorFactory.sol",
+      "name": "core",
+      "type": "address"
+    },
+    {
+      "source": "src/delegation/SessionExecutorFactory.sol",
+      "name": "delegationManager",
+      "type": "contract IDelegationSessionView"
+    },
+    {
+      "source": "src/delegation/SessionExecutorFactory.sol",
+      "name": "implementation",
+      "type": "address"
+    },
+    {
+      "source": "src/delegation/SessionExecutorFactory.sol",
+      "name": "executorForSession",
+      "type": "mapping(bytes32 => address)"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "PROTOCOL_VERSION",
+      "type": "string"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "EIP712_NAME",
+      "type": "string"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "EIP712_VERSION",
+      "type": "string"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "ATOM_ID_V1",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "CONFIG_ID_DOMAIN",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "FILING_WINDOW",
+      "type": "uint64"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "BUY_CREATE_AND_ESCROW",
+      "type": "uint256"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "SELL_ACCEPT_ORIGINAL",
+      "type": "uint256"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "SELL_PROPOSE_REVISION",
+      "type": "uint256"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "BUY_REACCEPT_TERMS",
+      "type": "uint256"
+    },
+    {
+      "source": "src/libraries/ATPConstants.sol",
+      "name": "BUY_CONFIRM_COMPLETION",
+      "type": "uint256"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "TIME_POLICY_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "ASSET_POLICY_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "AUTHORITY_PROFILE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "AUTHORITY_SET_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "RESOLUTION_POLICY_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "SETTLEMENT_DECISION_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "FEE_SNAPSHOT_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "ATOM_INTENT_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/libraries/ATPHashing.sol",
+      "name": "REVISION_TERMS_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "name": "MAX_PARENT_ATOMS",
+      "type": "uint256"
+    },
+    {
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "name": "MAX_URI_BYTES",
+      "type": "uint256"
+    },
+    {
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "name": "atomCore",
+      "type": "contract IAtomCore"
+    },
+    {
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "name": "latestRevision",
+      "type": "mapping(bytes32 => mapping(address => uint64))"
+    },
+    {
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "name": "_metadata",
+      "type": "mapping(bytes32 => mapping(address => mapping(uint64 => struct IATPMetadataRegistry.MetadataRecord)))"
+    },
+    {
+      "source": "src/metadata/ATPMetadataRegistry.sol",
+      "name": "_rwaBindings",
+      "type": "mapping(bytes32 => mapping(address => struct IATPMetadataRegistry.RWABinding))"
+    },
+    {
+      "source": "src/receipt/ATPReceipt.sol",
+      "name": "atomCore",
+      "type": "contract IAtomCore"
+    },
+    {
+      "source": "src/receipt/ATPReceipt.sol",
+      "name": "metadataRegistry",
+      "type": "contract IATPMetadataRegistry"
+    },
+    {
+      "source": "src/receipt/ATPReceipt.sol",
+      "name": "SOULBOUND",
+      "type": "bool"
+    },
+    {
+      "source": "src/receipt/ATPReceipt.sol",
+      "name": "isClaimed",
+      "type": "mapping(bytes32 => bool)"
+    },
+    {
+      "source": "src/receipt/ATPReceipt.sol",
+      "name": "_receiptOf",
+      "type": "mapping(uint256 => struct ATPReceipt.ReceiptRecord)"
+    },
+    {
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "name": "COMMITTEE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "name": "INVALID_SIGNATURE",
+      "type": "bytes4"
+    },
+    {
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "name": "_firstMember",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "name": "_secondMember",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "name": "_thirdMember",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ArbitrationAwardAuthority.sol",
+      "name": "committeeHash",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "FILING_WINDOW",
+      "type": "uint64"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "ROOT_ELIGIBILITY_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "AUTHORITY_PROFILE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "AUTHORITY_SET_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "DISPUTE_CONSENSUS_APPROVAL_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "AWARD_COMMITTEE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "DISPUTE_AWARD_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "CASE_TRACE_DOMAIN",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "CASE_TRACE_STEP_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "CASE_OPENED_TRACE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "CASE_PHASE_TRACE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "FILING_TRACE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "FILING_ATTESTED_TRACE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "CONSENSUS_CONSUMED_TRACE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "AWARD_CONSUMED_TRACE_TYPEHASH",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "atomCore",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "sineraApprovalAuthority",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "sineraExecutionAuthority",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "caseAuthority",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "awardAuthority",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "awardCommitteeHash",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "authorityProfileHash",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ArbitrationCaseManager.sol",
+      "name": "_cases",
+      "type": "mapping(bytes32 => struct ArbitrationCaseManager.CaseData)"
+    },
+    {
+      "source": "src/resolution/ResolutionManager.sol",
+      "name": "CORE_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ResolutionManager.sol",
+      "name": "RESOLVER_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/resolution/ResolutionManager.sol",
+      "name": "atomCore",
+      "type": "address"
+    },
+    {
+      "source": "src/resolution/ResolutionManager.sol",
+      "name": "_cases",
+      "type": "mapping(bytes32 => struct ResolutionManager.CaseData)"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "DEPOSITOR_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "SETTLER_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "EMERGENCY_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "_escrows",
+      "type": "mapping(bytes32 => struct IEscrowVault.EscrowView)"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "_feeClaims",
+      "type": "mapping(bytes32 => mapping(enum IEscrowVault.FeeKind => struct IEscrowVault.FeeClaimView))"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "activeEscrowsForConfig",
+      "type": "mapping(bytes32 => uint256)"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "activeFeeClaimsForConfig",
+      "type": "mapping(bytes32 => uint256)"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "totalAccounted",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "totalFeeClaims",
+      "type": "mapping(address => uint256)"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "feeClaimsForRecipient",
+      "type": "mapping(bytes32 => mapping(address => mapping(address => uint256)))"
+    },
+    {
+      "source": "src/settlement/EscrowVault.sol",
+      "name": "atomCore",
+      "type": "address"
+    },
+    {
+      "source": "src/settlement/SettlementEngine.sol",
+      "name": "ATOM_CORE_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/settlement/SettlementEngine.sol",
+      "name": "atomCore",
+      "type": "address"
+    },
+    {
+      "source": "src/settlement/SettlementEngine.sol",
+      "name": "escrowVault",
+      "type": "contract IEscrowVault"
+    },
+    {
+      "source": "src/settlement/SettlementEngine.sol",
+      "name": "assetRegistry",
+      "type": "contract IAssetRegistry"
+    },
+    {
+      "source": "src/settlement/SettlementEngine.sol",
+      "name": "feePolicy",
+      "type": "contract ISettlementFeePolicy"
+    },
+    {
+      "source": "src/settlement/SettlementEngine.sol",
+      "name": "settled",
+      "type": "mapping(bytes32 => bool)"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "POLICY_ADMIN_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "TOKEN_GUARDIAN_ROLE",
+      "type": "bytes32"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "SIN_TOTAL_FEE_BPS",
+      "type": "uint16"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "STABLECOIN_TOTAL_FEE_BPS",
+      "type": "uint16"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "DISPUTE_FEE_BPS",
+      "type": "uint16"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "SELF_SETTLEMENT_FEE_BPS",
+      "type": "uint16"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "escrowVault",
+      "type": "address"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "sinToken",
+      "type": "address"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "companyTreasury",
+      "type": "address"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "ecosystemTreasury",
+      "type": "address"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "disputeFeeTreasury",
+      "type": "address"
+    },
+    {
+      "source": "src/settlement/SettlementFeePolicy.sol",
+      "name": "tokenStatus",
+      "type": "mapping(address => enum ISettlementFeePolicy.TokenStatus)"
+    },
+    {
+      "source": "src/token/SIN.sol",
+      "name": "VERSION",
+      "type": "string"
+    },
+    {
+      "source": "src/types/ATPTypes.sol",
+      "name": "BPS_DENOMINATOR",
+      "type": "uint16"
+    }
+  ],
+  "openzeppelin": {
+    "version": "5.0.2",
+    "archiveUrl": "https://codeload.github.com/OpenZeppelin/openzeppelin-contracts/zip/refs/tags/v5.0.2",
+    "archiveSha256": "ca49e0776066328da0087977864dfaef0d5e54a0ea9859236a7cd9ad02abb9e5",
+    "compiledSourceComparisons": [
+      {
+        "path": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "localSha256": "478331c490a5bd4b63407f32e734b81bc928f05b895389791280a90faec464cd",
+        "upstreamSha256": "1086a1ad3788972b885ff3f209da510615dde6214d46b29e1cd2a4924f66c06d",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+        "localSha256": "cb7aa825f8bb2dacb248ae5e62d31c603640fcce0923e07bcb5b8aa35bd7b430",
+        "upstreamSha256": "1d6ef09193265172824fa1139e85cba422117ca918961183f080e692489d8c3b",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+        "localSha256": "3c7e5bdc49abd181f865a7f46e66377d96975f580768085d9c4e5b0af28fc9d7",
+        "upstreamSha256": "c222d6d35af16214627df99796551f94497c74662e94aa1e80ca5e211a751f61",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
+        "localSha256": "cfe67e3219c154cca752a2eb433687dc4165397d1f97e716e7fa0496a0a94c1e",
+        "upstreamSha256": "efd1ebd1e04b6ef9c3b8781a097588f83da954323f438d54a71dc06508e6c7b8",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+        "localSha256": "d359d25207164e9f98778435cefb04669e0413015a268b8c199ba65cdbbacd4d",
+        "upstreamSha256": "4aea87243e6de38804bf8737bf86f750443d3b5e63dd0fd0b7ad92f77cdbd3e3",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/proxy/Clones.sol",
+        "localSha256": "985ede7b87c8b1e14be3f5e776501c6d2acf2980fbb9000630d8f90128aaa93c",
+        "upstreamSha256": "aa3a7affee5a2bc8adb1d8bfca65ce3d6ebda77cdfbf5b6a0b68a73faef27ec5",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+        "localSha256": "feca04c195742587658a0b227a48ef59359a3ddedeeb66e5d7ce393d5b30b3a3",
+        "upstreamSha256": "2d874da1c1478ed22a2d30dcf1a6ec0d09a13f897ca680d55fb49fbcc0e0c5b1",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+        "localSha256": "cdf6a0bb3f7856dae8d86db8b1c16e27902452527990b5efb1ac5f89459df142",
+        "upstreamSha256": "6f2faae462e286e24e091d7718575179644dc60e79936ef0c92e2d1ab3ca3cee",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol",
+        "localSha256": "12f69c18fb614ad021a9bac7b89d91073343e9ba8b870d21b838d9f5ad17235f",
+        "upstreamSha256": "677cb995a34f0cc937f3d77d4626c46fbf47cdef4c9cc0314c27672c0459cf80",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+        "localSha256": "afa5ee4dd66617a8d61a3172b4dca2376386d9846fb550a1f4e15e819b75806d",
+        "upstreamSha256": "1d079c20a192a135308e99fa5515c27acfbb071e6cdb0913b13634e630865939",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+        "localSha256": "9c6097af8a256057954cfd057e223d637458181b8eb0b7c263e5d9d49387184c",
+        "upstreamSha256": "912509e0e9bf74e0f8a8c92d031b5b26d2d35c6d4abf3f56251be1ea9ca946bf",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+        "localSha256": "8b407154bd72f635d18ceaab9fa4ee0b484343d47649c980f028ec31ab168c2d",
+        "upstreamSha256": "471157c89111d7b9eab456b53ebe9042bc69504a64cb5cc980d38da9103379ae",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol",
+        "localSha256": "f3d7b60288b2ce86144142393ecf6ef82d51fda34f17d969937169546dba81e1",
+        "upstreamSha256": "94f07f843e2f541a5a000a6375a41345412c6d6da9316c547f39e0fe1f2447f7",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol",
+        "localSha256": "81c4ea772dbd602117e313491a3ece4abfc4db95b24cb8ed3c8a1210d7c6f00e",
+        "upstreamSha256": "8239cba58986af2deb65af8092d5abcd4ffe60a38dee00cb2e8c6465f945c2d0",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+        "localSha256": "4497b7744407d6eedb35cddbe0ea309455aa41a2bd148163833d7f043082c92d",
+        "upstreamSha256": "ad84633afd30a71a888403875e2ca7db9e97499d258ccdd98f48dd7cea8229f5",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+        "localSha256": "09f145e1466aa07078447be26c4590c204579733d960a52da8c4c67eb139d463",
+        "upstreamSha256": "63d104c065c281e8d8e1fabe0eda19ff83d4660ce1378f9dad2471226d2bf34f",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+        "localSha256": "45ff28c7580ecc75fed86ff83e503d7ead0b757dd6febddd7ff9b634a7b3d447",
+        "upstreamSha256": "b3710b1712637eb8c0df81912da3450da6ff67b0b3ed18146b033ed15b1aa3b9",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/Base64.sol",
+        "localSha256": "6bd8e37d698db0d7a2f1e83a0ea32ab4cd7c02d33129c888751c8cdc726460f3",
+        "upstreamSha256": "1503845f01cfbaca2453e4fb5203f25057e65143762127517b02c3ce912c50e1",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+        "localSha256": "1d2f9cd76e0e0179dd8522aae8d0774b05d9a1902555ff5704ffa5e229047798",
+        "upstreamSha256": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/Nonces.sol",
+        "localSha256": "31b98a996a6daedbcc4cff10c5e74f2604c6236defa33fcaf6f89ec52bb796d8",
+        "upstreamSha256": "9b4cbb85d1f5053c744e83302538eb643a713ffd14bc37665b224f1c66529339",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol",
+        "localSha256": "4f3f2fef1a0a0514628c7bbce58e7ee03ba93eabc65db66ba36c652a992a4a9e",
+        "upstreamSha256": "6543160582b3c0319a180f31660faf6ba0a8444acbdb03357c09790a96256835",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+        "localSha256": "5a3c1b4405812d6254f27b32772d9b5e6ac9b8ce1adb7933bc60ed891418dec3",
+        "upstreamSha256": "8d0bac508a25133c9ff80206f65164cef959ec084645d1e7b06050c2971ae0fc",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+        "localSha256": "c74cdc38c94d6e89add366f760bba1f7075b8bf9860b07ee122e3f676d672963",
+        "upstreamSha256": "ddd52921d2996abf2e3d9c1c4f6d00194a3e3b278a164948f995862371444a55",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+        "localSha256": "9bcf11ab590bcc5500193562a668323e1f84401cd75ca65d8da632e6d17f1690",
+        "upstreamSha256": "b4a5fb7ab93bfeda06509eafbd5f71fde0e0de84b6d9129553bd535a42166c15",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+        "localSha256": "5988461c09bda34311c3596a07a031b2d3d378c121b29cc9d1a8dd9bb2eed1a4",
+        "upstreamSha256": "0519199dbc635f98ce2e4537986604ee618bca665c65e9a1738702dfacf72010",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+        "localSha256": "3ee4a67ad61ff87af3f3affec2a4ceed9c81c2c0d3d35caadf1353929979b37a",
+        "upstreamSha256": "37828cb50b47bcc51c7b770bde15d5885d871ef1e67028057a0b788c3568726e",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+        "localSha256": "7c0573934f50e5a00941fe282d55a58eaacd92ff33a38fb72349f0fa1dff81ab",
+        "upstreamSha256": "27dac0732a0154f432c0a7a1d1f067ab51116105e157d0e5d68d040fd83954d5",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol",
+        "localSha256": "ae78c8d0110613c87db6a011985200f12b619c34bd7cd339ad8282a5d2c2e7b1",
+        "upstreamSha256": "2fd5c641cf452efd15f784827cb2835664970d7fbc166bf80824ed27011cc374",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+        "localSha256": "9b6a003f5231c7c0ce500d8eb157e2154c1a0e040ac8a99e9c0c3c15d1d1e40f",
+        "upstreamSha256": "bd1ed34d265d1bc68b59727e7a9abd2b6aef171f04239a119450dbb20d3d5334",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+        "localSha256": "52dd80bc21c30697d6080e3aba42e4e51b3f9a670c75662cb491f7e714ac252b",
+        "upstreamSha256": "99348354365cbdeb90157e2903334b861a00d69faab7720ae542d911d5c70d87",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+        "localSha256": "47fe4b9580584c9fc38afb02874f25ded21d1a15dce25ffe0eaec3a4423e53ed",
+        "upstreamSha256": "07ae1ac964ab74dedada999e2dfc642031a6495469cffc0bf715daa4f1e4f904",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+        "localSha256": "b604cdbc4cf26ab017770274674cc5c8722f677bd4ce3db60eb470f30f117c63",
+        "upstreamSha256": "a6ee779fc42e6bf01b5e6a963065706e882b016affbedfd8be19a71ea48e6e15",
+        "equalAfterLFNormalization": true
+      },
+      {
+        "path": "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+        "localSha256": "ec261b15ae4d5d2d9ef07675fe0a600e9bbe5d9a51490950819a6bb9bff80ee8",
+        "upstreamSha256": "768c28e3a33c3312e57ae8a1caaec2893bc89ac6e386621de018f85e9a2d6e99",
+        "equalAfterLFNormalization": true
+      }
+    ],
+    "allCompiledSourcesMatch": true
+  },
+  "limitations": [
+    "AST came from retained compiler build-info; matching input is checked but compiler output is not independently reproduced here.",
+    "Internal graph records resolved declaration edges; unresolved function pointers or virtual dispatch require manual review.",
+    "External contract calls use distinct EVM memory frames; they are not the internal recursion trigger in the spill advisories.",
+    "Inline Yul graph does not include compiler-generated Yul helpers; recursive type/helper conditions require separate review.",
+    "Storage boundary review relies on recorded slot assignments/types and ordinary hashed storage collision assumptions."
+  ]
+}

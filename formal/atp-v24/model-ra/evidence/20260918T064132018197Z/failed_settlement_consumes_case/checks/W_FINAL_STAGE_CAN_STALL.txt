@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF ((core = DISPUTED & clock = 7) & EG (core = DISPUTED & clock = 7)))  is true

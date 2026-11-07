@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FormPlanPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageId",
+    "requestId",
+    "domain",
+    "form",
+    "fieldGroups",
+    "optionCatalogs",
+    "policies",
+    "validationRules",
+    "evidenceRequirements",
+    "reviewGates",
+    "lifecycle",
+    "actionIntents",
+    "integrationHandoffs",
+    "contradictions",
+    "unknowns",
+    "assumptions",
+    "escalations",
+    "sourceRefs",
+    "planState",
+    "approvalState",
+    "commitmentAuthority",
+    "pricingAuthority",
+    "inventoryAuthority",
+    "supplierAwardAuthority",
+    "orderAuthority",
+    "publicationAuthority",
+    "medicalClaimAuthority",
+    "paymentAuthority",
+    "stateMutationAuthority",
+    "authorityEffect",
+    "prohibitedEffects"
+  ],
+  "properties": {
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "enum": [
+        "PRODUCT_CATALOG",
+        "SERVICE_OFFER",
+        "FREELANCE_OFFER",
+        "SUPPLY_REQUEST",
+        "OTC_PRODUCT",
+        "ORDER_TO_CASH",
+        "CUSTOM"
+      ]
+    },
+    "form": {
+      "type": "object",
+      "required": [
+        "formId",
+        "title",
+        "purpose",
+        "sourceFormRefs"
+      ],
+      "properties": {
+        "formId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceFormRefs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "actorRoles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "fieldGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "groupId",
+          "label",
+          "order",
+          "fields"
+        ],
+        "properties": {
+          "groupId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "form-field.schema.json"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "optionCatalogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "catalogId",
+          "valueType",
+          "options"
+        ],
+        "properties": {
+          "catalogId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valueType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "value",
+                "label",
+                "description"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "policyRefs": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "policies": {
+      "type": "array",
+      "items": {
+        "$ref": "form-policy.schema.json"
+      }
+    },
+    "validationRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ruleId",
+          "fieldKeys",
+          "layer",
+          "severity",
+          "rule"
+        ],
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fieldKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "layer": {
+            "enum": [
+              "FIELD",
+              "CROSS_FIELD",
+              "WORKFLOW",
+              "HUMAN_REVIEW"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "BLOCK",
+              "ESCALATE",
+              "WARN",
+              "INFO"
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unknownBehavior": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "evidenceRequirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidenceKey",
+          "purpose",
+          "verificationState",
+          "requiredFor"
+        ],
+        "properties": {
+          "evidenceKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verificationState": {
+            "enum": [
+              "NOT_SUBMITTED",
+              "SUBMITTED_EVIDENCE",
+              "PENDING_REVIEW",
+              "VERIFIED",
+              "REJECTED",
+              "EXPIRED",
+              "CONFLICTED"
+            ]
+          },
+          "requiredFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceRefs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "sensitivity": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "reviewGates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "gateId",
+          "requiredBefore",
+          "decisionOwner",
+          "missingBehavior"
+        ],
+        "properties": {
+          "gateId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requiredBefore": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "policyRefs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "decisionOwner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "missingBehavior": {
+            "enum": [
+              "BLOCK",
+              "ESCALATE",
+              "DRAFT_ONLY"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": [
+        "initialState",
+        "states",
+        "transitions"
+      ],
+      "properties": {
+        "initialState": {
+          "type": "string",
+          "minLength": 1
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "actionId",
+              "fromStates",
+              "intent",
+              "authorityEffect"
+            ],
+            "properties": {
+              "actionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fromStates": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "toState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "intent": {
+                "type": "string",
+                "minLength": 1
+              },
+              "preconditions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "policyRefs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "authorityEffect": {
+                "const": "NONE"
+              },
+              "prohibitedEffects": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "actionIntents": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "integrationHandoffs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "planState": {
+      "const": "CANDIDATE"
+    },
+    "approvalState": {
+      "const": "UNAPPROVED"
+    },
+    "commitmentAuthority": {
+      "const": "NONE"
+    },
+    "pricingAuthority": {
+      "const": "NONE"
+    },
+    "inventoryAuthority": {
+      "const": "NONE"
+    },
+    "supplierAwardAuthority": {
+      "const": "NONE"
+    },
+    "orderAuthority": {
+      "const": "NONE"
+    },
+    "publicationAuthority": {
+      "const": "NONE"
+    },
+    "medicalClaimAuthority": {
+      "const": "NONE"
+    },
+    "paymentAuthority": {
+      "const": "NONE"
+    },
+    "stateMutationAuthority": {
+      "const": "NONE"
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "prohibitedEffects": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "NO_AUTOMATIC_PUBLICATION",
+          "NO_SERVICE_BOOKING",
+          "NO_FREELANCE_MATCH_ACCEPTANCE",
+          "NO_FREELANCE_ASSIGNMENT",
+          "NO_IDENTITY_VERIFICATION",
+          "NO_WORKER_CLASSIFICATION",
+          "NO_PORTFOLIO_OWNERSHIP_DETERMINATION",
+          "NO_CAPACITY_RESERVATION",
+          "NO_RATE_AUTHORIZATION",
+          "NO_SLA_COMMITMENT",
+          "NO_SUPPLIER_AWARD",
+          "NO_SUPPLIER_APPROVAL",
+          "NO_PURCHASE_ORDER",
+          "NO_ORDER_SUBMISSION",
+          "NO_INVENTORY_RESERVATION",
+          "NO_PRICE_AUTHORIZATION",
+          "NO_TAX_DETERMINATION",
+          "NO_OTC_REGULATORY_CLEARANCE",
+          "NO_MEDICAL_ADVICE",
+          "NO_UNSUPPORTED_MEDICAL_CLAIM",
+          "NO_BATCH_RELEASE",
+          "NO_RECALL_DECISION",
+          "NO_ORDER_ACCEPTANCE",
+          "NO_ATP_PROMISE",
+          "NO_INVOICE_POSTING",
+          "NO_REVENUE_TRUTH_ASSERTION",
+          "NO_CREDIT_APPROVAL",
+          "NO_PAYMENT_INITIATION",
+          "NO_ESCROW_ACTION",
+          "NO_CLIENT_PROMISE",
+          "NO_CONTRACT_EXECUTION",
+          "NO_CAEM_STATE_MUTATION",
+          "NO_ATP_STATE_MUTATION"
+        ]
+      }
+    }
+  }
+}

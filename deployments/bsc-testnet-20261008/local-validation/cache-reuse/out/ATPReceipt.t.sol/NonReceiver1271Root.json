@@ -1,0 +1,1 @@
+{"abi":[{"type":"fallback","stateMutability":"nonpayable"},{"type":"function","name":"isValidSignature","inputs":[{"name":"","type":"bytes32","internalType":"bytes32"},{"name":"","type":"bytes","internalType":"bytes"}],"outputs":[{"name":"","type":"bytes4","internalType":"bytes4"}],"stateMutability":"pure"}],"id":101}

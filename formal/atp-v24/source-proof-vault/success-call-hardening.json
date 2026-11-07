@@ -1,0 +1,15 @@
+{
+  "status": "HARDENED_NOT_COMPILED_OR_PROVED",
+  "atUtc": "2026-09-18T07:26:25.742434+00:00",
+  "reason": "Intended-success custom-error reverts must cause assertion failure, not discarded top-level terminal paths",
+  "harnessSha256": "039ade305a0c7c2ca5e409fc6077853e9013105625c22ee422c33dfa945c3873",
+  "predicateCount": 12,
+  "successSiteCounts": {
+    "settlement": 10,
+    "claim": 5,
+    "deposit": 3
+  },
+  "priorPreparationSha256": "e21b9807f933d83701304a69637273ca5045aca8c778fe3392e060c3fc21be94",
+  "productionChanged": false,
+  "symbolicDomainsChanged": false
+}

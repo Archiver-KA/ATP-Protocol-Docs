@@ -1,0 +1,158 @@
+schema: atp-formal-assumption-ledger-v1
+status: F0_DRAFT
+rule: >-
+  Every proof obligation must reference assumption IDs. Safety and liveness assumptions must not
+  be combined. An assumption change invalidates every dependent proof row.
+promotion_policy: >-
+  Entries classified proof_obligation are non-assumable gates. A dependent CAEM row cannot be
+  promoted by treating such an entry as a premise; the gate must be discharged independently.
+non_assumable_gate_ids: [ASM-REFINEMENT-01, ASM-CUTOFF-01]
+
+assumptions:
+  - id: ASM-CRYPTO-01
+    class: safety
+    statement: Keccak-256 collisions are computationally infeasible for ATP identifiers and hashes.
+    validation: external_cryptographic_assumption
+    affects: [CAEM-ID-01, CAEM-ID-04, CAEM-ID-06, CAEM-DEL-01, CAEM-CFG-01]
+    status: PROPOSED
+
+  - id: ASM-CRYPTO-02
+    class: safety
+    statement: ECDSA and conforming ERC-1271 validation do not authenticate an unauthorized root.
+    validation: external_cryptographic_and_wallet_assumption
+    affects: [CAEM-ID-02, CAEM-ID-05, CAEM-LIFE-07]
+    status: PROPOSED
+
+  - id: ASM-EVM-01
+    class: safety
+    statement: EVM synchronous calls and revert semantics atomically roll back all nested state changes.
+    validation: close_selected_paths_with_kontrol_kevm
+    affects: [CAEM-S4, CAEM-C3, CAEM-R2, CAEM-ID-03, CAEM-ATOM-01, CAEM-ATOM-02,
+      CAEM-ATOM-03, CAEM-ATOM-04, CAEM-ATOM-05, CAEM-ATOM-06, CAEM-PAY-02,
+      CAEM-PAY-04, CAEM-PAY-11, CAEM-ASSET-01, CAEM-ASSET-02, CAEM-ASSET-03,
+      CAEM-ASSET-07]
+    status: PROPOSED
+
+  - id: ASM-EVM-02
+    class: safety
+    statement: Ethereum transaction execution is serial; concurrency is adversarial transaction ordering plus nested callbacks.
+    validation: caem_semantics_and_kevm_review
+    affects: [CAEM-S2, CAEM-S3, CAEM-C1, CAEM-C2, CAEM-C3, CAEM-LIFE-01, CAEM-LIFE-04,
+      CAEM-LIFE-05, CAEM-PAY-06, CAEM-ASSET-06, CAEM-DEL-02, CAEM-DEL-03,
+      CAEM-DEL-04, CAEM-DEL-06, CAEM-DEL-07, CAEM-DEL-08, CAEM-CFG-07]
+    status: PROPOSED
+
+  - id: ASM-COMPILER-01
+    class: trusted_computing_base
+    statement: solc 0.8.24 with optimizer 500, via-IR and Cancun semantics compiles the frozen source as recorded.
+    validation: standard_json_hash_and_bytecode_linkage
+    affects: [CAEM-R1, CAEM-R2, CAEM-R3]
+    status: OPEN
+
+  - id: ASM-CHAIN-01
+    class: safety
+    statement: chainId and ATP contract addresses remain the modeled values throughout each atom lifecycle.
+    validation: deployment_manifest_and_chain_policy
+    affects: [CAEM-ID-01, CAEM-ID-02, CAEM-ID-04, CAEM-ID-06, CAEM-DEL-01, CAEM-CFG-01,
+      CAEM-AUTH-05]
+    status: PROPOSED
+
+  - id: ASM-TIME-01
+    class: safety
+    statement: block.timestamp is monotonic but is not assumed to equal exact wall-clock time.
+    validation: model_environment_constraint
+    affects: [CAEM-LIFE-02, CAEM-LIFE-03, CAEM-LIFE-10, CAEM-DEL-05]
+    status: PROPOSED
+
+  - id: ASM-TOKEN-01
+    class: safety
+    statement: TOK-EXACT has truthful balanceOf and exact synchronous payer, Vault and recipient deltas.
+    validation: separate_exact_token_environment
+    affects: [CAEM-S4, CAEM-C3, CAEM-L1, CAEM-LIFE-10, CAEM-ATOM-01, CAEM-ATOM-02,
+      CAEM-ATOM-04, CAEM-PAY-01, CAEM-PAY-02, CAEM-PAY-03, CAEM-PAY-08, CAEM-PAY-09]
+    status: PROPOSED
+
+  - id: ASM-TOKEN-02
+    class: safety
+    statement: TOK-REVERT and TOK-CALLBACK may revert or callback but do not lie through balanceOf.
+    validation: hostile_environment_summary_plus_kevm_callback_paths
+    affects: [CAEM-ATOM-03, CAEM-ATOM-06, CAEM-PAY-11, CAEM-DEL-12]
+    status: PROPOSED
+
+  - id: ASM-TOKEN-03
+    class: exclusion
+    statement: A token with dishonest balanceOf or asynchronous balance mutation is outside unconditional real-balance conservation.
+    validation: explicit_limitation
+    affects: [CAEM-PAY-11]
+    status: PROPOSED
+
+  - id: ASM-TOKEN-LIVENESS-01
+    class: liveness
+    statement: The selected settlement token terminates calls and does not pause or blacklist ATP contracts throughout the required progress interval.
+    validation: token_issuer_policy_monitoring_and_countermodel
+    affects: [CAEM-L1]
+    status: OPEN
+
+  - id: ASM-MODULE-01
+    class: safety
+    statement: Activated ATP modules match the pinned non-proxy runtime bytecode and immutable wiring.
+    validation: release_and_deployment_codehash_manifest
+    affects: [CAEM-S1, CAEM-S5, CAEM-R1, CAEM-R3, CAEM-LIFE-06, CAEM-LIFE-08,
+      CAEM-LIFE-09, CAEM-ATOM-01, CAEM-ATOM-02, CAEM-ATOM-04, CAEM-ATOM-06,
+      CAEM-PAY-05, CAEM-PAY-07, CAEM-PAY-10, CAEM-ASSET-04, CAEM-ASSET-05,
+      CAEM-ASSET-07, CAEM-DEL-09, CAEM-DEL-10, CAEM-DEL-11, CAEM-DEL-13,
+      CAEM-CFG-02, CAEM-CFG-03, CAEM-CFG-04, CAEM-CFG-05, CAEM-CFG-06,
+      CAEM-AUTH-01, CAEM-AUTH-04, CAEM-REC-01, CAEM-REC-02, CAEM-REC-03,
+      CAEM-REC-04, CAEM-REC-05]
+    status: OPEN
+
+  - id: ASM-GOV-01
+    class: trust_boundary
+    statement: Governance does not activate a malicious lookalike module or revoke drain-critical roles from an active old config.
+    validation: governance_policy_and_event_history
+    affects: [CAEM-CFG-04]
+    status: OPEN
+
+  - id: ASM-INCLUSION-01
+    class: liveness
+    statement: A continuously eligible honest transaction is eventually included with sufficient gas.
+    validation: mcmas_fairness_profile
+    affects: [CAEM-L1, CAEM-DEL-13]
+    status: PROPOSED
+
+  - id: ASM-TIME-PROGRESS-01
+    class: liveness
+    statement: Blocks continue and modeled deadlines are eventually reached.
+    validation: mcmas_fairness_profile
+    affects: [CAEM-L1]
+    status: PROPOSED
+
+  - id: ASM-DRAIN-01
+    class: liveness
+    statement: Old config modules, token functionality and exact contract roles remain available until all old resources drain.
+    validation: deployment_operations_and_mcmas_environment
+    affects: [CAEM-L1, CAEM-CFG-04, CAEM-CFG-05, CAEM-CFG-06]
+    status: OPEN
+
+  - id: ASM-ROLE-01
+    class: deployment
+    statement: Human and operational role exclusivity is reconstructed from complete RoleGranted and RoleRevoked history.
+    validation: deployment_event_reconciliation
+    affects: [CAEM-S5, CAEM-PAY-09, CAEM-CFG-02, CAEM-AUTH-01, CAEM-AUTH-02,
+      CAEM-AUTH-03, CAEM-AUTH-04, CAEM-AUTH-05]
+    status: OPEN
+
+  - id: ASM-REFINEMENT-01
+    class: proof_obligation
+    statement: Isabelle abstraction alpha covers every concrete state field that affects a CAEM observation.
+    validation: independent_refinement_review
+    affects: [CAEM-S1, CAEM-S2, CAEM-C1, CAEM-C2, CAEM-C4, CAEM-R1, CAEM-R2, CAEM-R3,
+      CAEM-ATOM-05]
+    status: OPEN
+
+  - id: ASM-CUTOFF-01
+    class: proof_obligation
+    statement: Finite MCMAS two/three-atom results are bounded until Isabelle proves the frame, delta and generic-N lifting theorem.
+    validation: isabelle_generic_n_theory
+    affects: [CAEM-C4, CAEM-L1]
+    status: OPEN

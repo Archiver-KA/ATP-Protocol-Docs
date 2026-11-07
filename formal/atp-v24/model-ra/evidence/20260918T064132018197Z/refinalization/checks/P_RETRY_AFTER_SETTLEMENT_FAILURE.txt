@@ -1,0 +1,1 @@
+-- specification AG (last_settlement_failure -> EX (last = COMMITTED_BS & core = FINALIZED))  is true

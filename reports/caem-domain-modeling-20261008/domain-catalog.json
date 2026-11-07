@@ -1,0 +1,293 @@
+{
+  "status": "CANDIDATE",
+  "authorityEffect": "NONE",
+  "domains": [
+    {
+      "domain": "01_product_procurement",
+      "label": "Sản phẩm / mua hàng",
+      "model": "models/01_product_procurement.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Ngày giao cam kết",
+        "Thời gian vận chuyển",
+        "Khoảng kiểm hàng tính từ nhận thực tế",
+        "Bảo hành"
+      ],
+      "criticalBoundary": "Không nhập ordered/received/accepted/paid thành một quantity; POD không cấp quyền completion.",
+      "factAuthorityRequirements": [
+        "SPECIFICATION",
+        "PROCUREMENT_APPROVAL",
+        "QUALITY_ACCEPTANCE",
+        "RETURN_REFUND"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 600
+    },
+    {
+      "domain": "02_api",
+      "label": "API",
+      "model": "models/02_api.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Cửa sổ đo usage",
+        "Quota / rate limit",
+        "Ngày chốt bill",
+        "Thời hạn credit"
+      ],
+      "criticalBoundary": "Rate limit, API key và metering không được ATP thực thi; credit là recovery mới.",
+      "factAuthorityRequirements": [
+        "METER_VALIDATION",
+        "BILLING_AMOUNT",
+        "OVERAGE_APPROVAL",
+        "SLA_REMEDY"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 0
+    },
+    {
+      "domain": "03_services",
+      "label": "Dịch vụ / freelance",
+      "model": "models/03_services.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Lịch hẹn / not-before",
+        "Milestone due date",
+        "Cửa sổ review",
+        "Cửa sổ sửa lỗi"
+      ],
+      "criticalBoundary": "ROOT_ONLY không tạo hàng rào bắt buộc nghiệm thu; early completion và timeout vẫn tồn tại.",
+      "factAuthorityRequirements": [
+        "DELIVERABLE_REVIEW",
+        "DEPENDENCY_VERIFICATION",
+        "CHANGE_ORDER_APPROVAL"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 600
+    },
+    {
+      "domain": "04_compute",
+      "label": "Compute / cloud",
+      "model": "models/04_compute.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Slot start/end",
+        "Khoảng đo GPU-hour",
+        "Uptime measurement window",
+        "Bill cutoff"
+      ],
+      "criticalBoundary": "ATP không scheduler, không khóa tài nguyên máy, không xác minh GPU-hour hay uptime.",
+      "factAuthorityRequirements": [
+        "CAPACITY_RESERVATION",
+        "METER_VALIDATION",
+        "BILLING_AMOUNT",
+        "SLA_REMEDY"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 600
+    },
+    {
+      "domain": "05_construction",
+      "label": "Xây dựng",
+      "model": "models/05_construction.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Milestone date",
+        "Ngày chứng nhận khối lượng",
+        "Thời gian giữ lại",
+        "Defects period",
+        "Variation notice"
+      ],
+      "criticalBoundary": "Không escrow trước rồi coi timeout là chứng nhận khối lượng; retention không gộp vào tiền net.",
+      "factAuthorityRequirements": [
+        "WORK_CERTIFICATION",
+        "RETENTION_RELEASE",
+        "DEFECT_ASSESSMENT",
+        "VARIATION_APPROVAL"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 0
+    },
+    {
+      "domain": "06_insurance",
+      "label": "Bảo hiểm",
+      "model": "models/06_insurance.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Coverage start/end",
+        "Notice-of-loss deadline",
+        "Claim filing window",
+        "Claim determination date",
+        "Payment due date"
+      ],
+      "criticalBoundary": "Premium paid không chứng minh coverage; beneficiary khác policyholder cần principal riêng, không redirect refund.",
+      "factAuthorityRequirements": [
+        "POLICY_COVERAGE",
+        "LOSS_ASSESSMENT",
+        "CLAIM_DETERMINATION",
+        "PAYOUT_PAYEE",
+        "RECOVERY_DETERMINATION"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 0
+    },
+    {
+      "domain": "07_rwa",
+      "label": "RWA / tài sản tài chính",
+      "model": "models/07_rwa.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Record date",
+        "Coupon period",
+        "Maturity date",
+        "Redemption window",
+        "Registry settlement time"
+      ],
+      "criticalBoundary": "ENTITLE_BUYER chỉ allocation ATP, không tự chuyển legal title; không giả lập DvP nhiều leg atomic.",
+      "factAuthorityRequirements": [
+        "REGISTRY_TITLE",
+        "CUSTODY",
+        "ELIGIBILITY",
+        "RECORD_DATE_ENTITLEMENT",
+        "COUPON_AMOUNT",
+        "REDEMPTION_APPROVAL"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 0
+    },
+    {
+      "domain": "08_subscription_saas",
+      "label": "Subscription / SaaS",
+      "model": "models/08_subscription_saas.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Calendar service period",
+        "Renewal notice",
+        "Cancellation notice",
+        "Billing cutoff",
+        "Proration basis"
+      ],
+      "criticalBoundary": "Không tạo toàn bộ kỳ vô hạn; delegation periodSeconds là budget window, không phải lịch subscription.",
+      "factAuthorityRequirements": [
+        "SERVICE_ENTITLEMENT",
+        "BILLING_AMOUNT",
+        "RENEWAL_CANCELLATION",
+        "PRORATION_CREDIT"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 600
+    },
+    {
+      "domain": "09_msa_sow",
+      "label": "MSA / SOW",
+      "model": "models/09_msa_sow.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "MSA term",
+        "SOW milestone date",
+        "Acceptance review window",
+        "Change-order notice"
+      ],
+      "criticalBoundary": "MSA là khung policy/authority; không tự là một escrow Atom toàn hợp đồng.",
+      "factAuthorityRequirements": [
+        "DOCUMENT_PRECEDENCE",
+        "DELIVERABLE_REVIEW",
+        "DEPENDENCY_VERIFICATION",
+        "CHANGE_ORDER_APPROVAL"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 600
+    },
+    {
+      "domain": "10_framework_calloff",
+      "label": "Framework / call-off",
+      "model": "models/10_framework_calloff.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Framework validity",
+        "Call-off issue window",
+        "Supplier confirmation deadline",
+        "Delivery window",
+        "Budget period"
+      ],
+      "criticalBoundary": "Framework cap liên nhiều root/delegate không tự được global enforcement chỉ bằng một delegation.",
+      "factAuthorityRequirements": [
+        "SUPPLIER_QUALIFICATION",
+        "PROCUREMENT_APPROVAL",
+        "QUALITY_ACCEPTANCE",
+        "FRAMEWORK_BUDGET",
+        "RECOVERY_DETERMINATION"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 600
+    },
+    {
+      "domain": "11_lease_rental",
+      "label": "Thuê / cho thuê",
+      "model": "models/11_lease_rental.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Lease start/end",
+        "Rent period",
+        "Return due",
+        "Inspection after return",
+        "Deposit return deadline"
+      ],
+      "criticalBoundary": "Security deposit có default refund không phù hợp ACTIVE timeout RELEASE; chưa có faithful deposit module.",
+      "factAuthorityRequirements": [
+        "USE_ENTITLEMENT",
+        "HANDOVER_RETURN",
+        "DEPOSIT_RECONCILIATION",
+        "DAMAGE_ASSESSMENT"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 600
+    },
+    {
+      "domain": "12_employment_confidentiality",
+      "label": "Employment-like / confidentiality",
+      "model": "models/12_employment_confidentiality.json",
+      "candidateAtoms": 3,
+      "businessClocks": [
+        "Pay period",
+        "Timesheet cutoff",
+        "Statutory due date nếu áp dụng",
+        "Notice period",
+        "Confidentiality survival"
+      ],
+      "criticalBoundary": "Employment status, NDA và bảo mật liên tục là external/policy, không Atom có finality hữu hạn.",
+      "factAuthorityRequirements": [
+        "WORK_ACCEPTANCE",
+        "PAYROLL_AMOUNT",
+        "EXPENSE_APPROVAL",
+        "WORKER_CLASSIFICATION",
+        "CONFIDENTIALITY_DETERMINATION"
+      ],
+      "legalPersonKind": "UNKNOWN",
+      "authorityEffect": "NONE",
+      "monetaryTermsStatus": "BLOCKED_UNQUOTED",
+      "fixtureExecutionDuration": 0
+    }
+  ]
+}

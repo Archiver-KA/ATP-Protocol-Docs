@@ -1,0 +1,27 @@
+{
+  "startedAtUtc": "2026-09-18T06:41:38.812055+00:00",
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "/usr/bin/unshare",
+    "-Urn",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "180s",
+    "/usr/bin/prlimit",
+    "--as=805306368",
+    "--cpu=180",
+    "--",
+    "/mnt/c/ATPFormalTools/NuSMV-2.7.0-executable",
+    "-s",
+    "-dynamic",
+    "-source",
+    "/mnt/c/Sinera/ATP/formal/atp-v24/model-ra/evidence/20260918T064132018197Z/mixed_at_tn/commands.txt"
+  ]
+}

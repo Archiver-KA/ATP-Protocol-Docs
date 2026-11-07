@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "INCOMPLETE_OR_FAILED",
+  "checkedAtUTC": "2026-09-20T15:24:04.496386+00:00",
+  "scope": "FINALIZED_COMPLETE_RUNTIME_LINKAGE",
+  "toolSHA256": "7bb8ba6eb5226fc20d1c70fff47b8585708409c2ae256d261a08d740847bac17",
+  "stateHelperSHA256": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+  "limitations": [
+    "No compiler rebuild or compiler correctness proof.",
+    "No constructor transaction-input/internal-CREATE provenance or storage initialization proof.",
+    "No signer access/control/independence, role-event completeness, canary or soak proof."
+  ],
+  "castTool": {
+    "path": "C:\\Tool\\foundry\\cast.exe",
+    "sha256": "12c936efbf93b5e3faeb1ad345daee345fc7215df0bc8892f0b854ece62445f2",
+    "version": "cast Version: 1.5.1-v1.5.1\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\nBuild Timestamp: 2025-12-19T14:09:59.439684500Z (1766153399)\nBuild Profile: maxperf"
+  },
+  "error": "Unreviewed immutable declaration: lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol:EIP712._cachedDomainSeparator"
+}

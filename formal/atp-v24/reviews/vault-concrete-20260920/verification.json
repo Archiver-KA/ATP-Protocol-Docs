@@ -1,0 +1,102 @@
+{
+  "reviewedAtUtc": "2026-09-20T14:36:13.515992+00:00",
+  "evidencePath": "formal/atp-v24/source-proof-vault-replay/runs/20260920T141826865768Z",
+  "verifierSha256": "c9db2cb3dd7e969f70600850f98e79a305dcdd3bd53c77c0d570ff207a579c51",
+  "compilerInvocations": 0,
+  "testInvocations": 0,
+  "solverInvocations": 0,
+  "networkOperations": 0,
+  "status": "VERIFIED_CONCRETE_43_CASES_EVIDENCE",
+  "resultSha256": "f2d431c00129f14868dd556e4d276b57c2e5329e00cf50e4b51bc27112641e4d",
+  "artifactIndexSha256": "c2a4ca444c987edbb6966bba667b76f20844be58e73e05b860d1f7a12399c5d0",
+  "runnerSnapshotSha256": "dce3fc989585f28c87f418f90d4696e1a967c84eada489b177e6e23067029f06",
+  "exactSuiteCount": 1,
+  "exactSuccessfulUnitTests": 43,
+  "groups": {
+    "nonemptyPresenceMasks": 31,
+    "maximumSingletons": 5,
+    "maximumAllFive": 1,
+    "maximumTwoAtomOrders": 6
+  },
+  "indexedTopLevelFiles": 16,
+  "repositoryBeforeAfterCount": 371,
+  "frozenBeforeAfterCount": 364,
+  "toolBeforeAfterCount": 3,
+  "currentRepositoryDrift": [
+    "formal/atp-v24/source-proof-vault-replay/README.md"
+  ],
+  "currentToolHashesMatch": true,
+  "workArchiveFileCount": 408,
+  "compilerInputSourceCount": 35,
+  "compilerInputsMatchFrozenSourcesModuloRecordedCRLFNormalization": true,
+  "compilerInputExactByteMatchCount": 6,
+  "compilerInputCRLFNormalizedSources": [
+    "lib/forge-std/src/Base.sol",
+    "lib/forge-std/src/StdAssertions.sol",
+    "lib/forge-std/src/StdChains.sol",
+    "lib/forge-std/src/StdCheats.sol",
+    "lib/forge-std/src/StdConstants.sol",
+    "lib/forge-std/src/StdError.sol",
+    "lib/forge-std/src/StdInvariant.sol",
+    "lib/forge-std/src/StdJson.sol",
+    "lib/forge-std/src/StdMath.sol",
+    "lib/forge-std/src/StdStorage.sol",
+    "lib/forge-std/src/StdStyle.sol",
+    "lib/forge-std/src/StdToml.sol",
+    "lib/forge-std/src/StdUtils.sol",
+    "lib/forge-std/src/Test.sol",
+    "lib/forge-std/src/Vm.sol",
+    "lib/forge-std/src/console.sol",
+    "lib/forge-std/src/console2.sol",
+    "lib/forge-std/src/interfaces/IMulticall3.sol",
+    "lib/forge-std/src/safeconsole.sol",
+    "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+    "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+    "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+    "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+    "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+    "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+    "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol"
+  ],
+  "selectedArtifacts": [
+    {
+      "contract": "EscrowVaultV24ConcreteReplay",
+      "compilerSourceCount": 35,
+      "bytecode": 120436,
+      "deployedBytecode": 120383
+    },
+    {
+      "contract": "EscrowVault",
+      "compilerSourceCount": 14,
+      "bytecode": 8847,
+      "deployedBytecode": 8440
+    }
+  ],
+  "compilerWarnings": [
+    {
+      "code": "5574",
+      "message": "Contract code size is 44359 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low \"runs\" value!), turning off revert strings, or using libraries."
+    },
+    {
+      "code": "5574",
+      "message": "Contract code size is 120383 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low \"runs\" value!), turning off revert strings, or using libraries."
+    },
+    {
+      "code": "3860",
+      "message": "Contract initcode size is 120436 bytes and exceeds 49152 bytes (a limit introduced in Shanghai). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low \"runs\" value!), turning off revert strings, or using libraries."
+    }
+  ],
+  "baseSha256": "039ade305a0c7c2ca5e409fc6077853e9013105625c22ee422c33dfa945c3873",
+  "wrapperSha256": "b482b74a106a76c2234e2efbcbd6eb69ea720fcf0f169cec4934d2b3c0626938",
+  "productionVaultSha256": "94a6fbc23b29185d10211c25444ebee290a0c0fdfc7f347215ca701614d6966c",
+  "retainedFormalVerdictsChangedByReview": false,
+  "limits": [
+    "Fresh evidence integrity verification by the preparation author; not an external audit or an independent compiler rebuild.",
+    "Finite exact-token/forwarding-actor harness cases only; no full uint256 symbolic, arbitrary-N, protocol composition or deployed-code proof.",
+    "No runner, Forge, compiler, test or solver executed during this review.",
+    "Recorded offline configuration is not an operating-system network isolation attestation."
+  ]
+}

@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (last = COMMITTED_AWARD & last_quorum_pair = PAIR_13))  is true

@@ -1,0 +1,1 @@
+Copied-cache attempt still requested a full compilation of 113 files; cancelled that retry only to avoid redundant work. Fresh compilation forge-test.log remains the authoritative run.

@@ -1,0 +1,8 @@
+{
+  "status": "CANCELLED_REDUNDANT_COMPILATION_AFTER_FULLSUITE_PASS",
+  "reason": "Final exact-default Forge execution passed all367 tests across23 suites after source-verified artifact cache repair",
+  "forgePid": 15984,
+  "solcPid": 4088,
+  "authoritativeLog": "forge-test-final.log",
+  "originalLog": "forge-test.log"
+}

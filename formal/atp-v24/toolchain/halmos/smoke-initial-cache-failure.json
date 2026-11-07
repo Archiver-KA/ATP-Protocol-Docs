@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-09-18T06:56:16.469119+00:00",
+  "status": "FAIL",
+  "linuxInstallPath": "/home/orina/.local/share/atp-halmos-v24",
+  "sourceBuildsRun": 0,
+  "proofsRun": 0,
+  "runs": [
+    {
+      "name": "halmos-version",
+      "command": [
+        "bash",
+        "/mnt/c/Sinera/ATP/formal/atp-v24/toolchain/halmos/run-offline.sh",
+        "--version"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 1311, in mkdir\n    os.mkdir(self, mode)\nPermissionError: [Errno 13] Permission denied: '/root/.halmos/solvers'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/bin/halmos\", line 4, in <module>\n    from halmos.__main__ import main\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/__main__.py\", line 42, in <module>\n    import halmos.traces\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/traces.py\", line 10, in <module>\n    from halmos.config import Config, TraceEvent\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/config.py\", line 19, in <module>\n    from halmos.solvers import SOLVERS, get_solver_command\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/solvers.py\", line 30, in <module>\n    SOLVER_CACHE_DIR.mkdir(parents=True, exist_ok=True)\n  File \"/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 1320, in mkdir\n    if not exist_ok or not self.is_dir():\n                           ^^^^^^^^^^^^^\n  File \"/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 875, in is_dir\n    return S_ISDIR(self.stat().st_mode)\n                   ^^^^^^^^^^^\n  File \"/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 840, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/root/.halmos/solvers'\n"
+    },
+    {
+      "error": "halmos-version: Traceback (most recent call last):\n  File \"/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 1311, in mkdir\n    os.mkdir(self, mode)\nPermissionError: [Errno 13] Permission denied: '/root/.halmos/solvers'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/bin/halmos\", line 4, in <module>\n    from halmos.__main__ import main\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/__main__.py\", line 42, in <module>\n    import halmos.traces\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/traces.py\", line 10, in <module>\n    from halmos.config import Config, TraceEvent\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/config.py\", line 19, in <module>\n    from halmos.solvers import SOLVERS, get_solver_command\n  File \"/home/orina/.local/share/atp-halmos-v24/venv/lib/python3.12/site-packages/halmos/solvers.py\", line 30, in <module>\n    SOLVER_CACHE_DIR.mkdir(parents=True, exist_ok=True)\n  File \"/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 1320, in mkdir\n    if not exist_ok or not self.is_dir():\n                           ^^^^^^^^^^^^^\n  File \"/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 875, in is_dir\n    return S_ISDIR(self.stat().st_mode)\n                   ^^^^^^^^^^^\n  File \"/home/orina/.local/share/atp-halmos-v24/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/pathlib.py\", line 840, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/root/.halmos/solvers'\n"
+    }
+  ]
+}

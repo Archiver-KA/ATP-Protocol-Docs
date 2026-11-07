@@ -1,0 +1,78 @@
+abstract_component,contract,source,anchor,concrete_state,caem_observable,abstraction_policy,status
+ATOM_EXISTS,AtomCore,src/core/AtomCore.sol,consumedIntent,consumedIntent[atomId],intent identity consumed,OBSERVE_DIRECT,OPEN_REFINEMENT
+ATOM_LIFECYCLE,AtomCore,src/core/AtomCore.sol,_atoms,_atoms[atomId].state,commercial lifecycle state,OBSERVE_DIRECT,OPEN_REFINEMENT
+ATOM_OUTCOME,AtomCore,src/core/AtomCore.sol,terminalOutcome,_atoms[atomId].terminalOutcome,terminal commercial outcome,OBSERVE_DIRECT,OPEN_REFINEMENT
+ATOM_IDENTITY,AtomCore,src/core/AtomCore.sol,rootBuyer,_atoms[atomId] profileId roots objectRef quantity,immutable atom identity,OBSERVE_DIRECT,OPEN_REFINEMENT
+ATOM_POLICY,AtomCore,src/core/AtomCore.sol,timePolicy,_atoms[atomId] completion time asset resolution fee and commercial policy snapshots,deadline disposition fee and commercial policy,OBSERVE_DIRECT,OPEN_REFINEMENT
+ATOM_CONFIG,AtomCore,src/core/AtomCore.sol,configId,_atoms[atomId].configId,module snapshot identity,OBSERVE_DIRECT,OPEN_REFINEMENT
+ATOM_CONFIG_USAGE,AtomCore,src/core/AtomCore.sol,activeAtomsForConfig,activeAtomsForConfig[configId],live atom resource count,OBSERVE_AGGREGATE,OPEN_REFINEMENT
+CREATION_PAUSE,AtomCore,lib/openzeppelin-contracts/contracts/utils/Pausable.sol,_paused,_paused,new atom admission state,OBSERVE_DIRECT,OPEN_REFINEMENT
+CORE_CONFIG_REGISTRY_BINDING,AtomCore,src/core/AtomCore.sol,configRegistry,configRegistry,canonical config source binding,OBSERVE_BINDING,OPEN_REFINEMENT
+CORE_INTENT_VALIDATOR_BINDING,AtomCore,src/core/AtomCore.sol,intentValidator,intentValidator,canonical intent validator binding,OBSERVE_BINDING,OPEN_REFINEMENT
+CORE_REENTRANCY_STATE,AtomCore,lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol,_status,_status,excluded transient guard normalized at transaction boundaries,HIDDEN_STUTTER,OPEN_REFINEMENT
+ESCROW_RECORD,EscrowVault,src/settlement/EscrowVault.sol,_escrows,_escrows[atomId],per atom payment commitment,OBSERVE_DIRECT,OPEN_REFINEMENT
+ESCROW_CONFIG_USAGE,EscrowVault,src/settlement/EscrowVault.sol,activeEscrowsForConfig,activeEscrowsForConfig[configId],live escrow resource count,OBSERVE_AGGREGATE,OPEN_REFINEMENT
+TOKEN_ACCOUNTED,EscrowVault,src/settlement/EscrowVault.sol,totalAccounted,totalAccounted[token],aggregate payment liability,OBSERVE_AGGREGATE,OPEN_REFINEMENT
+VAULT_TOKEN_BALANCE,EscrowVault,src/settlement/EscrowVault.sol,balanceOf,IERC20(token).balanceOf(vault),observable custody balance,ENVIRONMENT_PARAMETER,OPEN_REFINEMENT
+VAULT_CORE_BINDING,EscrowVault,src/settlement/EscrowVault.sol,atomCore,atomCore,exact depositor core binding,OBSERVE_BINDING,OPEN_REFINEMENT
+VAULT_ROLE_GRAPH,EscrowVault,lib/openzeppelin-contracts/contracts/access/AccessControl.sol,_roles,_roles[role] members and adminRole,implementation authority metadata excluded from commercial alpha,HIDDEN_STUTTER,OPEN_REFINEMENT
+VAULT_REENTRANCY_STATE,EscrowVault,lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol,_status,_status,excluded transient guard normalized at transaction boundaries,HIDDEN_STUTTER,OPEN_REFINEMENT
+SETTLEMENT_MARKER,SettlementEngine,src/settlement/SettlementEngine.sol,settled,settled[atomId],one shot settlement marker,OBSERVE_DIRECT,OPEN_REFINEMENT
+ENGINE_CORE_BINDING,SettlementEngine,src/settlement/SettlementEngine.sol,atomCore,atomCore,exact lifecycle caller binding,OBSERVE_BINDING,OPEN_REFINEMENT
+ENGINE_VAULT_BINDING,SettlementEngine,src/settlement/SettlementEngine.sol,escrowVault,escrowVault,escrow module binding,OBSERVE_BINDING,OPEN_REFINEMENT
+ENGINE_ASSET_BINDING,SettlementEngine,src/settlement/SettlementEngine.sol,assetRegistry,assetRegistry,asset module binding,OBSERVE_BINDING,OPEN_REFINEMENT
+ENGINE_FEE_BINDING,SettlementEngine,src/settlement/SettlementEngine.sol,feePolicy,feePolicy,fee policy binding,OBSERVE_BINDING,OPEN_REFINEMENT
+ENGINE_ROLE_GRAPH,SettlementEngine,lib/openzeppelin-contracts/contracts/access/AccessControl.sol,_roles,_roles[role] members and adminRole,implementation authority metadata excluded from commercial alpha,HIDDEN_STUTTER,OPEN_REFINEMENT
+ENGINE_REENTRANCY_STATE,SettlementEngine,lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol,_status,_status,excluded transient guard normalized at transaction boundaries,HIDDEN_STUTTER,OPEN_REFINEMENT
+ASSET_RECORD,AssetRegistry,src/asset/AssetRegistry.sol,_assets,_assets[assetId],inventory conservation record,OBSERVE_DIRECT,OPEN_REFINEMENT
+ASSET_LOCK,AssetRegistry,src/asset/AssetRegistry.sol,_locks,_locks[atomId],per atom asset commitment,OBSERVE_DIRECT,OPEN_REFINEMENT
+ASSET_CONFIG_USAGE,AssetRegistry,src/asset/AssetRegistry.sol,activeLocksForConfig,activeLocksForConfig[configId],live lock resource count,OBSERVE_AGGREGATE,OPEN_REFINEMENT
+ASSET_ENTITLEMENT,AssetRegistry,src/asset/AssetRegistry.sol,entitlementOf,entitlementOf[assetId][beneficiary],terminal buyer entitlement,OBSERVE_DIRECT,OPEN_REFINEMENT
+ASSET_CONSUMED,AssetRegistry,src/asset/AssetRegistry.sol,consumedFor,consumedFor[assetId][beneficiary],consumed asset quantity,OBSERVE_DIRECT,OPEN_REFINEMENT
+ASSET_CORE_BINDING,AssetRegistry,src/asset/AssetRegistry.sol,atomCore,atomCore,exact reserve core binding,OBSERVE_BINDING,OPEN_REFINEMENT
+ASSET_ROLE_GRAPH,AssetRegistry,lib/openzeppelin-contracts/contracts/access/AccessControl.sol,_roles,_roles[role] members and adminRole,implementation authority metadata excluded from commercial alpha,HIDDEN_STUTTER,OPEN_REFINEMENT
+DELEGATION_SESSION,DelegationManager,src/delegation/DelegationManager.sol,_sessions,_sessions[sessionId],delegated capability and revocation,OBSERVE_DIRECT,OPEN_REFINEMENT
+DELEGATION_EPOCH,DelegationManager,src/delegation/DelegationManager.sol,rootEpoch,rootEpoch[root],bulk revocation generation,OBSERVE_DIRECT,OPEN_REFINEMENT
+DELEGATION_NONCE,DelegationManager,src/delegation/DelegationManager.sol,nextSessionNonce,nextSessionNonce[root],session identity uniqueness,OBSERVE_DIRECT,OPEN_REFINEMENT
+DELEGATION_LIFETIME,DelegationManager,src/delegation/DelegationManager.sol,lifetimeSpent,lifetimeSpent[sessionId],lifetime spend cap ledger,OBSERVE_AGGREGATE,OPEN_REFINEMENT
+DELEGATION_PERIOD,DelegationManager,src/delegation/DelegationManager.sol,spentByPeriod,spentByPeriod[sessionId][period],period spend cap ledger,OBSERVE_AGGREGATE,OPEN_REFINEMENT
+DELEGATION_CORE_BINDING,DelegationManager,src/delegation/DelegationManager.sol,atomCore,atomCore,exact consumer core binding,OBSERVE_BINDING,OPEN_REFINEMENT
+DELEGATION_ROLE_GRAPH,DelegationManager,lib/openzeppelin-contracts/contracts/access/AccessControl.sol,_roles,_roles[role] members and adminRole,implementation authority metadata excluded from commercial alpha,HIDDEN_STUTTER,OPEN_REFINEMENT
+RESOLUTION_CASE,ResolutionManager,src/resolution/ResolutionManager.sol,_cases,_cases[atomId],dispute roots deadline approvals decision and consumption,OBSERVE_DIRECT,OPEN_REFINEMENT
+RESOLUTION_CORE_BINDING,ResolutionManager,src/resolution/ResolutionManager.sol,atomCore,atomCore,canonical lifecycle core binding,OBSERVE_BINDING,OPEN_REFINEMENT
+RESOLUTION_ROLE_GRAPH,ResolutionManager,lib/openzeppelin-contracts/contracts/access/AccessControl.sol,_roles,_roles[role] members and adminRole,implementation authority metadata excluded from commercial alpha,HIDDEN_STUTTER,OPEN_REFINEMENT
+CONFIG_RECORD,ProtocolConfigRegistry,src/config/ProtocolConfigRegistry.sol,_configs,_configs[configId],module set and status,OBSERVE_DIRECT,OPEN_REFINEMENT
+ACTIVE_CONFIG,ProtocolConfigRegistry,src/config/ProtocolConfigRegistry.sol,activeConfigId,activeConfigId,prospective creation config,OBSERVE_DIRECT,OPEN_REFINEMENT
+CORE_BINDING,ProtocolConfigRegistry,src/config/ProtocolConfigRegistry.sol,atomCore,atomCore,canonical lifecycle writer binding,OBSERVE_BINDING,OPEN_REFINEMENT
+CONFIG_ROLE_GRAPH,ProtocolConfigRegistry,lib/openzeppelin-contracts/contracts/access/AccessControl.sol,_roles,_roles[role] members and adminRole,implementation authority metadata excluded from commercial alpha,HIDDEN_STUTTER,OPEN_REFINEMENT
+TOKEN_ADMISSION,SettlementFeePolicy,src/settlement/SettlementFeePolicy.sol,tokenStatus,tokenStatus[token],new atom token admission,OBSERVE_DIRECT,OPEN_REFINEMENT
+FEE_VAULT_BINDING,SettlementFeePolicy,src/settlement/SettlementFeePolicy.sol,escrowVault,escrowVault,treasury collision and module binding,OBSERVE_BINDING,OPEN_REFINEMENT
+FEE_SIN_BINDING,SettlementFeePolicy,src/settlement/SettlementFeePolicy.sol,sinToken,sinToken,canonical SIN classification binding,OBSERVE_BINDING,OPEN_REFINEMENT
+FEE_TREASURIES,SettlementFeePolicy,src/settlement/SettlementFeePolicy.sol,companyTreasury,companyTreasury and ecosystemTreasury,fee recipient snapshot source,OBSERVE_BINDING,OPEN_REFINEMENT
+FEE_ROLE_GRAPH,SettlementFeePolicy,lib/openzeppelin-contracts/contracts/access/AccessControl.sol,_roles,_roles[role] members and adminRole,implementation authority metadata excluded from commercial alpha,HIDDEN_STUTTER,OPEN_REFINEMENT
+RECEIPT_CLAIM,ATPReceipt,src/receipt/ATPReceipt.sol,isClaimed,isClaimed[atomId],post finality projection uniqueness,OBSERVE_DIRECT,OPEN_REFINEMENT
+RECEIPT_RECORD,ATPReceipt,src/receipt/ATPReceipt.sol,receiptOf,receiptOf[tokenId],non authoritative finality evidence,OBSERVE_DIRECT,OPEN_REFINEMENT
+RECEIPT_OWNER,ATPReceipt,lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol,_owners,_owners[tokenId],root buyer projection owner,OBSERVE_DIRECT,OPEN_REFINEMENT
+RECEIPT_BALANCE,ATPReceipt,lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol,_balances,_balances[owner],owner projection count derived from owners,OBSERVE_DERIVED,OPEN_REFINEMENT
+RECEIPT_TOKEN_APPROVAL,ATPReceipt,lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol,_tokenApprovals,_tokenApprovals[tokenId],approval metadata excluded and successful approval refines stutter,HIDDEN_STUTTER,OPEN_REFINEMENT
+RECEIPT_OPERATOR_APPROVAL,ATPReceipt,lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol,_operatorApprovals,_operatorApprovals[owner][operator],operator metadata excluded and successful approval refines stutter,HIDDEN_STUTTER,OPEN_REFINEMENT
+RECEIPT_CORE_BINDING,ATPReceipt,src/receipt/ATPReceipt.sol,atomCore,atomCore,canonical finality source binding,OBSERVE_BINDING,OPEN_REFINEMENT
+RECEIPT_SOULBOUND_BINDING,ATPReceipt,src/receipt/ATPReceipt.sol,SOULBOUND,SOULBOUND equals true,nontransferable projection policy,OBSERVE_BINDING,OPEN_REFINEMENT
+EXECUTOR_INITIALIZED,SessionExecutor,src/delegation/SessionExecutor.sol,_initialized,_initialized,one time clone initialization latch,OBSERVE_BINDING,OPEN_REFINEMENT
+EXECUTOR_ROOT_BINDING,SessionExecutor,src/delegation/SessionExecutor.sol,root,root,immutable after initialization fund owner,OBSERVE_BINDING,OPEN_REFINEMENT
+EXECUTOR_OPERATOR_BINDING,SessionExecutor,src/delegation/SessionExecutor.sol,operator,operator,immutable after initialization execution operator,OBSERVE_BINDING,OPEN_REFINEMENT
+EXECUTOR_CORE_BINDING,SessionExecutor,src/delegation/SessionExecutor.sol,core,core,immutable after initialization core target,OBSERVE_BINDING,OPEN_REFINEMENT
+EXECUTOR_TOKEN_BINDING,SessionExecutor,src/delegation/SessionExecutor.sol,settlementToken,settlementToken,immutable after initialization settlement token,OBSERVE_BINDING,OPEN_REFINEMENT
+EXECUTOR_SESSION_BINDING,SessionExecutor,src/delegation/SessionExecutor.sol,sessionId,sessionId,immutable after initialization session identity,OBSERVE_BINDING,OPEN_REFINEMENT
+EXECUTOR_REENTRANCY_STATE,SessionExecutor,lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol,_status,_status,excluded transient guard normalized at transaction boundaries,HIDDEN_STUTTER,OPEN_REFINEMENT
+EXECUTOR_FACTORY,SessionExecutorFactory,src/delegation/SessionExecutorFactory.sol,executorForSession,executorForSession[sessionId],one executor binding per session,OBSERVE_BINDING,OPEN_REFINEMENT
+FACTORY_CORE_BINDING,SessionExecutorFactory,src/delegation/SessionExecutorFactory.sol,core,core,clone core initialization source,OBSERVE_BINDING,OPEN_REFINEMENT
+FACTORY_DELEGATION_BINDING,SessionExecutorFactory,src/delegation/SessionExecutorFactory.sol,delegationManager,delegationManager,session validation source,OBSERVE_BINDING,OPEN_REFINEMENT
+FACTORY_IMPLEMENTATION_BINDING,SessionExecutorFactory,src/delegation/SessionExecutorFactory.sol,implementation,implementation,deterministic clone implementation,OBSERVE_BINDING,OPEN_REFINEMENT
+SIN_BALANCES,SIN,lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol,_balances,_balances[account],SIN environment balances,ENVIRONMENT_PARAMETER,OPEN_REFINEMENT
+SIN_ALLOWANCES,SIN,lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol,_allowances,_allowances[owner][spender],SIN environment allowances,ENVIRONMENT_PARAMETER,OPEN_REFINEMENT
+SIN_NONCES,SIN,lib/openzeppelin-contracts/contracts/utils/Nonces.sol,_nonces,_nonces[owner],permit replay state,ENVIRONMENT_PARAMETER,OPEN_REFINEMENT
+SIN_TOTAL_SUPPLY,SIN,lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol,_totalSupply,_totalSupply,SIN environment supply,ENVIRONMENT_PARAMETER,OPEN_REFINEMENT
+TIME_CORE_BINDING,TimeExecutor,src/automation/TimeExecutor.sol,atomCore,atomCore,timeout adapter target,OBSERVE_BINDING,OPEN_REFINEMENT
+SETTLEMENT_TOKEN_BALANCES,ExternalSettlementToken,src/settlement/EscrowVault.sol,balanceOf,IERC20(token).balanceOf(account),parameterized SIN USDT USDC and future token balance environment,ENVIRONMENT_PARAMETER,OPEN_REFINEMENT
+SETTLEMENT_TOKEN_ALLOWANCES,ExternalSettlementToken,src/delegation/SessionExecutor.sol,forceApprove,IERC20(token).allowance(owner spender),parameterized executor and vault allowance environment,ENVIRONMENT_PARAMETER,OPEN_REFINEMENT

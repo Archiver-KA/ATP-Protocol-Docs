@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SourcingCriterion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "criterionId",
+    "name",
+    "kind",
+    "sourceRefs",
+    "unknownHandling",
+    "authorityEffect"
+  ],
+  "properties": {
+    "criterionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "HARD_CONSTRAINT",
+        "SCORED",
+        "INFORMATIONAL"
+      ]
+    },
+    "weight": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "measurementMethod": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requiredEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unknownHandling": {
+      "enum": [
+        "KEEP_NULL",
+        "REQUIRE_REVIEW",
+        "CONDITIONAL",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "SCORED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "weight"
+        ]
+      }
+    }
+  ]
+}

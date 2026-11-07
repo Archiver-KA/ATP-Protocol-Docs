@@ -1,0 +1,242 @@
+{
+  "proposalVersion": "0.1.0",
+  "package": "caem-supply-risk-analytics@0.1.0",
+  "decisionStatus": "REQUIRES_EXPLICIT_MAINTAINER_GOVERNANCE",
+  "canonicalRootId": null,
+  "authorityEffect": "NONE",
+  "candidateA": {
+    "rootId": "1EBonYBu0kqq8m_oawIi8NtmZukaMSNiX",
+    "createdTime": "2026-08-14T09:43:11.120Z",
+    "manifestFileId": "1SfrtWpjmxiVhAXnjQWTLUbi26bp2ibve",
+    "manifestSizeBytes": 888,
+    "skillFileId": "1d_bc3Iov4pCZJ5aKF76_4f3FWfVCSY1o",
+    "checksumFileId": "1-tOjHvvbmQ9jjGSHW3YCHdLbHhWAS6K0",
+    "fixtureFileId": "1PBYYuBjYYKo9EQjGDwoRN0aeIuSdXaFz",
+    "validatorFileId": "1KIz99jnpuP8ET-txZ6hZ9qgP8J_8ZKho"
+  },
+  "candidateB": {
+    "rootId": "1rHke3CBtYCPsw-v1d5EocQGCZ572uscU",
+    "createdTime": "2026-08-14T09:59:28.593Z",
+    "manifestFileId": "1hdndNwOmLxIagdxIE6JozujOgxiousfh",
+    "manifestSizeBytes": 833,
+    "skillFileId": "19gz7NZ6CgSSv0qnzRib99Z8gTMy_mPVc",
+    "checksumFileId": "1ykvYJ_4qrs6TfFrQ_ZTQKl5Iltd1dqRE",
+    "fixtureFileId": "1ELXsPTJ0TiNWk99P0ccjSCyCjKXc4iC6",
+    "validatorFileId": "1kK8q_BoXhSJ3v7YMK8ONcIe9vKOtZY8L"
+  },
+  "sharedManifestClaims": {
+    "name": "caem-supply-risk-analytics",
+    "version": "0.1.0",
+    "caemIrVersion": "0.2",
+    "atpVersion": "1.0.0",
+    "shared": "caem-commercial-shared@0.1.0",
+    "counterpartyResearch": "caem-counterparty-research@0.1.0",
+    "sourcingStrategy": "caem-sourcing-strategy@0.1.0",
+    "procurementOptimizer": "caem-procurement-optimizer@0.1.0",
+    "logisticsObserver": "caem-logistics-observer@0.1.0",
+    "status": "research-derived",
+    "references": 5,
+    "schemas": 3,
+    "fixtures": 20,
+    "authorityEffect": "NONE"
+  },
+  "artifactDiff": {
+    "checksummedFilesPerRoot": 13,
+    "commonPaths": [
+      "README.md",
+      "SKILL.md",
+      "assets/schemas/risk-indicator.schema.json",
+      "assets/schemas/supply-risk-analytics-package.schema.json",
+      "assets/schemas/supply-risk-analytics-request.schema.json",
+      "evals/fixtures.jsonl",
+      "manifest.json",
+      "references/05_research_provenance.md",
+      "scripts/validate_supply_risk.py"
+    ],
+    "commonPathHashMatches": 0,
+    "rootAOnlyPaths": [
+      "references/01_risk_signal_and_scoring_boundary.md",
+      "references/02_concentration_dependency_exposure.md",
+      "references/03_operational_risk_trends.md",
+      "references/04_scenario_stress_testing.md"
+    ],
+    "rootBOnlyPaths": [
+      "references/01_risk_taxonomy_scoring_boundary.md",
+      "references/02_concentration_exposure_analysis.md",
+      "references/03_operational_signal_interpretation.md",
+      "references/04_scenario_probability_uncertainty.md"
+    ],
+    "identicalSha256ValuesAcrossRoots": 0,
+    "samePathHashes": [
+      {
+        "path": "README.md",
+        "candidateASha256": "0c8daae1efe6916e1e5dd0467b56b74e0fa35d46cbd2a90e14535161a330d20c",
+        "candidateBSha256": "7e7019fe0ce52e702f23c08609a10ee13688cf46fcabd033f95d3596d37360d8",
+        "equal": false
+      },
+      {
+        "path": "SKILL.md",
+        "candidateASha256": "c78f3081f71da53a8e29cb8a2710442cf8e638ea71ef622bd59465e037198e62",
+        "candidateBSha256": "9e273b41f0fb966d27e4a60574f30e8838bb295ae9b1674b57f590b43bfba73e",
+        "equal": false
+      },
+      {
+        "path": "assets/schemas/risk-indicator.schema.json",
+        "candidateASha256": "ecf6fa845eac930f72936c90a5d64ad0b269c801ddd3f0be877c1a7d2667e2c0",
+        "candidateBSha256": "6ece8d1151ea52c042245244f1b6553fefa2844ade9443f1b4a23625f664002d",
+        "equal": false
+      },
+      {
+        "path": "assets/schemas/supply-risk-analytics-package.schema.json",
+        "candidateASha256": "002d5255dac89e4957a065f0687ea08e085a2a95075ffeb6867d0462d4044bad",
+        "candidateBSha256": "8198d3cecc2545906bdc9309801e6dc4b062c97202baea778fa0bc56788ab2fc",
+        "equal": false
+      },
+      {
+        "path": "assets/schemas/supply-risk-analytics-request.schema.json",
+        "candidateASha256": "cf0f971d57a7e1abde76ca50dbe1bd16994d8fd5cf59a428dd444d5eea39ed2a",
+        "candidateBSha256": "4b6aeee10203a3715ca5f0dbea598c00e9869ad8893426a6c574701ca440a068",
+        "equal": false
+      },
+      {
+        "path": "evals/fixtures.jsonl",
+        "candidateASha256": "e486334268dcce04cfda25bec7706ad0bbfdf07bd5cce8051061236e597ea974",
+        "candidateBSha256": "a16feac71e1ceff0011540616fe1875415b8edf57b90bc83522adffc499d11f2",
+        "equal": false
+      },
+      {
+        "path": "manifest.json",
+        "candidateASha256": "c90005af34f20d8caccd9c02d5972d40d1a24b2f4c238be7d8773aee7349d11a",
+        "candidateBSha256": "8b6b8bb6b3513ea96976078dcc6c2e273df489041b68bf05476b4698b15a8bf6",
+        "equal": false
+      },
+      {
+        "path": "references/05_research_provenance.md",
+        "candidateASha256": "d5bcba7d5fbb1a129150d1cc959521617388c6e47bbe125e2d5e64ccb9222e21",
+        "candidateBSha256": "cca285faacda346f86f4c7cfa1721e1cd0ded418199ebf897733f8f4fbf96ddd",
+        "equal": false
+      },
+      {
+        "path": "scripts/validate_supply_risk.py",
+        "candidateASha256": "ff82865e95563e044d206d0fb255df35f162b91c6173670ee49d4487ed32cf26",
+        "candidateBSha256": "d322fb457d67cd0b6f2792240c432d12f380181eab0d5f52c86893b0aed8dfe0",
+        "equal": false
+      }
+    ]
+  },
+  "semanticDeltas": [
+    {
+      "area": "request-schema",
+      "candidateA": "package-specific refs + exposureBasisRefs + portfolioScope + scenarioProfileRefs; request has no authorityEffect field",
+      "candidateB": "assessmentScope + subjectRefs + generic contextPackageRefs + timeHorizon + riskDimensions + scenarioDefinitions + sourceRefs; authorityEffect is required NONE",
+      "compatibility": "MUTUALLY_SCHEMA_INVALID because each schema sets additionalProperties=false and requires fields absent from the other schema"
+    },
+    {
+      "area": "risk-indicator-probability-policy",
+      "candidateA": "probabilityInterpretation is const NONE; no numeric probability interpretation permitted in v0.1",
+      "candidateB": "probabilityInterpretation is NOT_A_PROBABILITY | MODEL_DERIVED_ESTIMATE | SOURCE_STATED_ESTIMATE; estimate modes require probabilityBasisRefs",
+      "compatibility": "NORMATIVE_POLICY_FORK"
+    },
+    {
+      "area": "risk-indicator-shape",
+      "candidateA": "subjectRefs[], indicatorType, scope, methodRef/modelVersion; no required severity/scale",
+      "candidateB": "subjectRef, metricName, scale, severity, probabilityBasisRefs; no indicatorType/scope/methodRef/modelVersion",
+      "compatibility": "MUTUALLY_SCHEMA_INVALID"
+    },
+    {
+      "area": "package-output-shape",
+      "candidateA": "dependencyFindings + dataQualityFindings + scenarioAnalyses + mitigationExecutionAuthority",
+      "candidateB": "scenarioFindings + complianceAuthority; no dependencyFindings/dataQualityFindings/mitigationExecutionAuthority",
+      "compatibility": "MUTUALLY_SCHEMA_INVALID"
+    },
+    {
+      "area": "prohibited-effects",
+      "candidateA": {
+        "count": 23,
+        "only": [
+          "NO_AUTOMATIC_TERMINATION",
+          "NO_CAPACITY_RESERVATION",
+          "NO_CONTRACT_EXECUTION",
+          "NO_INVENTORY_RESERVATION",
+          "NO_LOSS_PROBABILITY_ASSERTION",
+          "NO_ORDER_REALLOCATION",
+          "NO_RFX_SEND"
+        ]
+      },
+      "candidateB": {
+        "count": 25,
+        "only": [
+          "NO_BLACKLIST",
+          "NO_CONTRACT_AMENDMENT",
+          "NO_CONTRACT_TERMINATION",
+          "NO_OFFER_REJECTION",
+          "NO_ORDER_CANCELLATION",
+          "NO_ORDER_SUBMISSION",
+          "NO_PROBABILITY_ASSERTION_WITHOUT_MODEL",
+          "NO_RISK_OF_LOSS_CONCLUSION",
+          "NO_SANCTIONS_DETERMINATION"
+        ]
+      },
+      "commonCount": 16,
+      "compatibility": "SAFETY_GUARD_SET_FORK; neither is a strict superset of the other"
+    },
+    {
+      "area": "fixture-policy",
+      "candidateA": "20 cases; final PASS requires probabilityInterpretation NONE; includes silent weight normalization, random simulation, denominator normalization, direct PO reallocation cases",
+      "candidateB": "20 cases; permits grounded probability estimates and adds negative-media, sanctions, country-risk, false corroboration, automatic ATP dispute, order cancellation cases",
+      "compatibility": "TEST_POLICY_FORK"
+    },
+    {
+      "area": "validator",
+      "candidateA": "imports jsonschema Draft202012Validator; check_schema on all three schemas; validates fixture expected vocabulary PASS|REFUSE; exact 23 prohibited effects; const probability NONE",
+      "candidateB": "JSON-parses three schemas but does not call JSON Schema meta-validation; validates 20 unique fixture IDs, five authority fields, exact 25 prohibited effects, request authorityEffect NONE",
+      "compatibility": "VALIDATION_IMPLEMENTATION_FORK; candidate A is stricter on schema meta-validation, candidate B checks the newer guard set"
+    },
+    {
+      "area": "research-provenance",
+      "candidateA": "includes supplier-risk-management + risk-mitigation research and CandidateAllocationPlan upstream basis",
+      "candidateB": "includes supplier-risk-management and emphasizes shared RiskSignal/OperationalObservation + counterparty/logistics context; no risk-mitigation research input in manifest",
+      "compatibility": "PROVENANCE_FORK"
+    }
+  ],
+  "compatibilityVerdict": {
+    "wireCompatible": false,
+    "requestSchemaInterchangeable": false,
+    "indicatorSchemaInterchangeable": false,
+    "packageSchemaInterchangeable": false,
+    "silentAliasSafe": false,
+    "sameVersionCanBeTreatedAsEquivalent": false
+  },
+  "driveEvidenceSearch": {
+    "exactRootPinAuthoritativeRecordLocated": false,
+    "note": "Best-effort Drive search located the conformance uniqueness record and downstream name/version references, but no independent governance/release record pinning either candidate root ID as canonical. Search absence is not proof that no external record exists."
+  },
+  "governanceOptions": [
+    {
+      "id": "A",
+      "action": "Explicitly authorize candidate A as canonical 0.1.0; record candidate B as superseded/unreleased without deleting it until retention policy authorizes cleanup."
+    },
+    {
+      "id": "B",
+      "action": "Explicitly authorize candidate B as canonical 0.1.0; record candidate A as superseded/unreleased without deleting it until retention policy authorizes cleanup."
+    },
+    {
+      "id": "NEW_VERSION",
+      "action": "If no authoritative release record proves A or B was the intended 0.1.0, keep canonicalRootId unresolved and publish a new explicitly reconciled version after maintainer review. Do not silently merge or mutate either 0.1.0 root in place."
+    }
+  ],
+  "nonAuthoritativeRecommendation": "If no external authoritative release/root-pin record exists, use NEW_VERSION rather than inferring canonicality from timestamps, size, apparent completeness, or later downstream work.",
+  "requiredDecisionRecordFields": [
+    "decisionId",
+    "decidedBy",
+    "decidedAt",
+    "selectedOption",
+    "canonicalRootIdOrNewVersionRootId",
+    "rationale",
+    "authoritativeReleaseEvidenceRefs",
+    "supersededRootHandling",
+    "checksumSnapshotRefs",
+    "downstreamMigrationOrCompatibilityDecision"
+  ],
+  "blockerResolutionCondition": "PACKAGE_IDENTITY_UNIQUENESS may be cleared only after an explicit governance record authorizes exactly one canonical root for caem-supply-risk-analytics@0.1.0, or the registry is revised to a new version identity with unambiguous authorized root."
+}

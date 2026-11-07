@@ -1,0 +1,98 @@
+[
+  {
+    "module": "AtomCore",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "IntentValidator",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "ProtocolConfigRegistry",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "ArbitrationCaseManager",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "ArbitrationAwardAuthority",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "EscrowVault",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "SettlementEngine",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "SettlementFeePolicy",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "AssetRegistry",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "DelegationManager",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "SessionExecutor",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "SessionExecutorFactory",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "ATPReceipt",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "ATPMetadataRegistry",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "TimeExecutor",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  },
+  {
+    "module": "SIN",
+    "creation": true,
+    "runtime": true,
+    "metadata": true
+  }
+]

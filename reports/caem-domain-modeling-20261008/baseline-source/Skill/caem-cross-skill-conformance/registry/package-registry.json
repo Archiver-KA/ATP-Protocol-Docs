@@ -1,0 +1,110 @@
+{
+  "registryVersion": "0.1.0",
+  "rootFolderId": "17S1xuA3bD5TGqJTclSIZjHVbZik2wXDg",
+  "identityRule": "PACKAGE_IDENTITY = authorized root ID + manifest name + manifest version; package name alone is insufficient",
+  "packageGroups": [
+    {
+      "name": "caem-commercial-shared",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "1rsNrUvwme0wOuG8hTQYOWESmvTuQ-TLf",
+      "manifestFileId": "1Uzyf-7No2ISOKZOf_Js0eJT_vESEAJ7-"
+    },
+    {
+      "name": "caem-market-intelligence",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "11BX1PPbkzhrPJi-694cc78mL_nM80w4e",
+      "manifestFileId": "19DZ2OjSRsNnFvOvMa4BtY8WKg6Wf00lA"
+    },
+    {
+      "name": "caem-counterparty-research",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "1eW87tkVsZwHWuuGJyyaCWNK3d7GTS3ON",
+      "manifestFileId": "1vg1JjTD6BYxy3Ip-J8OOuote6oe90GR9"
+    },
+    {
+      "name": "caem-sourcing-strategy",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "1dq3KV5tHu0m77-rY0Cv-WUbyIX5vYIt-",
+      "manifestFileId": "1l1gSttc1WLzPDAKyVVbxKcV8vKFpSYd2"
+    },
+    {
+      "name": "caem-negotiation-planner",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "1YTujz8O2WSH_kngN9j3YQcPiBDCuJn3D",
+      "manifestFileId": "1440e21XKUqon0Z-IrLRyUsBm7bVe0VOd"
+    },
+    {
+      "name": "caem-commercial-offer-analyzer",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "1U5EI7P6mhSEaef4L1e_fWjAZRhvALzCG",
+      "manifestFileId": "1TQP3wFpf5QQ9QsScYd59R6kiqf3-_2Wk"
+    },
+    {
+      "name": "caem-procurement-optimizer",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "1WTmsRMbNTB45SzGjjv639Pqfz-sd7bSZ",
+      "manifestFileId": "1FEgB0KkvGtzUmPYtgU21VzIZ81uDSFEE"
+    },
+    {
+      "name": "caem-logistics-observer",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "1vXI11NlPG-W4u5SyfEpv0b6NSZ-RoT_w",
+      "manifestFileId": "1kqykT9lrF3yhpTOgAIpiVHWNmsfIm03N"
+    },
+    {
+      "name": "caem-supply-risk-analytics",
+      "version": "0.1.0",
+      "status": "DUPLICATE_IDENTITY_BLOCKER",
+      "canonicalRootId": null,
+      "candidates": [
+        {
+          "rootId": "1EBonYBu0kqq8m_oawIi8NtmZukaMSNiX",
+          "manifestFileId": "1SfrtWpjmxiVhAXnjQWTLUbi26bp2ibve",
+          "manifestSizeBytes": 888,
+          "createdTime": "2026-08-14T09:43:11.120Z"
+        },
+        {
+          "rootId": "1rHke3CBtYCPsw-v1d5EocQGCZ572uscU",
+          "manifestFileId": "1hdndNwOmLxIagdxIE6JozujOgxiousfh",
+          "manifestSizeBytes": 833,
+          "createdTime": "2026-08-14T09:59:28.593Z"
+        }
+      ]
+    },
+    {
+      "name": "caem-b2b-engagement",
+      "version": "0.1.0",
+      "status": "UNIQUE",
+      "canonicalRootId": "18RtQnfceQksWIgIw_CpS2kHX3pwdIJst",
+      "manifestFileId": "1Fm1RLIVdiuGU_yiJtmO0eDCyQyh4nZej"
+    },
+    {
+      "name": "caem-dispute-assurance",
+      "version": "0.1.1",
+      "status": "UNIQUE",
+      "canonicalRootId": "11asTPdEo1aqh-YObE0i0A9NwsHhE6155",
+      "manifestFileId": "1MT4mVAID10AxaEiUzGK36UoNSdUAK-HS"
+    },
+    {
+      "name": "caem-atomizer",
+      "version": "0.2.0",
+      "status": "UNIQUE_WITH_WARNING",
+      "canonicalRootId": "14U-w8c8uy4UOqCmXYisRa6rOV_04GWqh",
+      "manifestFileId": "1GBbXGSiqcUtJjGwp6xJpF1KPe_EM9j3d",
+      "warning": "manifest does not currently pin atpVersion"
+    }
+  ],
+  "atp": {
+    "version": "1.0.0",
+    "runtimeVerified": false,
+    "note": "Version is pinned by architecture/packages; no deployed/code snapshot is verified by this static suite."
+  }
+}

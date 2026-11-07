@@ -1,0 +1,11 @@
+{
+  "id": "E1500_refund",
+  "description": "Full disputed refund still pays the selected whole-value fee",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.0,
+  "timeoutMs": 15000,
+  "querySha256": "6805e80d8f786478175bdf73cc7c543c77eba2579ef9a5f6eefa3b0e6786549b",
+  "statistics": "(:max-memory   18.30\n :memory       17.28\n :num-allocs   13554802\n :rlimit-count 13553\n :time         0.00)",
+  "expectationMet": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "E00_gross_bounds",
+  "description": "floor(value*share/BPS) is within escrow",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.109,
+  "timeoutMs": 15000,
+  "querySha256": "64049b51d98174b23b3705c54c7fd980f73304ad31491232d518005849fe3247",
+  "statistics": "(:added-eqs                       26\n :arith-eq-adapter                16\n :arith-bound-propagations-lp     11\n :arith-conflicts                 34\n :arith-diseq                     12\n :arith-fixed-eqs                 9\n :arith-grobner-calls             9\n :arith-horner-calls              2\n :arith-horner-conflicts          2\n :arith-horner-cross-nested-forms 12\n :arith-lower                     40\n :arith-make-feasible             84\n :arith-max-columns               20\n :arith-max-rows                  7\n :arith-nla-lemmas                8\n :arith-nla-propagate-eq          4\n :arith-nra-calls                 1\n :arith-patches                   4\n :arith-patches-success           4\n :arith-upper                     35\n :binary-propagations             10\n :conflicts                       15\n :decisions                       26\n :del-clause                      72\n :final-checks                    17\n :levelwise-calls                 10\n :max-memory                      18.30\n :memory                          17.64\n :minimized-lits                  1\n :mk-bool-var                     109\n :mk-clause                       85\n :mk-clause-binary                27\n :nlsat-conflicts                 4\n :nlsat-propagations              19\n :nlsat-stages                    4\n :num-allocs                      372295\n :num-checks                      1\n :propagations                    40\n :rlimit-count                    3067\n :time                            0.10)",
+  "expectationMet": true
+}

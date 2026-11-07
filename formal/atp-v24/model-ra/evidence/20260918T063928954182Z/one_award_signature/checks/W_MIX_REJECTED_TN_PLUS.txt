@@ -1,0 +1,1 @@
+-- specification (opening_enabled -> EF (last_cutoff_rejection & last_clock = 3))  is true

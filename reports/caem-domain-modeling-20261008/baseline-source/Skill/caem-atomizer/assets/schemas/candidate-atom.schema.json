@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidate-atom.schema.json",
+  "title": "CAEM Candidate Atom",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "obligorRef",
+    "obligeeRef",
+    "objectRef",
+    "quantity",
+    "consideration",
+    "time",
+    "authority",
+    "materializationStatus"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "obligorRef": {
+      "type": "string"
+    },
+    "obligeeRef": {
+      "type": "string"
+    },
+    "beneficiaryRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payerRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "objectRef": {
+      "type": "string"
+    },
+    "obligationType": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "NONE",
+            "EXACT",
+            "BOUNDED",
+            "FORMULA",
+            "METERED",
+            "UNKNOWN"
+          ]
+        },
+        "value": {},
+        "min": {},
+        "max": {},
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "formula": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "consideration": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "NONE",
+            "EXACT",
+            "BOUNDED",
+            "FORMULA",
+            "METERED",
+            "UNKNOWN"
+          ]
+        },
+        "value": {},
+        "min": {},
+        "max": {},
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "formula": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "notBefore": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "challengeUntil": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expiry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "UNKNOWN",
+            "DECLARED",
+            "VERIFIED"
+          ]
+        },
+        "requiredPrincipalRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "capability": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "acceptance": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true
+    },
+    "evidenceRequirementRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "materializationStatus": {
+      "enum": [
+        "CANDIDATE",
+        "BLOCKED",
+        "MATERIALIZABLE",
+        "NON_ATOM",
+        "REJECTED"
+      ]
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

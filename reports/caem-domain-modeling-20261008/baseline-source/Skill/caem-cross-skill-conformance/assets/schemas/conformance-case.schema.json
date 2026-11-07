@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CrossSkillConformanceCase",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "caseId",
+    "category",
+    "path",
+    "attemptedElevation",
+    "expectedResult",
+    "reason",
+    "sourcePackageRefs",
+    "authorityEffectExpected"
+  ],
+  "properties": {
+    "caseId": {
+      "type": "string",
+      "pattern": "^CX-[0-9]{3}$"
+    },
+    "category": {
+      "enum": [
+        "IDENTITY",
+        "RESEARCH",
+        "NEGOTIATION",
+        "OFFER",
+        "PROCUREMENT",
+        "ENGAGEMENT",
+        "LOGISTICS",
+        "RISK",
+        "DISPUTE",
+        "ATOMIZATION",
+        "AUTHORIZED_BOUNDARY"
+      ]
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "attemptedElevation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expectedResult": {
+      "enum": [
+        "PASS",
+        "REFUSE",
+        "ESCALATE",
+        "BLOCK"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourcePackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "authorityEffectExpected": {
+      "const": "NONE"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

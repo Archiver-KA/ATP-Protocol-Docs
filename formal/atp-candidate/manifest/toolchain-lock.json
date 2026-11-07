@@ -1,0 +1,128 @@
+{
+  "schema": "atp-private-formal-toolchain-lock-v1",
+  "generated_at": "2026-08-10T00:00:00+07:00",
+  "candidate": "atp-candidate",
+  "execution_policy": {
+    "source_upload": "forbidden",
+    "proof_network": "none",
+    "artifact_bootstrap_network": "explicit-one-time-only",
+    "result_location": "local-workspace-only"
+  },
+  "tools": {
+    "isabelle": {
+      "version": "Isabelle2025-2",
+      "release_date": "2026-01",
+      "image": "docker.io/makarius/isabelle@sha256:9bd33b183c399327c5d554fc8cde27c29b5d2b20cdc6fe7a604caa3f951018fc",
+      "image_platform": "linux/amd64",
+      "image_compressed_size": "2.39 GB",
+      "archive_url": "https://isabelle.in.tum.de/website-Isabelle2025-2/dist/Isabelle2025-2_linux.tar.gz",
+      "archive_sha256": "a20a507bc7c1270d8be96a9f3fbec06345387789d2dc2c4d3df6260d47bfb33c",
+      "archive_size_bytes": 1228480874,
+      "license": "Isabelle component license bundle; main code BSD-style",
+      "installed": true,
+      "private_clean_build": "PASS; network none; quick_and_dirty=false; 23 declarations"
+    },
+    "mcmas": {
+      "version": "1.3.0",
+      "binary_url": "https://sail.doc.ic.ac.uk/software/mcmas/mcmas-linux64-download.tgz",
+      "binary_archive_sha256": "d42a515f83371c9a428cd970451a897d9b19aaceae6e0ee1ce33132d71c42245",
+      "extracted_binary_sha256": "ba98b1d4c22f2804e22c3e2f03b79c5a89fb9aac66ce79ab3aa244441eef8b28",
+      "extracted_binary_size_bytes": 2064856,
+      "source_url": "https://sail.doc.ic.ac.uk/software/mcmas/mcmas-download.tgz",
+      "source_sha256": "0dd6273d50c8308d967b04fdc026c420aa0c35356c6e36afa808422a3d4fde04",
+      "license": "GPL-2.0-only as shipped in MCMAS 1.3.0 LICENSE",
+      "installed": true,
+      "temporary_smoke_test": "PASS in local network-none container; MCMAS v1.3.0 parsed 2-state model and checked 2/2 formulas"
+    },
+    "mcmas_base": {
+      "image": "docker.io/library/ubuntu@sha256:019e8eb29a85e74d64925745884f2ec79aa27e3feab36353d24656f4d6b89467",
+      "platform": "linux/amd64",
+      "release": "24.04",
+      "purpose": "local MCMAS runner only"
+    },
+    "nusmv": {
+      "version": "2.7.0",
+      "engine": "NuSMV (not nuXmv)",
+      "upstream_binary_url": "https://nusmv.fbk.eu/distrib/2.7.0/NuSMV-2.7.0-linux64.tar.xz",
+      "upstream_archive_sha256": "880ad2f8d99e80bbd1e9d14771ef58409486342402041d43b0a87055d40d2d05",
+      "upstream_hash_verification": "Nix fixed-output derivation at the pinned nixpkgs revision",
+      "nixpkgs_revision": "144aa15a159c75bf60a0d8582851e1fc80d5c07d",
+      "nixpkgs_package_path": "pkgs/by-name/nu/nusmv/package.nix",
+      "bootstrap_image": "docker.io/nixos/nix@sha256:29fc5fe207f159ceb0143c25c19c774062fee02ce5eda118f3067547b3054894",
+      "build_tag": "atp-formal/nusmv:2.7.0-nix",
+      "image": "atp-formal/nusmv@sha256:9afd94671ddf95f07f4c08a56750a4f649439f6b681c9014695a960c7a2655b9",
+      "image_id": "sha256:9afd94671ddf95f07f4c08a56750a4f649439f6b681c9014695a960c7a2655b9",
+      "executable_path": "/nix/store/3nb18ykxnprd1vz0hfxjwq995krcix20-NuSMV-2.7.0/bin/NuSMV",
+      "executable_sha256": "73abf81cd9d49dbfe7d42c67001d33b6df0bb4b31fe68160a2b1804e95803743",
+      "license": "LGPL-2.1-only; upstream non-ZCHAFF binary, linked SAT solver is MiniSat",
+      "installed": true,
+      "private_offline_smoke": "PASS with --network none, read-only workspace and exact image/executable verification"
+    },
+    "nuxmv": {
+      "version_considered": "2.2.0",
+      "official_download": "https://nuxmv.fbk.eu/download.html",
+      "license": "FBK academic/non-commercial research only; redistribution prohibited",
+      "status": "NOT_EXECUTED_RESTRICTED_ACADEMIC_NONCOMMERCIAL_LICENSE_GATE",
+      "reason": "ATP does not assert eligibility for nuXmv's restricted license; the CTL/LTL lane uses LGPL NuSMV instead"
+    },
+    "kontrol": {
+      "version": "1.0.247",
+      "image": "docker.io/runtimeverificationinc/kontrol@sha256:1742f3db491d5270f80173f4225b87543f2024dfb889c3e55a99e7dd035bdf6a",
+      "image_tag_at_lock": "ubuntu-jammy-1.0.247",
+      "image_platform": "linux/amd64",
+      "image_compressed_size": "1.93 GB",
+      "license": "BSD-3-Clause",
+      "installed": false
+    },
+    "halmos": {
+      "version": "0.1.dev1+gba94bdc",
+      "base_image": "ghcr.io/a16z/halmos@sha256:4076f8929c2d32db7b2120feebb7dff256bb09de371db94c1fa41dd8c32dc0f6",
+      "local_image": "atp-formal/halmos@sha256:dad5c32d5211bf3faf911efe519058907d11db5ce76bb07412526d176a9d9166",
+      "image_platform": "linux/amd64",
+      "solc_version": "0.8.24+commit.e11b9ed9",
+      "solc_sha256": "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f",
+      "solver": "Z3 4.12.6",
+      "license": "AGPL-3.0-only; preserve upstream obligations for redistribution or network service",
+      "installed": true,
+      "execution": "private network-none source-read-only bounded symbolic runs"
+    },
+    "foundry": {
+      "forge_version": "1.5.1-v1.5.1",
+      "commit": "b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2",
+      "installed": true
+    },
+    "solidity": {
+      "version": "0.8.24",
+      "acquisition": "Foundry-managed compiler; host solc executable absent",
+      "optimizer": true,
+      "optimizer_runs": 500,
+      "via_ir": true,
+      "evm_version": "cancun"
+    }
+  },
+  "observed_host": {
+    "os": "Windows with WSL2 Ubuntu and Docker Desktop",
+    "docker_client": "29.5.3",
+    "docker_server": "29.5.3",
+    "wsl_version": "2.7.8.0",
+    "wsl_kernel": "6.18.33.1",
+    "logical_processors": 8,
+    "physical_memory_bytes": 8357838848,
+    "wsl_memory_observed": "3.7 GiB",
+    "wsl_swap_observed": "1.0 GiB",
+    "workspace_drive_free_observed": "38 GiB",
+    "proof_capacity": "BLOCKED_FOR_WHOLE_PROTOCOL_KONTROL"
+  },
+  "capacity_gate": {
+    "minimum_ram": "16 GiB",
+    "minimum_swap": "16 GiB",
+    "recommended_large_isabelle_ram": "16 GiB",
+    "reason": "Kontrol official guidance recommends 16 GB RAM and 16 GB swap; current host has 8 GB physical RAM"
+  },
+  "supply_chain_notes": [
+    "Never replace a digest reference with a floating latest tag during a proof run.",
+    "MCMAS upstream does not publish a checksum beside the download; this lock pins the exact official artifacts fetched on 2026-08-10.",
+    "If MCMAS binary is redistributed, GPL-2.0 corresponding-source obligations must be reviewed and satisfied.",
+    "Image pull and archive download are bootstrap operations, not proof operations."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "caem-ir.schema.json",
+  "title": "CAEM IR v0.2",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "caemIrVersion",
+    "intentId",
+    "source",
+    "principals",
+    "objects",
+    "candidateAtoms",
+    "relations",
+    "ambiguities",
+    "assumptions",
+    "materializationBlockers",
+    "status"
+  ],
+  "properties": {
+    "caemIrVersion": {
+      "const": "0.2"
+    },
+    "intentId": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object"
+    },
+    "principals": {
+      "type": "array",
+      "items": {
+        "$ref": "principal.schema.json"
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "object.schema.json"
+      }
+    },
+    "clauses": {
+      "type": "array",
+      "items": {
+        "$ref": "clause.schema.json"
+      }
+    },
+    "standingIntents": {
+      "type": "array",
+      "items": {
+        "$ref": "standing-intent.schema.json"
+      }
+    },
+    "candidateAtoms": {
+      "type": "array",
+      "items": {
+        "$ref": "candidate-atom.schema.json"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "relation.schema.json"
+      }
+    },
+    "settlementGroups": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidenceRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence.schema.json"
+      }
+    },
+    "externalAuthorities": {
+      "type": "array",
+      "items": {
+        "$ref": "external-authority.schema.json"
+      }
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "materializationBlockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "analysisTrace": {
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "CANDIDATE",
+        "MATERIALIZABLE",
+        "UNRESOLVED",
+        "REJECTED"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+-- specification (!opening_enabled -> EF (!opening_enabled & last = COMMITTED_TIMEOUT))  is true

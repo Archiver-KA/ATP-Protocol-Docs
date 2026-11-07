@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clause.schema.json",
+  "title": "CAEM Clause",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "semanticClass",
+    "sourceRef"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "sourceRef": {
+      "type": "string"
+    },
+    "semanticClass": {
+      "enum": [
+        "EXECUTABLE_COMMITMENT",
+        "COMPOSITION_RULE",
+        "AUTHORITY_RULE",
+        "EVIDENCE_RULE",
+        "POLICY_CONSTRAINT",
+        "EXTERNAL_LEGAL_RULE",
+        "INFORMATIONAL"
+      ]
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "materiality": {
+      "enum": [
+        "MATERIAL",
+        "NON_MATERIAL",
+        "UNKNOWN"
+      ]
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

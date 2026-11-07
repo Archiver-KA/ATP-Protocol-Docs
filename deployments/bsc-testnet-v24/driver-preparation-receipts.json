@@ -1,0 +1,34 @@
+{
+  "status": "AUTHOR_READY_PREPARATION_ONLY",
+  "sourceHashes": {
+    "deploy_driver.py": "f0f76a1e8ba8edc049154d9909b8eb85d55fdd4ff1d750dfa4701b3851ca1556",
+    "test_deploy_driver.py": "f673c59a50f1ba8fcd8ed536e4a9c71d8de23c5f52539b91eb47036b943cb216",
+    "DEPLOY_DRIVER.md": "73ea19b338bdc786041d5de90a9efb3f8b0addf04247802bef38abed0707336b",
+    "verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "test-identity-plan.json": "cdfc295e3dbd2ed7580267ee5c7136bfef775a9d6737a7a8cb9c2d1d411e0c4b"
+  },
+  "validation": {
+    "command": "python -m unittest discover -s deployments/bsc-testnet-v24 -p test_deploy_driver.py -v",
+    "exitCode": 0,
+    "testsPassed": 23,
+    "scope": "Local fakes only, observed in this authoring session"
+  },
+  "actualSecretReads": 0,
+  "actualRpcCalls": 0,
+  "simulationsRun": 0,
+  "broadcastsRun": 0,
+  "signaturesProduced": 0,
+  "productionFilesChanged": false,
+  "runtimeLimits": [
+    "Actual Foundry artifact/staging schema compatibility pending simulation",
+    "Existing eth_account dependencies trusted at runtime",
+    "Cross-process signer nonce races need operator coordination",
+    "Protocol state/runtime/role-history/canary readback remains separate"
+  ],
+  "reviewFixes": [
+    "Complete receipt/transaction/block/index/membership consistency",
+    "Finalized and helper readback blocks checked again for canonical identity",
+    "Disable global RPC storage caching"
+  ],
+  "compilerOutputNote": "Unchanged build_info=true is proven by support20 to retain full compiler input/output/AST; actual staged simulation artifacts must be inspected before broadcast."
+}

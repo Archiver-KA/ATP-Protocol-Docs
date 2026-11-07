@@ -1,0 +1,1066 @@
+{
+  "reviewed_at_utc": "2026-09-18T03:52:53.524180+00:00",
+  "scope": "Current v2.4 R-A production source; fresh Slither plus manual detector and award/custody review. No independent audit certification or formal proof execution.",
+  "report": "audit/results/v2.4-ra-2026-09-18-slither.json",
+  "report_sha256": "9befb860a493fd6083a6e80a028ced358e353aab1be1769c9684cf6259ac8542",
+  "static_run": "audit/results/v2.4-ra-2026-09-18-static-run.json",
+  "static_run_sha256": "480fbed599a43e6c871545a41682e57d317c7636143f6585561d79b7a74539ab",
+  "raw_finding_count": 66,
+  "raw_severity_counts": {
+    "High": 8,
+    "Medium": 16,
+    "Low": 30,
+    "Informational": 12
+  },
+  "triage_status_counts": {
+    "False positive": 32,
+    "Accepted design": 20,
+    "Accepted legacy behavior": 2,
+    "Informational": 12
+  },
+  "confirmed_exploitable_findings_in_reviewed_scope": 0,
+  "untriaged_findings": 0,
+  "method": "Each current finding was checked against its production source and calling context. No old triage rationale was imported. Detector labels remain preserved separately from the manual disposition.",
+  "findings": [
+    {
+      "index": 0,
+      "id": "5d4e2caeef24c6865e5bfc483f862c8cd18896a4e35c7f402428a4636df1c7aa",
+      "detector": "arbitrary-send-erc20",
+      "raw_impact": "High",
+      "raw_confidence": "High",
+      "title": "EscrowVault.deposit(bytes32,bytes32,address,address,address,address,address,uint256) (src/settlement/EscrowVault.sol#106-160) uses arbitrary from in transferFrom: settlementToken.safeTransferFrom(payer,address(this),amount) (src/settlement/EscrowVault.sol#130)",
+      "status": "False positive",
+      "rationale": "The payer parameter is not publicly selectable at Vault. Deposit requires DEPOSITOR_ROLE and the exact immutable Core. Core admission binds payer to the immediate actor and root refund beneficiary before deposit; delegated creation also consumes the exact session. A token allowance alone cannot be pulled by an outsider.",
+      "reviewed_source": [
+        "src/settlement/EscrowVault.sol:115",
+        "src/core/IntentValidator.sol:229",
+        "src/core/AtomCore.sol:199"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "304bbd7714258759b1b4927dfe5376bda9f57af04b072797159023177bd9ad71",
+      "detector": "reentrancy-balance",
+      "raw_impact": "High",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in EscrowVault._transferExactIfNonZero(IERC20,address,uint256) (src/settlement/EscrowVault.sol#304-321):",
+      "status": "False positive",
+      "rationale": "These two reports identify the intentional before/after vault and recipient balance deltas. Every caller of this private payout helper (settle, claimFee, emergencyWithdrawExcess) is nonReentrant. Accounting/claim effects precede the transfer, and both deltas must equal the exact amount. Reentrant custody mutation is rejected; nonconforming token balance changes revert rather than authorize a larger payout.",
+      "reviewed_source": [
+        "src/settlement/EscrowVault.sol:174",
+        "src/settlement/EscrowVault.sol:216",
+        "src/settlement/EscrowVault.sol:237",
+        "src/settlement/EscrowVault.sol:304"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "669ece5f84085d7949b0270a2ee44018dfc0f7a47a3f5c52a3c0a56b96bbb963",
+      "detector": "reentrancy-balance",
+      "raw_impact": "High",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in EscrowVault.deposit(bytes32,bytes32,address,address,address,address,address,uint256) (src/settlement/EscrowVault.sol#106-160):",
+      "status": "False positive",
+      "rationale": "Deposit is guarded by nonReentrant and exact-Core/role authorization. Before/after payer and Vault balances are deliberately compared before recording a new escrow and increasing liabilities. Reads may observe an in-progress deposit but cannot consume it or change custody during the guarded call. A mismatch or insolvency reverts the token movement and all Core/delegation effects.",
+      "reviewed_source": [
+        "src/settlement/EscrowVault.sol:106",
+        "src/core/AtomCore.sol:199",
+        "src/core/AtomCore.sol:658"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "695e4db593ce8b2c9536777040ea0aa5ade2579e591ba1cde1473cfe3770d7e2",
+      "detector": "reentrancy-balance",
+      "raw_impact": "High",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in SessionExecutor.executeCreate(bytes,uint256) (src/delegation/SessionExecutor.sol#100-165):",
+      "status": "False positive",
+      "rationale": "executeCreate is operator-only and nonReentrant; sweepToRoot shares the guard. The target Core, session, payer, root, token, sole selector and approval amount are checked first. Approval is temporary and cleared after the Core call; the final balance delta must equal the exact approved value. Callback attempts cannot sweep or reuse this executor, and a bad delta reverts the complete create.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutor.sol:100",
+        "src/delegation/SessionExecutor.sol:130",
+        "src/delegation/SessionExecutor.sol:149",
+        "src/delegation/SessionExecutor.sol:168"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "80ed6875c0f6852ebd0ee0325105d9bb0f2e279efc85f581aa3897489d89f7c4",
+      "detector": "reentrancy-balance",
+      "raw_impact": "High",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in EscrowVault.deposit(bytes32,bytes32,address,address,address,address,address,uint256) (src/settlement/EscrowVault.sol#106-160):",
+      "status": "False positive",
+      "rationale": "Deposit is guarded by nonReentrant and exact-Core/role authorization. Before/after payer and Vault balances are deliberately compared before recording a new escrow and increasing liabilities. Reads may observe an in-progress deposit but cannot consume it or change custody during the guarded call. A mismatch or insolvency reverts the token movement and all Core/delegation effects.",
+      "reviewed_source": [
+        "src/settlement/EscrowVault.sol:106",
+        "src/core/AtomCore.sol:199",
+        "src/core/AtomCore.sol:658"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "dc73622754d4a25a7e0a55560d484d0791bc10ba5c931e4eed715c276346aaba",
+      "detector": "reentrancy-balance",
+      "raw_impact": "High",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in SessionExecutor.executeCreate(bytes,uint256) (src/delegation/SessionExecutor.sol#100-165):",
+      "status": "False positive",
+      "rationale": "executeCreate is operator-only and nonReentrant; sweepToRoot shares the guard. The target Core, session, payer, root, token, sole selector and approval amount are checked first. Approval is temporary and cleared after the Core call; the final balance delta must equal the exact approved value. Callback attempts cannot sweep or reuse this executor, and a bad delta reverts the complete create.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutor.sol:100",
+        "src/delegation/SessionExecutor.sol:130",
+        "src/delegation/SessionExecutor.sol:149",
+        "src/delegation/SessionExecutor.sol:168"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "dc78957f0ec4ab49eab81f039189fffa205d25335256e2c12c62fa7c2aeb6d63",
+      "detector": "reentrancy-balance",
+      "raw_impact": "High",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in SessionExecutor.executeCreate(bytes,uint256) (src/delegation/SessionExecutor.sol#100-165):",
+      "status": "False positive",
+      "rationale": "executeCreate is operator-only and nonReentrant; sweepToRoot shares the guard. The target Core, session, payer, root, token, sole selector and approval amount are checked first. Approval is temporary and cleared after the Core call; the final balance delta must equal the exact approved value. Callback attempts cannot sweep or reuse this executor, and a bad delta reverts the complete create.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutor.sol:100",
+        "src/delegation/SessionExecutor.sol:130",
+        "src/delegation/SessionExecutor.sol:149",
+        "src/delegation/SessionExecutor.sol:168"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "df5efb3625611a42810e0b90e6bf155415f46e1cd19e5efcdf596cf9643cebaf",
+      "detector": "reentrancy-balance",
+      "raw_impact": "High",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in EscrowVault._transferExactIfNonZero(IERC20,address,uint256) (src/settlement/EscrowVault.sol#304-321):",
+      "status": "False positive",
+      "rationale": "These two reports identify the intentional before/after vault and recipient balance deltas. Every caller of this private payout helper (settle, claimFee, emergencyWithdrawExcess) is nonReentrant. Accounting/claim effects precede the transfer, and both deltas must equal the exact amount. Reentrant custody mutation is rejected; nonconforming token balance changes revert rather than authorize a larger payout.",
+      "reviewed_source": [
+        "src/settlement/EscrowVault.sol:174",
+        "src/settlement/EscrowVault.sol:216",
+        "src/settlement/EscrowVault.sol:237",
+        "src/settlement/EscrowVault.sol:304"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "7128ba83cd86d7b709402dd2eb8ab29211ac94085de407d3d7b6ef429ebfe05a",
+      "detector": "incorrect-equality",
+      "raw_impact": "Medium",
+      "raw_confidence": "High",
+      "title": "AtomCore._setActiveDeadlines(AtomCore.Atom,uint64,uint64) (src/core/AtomCore.sol#736-751) uses a dangerous strict equality:",
+      "status": "False positive",
+      "rationale": "The flagged equality compares the snapshotted DisputeOpeningMode enum with EITHER_ROOT, not a mutable Ether balance or a timestamp equality. It conditionally checks that the full challenge + negotiation + 14-day horizon fits uint64. This validation cannot be bypassed by forcing value into a contract.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:736",
+        "src/core/IntentValidator.sol:315"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "1b644ad94cc08c5973741d135cde89c202fe973fceb4034558a72723bf928d54",
+      "detector": "reentrancy-no-eth",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in AtomCore.createAndEscrowWithSession(bytes32,ATPTypes.AtomIntent,ATPTypes.TimePolicy,ATPTypes.AssetPolicy,ATPTypes.ResolutionPolicy,bytes,bytes,bytes) (src/core/AtomCore.sol#199-246):",
+      "status": "False positive",
+      "rationale": "createAndEscrowWithSession is nonReentrant. Delegation is consumed before the creation commit so a later creation failure rolls the spend back; that ordering does not allow a second lifecycle mutation through callbacks. consumedIntent is set before escrow transfer inside _commitCreation. Configured asset/delegation modules are fixed in the admitted config.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:199",
+        "src/core/AtomCore.sol:243",
+        "src/core/AtomCore.sol:618"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "3e8736687cabd11a0d79f89d1949cab0b8599f6ac704c2a968a90a6557f3588b",
+      "detector": "reentrancy-no-eth",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in AtomCore._acceptRevision(bytes32,AtomCore.Atom,address) (src/core/AtomCore.sol#714-727):",
+      "status": "False positive",
+      "rationale": "All public paths to the reserve/accept helpers are nonReentrant: direct/session creation, original acceptance, and revision acceptance. AssetRegistry.reserve also requires the exact Core plus RESERVER_ROLE and has no external callback. Reentrant mutation through a malicious downstream module is blocked by the Core guard; intermediate views cannot authorize finalization. Reserve or activation failure rolls back both modules.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:248",
+        "src/core/AtomCore.sol:258",
+        "src/core/AtomCore.sol:305",
+        "src/core/AtomCore.sol:311",
+        "src/core/AtomCore.sol:928",
+        "src/asset/AssetRegistry.sol:151"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "7613312555eb506a7921d8c096c39b33f9e11438ac45da9dfec208339d965af8",
+      "detector": "reentrancy-no-eth",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in SessionExecutorFactory.createExecutor(bytes32,address,address,bytes32) (src/delegation/SessionExecutorFactory.sol#72-107):",
+      "status": "False positive",
+      "rationale": "The factory deploys a deterministic clone of its immutable, locally constructed SessionExecutor implementation. initialize only performs checks, storage writes and an event; it makes no external calls. Session readbacks use static calls, the root and predicted delegate are checked, and CREATE2 prevents duplicate deployment. No callback exists between clone initialization and mapping/event updates.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutorFactory.sol:39",
+        "src/delegation/SessionExecutorFactory.sol:72",
+        "src/delegation/SessionExecutor.sol:75"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "7748cbd22b526ba2062efbbadd24d8736627245aa33d2869733c4267387cf91b",
+      "detector": "reentrancy-no-eth",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in AtomCore.acceptOriginal(bytes32) (src/core/AtomCore.sol#248-256):",
+      "status": "False positive",
+      "rationale": "All public paths to the reserve/accept helpers are nonReentrant: direct/session creation, original acceptance, and revision acceptance. AssetRegistry.reserve also requires the exact Core plus RESERVER_ROLE and has no external callback. Reentrant mutation through a malicious downstream module is blocked by the Core guard; intermediate views cannot authorize finalization. Reserve or activation failure rolls back both modules.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:248",
+        "src/core/AtomCore.sol:258",
+        "src/core/AtomCore.sol:305",
+        "src/core/AtomCore.sol:311",
+        "src/core/AtomCore.sol:928",
+        "src/asset/AssetRegistry.sol:151"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "8c1c9ff67a2b63c9aeb82d312dd15b2541bae40f3faaa45ca1dc912a219dae85",
+      "detector": "reentrancy-no-eth",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in EscrowVault.deposit(bytes32,bytes32,address,address,address,address,address,uint256) (src/settlement/EscrowVault.sol#106-160):",
+      "status": "False positive",
+      "rationale": "Deposit is guarded by nonReentrant and exact-Core/role authorization. Before/after payer and Vault balances are deliberately compared before recording a new escrow and increasing liabilities. Reads may observe an in-progress deposit but cannot consume it or change custody during the guarded call. A mismatch or insolvency reverts the token movement and all Core/delegation effects.",
+      "reviewed_source": [
+        "src/settlement/EscrowVault.sol:106",
+        "src/core/AtomCore.sol:199",
+        "src/core/AtomCore.sol:658"
+      ]
+    },
+    {
+      "index": 14,
+      "id": "ae3f53e159a9f36cceb01f18fa05fb08436e95b2dfc60aad4fd0ffa383541e54",
+      "detector": "reentrancy-no-eth",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in AtomCore.acceptOriginalWithSession(bytes32,bytes32) (src/core/AtomCore.sol#258-274):",
+      "status": "False positive",
+      "rationale": "All public paths to the reserve/accept helpers are nonReentrant: direct/session creation, original acceptance, and revision acceptance. AssetRegistry.reserve also requires the exact Core plus RESERVER_ROLE and has no external callback. Reentrant mutation through a malicious downstream module is blocked by the Core guard; intermediate views cannot authorize finalization. Reserve or activation failure rolls back both modules.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:248",
+        "src/core/AtomCore.sol:258",
+        "src/core/AtomCore.sol:305",
+        "src/core/AtomCore.sol:311",
+        "src/core/AtomCore.sol:928",
+        "src/asset/AssetRegistry.sol:151"
+      ]
+    },
+    {
+      "index": 15,
+      "id": "b8df6b66d686e84f4bba85e0b9e6c9f536b7da5832c8177a274dda4ecb7e961e",
+      "detector": "reentrancy-no-eth",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in AtomCore.acceptRevisionWithSession(bytes32,bytes32) (src/core/AtomCore.sol#311-324):",
+      "status": "False positive",
+      "rationale": "All public paths to the reserve/accept helpers are nonReentrant: direct/session creation, original acceptance, and revision acceptance. AssetRegistry.reserve also requires the exact Core plus RESERVER_ROLE and has no external callback. Reentrant mutation through a malicious downstream module is blocked by the Core guard; intermediate views cannot authorize finalization. Reserve or activation failure rolls back both modules.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:248",
+        "src/core/AtomCore.sol:258",
+        "src/core/AtomCore.sol:305",
+        "src/core/AtomCore.sol:311",
+        "src/core/AtomCore.sol:928",
+        "src/asset/AssetRegistry.sol:151"
+      ]
+    },
+    {
+      "index": 16,
+      "id": "d2aa1f82f6aba513d5025c596044a4b13de116a3037c72e89706ed3d16a23ac2",
+      "detector": "reentrancy-no-eth",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in AtomCore._reserveAsset(bytes32,AtomCore.Atom) (src/core/AtomCore.sol#928-941):",
+      "status": "False positive",
+      "rationale": "All public paths to the reserve/accept helpers are nonReentrant: direct/session creation, original acceptance, and revision acceptance. AssetRegistry.reserve also requires the exact Core plus RESERVER_ROLE and has no external callback. Reentrant mutation through a malicious downstream module is blocked by the Core guard; intermediate views cannot authorize finalization. Reserve or activation failure rolls back both modules.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:248",
+        "src/core/AtomCore.sol:258",
+        "src/core/AtomCore.sol:305",
+        "src/core/AtomCore.sol:311",
+        "src/core/AtomCore.sol:928",
+        "src/asset/AssetRegistry.sol:151"
+      ]
+    },
+    {
+      "index": 17,
+      "id": "556b5211b21d2bc0283641297894104ff9bd9f19fd760751c5162b239314c21c",
+      "detector": "uninitialized-local",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "SettlementEngine._validateFinalizationRoute(IAtomCore.FinalizationRoute,ATPTypes.TerminalOutcome).valid (src/settlement/SettlementEngine.sol#243) is a local variable never initialized",
+      "status": "False positive",
+      "rationale": "The default false bool is deliberate fail-closed behavior. Each supported finalization route assigns an outcome predicate; NONE or an unmatched route retains false and reverts. Route 9 is explicitly included by _isDisputeRoute and allows only RELEASE/REFUND/SPLIT.",
+      "reviewed_source": [
+        "src/settlement/SettlementEngine.sol:239",
+        "src/settlement/SettlementEngine.sol:262"
+      ]
+    },
+    {
+      "index": 18,
+      "id": "5e7676b4d568dfbbb58f928aeaec255cbdfa80d95d48ab35478fb43d18d9b15b",
+      "detector": "uninitialized-local",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "ArbitrationCaseManager.submitFilingNotice(bytes32,bytes32).traceKind (src/resolution/ArbitrationCaseManager.sol#356) is a local variable never initialized",
+      "status": "False positive",
+      "rationale": "Both authorized branches assign traceKind before its first use. Buyer and Seller are mutually exclusive distinct roots, and the third branch reverts. The default NONE value cannot reach _appendTrace.",
+      "reviewed_source": [
+        "src/resolution/ArbitrationCaseManager.sol:351"
+      ]
+    },
+    {
+      "index": 19,
+      "id": "a26c1c5ca5c39d40a15859b53437100d308084a99b29f7ec07f5535a56736952",
+      "detector": "uninitialized-local",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "DelegationManager.validateAndConsume(bytes32,address,address,ATPTypes.DelegatedAction).periodIndex (src/delegation/DelegationManager.sol#328) is a local variable never initialized",
+      "status": "Accepted design",
+      "rationale": "Period index and next spend are assigned before storage use whenever maxPerPeriod is enabled. When the cap is disabled they intentionally remain Solidity zero defaults and are emitted as zero observations; no disabled-cap spend bucket is written. Term validation couples nonzero cap to nonzero periodSeconds.",
+      "reviewed_source": [
+        "src/delegation/DelegationManager.sol:328",
+        "src/delegation/DelegationManager.sol:351",
+        "src/delegation/DelegationManager.sol:427"
+      ]
+    },
+    {
+      "index": 20,
+      "id": "d171b80bda78a5d5954854b925107a36f4f31d177d4819cc949542f5bc247741",
+      "detector": "uninitialized-local",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "SettlementFeePolicy.snapshot(address).totalFeeBps (src/settlement/SettlementFeePolicy.sol#118) is a local variable never initialized",
+      "status": "False positive",
+      "rationale": "SIN and enabled stablecoin branches assign both feeClass and totalFeeBps. Unsupported tokens revert. Neither zero default can enter a returned snapshot, and dispute/self-settlement fees remain fixed 1500/500 bps.",
+      "reviewed_source": [
+        "src/settlement/SettlementFeePolicy.sol:116"
+      ]
+    },
+    {
+      "index": 21,
+      "id": "e13deb7471d600e7d6e6bce9daef45ed1ac75034c41f14081bd24fa3202a9b55",
+      "detector": "uninitialized-local",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "DelegationManager.validateAndConsume(bytes32,address,address,ATPTypes.DelegatedAction).nextPeriodSpend (src/delegation/DelegationManager.sol#329) is a local variable never initialized",
+      "status": "Accepted design",
+      "rationale": "Period index and next spend are assigned before storage use whenever maxPerPeriod is enabled. When the cap is disabled they intentionally remain Solidity zero defaults and are emitted as zero observations; no disabled-cap spend bucket is written. Term validation couples nonzero cap to nonzero periodSeconds.",
+      "reviewed_source": [
+        "src/delegation/DelegationManager.sol:328",
+        "src/delegation/DelegationManager.sol:351",
+        "src/delegation/DelegationManager.sol:427"
+      ]
+    },
+    {
+      "index": 22,
+      "id": "f7a2f1f9170373eeca66cb4ebaf6a4fe7e47eda5c979de09ecf6eaa445e9009f",
+      "detector": "uninitialized-local",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "SettlementFeePolicy.snapshot(address).feeClass (src/settlement/SettlementFeePolicy.sol#117) is a local variable never initialized",
+      "status": "False positive",
+      "rationale": "SIN and enabled stablecoin branches assign both feeClass and totalFeeBps. Unsupported tokens revert. Neither zero default can enter a returned snapshot, and dispute/self-settlement fees remain fixed 1500/500 bps.",
+      "reviewed_source": [
+        "src/settlement/SettlementFeePolicy.sol:116"
+      ]
+    },
+    {
+      "index": 23,
+      "id": "ee6513bb740d5f1387f00f357d84d2447df4c049518b5f223fc76d94bfd271e9",
+      "detector": "unused-return",
+      "raw_impact": "Medium",
+      "raw_confidence": "Medium",
+      "title": "AtomCore.executeTimeout(bytes32) (src/core/AtomCore.sol#456-494) ignores return value by manager.advanceCase(atomId) (src/core/AtomCore.sol#489)",
+      "status": "Accepted design",
+      "rationale": "The only successful advanceCase transition is NEGOTIATION to ARBITRATION; every other phase/time reverts. Core intentionally returns false (nonterminal) after a successful call and does not need to branch on the known phase enum. The 14-day award milestone is not an automatic settlement timeout.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:486",
+        "src/resolution/ArbitrationCaseManager.sol:317"
+      ]
+    },
+    {
+      "index": 24,
+      "id": "57b8e64beaf0ec25e6f1f216f333c5fba2b8a06335340ba1f26a2f8c72cbd400",
+      "detector": "calls-loop",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ArbitrationCaseManager._validateActorSet(address,address) (src/resolution/ArbitrationCaseManager.sol#691-705) has external calls inside a loop: member = authority.memberAt(i) (src/resolution/ArbitrationCaseManager.sol#702)",
+      "status": "Accepted design",
+      "rationale": "The loops have a fixed bound of exactly three static member readbacks from the configured award authority, not an attacker-sized collection. The production authority stores immutable members and has no external call in memberAt. Admission and case opening reject a root that equals any committee member. An arbitrary incompatible governance-selected module remains a configuration trust violation, not an unbounded-loop path.",
+      "reviewed_source": [
+        "src/core/IntentValidator.sol:351",
+        "src/resolution/ArbitrationCaseManager.sol:691",
+        "src/resolution/ArbitrationAwardAuthority.sol:63"
+      ]
+    },
+    {
+      "index": 25,
+      "id": "91f422771ec0505de53d13736fb5b5caf73bb4336be554ad18f8bea5b6158cb2",
+      "detector": "calls-loop",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "IntentValidator._isAuthoritySetValid(address,address,ATPTypes.AuthorityProfile) (src/core/IntentValidator.sol#351-376) has external calls inside a loop: member = committee.memberAt(i) (src/core/IntentValidator.sol#372)",
+      "status": "Accepted design",
+      "rationale": "The loops have a fixed bound of exactly three static member readbacks from the configured award authority, not an attacker-sized collection. The production authority stores immutable members and has no external call in memberAt. Admission and case opening reject a root that equals any committee member. An arbitrary incompatible governance-selected module remains a configuration trust violation, not an unbounded-loop path.",
+      "reviewed_source": [
+        "src/core/IntentValidator.sol:351",
+        "src/resolution/ArbitrationCaseManager.sol:691",
+        "src/resolution/ArbitrationAwardAuthority.sol:63"
+      ]
+    },
+    {
+      "index": 26,
+      "id": "ca7104261119625c10e24f0c4885802c52defe457451bafcc556e0b15bd5ef34",
+      "detector": "calls-loop",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "IntentValidator._isAuthoritySetValid(address,address,ATPTypes.AuthorityProfile) (src/core/IntentValidator.sol#351-376) has external calls inside a loop: member = committee.memberAt(i) (src/core/IntentValidator.sol#372)",
+      "status": "Accepted design",
+      "rationale": "The loops have a fixed bound of exactly three static member readbacks from the configured award authority, not an attacker-sized collection. The production authority stores immutable members and has no external call in memberAt. Admission and case opening reject a root that equals any committee member. An arbitrary incompatible governance-selected module remains a configuration trust violation, not an unbounded-loop path.",
+      "reviewed_source": [
+        "src/core/IntentValidator.sol:351",
+        "src/resolution/ArbitrationCaseManager.sol:691",
+        "src/resolution/ArbitrationAwardAuthority.sol:63"
+      ]
+    },
+    {
+      "index": 27,
+      "id": "ef3f1685f946d1b9e6608028b168ef7db41ed9ca5d4f45de417a1a82c0c67986",
+      "detector": "calls-loop",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "TimeExecutor.executeBatch(bytes32[]) (src/automation/TimeExecutor.sol#45-63) has external calls inside a loop: finalized = atomCore.executeTimeout(atomId) (src/automation/TimeExecutor.sol#55-61)",
+      "status": "Accepted design",
+      "rationale": "Caller-sized batching is intentional and each Core attempt uses try/catch. Ordinary per-item failures cannot erase neighboring successes. A caller must size a batch to available gas; an out-of-gas batch can be retried as individual permissionless execute calls. The wrapper stores no custody or mandatory-progress state.",
+      "reviewed_source": [
+        "src/automation/TimeExecutor.sol:37",
+        "src/automation/TimeExecutor.sol:45"
+      ]
+    },
+    {
+      "index": 28,
+      "id": "23f9f3c7f5c8b12d148e4f9b5c59b7f2fc6480d2eea31b8b4d9a8755677fdd79",
+      "detector": "reentrancy-benign",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in EscrowVault.deposit(bytes32,bytes32,address,address,address,address,address,uint256) (src/settlement/EscrowVault.sol#106-160):",
+      "status": "False positive",
+      "rationale": "Deposit is guarded by nonReentrant and exact-Core/role authorization. Before/after payer and Vault balances are deliberately compared before recording a new escrow and increasing liabilities. Reads may observe an in-progress deposit but cannot consume it or change custody during the guarded call. A mismatch or insolvency reverts the token movement and all Core/delegation effects.",
+      "reviewed_source": [
+        "src/settlement/EscrowVault.sol:106",
+        "src/core/AtomCore.sol:199",
+        "src/core/AtomCore.sol:658"
+      ]
+    },
+    {
+      "index": 29,
+      "id": "015795036af7866d7ee48911bfef1f3b8d3538df26fe9943afd7e9c953f09756",
+      "detector": "reentrancy-events",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in TimeExecutor.execute(bytes32) (src/automation/TimeExecutor.sol#37-40):",
+      "status": "Accepted design",
+      "rationale": "Timeout result events intentionally follow the Core attempt and report its outcome. TimeExecutor holds no value or authorization state; the production Core guards lifecycle entrypoints against reentrancy. A nested wrapper attempt can at most produce its own attributed failure result. Consumers must use Core finality and the finalized flag rather than infer settlement from event order alone.",
+      "reviewed_source": [
+        "src/automation/TimeExecutor.sol:37",
+        "src/automation/TimeExecutor.sol:45",
+        "src/core/AtomCore.sol:456"
+      ]
+    },
+    {
+      "index": 30,
+      "id": "4be50f1fcd1a7a78f3db3245ec0cd1cddbc0101fc4d7206a919288a7b3c11634",
+      "detector": "reentrancy-events",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in SessionExecutorFactory.createExecutor(bytes32,address,address,bytes32) (src/delegation/SessionExecutorFactory.sol#72-107):",
+      "status": "False positive",
+      "rationale": "The factory deploys a deterministic clone of its immutable, locally constructed SessionExecutor implementation. initialize only performs checks, storage writes and an event; it makes no external calls. Session readbacks use static calls, the root and predicted delegate are checked, and CREATE2 prevents duplicate deployment. No callback exists between clone initialization and mapping/event updates.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutorFactory.sol:39",
+        "src/delegation/SessionExecutorFactory.sol:72",
+        "src/delegation/SessionExecutor.sol:75"
+      ]
+    },
+    {
+      "index": 31,
+      "id": "a2e1a31b7a2308c942d98175f4572be08bf1edd16a7c2a5091343a01b9bbc615",
+      "detector": "reentrancy-events",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "Reentrancy in TimeExecutor.executeBatch(bytes32[]) (src/automation/TimeExecutor.sol#45-63):",
+      "status": "Accepted design",
+      "rationale": "Timeout result events intentionally follow the Core attempt and report its outcome. TimeExecutor holds no value or authorization state; the production Core guards lifecycle entrypoints against reentrancy. A nested wrapper attempt can at most produce its own attributed failure result. Consumers must use Core finality and the finalized flag rather than infer settlement from event order alone.",
+      "reviewed_source": [
+        "src/automation/TimeExecutor.sol:37",
+        "src/automation/TimeExecutor.sol:45",
+        "src/core/AtomCore.sol:456"
+      ]
+    },
+    {
+      "index": 32,
+      "id": "01d3cce67b9fdb454d8f4791a3bcb362c1fe1ffc8ee7ae2f5c9599b024a39ab2",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore.isValidResolutionDecision(bytes32,ATPTypes.SettlementDecision) (src/core/AtomCore.sol#536-543) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "The reported expression is a consumed-intent/state predicate plus a view-only decision preflight. It is not a timestamp-dependent source of authority or randomness. Actual timing gates reside in the Core/ACM execution functions.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:536",
+        "src/core/AtomCore.sol:888"
+      ]
+    },
+    {
+      "index": 33,
+      "id": "1adf755e70a2b0348a3cf220f327556b74a6e62eb0956f725ccd9f09746e5b0f",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ATPMetadataRegistry.publish(bytes32,uint64,IATPMetadataRegistry.MetadataInput) (src/metadata/ATPMetadataRegistry.sol#92-153) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "These are explicit overflow guards for narrowing timestamps/deadlines to uint64. Values above the supported horizon revert; there is no equality lottery or attacker-controlled payout derived from small timestamp variation. Metadata timestamp failure is outside settlement.",
+      "reviewed_source": [
+        "src/metadata/ATPMetadataRegistry.sol:116",
+        "src/core/IntentValidator.sol:315",
+        "src/core/AtomCore.sol:968",
+        "src/resolution/ArbitrationCaseManager.sol:914"
+      ]
+    },
+    {
+      "index": 34,
+      "id": "1c0e01947664f07f321ebd80f41d167ad65546830e467add018ecf2a9cffd486",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "IntentValidator._validateLifecycleHorizon(ATPTypes.TimePolicy,ATPTypes.ResolutionPolicy) (src/core/IntentValidator.sol#315-326) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "These are explicit overflow guards for narrowing timestamps/deadlines to uint64. Values above the supported horizon revert; there is no equality lottery or attacker-controlled payout derived from small timestamp variation. Metadata timestamp failure is outside settlement.",
+      "reviewed_source": [
+        "src/metadata/ATPMetadataRegistry.sol:116",
+        "src/core/IntentValidator.sol:315",
+        "src/core/AtomCore.sol:968",
+        "src/resolution/ArbitrationCaseManager.sol:914"
+      ]
+    },
+    {
+      "index": 35,
+      "id": "23968a00710ca808d15d00e01352105d047783eec00a02850c7542ce89173eea",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore.proposeRevisionWithSession(bytes32,bytes32,ATPTypes.RevisionTerms) (src/core/AtomCore.sol#285-303) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Revision deadlines are deliberate chain-clock terms. Core rejects an already expired proposal, bounds its effective deadline by the stored reacceptance window, and enforces the session proposal floor before consuming delegated authority. Timestamp comparison determines eligibility, not economic allocation or identity.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:285",
+        "src/core/AtomCore.sol:693"
+      ]
+    },
+    {
+      "index": 36,
+      "id": "280bc24e688d3184ec7b41b8c5e9da97d0d45d09659ad05e0414dd398334ce28",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ArbitrationCaseManager.validateRootEligibility(ATPTypes.AtomIntent,bytes,bytes) (src/resolution/ArbitrationCaseManager.sol#545-566) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Root capability proofs and creation intents expire at block.timestamp >= intentDeadline. This is the intended exclusive signature-validity boundary; no token value or signer identity is derived from timestamp. Block inclusion around a deadline remains a chain-clock assumption.",
+      "reviewed_source": [
+        "src/resolution/ArbitrationCaseManager.sol:545",
+        "src/core/IntentValidator.sol:215"
+      ]
+    },
+    {
+      "index": 37,
+      "id": "2e3f6c85dd5d926125d471d92def6d9b27e4ff9cc4dd2ca3ec2183bcf83dc31a",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore._addDuration(uint256,uint64) (src/core/AtomCore.sol#968-974) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "These are explicit overflow guards for narrowing timestamps/deadlines to uint64. Values above the supported horizon revert; there is no equality lottery or attacker-controlled payout derived from small timestamp variation. Metadata timestamp failure is outside settlement.",
+      "reviewed_source": [
+        "src/metadata/ATPMetadataRegistry.sol:116",
+        "src/core/IntentValidator.sol:315",
+        "src/core/AtomCore.sol:968",
+        "src/resolution/ArbitrationCaseManager.sol:914"
+      ]
+    },
+    {
+      "index": 38,
+      "id": "3d19040ffb38da70822f5cb09f647842fd137308cdc344e22062dd953d6e8ee7",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "IntentValidator._validateCommon(ATPTypes.AtomIntent,ATPTypes.TimePolicy,ATPTypes.AssetPolicy,ATPTypes.ResolutionPolicy,ATPTypes.FeeSnapshot,address) (src/core/IntentValidator.sol#215-247) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Root capability proofs and creation intents expire at block.timestamp >= intentDeadline. This is the intended exclusive signature-validity boundary; no token value or signer identity is derived from timestamp. Block inclusion around a deadline remains a chain-clock assumption.",
+      "reviewed_source": [
+        "src/resolution/ArbitrationCaseManager.sol:545",
+        "src/core/IntentValidator.sol:215"
+      ]
+    },
+    {
+      "index": 39,
+      "id": "49ffb0729d81d668799e62ac0c67ec441825a3f21c028db1c93577480bd46596",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ArbitrationCaseManager._timestamp() (src/resolution/ArbitrationCaseManager.sol#914-917) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "These are explicit overflow guards for narrowing timestamps/deadlines to uint64. Values above the supported horizon revert; there is no equality lottery or attacker-controlled payout derived from small timestamp variation. Metadata timestamp failure is outside settlement.",
+      "reviewed_source": [
+        "src/metadata/ATPMetadataRegistry.sol:116",
+        "src/core/IntentValidator.sol:315",
+        "src/core/AtomCore.sol:968",
+        "src/resolution/ArbitrationCaseManager.sol:914"
+      ]
+    },
+    {
+      "index": 40,
+      "id": "5d4877b7bacd479725b35ef558a927a2356a3f264e2a9babd89795286de4e188",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore._requireBefore(uint64) (src/core/AtomCore.sol#960-962) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Before-deadline actions reject at equality, while timeout actions reject only before the deadline. The paired comparisons deliberately cover the boundary without a gap. They are time gates on previously committed lifecycle terms, not randomness.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:960",
+        "src/core/AtomCore.sol:964"
+      ]
+    },
+    {
+      "index": 41,
+      "id": "6056d7c40121a8e92448a2d2ee961ee2efb16e88e06b104cb62abaa85d9a1eea",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "DelegationManager._validateTerms(ATPTypes.DelegationTerms) (src/delegation/DelegationManager.sol#411-479) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Timestamp-limited delegation must start with a future validUntil and becomes inactive at equality. Revocation, root epoch and one-shot checks remain independent. This is an intentional expiry policy; transaction inclusion timing is the remaining chain-clock assumption.",
+      "reviewed_source": [
+        "src/delegation/DelegationManager.sol:459",
+        "src/delegation/DelegationManager.sol:523"
+      ]
+    },
+    {
+      "index": 42,
+      "id": "6511f78d959d0b20f32a7d5100ab1dd6fe25adf15e44dc46529826635899179d",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore._requireAtOrAfter(uint64) (src/core/AtomCore.sol#964-966) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Before-deadline actions reject at equality, while timeout actions reject only before the deadline. The paired comparisons deliberately cover the boundary without a gap. They are time gates on previously committed lifecycle terms, not randomness.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:960",
+        "src/core/AtomCore.sol:964"
+      ]
+    },
+    {
+      "index": 43,
+      "id": "6993aeb539dfbf655a9534c03b2ee41b39cdd73a80f13128210708216e4d5540",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "DelegationManager._isActive(DelegationManager.Session) (src/delegation/DelegationManager.sol#523-534) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Timestamp-limited delegation must start with a future validUntil and becomes inactive at equality. Revocation, root epoch and one-shot checks remain independent. This is an intentional expiry policy; transaction inclusion timing is the remaining chain-clock assumption.",
+      "reviewed_source": [
+        "src/delegation/DelegationManager.sol:459",
+        "src/delegation/DelegationManager.sol:523"
+      ]
+    },
+    {
+      "index": 44,
+      "id": "8104a1355b692e6df2feb86ce05adbcdf6121a33d395fbbce1e2acbef34056e2",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ArbitrationCaseManager.advanceCase(bytes32) (src/resolution/ArbitrationCaseManager.sol#317-333) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "The single procedural advance succeeds at Tn or later and never resets the original Tn/Tf. It is permissionless and does not settle funds; the award path can perform this same transition automatically after eligibility.",
+      "reviewed_source": [
+        "src/resolution/ArbitrationCaseManager.sol:317",
+        "src/resolution/ArbitrationCaseManager.sol:501"
+      ]
+    },
+    {
+      "index": 45,
+      "id": "868598a936873e289fb8a87dbf0a59344e0a16229e0db14d2567d44a5db366c7",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore._proposeRevision(bytes32,AtomCore.Atom,ATPTypes.RevisionTerms,address) (src/core/AtomCore.sol#693-712) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Revision deadlines are deliberate chain-clock terms. Core rejects an already expired proposal, bounds its effective deadline by the stored reacceptance window, and enforces the session proposal floor before consuming delegated authority. Timestamp comparison determines eligibility, not economic allocation or identity.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:285",
+        "src/core/AtomCore.sol:693"
+      ]
+    },
+    {
+      "index": 46,
+      "id": "894f6041390d5fa306dfc04449c5cf9d52bd854f06f78c0fe5a235b5ad305e45",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ResolutionManager._openDecidableCase(bytes32) (src/resolution/ResolutionManager.sol#242-250) uses timestamp for comparisons",
+      "status": "Accepted legacy behavior",
+      "rationale": "The deprecated ResolutionManager requires a future deadline at opening and rejects decision recording at/after it. Its clock policy is deliberate. The current Core/config route uses ArbitrationCaseManager and has no route consuming this legacy manager, so these checks cannot bypass R-A award timing.",
+      "reviewed_source": [
+        "src/resolution/ResolutionManager.sol:96",
+        "src/resolution/ResolutionManager.sol:242",
+        "src/core/AtomCore.sol:497"
+      ]
+    },
+    {
+      "index": 47,
+      "id": "acda5d55e7ec5d8761dfce917329fb3694f2c569a60f222f675c752989c69a50",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ArbitrationCaseManager._addDuration(uint64,uint64) (src/resolution/ArbitrationCaseManager.sol#919-923) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "These are explicit overflow guards for narrowing timestamps/deadlines to uint64. Values above the supported horizon revert; there is no equality lottery or attacker-controlled payout derived from small timestamp variation. Metadata timestamp failure is outside settlement.",
+      "reviewed_source": [
+        "src/metadata/ATPMetadataRegistry.sol:116",
+        "src/core/IntentValidator.sol:315",
+        "src/core/AtomCore.sol:968",
+        "src/resolution/ArbitrationCaseManager.sol:914"
+      ]
+    },
+    {
+      "index": 48,
+      "id": "afcf26240b3d05899dbd96cc1615e77d964499586abfb62c9903e383fbdf5cd1",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ArbitrationCaseManager.consumeAwardDecision(bytes32,ATPTypes.SettlementDecision,bytes32,bytes32,uint64,bytes,address) (src/resolution/ArbitrationCaseManager.sol#475-541) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "Award execution deliberately permits block.timestamp >= fixed awardEligibleAt and requires block.timestamp < signed validUntil. awardEligibleAt is set once to negotiationDeadline + 14 days. Filing/attestation cannot reset it or veto execution; no root signature is required. Small block-time/inclusion uncertainty at a boundary remains inherent in the chosen clock.",
+      "reviewed_source": [
+        "src/resolution/ArbitrationCaseManager.sol:264",
+        "src/resolution/ArbitrationCaseManager.sol:475"
+      ]
+    },
+    {
+      "index": 49,
+      "id": "c55528c999cb7db2d879f7affbc1be6287da4fbaf780199126ec487ebb5b8aa8",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ResolutionManager.openCase(bytes32,address,address,uint64) (src/resolution/ResolutionManager.sol#96-119) uses timestamp for comparisons",
+      "status": "Accepted legacy behavior",
+      "rationale": "The deprecated ResolutionManager requires a future deadline at opening and rejects decision recording at/after it. Its clock policy is deliberate. The current Core/config route uses ArbitrationCaseManager and has no route consuming this legacy manager, so these checks cannot bypass R-A award timing.",
+      "reviewed_source": [
+        "src/resolution/ResolutionManager.sol:96",
+        "src/resolution/ResolutionManager.sol:242",
+        "src/core/AtomCore.sol:497"
+      ]
+    },
+    {
+      "index": 50,
+      "id": "c85ae658a18c769a620f8f2ec5a97152e161642107bba3bdd1a1614edea8328a",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore._setActiveDeadlines(AtomCore.Atom,uint64,uint64) (src/core/AtomCore.sol#736-751) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "The flagged equality compares the snapshotted DisputeOpeningMode enum with EITHER_ROOT, not a mutable Ether balance or a timestamp equality. It conditionally checks that the full challenge + negotiation + 14-day horizon fits uint64. This validation cannot be bypassed by forcing value into a contract.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:736",
+        "src/core/IntentValidator.sol:315"
+      ]
+    },
+    {
+      "index": 51,
+      "id": "d0e815c44f84f00409ff1590f679e65e7e56f755e6c1f977d365948f113acbff",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "ArbitrationCaseManager.consumeConsensusDecision(bytes32,IArbitrationCaseManager.ConsensusRoute,ATPTypes.SettlementDecision,bytes32,bytes32,uint64,IArbitrationCaseManager.SignerSignature,IArbitrationCaseManager.SignerSignature,address) (src/resolution/ArbitrationCaseManager.sol#399-473) uses timestamp for comparisons",
+      "status": "Accepted design",
+      "rationale": "R-A intentionally closes SINERA_BUYER and SINERA_SELLER at Tn, regardless of stale stored phase. BUYER_SELLER remains available, and every approval expires at its signed validUntil. The cutoff is checked before signature consumption and cannot be deferred by skipping advanceCase.",
+      "reviewed_source": [
+        "src/resolution/ArbitrationCaseManager.sol:399"
+      ]
+    },
+    {
+      "index": 52,
+      "id": "d3f0e718be2a1d50d578462222f2ca7eb38c455b5dbc856f340b6ba82e765b77",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore._finalizationRoute(IArbitrationCaseManager.ConsensusRoute,IArbitrationCaseManager.DecisionSource) (src/core/AtomCore.sol#902-916) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "The flagged comparison validates an enum bijection: consensus routes 1..3 must match sources 1..3 before translating to final routes 6..8. It is not a timestamp comparison. Award source 4 is handled by a separate entrypoint and cannot pass this consensus check.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:902",
+        "src/core/AtomCore.sol:497"
+      ]
+    },
+    {
+      "index": 53,
+      "id": "edf49576ea6911b2db0dfa745672cd410002638ccf7b422b705a5e34a4d88887",
+      "detector": "timestamp",
+      "raw_impact": "Low",
+      "raw_confidence": "Medium",
+      "title": "AtomCore.finalizeDisputeByAward(bytes32,ATPTypes.SettlementDecision,bytes32,bytes32,uint64,bytes) (src/core/AtomCore.sol#497-519) uses timestamp for comparisons",
+      "status": "False positive",
+      "rationale": "The flagged expression checks the returned source enum is ARBITRATION_AWARD, not a timestamp. This is a required authorization consistency check. The exact fixed award deadline and signature expiry are independently enforced by the configured ACM before consumption.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:497",
+        "src/resolution/ArbitrationCaseManager.sol:475"
+      ]
+    },
+    {
+      "index": 54,
+      "id": "1c5ef54cbade48ec379a43ffa9215569a3220ae301ded12b83653cf2ad6f8506",
+      "detector": "assembly",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "SessionExecutor._bubbleRevert(bytes) (src/delegation/SessionExecutor.sol#175-179) uses assembly",
+      "status": "Informational",
+      "rationale": "Memory-safe assembly bubbles the exact revert-data buffer from the fixed Core call. It reads the allocated bytes length and payload and immediately reverts; no storage or control target is computed from it.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutor.sol:175"
+      ]
+    },
+    {
+      "index": 55,
+      "id": "56c9cc65ca63662314aa228aa2d97df937b53bd59fc88cc0e39de39305dbf3cb",
+      "detector": "assembly",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "SessionExecutor.executeCreate(bytes,uint256) (src/delegation/SessionExecutor.sol#100-165) uses assembly",
+      "status": "Informational",
+      "rationale": "Memory-safe assembly loads the first calldata word only after length >= 4; conversion to bytes4 selects the selector. The only supported selector is checked immediately, and the remaining payload is ABI-decoded before execution.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutor.sol:107"
+      ]
+    },
+    {
+      "index": 56,
+      "id": "5da43ab47a84ed55bc712a2985e8385cca183e9dbddf5270b1a1c14c34df435f",
+      "detector": "pragma",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "2 different versions of Solidity are used:",
+      "status": "Informational",
+      "rationale": "The detector reports different pragma constraints, not two executed compiler versions. Production files pin 0.8.24 and compatible dependency pragmas admit that compiler. The captured standard JSON build used one solc 0.8.24 compilation with viaIR/optimizer 500/Cancun.",
+      "reviewed_source": [
+        "foundry.toml:1",
+        "audit/results/v2.4-ra-2026-09-18-static-run.json"
+      ]
+    },
+    {
+      "index": 57,
+      "id": "0bb6862380cea87bf798f43ee9785bdc3e5f7da88174df504d6db7b48f411cd2",
+      "detector": "cyclomatic-complexity",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "SessionExecutor.executeCreate(bytes,uint256) (src/delegation/SessionExecutor.sol#100-165) has a high cyclomatic complexity (14).",
+      "status": "Informational",
+      "rationale": "Branch count reflects operator/selector/session/payer/root/token/amount checks and exact transient approval handling. These checks are fail-closed and are needed for the delegated create boundary. Complexity alone identifies no exploit; this review rechecked each authorization and callback path.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutor.sol:100"
+      ]
+    },
+    {
+      "index": 58,
+      "id": "49af461f5f286f36a7a9775778e297b66ee87ac1d401e1cc433fcc34f771041c",
+      "detector": "cyclomatic-complexity",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "ResolutionManager._validateDecision(bytes32,ATPTypes.SettlementDecision) (src/resolution/ResolutionManager.sol#277-315) has a high cyclomatic complexity (12).",
+      "status": "Informational",
+      "rationale": "The legacy validator separately rejects invalid terminal outcomes, seller shares, overflowing asset sums and a Core-preflight mismatch. It is not wired into current R-A consumption. Branch count alone does not establish a vulnerability.",
+      "reviewed_source": [
+        "src/resolution/ResolutionManager.sol:277"
+      ]
+    },
+    {
+      "index": 59,
+      "id": "9521e0af3830ddb74ab77285eee5b889c76e1e9a9680f528d024eae78597f42d",
+      "detector": "cyclomatic-complexity",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "SettlementEngine.settle(bytes32,bytes32,address,address,ATPTypes.FeeSnapshot,ATPTypes.SettlementDecision,IAtomCore.FinalizationRoute) (src/settlement/SettlementEngine.sol#109-193) has a high cyclomatic complexity (13).",
+      "status": "Informational",
+      "rationale": "Settlement has explicit checks for caller, replay, escrow/root/config identities, outcome/route, fee snapshot and both conservation laws. Award uses the same guarded settlement path and snapshotted 15% fee; effects precede custody calls. Branch count is a maintenance concern, not a demonstrated failure.",
+      "reviewed_source": [
+        "src/settlement/SettlementEngine.sol:109"
+      ]
+    },
+    {
+      "index": 60,
+      "id": "a4593a9a1f7ffbf2a7e65f87829086c28ce17ae939b58a4b5236a2fb548d9e49",
+      "detector": "cyclomatic-complexity",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "DelegationManager.validateAndConsume(bytes32,address,address,ATPTypes.DelegatedAction) (src/delegation/DelegationManager.sol#225-372) has a high cyclomatic complexity (27).",
+      "status": "Informational",
+      "rationale": "Delegation terms and use enforce independent scope, role/action, price, quantity, timing, period and lifetime limits. Spending effects occur only after all checks; terms-forming actions require an explicit resolution-policy scope. No award/signature authority is granted through delegation. The long predicate set warrants maintained tests but shows no exploit by itself.",
+      "reviewed_source": [
+        "src/delegation/DelegationManager.sol:225",
+        "src/delegation/DelegationManager.sol:411"
+      ]
+    },
+    {
+      "index": 61,
+      "id": "bba8e3514aeab25832575c7ae4a6f7d47f92f32a26516a4cd56beb5bc3ecdd8f",
+      "detector": "cyclomatic-complexity",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "DelegationManager._validateTerms(ATPTypes.DelegationTerms) (src/delegation/DelegationManager.sol#411-479) has a high cyclomatic complexity (17).",
+      "status": "Informational",
+      "rationale": "Delegation terms and use enforce independent scope, role/action, price, quantity, timing, period and lifetime limits. Spending effects occur only after all checks; terms-forming actions require an explicit resolution-policy scope. No award/signature authority is granted through delegation. The long predicate set warrants maintained tests but shows no exploit by itself.",
+      "reviewed_source": [
+        "src/delegation/DelegationManager.sol:225",
+        "src/delegation/DelegationManager.sol:411"
+      ]
+    },
+    {
+      "index": 62,
+      "id": "db964404114649741e65074255d30813cb772f1231674f2d3f87848e980f8a2d",
+      "detector": "low-level-calls",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "Low level call in SessionExecutor.executeCreate(bytes,uint256) (src/delegation/SessionExecutor.sol#100-165):",
+      "status": "Informational",
+      "rationale": "The low-level call preserves the Core return/revert data for the sole whitelisted create selector. Target Core is fixed at initialization, operator is checked, intent and exact transient Vault allowance are validated, and nonReentrant plus final spend check guard the interaction. It cannot relay an arbitrary award or arbitrary target call.",
+      "reviewed_source": [
+        "src/delegation/SessionExecutor.sol:100",
+        "src/delegation/SessionExecutor.sol:156"
+      ]
+    },
+    {
+      "index": 63,
+      "id": "2067ec19cc68645d7ba16fe6c3701c4bc7c1b58f36d5627db9f1095ab82f967b",
+      "detector": "missing-inheritance",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "ProtocolConfigRegistry (src/config/ProtocolConfigRegistry.sol#52-329) should inherit from ICreationPauseAuthority (src/core/AtomCore.sol#21-24)",
+      "status": "Informational",
+      "rationale": "ProtocolConfigRegistry already implements matching canPauseCreation/canUnpauseCreation view signatures used by Core. Explicit inheritance of this local readback interface would provide compile-time declaration coupling but does not alter current authorization behavior.",
+      "reviewed_source": [
+        "src/config/ProtocolConfigRegistry.sol:103",
+        "src/core/AtomCore.sol:21"
+      ]
+    },
+    {
+      "index": 64,
+      "id": "37830b7c809e9ed78a9eb00576a420339fe9e07a94b2fcb4c35b76fc851b470c",
+      "detector": "missing-inheritance",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "AtomCore (src/core/AtomCore.sol#28-979) should inherit from IDelegatedAtomCore (src/delegation/SessionExecutor.sol#12-23)",
+      "status": "Informational",
+      "rationale": "AtomCore exposes the exact eight-argument createAndEscrowWithSession ABI declared by the executor readback interface. The executor selector is computed from that declaration and decoded against the same fields. Missing nominal inheritance alone is not an ABI mismatch.",
+      "reviewed_source": [
+        "src/core/AtomCore.sol:199",
+        "src/delegation/SessionExecutor.sol:12"
+      ]
+    },
+    {
+      "index": 65,
+      "id": "d2679e3a4c6490fe44ad72578044ac57a5e68dba3094cb89c06170212359c7d2",
+      "detector": "missing-inheritance",
+      "raw_impact": "Informational",
+      "raw_confidence": "High",
+      "title": "DelegationManager (src/delegation/DelegationManager.sol#14-546) should inherit from IDelegationSessionView (src/delegation/SessionExecutorFactory.sol#9-12)",
+      "status": "Informational",
+      "rationale": "DelegationManager exposes the sessionDelegate and sessionSettlementToken signatures expected by the factory interface, alongside IDelegationManager methods. Calls are view-only readbacks; explicit nominal inheritance would not change runtime dispatch.",
+      "reviewed_source": [
+        "src/delegation/DelegationManager.sol:378",
+        "src/delegation/SessionExecutorFactory.sol:9"
+      ]
+    }
+  ],
+  "manual_award_review": [
+    {
+      "area": "Award replay and typed commitments",
+      "result": "No bypass found in reviewed production path",
+      "evidence": [
+        "src/resolution/ArbitrationCaseManager.sol:205",
+        "src/resolution/ArbitrationCaseManager.sol:836",
+        "src/resolution/ArbitrationCaseManager.sol:475",
+        "src/core/AtomCore.sol:497"
+      ],
+      "reason": "EIP-712 binds chain and ACM/version; award struct additionally binds Core, atomId, config, nonce/genesis, full decision hash, authority profile/set, policy, evidence/context and expiry. Consensus uses a different type hash. ACM accepts only live cases and Core only DISPUTED atoms, so consumed/finalized replay fails. First valid onchain finalization wins; no offchain-signature priority is implied."
+    },
+    {
+      "area": "Preapproved authority and two-of-three quorum",
+      "result": "No threshold or identity bypass found in reviewed implementation",
+      "evidence": [
+        "src/resolution/ArbitrationAwardAuthority.sol:33",
+        "src/resolution/ArbitrationAwardAuthority.sol:79",
+        "src/config/ProtocolConfigRegistry.sol:250",
+        "src/core/IntentValidator.sol:273",
+        "src/delegation/DelegationManager.sol:419"
+      ],
+      "reason": "Production committee members and hash are immutable. Canonical proof contains exactly two distinct member/signature pairs; both EOA/ERC1271 signatures are checked, with duplicates/nonmembers/malformed proof rejected. Profile and policy bind authority/committee before admission; terms-forming delegation requires a policy scope. Members cannot equal either root. Governance-approved module code and contract-wallet controllers remain trusted; distinct addresses do not prove distinct people."
+    },
+    {
+      "area": "R-A cutoff and final-stage liveness",
+      "result": "Matches selected R-A timeline",
+      "evidence": [
+        "src/resolution/ArbitrationCaseManager.sol:264",
+        "src/resolution/ArbitrationCaseManager.sol:399",
+        "src/resolution/ArbitrationCaseManager.sol:475"
+      ],
+      "reason": "Mixed consensus closes exactly at Tn even when phase was not advanced. Buyer+Seller remains live. Award opens exactly at fixed Tn+14 days and may advance the procedural phase itself. No filing, case-authority attestation, root confirmation or execution-authority role gates an eligible award. No automatic final-stage payout exists when roots/committee do not act."
+    },
+    {
+      "area": "Funds, fee retention and rollback",
+      "result": "No new award-specific fund-exit blocker found under documented token/module assumptions",
+      "evidence": [
+        "src/core/AtomCore.sol:497",
+        "src/core/AtomCore.sol:788",
+        "src/settlement/SettlementEngine.sol:109",
+        "src/settlement/EscrowVault.sol:162",
+        "src/settlement/EscrowVault.sol:216",
+        "src/config/ProtocolConfigRegistry.sol:180"
+      ],
+      "reason": "ACM/Core consumption and settlement occur in one reverting transaction. Source 4 maps to final route 9 and uses 15% snapshotted dispute fee, total floor and seller floor with buyer remainder. Buyer/Seller transfers precede no metadata operation; fee liabilities are retained separately and permissionlessly claimed to fixed recipients. Settlement requires exact immutable/snapshotted callers, not revocable settlement roles. Claims remain accounted and block retirement until drained."
+    },
+    {
+      "area": "Receipt and metadata isolation",
+      "result": "No metadata or receipt callback in mandatory settlement",
+      "evidence": [
+        "src/core/AtomCore.sol:788",
+        "src/receipt/ATPReceipt.sol:104",
+        "src/metadata/ATPMetadataRegistry.sol:92"
+      ],
+      "reason": "Receipt claim uses a non-safe mint to the exact root Buyer and is optional. Metadata publication occurs separately, with append-only root namespaces. Neither metadata URI resolution nor RWA token calls can veto the award settlement."
+    }
+  ],
+  "residual_assumptions_and_limits": [
+    "A configured stablecoin can still pause, blacklist the Vault or a mandatory root recipient, rebase, lie about balances, or otherwise refuse exact transfer. Buyer/Seller settlement then reverts; deferred fee claims isolate only fee-recipient failures.",
+    "Final ARBITRATION intentionally has no unilateral automatic timeout payout. If Buyer+Seller do not agree and a valid committee quorum is unavailable, funds remain disputed by design.",
+    "Committee addresses are immutable but ERC1271 member wallets can rotate owners or change signature policy. The protocol checks execution-time validity, not human independence or continuing availability.",
+    "Contract-root eligibility still skips roots with no runtime code at admission (construction/counterfactual residual); it proves present capability only for deployed contracts.",
+    "Module/version/backlink checks do not prove honest arbitrary replacement code. Review assumes the approved non-upgradeable production modules, trusted governance admission, and trusted selected authority.",
+    "Blockchain timestamps and transaction inclusion/order govern boundary eligibility. A signed but unexecuted award has no priority over a valid Buyer+Seller finalization.",
+    "Core isolated static artifact runtime is 24480 bytes (96-byte EIP-170 margin). The compiled runtime precedes constructor immutable substitution and is not a live chain code hash.",
+    "Slither excludes dependency-only findings; the full compiled production and dependency inputs are retained. Tests/scripts were not compiled in this isolated static run. No live deployment, formal proof, or external RWA fact was verified."
+  ]
+}

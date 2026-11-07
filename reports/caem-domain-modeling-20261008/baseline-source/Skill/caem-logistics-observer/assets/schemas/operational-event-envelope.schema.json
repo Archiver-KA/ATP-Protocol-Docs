@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OperationalEventEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelopeId",
+    "sourceSystem",
+    "sourceRefs",
+    "sourceEventType",
+    "normalizedEventType",
+    "entityRefs",
+    "receivedAt",
+    "unknowns",
+    "assumptions",
+    "authorityEffect",
+    "atomEffect"
+  ],
+  "properties": {
+    "envelopeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceSystem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceAccountScope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "externalEventId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceEventType": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rawStatus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "normalizedEventType": {
+      "enum": [
+        "PICKUP_SCHEDULED",
+        "PICKUP_REPORTED",
+        "DESPATCH_REPORTED",
+        "CARRIER_ACCEPTED_REPORTED",
+        "IN_TRANSIT_REPORTED",
+        "ARRIVED_AT_FACILITY",
+        "DEPARTED_FACILITY",
+        "OUT_FOR_DELIVERY",
+        "DELIVERY_ATTEMPTED",
+        "DELIVERY_REPORTED",
+        "RECEIPT_REPORTED",
+        "WAREHOUSE_RECEIPT_REPORTED",
+        "WAREHOUSE_COUNT_REPORTED",
+        "INSPECTION_REPORTED",
+        "ACCEPTANCE_REPORTED",
+        "REJECTION_REPORTED",
+        "RETURN_INITIATED_REPORTED",
+        "RETURNED_REPORTED",
+        "DAMAGE_REPORTED",
+        "LOSS_REPORTED",
+        "DELAY_REPORTED",
+        "ETA_UPDATED",
+        "LOCATION_UPDATED",
+        "CUSTOMS_STATUS_REPORTED",
+        "EXCEPTION_REPORTED",
+        "OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "mappingProfileRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mappingBasis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mappingConfidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "eventOccurredAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "providerUpdatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "receivedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "entityRefs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "quantityObservations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "locationObservation": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "payloadRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payloadHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authenticationChecks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sourceControl": {
+      "enum": [
+        "INDEPENDENT",
+        "PARTY_CONTROLLED",
+        "PROVIDER_CONTROLLED",
+        "MIXED",
+        "UNKNOWN"
+      ]
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    },
+    "atomEffect": {
+      "const": "NONE"
+    }
+  }
+}

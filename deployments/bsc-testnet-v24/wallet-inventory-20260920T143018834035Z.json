@@ -1,0 +1,50 @@
+{
+  "status": "READ_ONLY_IDENTITY_REFRESH_PASS",
+  "observedAtUtc": "2026-09-20T14:30:18.834035+00:00",
+  "chainId": 97,
+  "finalizedBlock": {
+    "number": "0x7e0749a",
+    "hash": "0x5133085bd8066fed880c018666a99829381cb05da5cda03df3dbe2314402b5c3",
+    "timestamp": "0x6aafedf3"
+  },
+  "wallets": [
+    {
+      "role": "authorityWalletOwner",
+      "address": "0x282Be18838D7079C215F49749a9606d77e00888b",
+      "balanceWei": "306451777360000000",
+      "nonce": 911,
+      "codeBytes": 0
+    },
+    {
+      "role": "rootBuyer",
+      "address": "0xB43F3f31fae56C4e8C0be36EC6f84dD5B1571c14",
+      "balanceWei": "476806185645000000",
+      "nonce": 110,
+      "codeBytes": 0
+    },
+    {
+      "role": "broadcaster",
+      "address": "0x181900C2a330207f8F2b1659D08bb589a474A17F",
+      "balanceWei": "49259111610000000",
+      "nonce": 12,
+      "codeBytes": 0
+    }
+  ],
+  "tokens": [
+    {
+      "address": "0x8800279B4a5528628ef069698169C58B89377809",
+      "runtimeUnchanged": true,
+      "decimals": 6,
+      "runtimeBytes": 2892,
+      "runtimeBytesSha256": "aba38a00def6dcb46ccbd62e9db0ac18a5cd56a465742471cdad40a2c9982069"
+    },
+    {
+      "address": "0xbdcA834A71F5BFF1420eb5D1B0491d58a33141E5",
+      "runtimeUnchanged": true,
+      "decimals": 6,
+      "runtimeBytes": 2892,
+      "runtimeBytesSha256": "aba38a00def6dcb46ccbd62e9db0ac18a5cd56a465742471cdad40a2c9982069"
+    }
+  ],
+  "scope": "Public state only, no key derivation/signatures/transactions; historic token metadata mismatch remains unresolved."
+}

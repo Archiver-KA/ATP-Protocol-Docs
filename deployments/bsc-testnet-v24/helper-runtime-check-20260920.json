@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "status": "COMPLETE_RUNTIME_LINKAGE_PASS",
+  "checkedAtUTC": "2026-09-20T14:58:39.718992+00:00",
+  "scope": "FINALIZED_COMPLETE_RUNTIME_LINKAGE",
+  "toolSHA256": "7bb8ba6eb5226fc20d1c70fff47b8585708409c2ae256d261a08d740847bac17",
+  "stateHelperSHA256": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+  "limitations": [
+    "No compiler rebuild or compiler correctness proof.",
+    "No constructor transaction-input/internal-CREATE provenance or storage initialization proof.",
+    "No signer access/control/independence, role-event completeness, canary or soak proof."
+  ],
+  "helperManifestSHA256": "79496aa2618232d247b4be4052be9f063e779ec9a563dd31628dbe6b977d90fa",
+  "artifactBundleSHA256": "c8f4ae61abeadaeffae801739420e04cbc78a2200efa436a79e4795b3f2a986e",
+  "sourceBindings": {
+    "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol": {
+      "repositorySHA256": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+      "compilerInputSHA256": "39bb1e7dc3955ed9d842ab00c53e5287547f7f3b61e5695b59f1bf13aa19fe8b",
+      "CRLFNormalized": false
+    },
+    "deployments/bsc-testnet-v24/support/DeployBscTestnetAuthorityWallets.s.sol": {
+      "repositorySHA256": "2f80d5619b5ca080d52a7abe04d62e789d156ad61f84900184dc75ca1e4a4ef7",
+      "compilerInputSHA256": "2f80d5619b5ca080d52a7abe04d62e789d156ad61f84900184dc75ca1e4a4ef7",
+      "CRLFNormalized": false
+    },
+    "lib/forge-std/src/Base.sol": {
+      "repositorySHA256": "608b2a4200d4818f616dd767f0689d3dd26b4c87f5abb1950cc38f3424b6caba",
+      "compilerInputSHA256": "76b05dda37981797d3d403f29fc6cad79b46e2fc11da47d649ff13acb69158b2",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/Script.sol": {
+      "repositorySHA256": "58f37252a1765c4e9a1bd727b8321964bae444882009e906a1916178f73c10c3",
+      "compilerInputSHA256": "cfb5be01f4ddbc037a3502dac3d487d629a4c8b58aa9e2ec48c9fa1b334d96ec",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/StdChains.sol": {
+      "repositorySHA256": "3ad474edc08901fd1ad32847132c0a1338a6c4afa3fd5ce1bd496306b7ae99f3",
+      "compilerInputSHA256": "273ba7c55b98bb1582eac313d1cd6aba1309a6850b8ca6fa3b94b190e16b4ac1",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/StdCheats.sol": {
+      "repositorySHA256": "9a5937f6974894a4e3c0af619f6c57184352ea879641e963b0c6ff06f2156013",
+      "compilerInputSHA256": "e8961bf529cc4be9a93711d5e7cdfca5cec3e20f74c79483211a53ab2b74e5d8",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/StdConstants.sol": {
+      "repositorySHA256": "572e3c3c4d1f9754e3edc7af5157115235d3ade025a31a9bb4e0429d69602551",
+      "compilerInputSHA256": "17dfd996881264de1e6af6697a3dc7a56ae8ff0717e4cb4f1685bd7fb3a45147",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/StdJson.sol": {
+      "repositorySHA256": "0e4f368d838aacf6c42b336007ffb136a760b99a176f132a45feeabbd9417164",
+      "compilerInputSHA256": "95c69f1c24a366a2d90e7c301ed61d165ccc42f9ccd6c468e5ede2950712c9fb",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/StdMath.sol": {
+      "repositorySHA256": "c814f55759c04dcca0a2bd6fbc7800148aead85d69b7309bb028fbfc9282b434",
+      "compilerInputSHA256": "fcbc863654bf85df25a3af051491c7bb40fcda83dea1bca58a69e5fe3dd772fa",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/StdStorage.sol": {
+      "repositorySHA256": "a4ab3408067ed7afbd425cd302dd774aaaeb5996b2e23f542a196d154d2abc85",
+      "compilerInputSHA256": "cdce61f2fd656edcaf4015d7f7d5e810636142611ce523829a6589331c602367",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/StdStyle.sol": {
+      "repositorySHA256": "32dc7c001ebebf0a96a1923d4ef5884acd9b639eb85f8a0757355b86f46ba2b2",
+      "compilerInputSHA256": "3803f5f2ef9a9a7f07342ee3a0522a615834d13130aeeeb9c1ef0444520fbc17",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/StdUtils.sol": {
+      "repositorySHA256": "4acebdbd45eb30e7ffcd8758af3ebb4cf0ff2067bceb9276d4b46c8148070dc1",
+      "compilerInputSHA256": "fa2dedd201f5c764d19287950428f026d7247de7d57ff5c6103418d26978bb9e",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/Vm.sol": {
+      "repositorySHA256": "86d07d4b3162d3f5cdaab1cf41dad056f15b2380c7c95ca39b9102ea6389cf07",
+      "compilerInputSHA256": "956a724e1a9971692974448aa897d179a382f6a7453275fe3d67ebd267ee3d7a",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/console.sol": {
+      "repositorySHA256": "8d00df4c00184ff0ca57401eeb784590a7c257c1b4bd5c997a7c81363fbbfe85",
+      "compilerInputSHA256": "576b1781bbbf2ab8ca366622689ca989d075286936ca0d7341ce1dee3bb9f389",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/console2.sol": {
+      "repositorySHA256": "a675b2d87278d46a787546099c20133fa5ec191f293d33bab103b6edcb0bd74e",
+      "compilerInputSHA256": "62d8ccbd118fec4f99c5e847322d6ca0d7fbe6a0a16e5a26b0590869fcd69357",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/interfaces/IMulticall3.sol": {
+      "repositorySHA256": "9f6f91c8678ebc879f822911013b3eab7e5afba915f931659102c42c3e8fb98d",
+      "compilerInputSHA256": "890a5b361034daa6006b3ba2275e743cd6197c4d81e3df5732cdce731d3c0868",
+      "CRLFNormalized": true
+    },
+    "lib/forge-std/src/safeconsole.sol": {
+      "repositorySHA256": "22bb9e3835a13ed2be569f035eb26c915275fd886cf58f1cb1d318a229cb5aff",
+      "compilerInputSHA256": "fd74d8ed377e1470217cd6dce7699dcbc4e79b3893f17ae2a298c0e7e4418181",
+      "CRLFNormalized": true
+    },
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol": {
+      "repositorySHA256": "3c7e5bdc49abd181f865a7f46e66377d96975f580768085d9c4e5b0af28fc9d7",
+      "compilerInputSHA256": "c222d6d35af16214627df99796551f94497c74662e94aa1e80ca5e211a751f61",
+      "CRLFNormalized": true
+    },
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol": {
+      "repositorySHA256": "3ee4a67ad61ff87af3f3affec2a4ceed9c81c2c0d3d35caadf1353929979b37a",
+      "compilerInputSHA256": "37828cb50b47bcc51c7b770bde15d5885d871ef1e67028057a0b788c3568726e",
+      "CRLFNormalized": true
+    }
+  },
+  "expectedRuntimeCount": 3,
+  "expectedRuntimes": [
+    {
+      "name": "sineraApprovalAuthority",
+      "address": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "immutables": [
+        {
+          "astId": "16",
+          "qualifiedName": "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol:BscTestnetAuthorityWallet.owner",
+          "type": "address",
+          "value": "0x000000000000000000000000282be18838d7079c215f49749a9606d77e00888b",
+          "offsets": [
+            {
+              "start": 160,
+              "length": 32
+            },
+            {
+              "start": 504,
+              "length": 32
+            },
+            {
+              "start": 886,
+              "length": 32
+            }
+          ]
+        }
+      ],
+      "artifactBinding": {
+        "artifact": "artifacts/helpers/BscTestnetAuthorityWallet.json",
+        "artifactSHA256": "3363e916f61c71d36983d716df8418dd22d58e725b0fe128bd5080ba368c9cf7",
+        "buildInfo": "artifacts/helpers/build-info.json",
+        "buildInfoSHA256": "3b1020d8c0c1ddcf61e920ae15e5678a0e74805ea094c2fe12d8bd6e1524c168"
+      },
+      "runtimeBytes": 1200,
+      "runtimeSHA256": "caf2e9654bdba1ace97d2174a2d68a4e964ba68ece9da3b7df2e281769c03eaf"
+    },
+    {
+      "name": "sineraExecutionAuthority",
+      "address": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "immutables": [
+        {
+          "astId": "16",
+          "qualifiedName": "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol:BscTestnetAuthorityWallet.owner",
+          "type": "address",
+          "value": "0x000000000000000000000000282be18838d7079c215f49749a9606d77e00888b",
+          "offsets": [
+            {
+              "start": 160,
+              "length": 32
+            },
+            {
+              "start": 504,
+              "length": 32
+            },
+            {
+              "start": 886,
+              "length": 32
+            }
+          ]
+        }
+      ],
+      "artifactBinding": {
+        "artifact": "artifacts/helpers/BscTestnetAuthorityWallet.json",
+        "artifactSHA256": "3363e916f61c71d36983d716df8418dd22d58e725b0fe128bd5080ba368c9cf7",
+        "buildInfo": "artifacts/helpers/build-info.json",
+        "buildInfoSHA256": "3b1020d8c0c1ddcf61e920ae15e5678a0e74805ea094c2fe12d8bd6e1524c168"
+      },
+      "runtimeBytes": 1200,
+      "runtimeSHA256": "caf2e9654bdba1ace97d2174a2d68a4e964ba68ece9da3b7df2e281769c03eaf"
+    },
+    {
+      "name": "caseAuthority",
+      "address": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "immutables": [
+        {
+          "astId": "16",
+          "qualifiedName": "deployments/bsc-testnet-v24/support/BscTestnetAuthorityWallet.sol:BscTestnetAuthorityWallet.owner",
+          "type": "address",
+          "value": "0x000000000000000000000000282be18838d7079c215f49749a9606d77e00888b",
+          "offsets": [
+            {
+              "start": 160,
+              "length": 32
+            },
+            {
+              "start": 504,
+              "length": 32
+            },
+            {
+              "start": 886,
+              "length": 32
+            }
+          ]
+        }
+      ],
+      "artifactBinding": {
+        "artifact": "artifacts/helpers/BscTestnetAuthorityWallet.json",
+        "artifactSHA256": "3363e916f61c71d36983d716df8418dd22d58e725b0fe128bd5080ba368c9cf7",
+        "buildInfo": "artifacts/helpers/build-info.json",
+        "buildInfoSHA256": "3b1020d8c0c1ddcf61e920ae15e5678a0e74805ea094c2fe12d8bd6e1524c168"
+      },
+      "runtimeBytes": 1200,
+      "runtimeSHA256": "caf2e9654bdba1ace97d2174a2d68a4e964ba68ece9da3b7df2e281769c03eaf"
+    }
+  ],
+  "block": {
+    "number": "0x7e0836f",
+    "hash": "0xef0aee197ff3b3654ad8b5fb80749a804601e8796b12486c076dd0b3b7b9f92e",
+    "timestamp": "0x6aaff49f"
+  },
+  "finalizedHeadObserved": {
+    "number": "0x7e0836f",
+    "hash": "0xef0aee197ff3b3654ad8b5fb80749a804601e8796b12486c076dd0b3b7b9f92e"
+  },
+  "runtimeChecks": [
+    {
+      "name": "sineraApprovalAuthority",
+      "address": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+      "completeRuntimeMatches": true
+    },
+    {
+      "name": "sineraExecutionAuthority",
+      "address": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+      "completeRuntimeMatches": true
+    },
+    {
+      "name": "caseAuthority",
+      "address": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+      "completeRuntimeMatches": true
+    }
+  ],
+  "rpcCalls": 7
+}

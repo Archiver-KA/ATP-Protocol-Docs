@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Sinera\ATP\formal\atp-v24\source-proof-composition-replay\run_replay.py", line 388, in main
+    report['compilerValidation'] = validate_artifacts(context)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Sinera\ATP\formal\atp-v24\source-proof-composition-replay\run_replay.py", line 299, in validate_artifacts
+    need(isinstance(artifact.get('abi'), list) and isinstance(artifact.get('rawMetadata'), str), 'Unexpected contract artifact schema: ' + str(path))
+  File "C:\Sinera\ATP\formal\atp-v24\source-proof-composition-replay\run_replay.py", line 30, in need
+    raise ValueError(message)
+ValueError: Unexpected contract artifact schema: C:\Sinera\ATP\formal\atp-v24\source-proof-composition-replay\runs\20260920T140932844062Z\workspace\out\console2.sol\console2.json

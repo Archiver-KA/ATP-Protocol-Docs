@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplyRiskAnalyticsRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "assessmentScope",
+    "subjectRefs",
+    "riskSignalRefs",
+    "operationalObservationRefs",
+    "contextPackageRefs",
+    "timeHorizon",
+    "riskDimensions",
+    "scenarioDefinitions",
+    "sourceRefs",
+    "authorityEffect"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessmentScope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjectRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "riskSignalRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "operationalObservationRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "contextPackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "timeHorizon": {
+      "type": "string",
+      "minLength": 1
+    },
+    "riskDimensions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "FINANCIAL",
+          "OPERATIONAL",
+          "LOGISTICS",
+          "QUALITY",
+          "CONCENTRATION",
+          "GEOGRAPHIC",
+          "GEOPOLITICAL",
+          "MARKET",
+          "CYBER",
+          "COMPLIANCE_SIGNAL",
+          "REPUTATIONAL_SIGNAL",
+          "N_TIER_DEPENDENCY",
+          "OTHER",
+          "UNKNOWN"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "scoringProfileRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "concentrationProfileRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenarioDefinitions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

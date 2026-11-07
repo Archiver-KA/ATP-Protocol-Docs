@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SourcingStrategyRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "categoryOrNeed",
+    "objectives",
+    "materialRequirements",
+    "hardConstraints",
+    "preferences",
+    "authorityEffect"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "categoryOrNeed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "marketPackageRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "counterpartyPackageRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "materialRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hardConstraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quantityAndDemandContext": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "serviceLevelContext": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "commercialContext": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "riskToleranceContext": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "allowedEventTypes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "RFI",
+          "RFP",
+          "RFQ",
+          "E_AUCTION_CANDIDATE",
+          "NO_EVENT"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "sourceConstraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorityEffect": {
+      "const": "NONE"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0",
+  "chainId": 97,
+  "deploymentFromBlock": 135492193,
+  "deploymentToBlock": 135492730,
+  "configId": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+  "modules": {
+    "SIN": "0x0cfc12f72acf42433949159700e08e20b8937712",
+    "IntentValidator": "0xf93fd14b260e240e01d3aadb2b8ac2541619ee9b",
+    "ProtocolConfigRegistry": "0xe13eb0ab51da756a3595644b3b8ba9620131a181",
+    "AtomCore": "0x5db8ce9604c03cc43a5dc9dc20fb76583ba5a46c",
+    "EscrowVault": "0x0edeeb286d338dea2a8315f7de7aba096e59649b",
+    "SettlementFeePolicy": "0x8f75695794d47cb9c53b0494bb6038bfd534531a",
+    "AssetRegistry": "0x321176242797a9a07b5c317bdbba647d3e3be514",
+    "DelegationManager": "0x1624463de4727d91d027fcc16c6b3d932cbd38d5",
+    "ArbitrationAwardAuthority": "0x60a5c7cfcf5a09a36e8311fbd36246d2cfe7c959",
+    "ArbitrationCaseManager": "0xd507edd7a0cde5f6980afadba1798c57e2093b2b",
+    "SettlementEngine": "0x47bd36ed2d09ad945faafc4b6cca7cfaba125e33",
+    "TimeExecutor": "0xef3903f44b40a5253454bc0339a3ab13efe43cd2",
+    "ATPMetadataRegistry": "0x750308185dc93f3d0e2892dc592f7659e96b5abe",
+    "ATPReceipt": "0xba7dd2eb89c47a686e8c6c8f0f5125351d5036f8",
+    "SessionExecutorFactory": "0x1721b784acdd2f1f691ec032dca3b86a030b2294",
+    "SessionExecutor": "0x69b041b5a261886b0eaf112dbd3bc8dff3180fdc"
+  }
+}

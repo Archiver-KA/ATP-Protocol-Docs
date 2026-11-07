@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "authoredTests": 24,
+  "independentTests": 8,
+  "testsRun": 32,
+  "bindingsBefore": {
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_deployment.py": "14a020be864860898246ad9e23997494c15f7bf550be4457551d4ba3b7cfc9d4",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\test_verify_deployment.py": "9c3f451da22d4507a4c0c42c61237c407611e934d5f46df94f8bcd4f3306476d",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\reviews\\state-batch-readback\\review_batch.py": "8bb608f86f9bbf8c8f61077d2ee6bccbf979c2fdf31975b8d29cf2a413a0c06b",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\reviews\\windows-bytecode-hash\\before\\verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "C:\\Sinera\\ATP\\.audit-tools\\slither-venv\\Lib\\site-packages\\Crypto\\Hash\\keccak.py": "e2b3e86d48ca669585e69f0320653e8d7712144bb31548c4d451e957c76b2cb6",
+    "C:\\Sinera\\ATP\\.audit-tools\\slither-venv\\Scripts\\python.exe": "0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14",
+    "C:\\Tool\\foundry\\cast.exe": "12c936efbf93b5e3faeb1ad345daee345fc7215df0bc8892f0b854ece62445f2",
+    "C:\\Sinera\\ATP\\.audit-tools\\slither-venv\\Lib\\site-packages\\Crypto\\Hash\\_keccak.pyd": "393c54d090197d55d87619e99528d2e774c9157632115a07fcf35ee50681e78f"
+  },
+  "bindingsAfter": {
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\verify_deployment.py": "14a020be864860898246ad9e23997494c15f7bf550be4457551d4ba3b7cfc9d4",
+    "C:\\Sinera\\ATP\\deployments\\bsc-testnet-v24\\test_verify_deployment.py": "9c3f451da22d4507a4c0c42c61237c407611e934d5f46df94f8bcd4f3306476d",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\reviews\\state-batch-readback\\review_batch.py": "8bb608f86f9bbf8c8f61077d2ee6bccbf979c2fdf31975b8d29cf2a413a0c06b",
+    "C:\\Sinera\\ATP\\formal\\atp-v24\\reviews\\windows-bytecode-hash\\before\\verify_deployment.py": "2b1892f5bac9f7094083a12925218c0fd32349c5aa74a18036be5e6d4c011c0f",
+    "C:\\Sinera\\ATP\\.audit-tools\\slither-venv\\Lib\\site-packages\\Crypto\\Hash\\keccak.py": "e2b3e86d48ca669585e69f0320653e8d7712144bb31548c4d451e957c76b2cb6",
+    "C:\\Sinera\\ATP\\.audit-tools\\slither-venv\\Scripts\\python.exe": "0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14",
+    "C:\\Tool\\foundry\\cast.exe": "12c936efbf93b5e3faeb1ad345daee345fc7215df0bc8892f0b854ece62445f2",
+    "C:\\Sinera\\ATP\\.audit-tools\\slither-venv\\Lib\\site-packages\\Crypto\\Hash\\_keccak.pyd": "393c54d090197d55d87619e99528d2e774c9157632115a07fcf35ee50681e78f"
+  },
+  "unchanged": true,
+  "localEncoderCalls": [
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "abi-encode",
+      "argvLength": 249,
+      "stdin": false
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    },
+    {
+      "operation": "keccak",
+      "argvLength": 10,
+      "stdin": true
+    }
+  ],
+  "testsSHA256": "7c0340e725eb75e55b5e2a199d30d21531cd114409ab8084b46eeed1f48dfaa7",
+  "scope": "Local fake RPC/adversarial checks and real pure Keccak hashes only; no actual RPC, compiler, keys or signing."
+}

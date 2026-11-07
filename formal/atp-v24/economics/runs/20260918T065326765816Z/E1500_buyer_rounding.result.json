@@ -1,0 +1,11 @@
+{
+  "id": "E1500_buyer_rounding",
+  "description": "Buyer remainder is its separate floor fee plus at most one base unit",
+  "expected": "unsat",
+  "result": "unsat",
+  "seconds": 0.015,
+  "timeoutMs": 15000,
+  "querySha256": "846060450cfac3b04f70e5eff09fe571e1ea8b6c400d4449ba7a35846c814abf",
+  "statistics": "(:added-eqs           12\n :arith-eq-adapter    3\n :arith-conflicts     2\n :arith-lower         9\n :arith-make-feasible 3\n :arith-max-columns   25\n :arith-max-rows      11\n :arith-upper         11\n :binary-propagations 8\n :conflicts           2\n :decisions           1\n :del-clause          3\n :max-memory          18.30\n :memory              17.29\n :mk-bool-var         21\n :mk-clause           3\n :mk-clause-binary    8\n :num-allocs          12725029\n :num-checks          1\n :propagations        8\n :rlimit-count        13294\n :time                0.00)",
+  "expectationMet": true
+}

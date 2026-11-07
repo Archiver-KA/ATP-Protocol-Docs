@@ -1,0 +1,758 @@
+{
+  "status": "SCOPED_RETAINED_EVIDENCE_MATCHES",
+  "run": "formal/atp-v24/toolchain/halmos/runs/20260920T141636049911Z-composition",
+  "selectedChecks": [
+    "check_AwardEligibilityAndEndpointsAtTf",
+    "check_FailedFeeClaimIndependentOfFinality",
+    "check_FirstFinalityBSOrAward",
+    "check_MixedRoutesCloseExactlyAtTn",
+    "check_SecondPayoutRollbackAndSamePackageRetry",
+    "check_StrictExpiryAndFreshPackage"
+  ],
+  "allDeclaredChecksSelected": true,
+  "recordedSourceDisposition": "SOURCE_CHECKED_SCOPED",
+  "requiredFiniteCaseCoverage": "PENDING",
+  "compilerInvocations": 0,
+  "solverInvocations": 0,
+  "wslInvocations": 0,
+  "checks": [
+    {
+      "check": "current artifact index exact path set and hashes",
+      "matches": true
+    },
+    {
+      "check": "repository before/baseline/after exact",
+      "matches": true
+    },
+    {
+      "check": "archive and frozen input before/after match",
+      "matches": true
+    },
+    {
+      "check": "captured repository input path set and every hash match baseline",
+      "matches": true
+    },
+    {
+      "check": "original harness unchanged from reviewed pin",
+      "matches": true
+    },
+    {
+      "check": "exact selection derived from captured unchanged harness",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: runner-source/source-proof-entry.sh",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: runner-source/source-proof-observer.py",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: runner-source/source-proof-runner.py",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: runner-source/source-proof-worker.py",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: toolchain-bindings/installed-files.json",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: toolchain-bindings/installed-freeze.txt",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: toolchain-bindings/installed-symlinks.json",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: toolchain-bindings/public-artifacts.json",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: toolchain-bindings/python-runtime-lock.json",
+      "matches": true
+    },
+    {
+      "check": "archived control matches baseline: toolchain-bindings/requirements.lock",
+      "matches": true
+    },
+    {
+      "check": "original Foundry configuration is baseline bound",
+      "matches": true
+    },
+    {
+      "check": "recorded tool files and symlinks exactly match pins before/after",
+      "matches": true
+    },
+    {
+      "check": "both recorded fresh cache prefixes remained empty",
+      "matches": true
+    },
+    {
+      "check": "worker command binds prefix and no-cache flags",
+      "matches": true
+    },
+    {
+      "check": "namespace command binds prefix and no-cache flags",
+      "matches": true
+    },
+    {
+      "check": "actual proof command exact selected filter and contract",
+      "matches": true
+    },
+    {
+      "check": "recorded namespace/read-only/cache preflight passed",
+      "matches": true
+    },
+    {
+      "check": "successful terminal exits with exactly one selected suite",
+      "matches": true
+    },
+    {
+      "check": "exact selected result set, no missing/extra/duplicate checks",
+      "matches": true
+    },
+    {
+      "check": "every result has normal path and zero blocked/cutoff/model",
+      "matches": true
+    },
+    {
+      "check": "raw verdicts match exact selected set and no incomplete markers",
+      "matches": true
+    },
+    {
+      "check": "compiler input source/settings bindings out/build-info/ca7d1d4a4fc41b1c.json",
+      "matches": true
+    },
+    {
+      "check": "captured harness included in retained build and selectors",
+      "matches": true
+    },
+    {
+      "check": "observer hash/errors/check set exact",
+      "matches": true
+    },
+    {
+      "check": "inspected upstream refinement exact pinned source",
+      "matches": true
+    },
+    {
+      "check": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) top-level entry and endpoint counts",
+      "matches": true
+    },
+    {
+      "check": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) normal witness terminal",
+      "matches": true
+    },
+    {
+      "check": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) original path hash and exact refinement flag",
+      "matches": true
+    },
+    {
+      "check": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) satisfiability artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) satisfiability exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) model artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) model exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8) at least one retained normal SAT model",
+      "matches": true
+    },
+    {
+      "check": "check_FailedFeeClaimIndependentOfFinality(bool,address) top-level entry and endpoint counts",
+      "matches": true
+    },
+    {
+      "check": "check_FailedFeeClaimIndependentOfFinality(bool,address) normal witness terminal",
+      "matches": true
+    },
+    {
+      "check": "check_FailedFeeClaimIndependentOfFinality(bool,address) original path hash and exact refinement flag",
+      "matches": true
+    },
+    {
+      "check": "check_FailedFeeClaimIndependentOfFinality(bool,address) satisfiability artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_FailedFeeClaimIndependentOfFinality(bool,address) satisfiability exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_FailedFeeClaimIndependentOfFinality(bool,address) model artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_FailedFeeClaimIndependentOfFinality(bool,address) model exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_FailedFeeClaimIndependentOfFinality(bool,address) at least one retained normal SAT model",
+      "matches": true
+    },
+    {
+      "check": "check_FirstFinalityBSOrAward(bool) top-level entry and endpoint counts",
+      "matches": true
+    },
+    {
+      "check": "check_FirstFinalityBSOrAward(bool) normal witness terminal",
+      "matches": true
+    },
+    {
+      "check": "check_FirstFinalityBSOrAward(bool) original path hash and exact refinement flag",
+      "matches": true
+    },
+    {
+      "check": "check_FirstFinalityBSOrAward(bool) satisfiability artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_FirstFinalityBSOrAward(bool) satisfiability exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_FirstFinalityBSOrAward(bool) model artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_FirstFinalityBSOrAward(bool) model exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_FirstFinalityBSOrAward(bool) at least one retained normal SAT model",
+      "matches": true
+    },
+    {
+      "check": "check_MixedRoutesCloseExactlyAtTn(bool,uint8) top-level entry and endpoint counts",
+      "matches": true
+    },
+    {
+      "check": "check_MixedRoutesCloseExactlyAtTn(bool,uint8) normal witness terminal",
+      "matches": true
+    },
+    {
+      "check": "check_MixedRoutesCloseExactlyAtTn(bool,uint8) original path hash and exact refinement flag",
+      "matches": true
+    },
+    {
+      "check": "check_MixedRoutesCloseExactlyAtTn(bool,uint8) satisfiability artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_MixedRoutesCloseExactlyAtTn(bool,uint8) satisfiability exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_MixedRoutesCloseExactlyAtTn(bool,uint8) model artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_MixedRoutesCloseExactlyAtTn(bool,uint8) model exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_MixedRoutesCloseExactlyAtTn(bool,uint8) at least one retained normal SAT model",
+      "matches": true
+    },
+    {
+      "check": "check_SecondPayoutRollbackAndSamePackageRetry(bool) top-level entry and endpoint counts",
+      "matches": true
+    },
+    {
+      "check": "check_SecondPayoutRollbackAndSamePackageRetry(bool) normal witness terminal",
+      "matches": true
+    },
+    {
+      "check": "check_SecondPayoutRollbackAndSamePackageRetry(bool) original path hash and exact refinement flag",
+      "matches": true
+    },
+    {
+      "check": "check_SecondPayoutRollbackAndSamePackageRetry(bool) satisfiability artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_SecondPayoutRollbackAndSamePackageRetry(bool) satisfiability exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_SecondPayoutRollbackAndSamePackageRetry(bool) model artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_SecondPayoutRollbackAndSamePackageRetry(bool) model exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_SecondPayoutRollbackAndSamePackageRetry(bool) at least one retained normal SAT model",
+      "matches": true
+    },
+    {
+      "check": "check_StrictExpiryAndFreshPackage(bool,bool) top-level entry and endpoint counts",
+      "matches": true
+    },
+    {
+      "check": "check_StrictExpiryAndFreshPackage(bool,bool) normal witness terminal",
+      "matches": true
+    },
+    {
+      "check": "check_StrictExpiryAndFreshPackage(bool,bool) original path hash and exact refinement flag",
+      "matches": true
+    },
+    {
+      "check": "check_StrictExpiryAndFreshPackage(bool,bool) satisfiability artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_StrictExpiryAndFreshPackage(bool,bool) satisfiability exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_StrictExpiryAndFreshPackage(bool,bool) model artifact hashes",
+      "matches": true
+    },
+    {
+      "check": "check_StrictExpiryAndFreshPackage(bool,bool) model exact query and reported raw outcome",
+      "matches": true
+    },
+    {
+      "check": "check_StrictExpiryAndFreshPackage(bool,bool) at least one retained normal SAT model",
+      "matches": true
+    },
+    {
+      "check": "worker scope and finite coverage retained",
+      "matches": true
+    },
+    {
+      "check": "all retained evidence unchanged during review",
+      "matches": true
+    },
+    {
+      "check": "pinned refinement implementation unchanged during review",
+      "matches": true
+    }
+  ],
+  "resultChecks": [
+    {
+      "name": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8)",
+      "exitcode": 0,
+      "num_models": 0,
+      "models": [],
+      "num_paths": [
+        8,
+        6,
+        0
+      ],
+      "time": [
+        101.46456739599995,
+        101.46452609599999,
+        3.0800000047293e-05
+      ],
+      "num_bounded_loops": 0
+    },
+    {
+      "name": "check_FailedFeeClaimIndependentOfFinality(bool,address)",
+      "exitcode": 0,
+      "num_models": 0,
+      "models": [],
+      "num_paths": [
+        4,
+        2,
+        0
+      ],
+      "time": [
+        39.23703734100002,
+        39.23695794099996,
+        6.669999999076026e-05
+      ],
+      "num_bounded_loops": 0
+    },
+    {
+      "name": "check_FirstFinalityBSOrAward(bool)",
+      "exitcode": 0,
+      "num_models": 0,
+      "models": [],
+      "num_paths": [
+        3,
+        2,
+        0
+      ],
+      "time": [
+        35.975039400000014,
+        35.975013899999965,
+        1.680000002579618e-05
+      ],
+      "num_bounded_loops": 0
+    },
+    {
+      "name": "check_MixedRoutesCloseExactlyAtTn(bool,uint8)",
+      "exitcode": 0,
+      "num_models": 0,
+      "models": [],
+      "num_paths": [
+        6,
+        4,
+        0
+      ],
+      "time": [
+        50.07009632400002,
+        50.07006952399996,
+        1.7900000045756315e-05
+      ],
+      "num_bounded_loops": 0
+    },
+    {
+      "name": "check_SecondPayoutRollbackAndSamePackageRetry(bool)",
+      "exitcode": 0,
+      "num_models": 0,
+      "models": [],
+      "num_paths": [
+        3,
+        2,
+        0
+      ],
+      "time": [
+        31.632718357000044,
+        31.632682656999975,
+        1.850000001013541e-05
+      ],
+      "num_bounded_loops": 0
+    },
+    {
+      "name": "check_StrictExpiryAndFreshPackage(bool,bool)",
+      "exitcode": 0,
+      "num_models": 0,
+      "models": [],
+      "num_paths": [
+        6,
+        4,
+        0
+      ],
+      "time": [
+        50.3732365809999,
+        50.373192181000036,
+        3.5399999887886224e-05
+      ],
+      "num_bounded_loops": 0
+    }
+  ],
+  "witnessQueries": [
+    {
+      "signature": "check_AwardEligibilityAndEndpointsAtTf(uint8,uint8)",
+      "counts": {
+        "normalCandidates": 6,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 2
+      },
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        },
+        {
+          "kind": "model",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        }
+      ]
+    },
+    {
+      "signature": "check_FailedFeeClaimIndependentOfFinality(bool,address)",
+      "counts": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 2
+      },
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        },
+        {
+          "kind": "model",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        }
+      ]
+    },
+    {
+      "signature": "check_FirstFinalityBSOrAward(bool)",
+      "counts": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        },
+        {
+          "kind": "model",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        }
+      ]
+    },
+    {
+      "signature": "check_MixedRoutesCloseExactlyAtTn(bool,uint8)",
+      "counts": {
+        "normalCandidates": 4,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 2
+      },
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        },
+        {
+          "kind": "model",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        }
+      ]
+    },
+    {
+      "signature": "check_SecondPayoutRollbackAndSamePackageRetry(bool)",
+      "counts": {
+        "normalCandidates": 2,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 1
+      },
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        },
+        {
+          "kind": "model",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        }
+      ]
+    },
+    {
+      "signature": "check_StrictExpiryAndFreshPackage(bool,bool)",
+      "counts": {
+        "normalCandidates": 4,
+        "panicOrGlobalFailCandidates": 0,
+        "stuckCandidates": 0,
+        "errorTerminalCandidates": 2
+      },
+      "queries": [
+        {
+          "kind": "satisfiability",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        },
+        {
+          "kind": "model",
+          "status": "SAT",
+          "exactUpstreamRefinementOnly": true
+        }
+      ]
+    }
+  ],
+  "buildInfos": [
+    {
+      "path": "out/build-info/ca7d1d4a4fc41b1c.json",
+      "sha256": "d247629c917315cb8db9cb9daa0ed9281ec6670fe85fd2eb7b7579157dfcd4b5",
+      "sourceCount": 69
+    }
+  ],
+  "inputArchiveSha256": "62efe8464e7108424e6a46db93161d2e8485b18a841359725ca7d84e5e1048a0",
+  "capturedHarnessSha256": "4d9b9100468105a91bfc8472b6f726dccde3dfcdfe9c7cd2375d726cc1bae328",
+  "recordedToolFiles": 4338,
+  "recordedToolSymlinks": 1028,
+  "evidenceHashesBefore": {
+    "artifact-hashes.json": "8987f65030b66ae191256f82deb586447b4916f15961eb0153f5b919b99523d2",
+    "execution-started.json": "37fd14fdf07340abcc5182621fd293b492b0a4f2a4546943a8ad2953aa524f38",
+    "frozen-input-after.json": "0cd1f2559aa3aa11e500cbdbfea388acd62e5cd4a38cf10a01c9130316a2e52e",
+    "frozen-input-before.json": "0cd1f2559aa3aa11e500cbdbfea388acd62e5cd4a38cf10a01c9130316a2e52e",
+    "host-command.json": "f9f84ad1ced6ec1ad4e1fc0572bb7b80f180a95a29776373a76bcb613c5f0be8",
+    "host-status.json": "16ab2f032e70808ae9ff5f97c05028e4eb7b00db267a1aae20fbfc4612d649eb",
+    "input-manifest.json": "e9f75400864d23af029aed21063de88e68d0a1a69959e6dbc4ad7593a29f0b40",
+    "input.tar": "62efe8464e7108424e6a46db93161d2e8485b18a841359725ca7d84e5e1048a0",
+    "pre-execution-artifact-hashes.json": "d4fe95b401be36cb791cbae6dadeb1bf78d82346fee2175e121d380c0b3dde63",
+    "preflight.json": "04aa244c487a669a4cc8837a33d88318d1dc594f5e4981f375dde0aa6231409d",
+    "python-cache-after.json": "363162a4d954d26800e8f5ff8cfb6bec6b5fdf7689a9b9a02ab9c84cad3f88c2",
+    "python-cache-before.json": "363162a4d954d26800e8f5ff8cfb6bec6b5fdf7689a9b9a02ab9c84cad3f88c2",
+    "raw-output.txt": "ac3b8501274916ae566e7c200cf00a3d3068abc22f49c085fe9e1f9b8bc65582",
+    "repo-after.json": "fe9e84a04b13ca27003055a434ea6374387b42951c4ea1eaf648b2e535f7a3fe",
+    "repo-before.json": "fe9e84a04b13ca27003055a434ea6374387b42951c4ea1eaf648b2e535f7a3fe",
+    "repo-bindings.json": "fe9e84a04b13ca27003055a434ea6374387b42951c4ea1eaf648b2e535f7a3fe",
+    "repository-foundry.toml": "9e57854a2d6f1c0786c4ec7f33f25b71d202c76b6861105fea59f94974b0d43d",
+    "result.json": "525b8ad3ec44f1de12d1db4477a641a5ae074d1dcf7f26d5ba9dabaa4a9a7fc8",
+    "run-config.json": "5abb5377cb9709c64e6339c0e3b555627f20d26bc57e415fe88e29606ad52868",
+    "runner-source/source-proof-entry.sh": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f",
+    "runner-source/source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    "runner-source/source-proof-runner.py": "97a7d60434607a0dfcfe386d8487a9a2a8fa399adb40fbf12cc069ed4faf9de9",
+    "runner-source/source-proof-worker.py": "c08cc5a4614e37156bf3e641250e6b4307df34d5f63bf6bfb2fc6eeb5711ea2c",
+    "snapshot-capture-validation.json": "79e997b072b6b1885b33fdb11e2beef5dfab3f40b98fe554f970f46502fcfd05",
+    "toolchain-bindings/installed-files.json": "1b38cfc324195e75608108412840c41d969a3333b41e1b9e07e17e0ee11bec26",
+    "toolchain-bindings/installed-freeze.txt": "c7059cbf1b0f106db3081a11392140cb64969d1058258ec898190d09b0b0ea6b",
+    "toolchain-bindings/installed-symlinks.json": "7c31245d4283910ce56aaffe317761cf69784acf6ae3e6c56c3a8ed6ddb5a15d",
+    "toolchain-bindings/public-artifacts.json": "f353aeecd353a4d2cbc56704c31df4f1368e7eb52430b0715af001f24826784f",
+    "toolchain-bindings/python-runtime-lock.json": "c861e237e19c2f78c72f8e1e45850130b2a459e2856912ac09369b0fff8b3461",
+    "toolchain-bindings/requirements.lock": "511411c54dd058f0a98fa09b66fdb406bdbe07be8b2737b850e669fdeaf9af4c",
+    "tools-after.json": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+    "tools-before.json": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.check.smt2": "41b5854af1e3d2fb757654801cd8a4d5a16e6bf3696bd27007824cacf9daed8a",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.model.smt2": "bfe2df04a98b81491770e788354301eb4d26a4c8814d299157eaf38818f70ce9",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.model.stdout.txt": "8f9c6990815df3be39d5c3789e262072a00940820383ab4c3a05f4a0a2685545",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.original.smt2": "0ad3a826381f35926dcbee806063b75cb6b3caf1fa6dfd328769823891dabc29",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.check.smt2": "d6dfa45cce787410bb485984b8e86dbe4171e8a084e95cf57cfe008a34fc2f4d",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.model.smt2": "6f74b60a73b53f72092a655f9777d4b8f6e558afc8f2e1cb6b2f0430c3d09f59",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.model.stdout.txt": "1e6b9d1ac7699d81b2123e7dc26413f11915d2336fbf02027f62dd0cc5ecb013",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.original.smt2": "a3a37da9bf9cae4c7c9b6bd809658ebb1ac873c6f8d8b888208af95e13acb4c4",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.check.smt2": "868f8f88a515655308eb0f63807c79f8ff329b364cb44bc52dbc39ca148f06bd",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.model.smt2": "64aa4825d6eee377a5788fcbf492c37984df760bd3039db7c86dfa8bc5a2f6d9",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.model.stdout.txt": "dbfbf4ab5a907add728a97361be441d9203b49bb8877e8e5721a9517c3298d61",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.original.smt2": "94a85a53ae3db1fdd923ee722920630825e481e02d0d2047a85ca2dab85ed73a",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.check.smt2": "92e8b608a4276e0a8de774b917649f6af6b05acd367dce1b2d2668b841ac6ee0",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.model.smt2": "8c54c1dc5b8a2579b278869db97d2a5f41ff8899842066ca1b7866775a4d67f9",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.model.stdout.txt": "84cb65dfae9184e4bc38be27297be05561c0dc72258d2b085602c3c8acabfe71",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.original.smt2": "2b0e311b8d3545eabaa87d62b573d115993d33bc21295991135cc28bf97e8978",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.check.smt2": "2db18bf2ddfc09a7ee07ecb7a918d871098978b2a0544199e46022f3ff42898d",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.model.smt2": "0429463caab36f4e4875166544b5cc3d550e28c43128bf4bb802dfacdc399066",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.model.stdout.txt": "84603e213e62fe43e77cf427301b18b9f979d23d8dd403c35fc81b876b307511",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.original.smt2": "e33426604653af1bbc1b41a5606f8cf7e940559f393b26e4a5b41d9912fe5a1c",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.check.smt2": "2e3c8a6e5988957ddaeb79eaca2074eade4bea3e9d9fc3488dd3f9c83367ede9",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.model.smt2": "8cdb1887728cfeababa804bf0a718e7b384aedd3924c283af2e710a6e13fae73",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.model.stdout.txt": "24af50564dd9823a281937604e161d43b7d7b1071bb032d79a117f72330a1655",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.original.smt2": "9777b6c1152c6b321a0600c1d7fb1cb685092720ad97c51e9e6a8ba28820af4d",
+    "witnesses/report.json": "902ed0d7737a4ae7ec671a29c6dc3b7ca468bda64beb0580a337426505d206cd",
+    "work-artifacts.tar.gz": "7522e356550b8460d1aea9cdfe252d364dd153b3939d8a2bd11c5af29b4dc10f",
+    "worker-status.json": "ae894c83c914692d2f3793283a80214bf999bbda878e0d22fb6ef21871696bc2"
+  },
+  "evidenceHashesAfter": {
+    "artifact-hashes.json": "8987f65030b66ae191256f82deb586447b4916f15961eb0153f5b919b99523d2",
+    "execution-started.json": "37fd14fdf07340abcc5182621fd293b492b0a4f2a4546943a8ad2953aa524f38",
+    "frozen-input-after.json": "0cd1f2559aa3aa11e500cbdbfea388acd62e5cd4a38cf10a01c9130316a2e52e",
+    "frozen-input-before.json": "0cd1f2559aa3aa11e500cbdbfea388acd62e5cd4a38cf10a01c9130316a2e52e",
+    "host-command.json": "f9f84ad1ced6ec1ad4e1fc0572bb7b80f180a95a29776373a76bcb613c5f0be8",
+    "host-status.json": "16ab2f032e70808ae9ff5f97c05028e4eb7b00db267a1aae20fbfc4612d649eb",
+    "input-manifest.json": "e9f75400864d23af029aed21063de88e68d0a1a69959e6dbc4ad7593a29f0b40",
+    "input.tar": "62efe8464e7108424e6a46db93161d2e8485b18a841359725ca7d84e5e1048a0",
+    "pre-execution-artifact-hashes.json": "d4fe95b401be36cb791cbae6dadeb1bf78d82346fee2175e121d380c0b3dde63",
+    "preflight.json": "04aa244c487a669a4cc8837a33d88318d1dc594f5e4981f375dde0aa6231409d",
+    "python-cache-after.json": "363162a4d954d26800e8f5ff8cfb6bec6b5fdf7689a9b9a02ab9c84cad3f88c2",
+    "python-cache-before.json": "363162a4d954d26800e8f5ff8cfb6bec6b5fdf7689a9b9a02ab9c84cad3f88c2",
+    "raw-output.txt": "ac3b8501274916ae566e7c200cf00a3d3068abc22f49c085fe9e1f9b8bc65582",
+    "repo-after.json": "fe9e84a04b13ca27003055a434ea6374387b42951c4ea1eaf648b2e535f7a3fe",
+    "repo-before.json": "fe9e84a04b13ca27003055a434ea6374387b42951c4ea1eaf648b2e535f7a3fe",
+    "repo-bindings.json": "fe9e84a04b13ca27003055a434ea6374387b42951c4ea1eaf648b2e535f7a3fe",
+    "repository-foundry.toml": "9e57854a2d6f1c0786c4ec7f33f25b71d202c76b6861105fea59f94974b0d43d",
+    "result.json": "525b8ad3ec44f1de12d1db4477a641a5ae074d1dcf7f26d5ba9dabaa4a9a7fc8",
+    "run-config.json": "5abb5377cb9709c64e6339c0e3b555627f20d26bc57e415fe88e29606ad52868",
+    "runner-source/source-proof-entry.sh": "1c0ecb0dd447e29967ca5d2d750a78d532c8dee5ff50026313b78710534b3d1f",
+    "runner-source/source-proof-observer.py": "3b8811d4603958c30ae39ab1faf0a935742b361aff1f8b98df13b96408a92a9b",
+    "runner-source/source-proof-runner.py": "97a7d60434607a0dfcfe386d8487a9a2a8fa399adb40fbf12cc069ed4faf9de9",
+    "runner-source/source-proof-worker.py": "c08cc5a4614e37156bf3e641250e6b4307df34d5f63bf6bfb2fc6eeb5711ea2c",
+    "snapshot-capture-validation.json": "79e997b072b6b1885b33fdb11e2beef5dfab3f40b98fe554f970f46502fcfd05",
+    "toolchain-bindings/installed-files.json": "1b38cfc324195e75608108412840c41d969a3333b41e1b9e07e17e0ee11bec26",
+    "toolchain-bindings/installed-freeze.txt": "c7059cbf1b0f106db3081a11392140cb64969d1058258ec898190d09b0b0ea6b",
+    "toolchain-bindings/installed-symlinks.json": "7c31245d4283910ce56aaffe317761cf69784acf6ae3e6c56c3a8ed6ddb5a15d",
+    "toolchain-bindings/public-artifacts.json": "f353aeecd353a4d2cbc56704c31df4f1368e7eb52430b0715af001f24826784f",
+    "toolchain-bindings/python-runtime-lock.json": "c861e237e19c2f78c72f8e1e45850130b2a459e2856912ac09369b0fff8b3461",
+    "toolchain-bindings/requirements.lock": "511411c54dd058f0a98fa09b66fdb406bdbe07be8b2737b850e669fdeaf9af4c",
+    "tools-after.json": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+    "tools-before.json": "6e89555c3e327fd6f5963bdbd30bc36f8e769c49bba6b389731399b999bb78c8",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.check.smt2": "41b5854af1e3d2fb757654801cd8a4d5a16e6bf3696bd27007824cacf9daed8a",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.model.smt2": "bfe2df04a98b81491770e788354301eb4d26a4c8814d299157eaf38818f70ce9",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.model.stdout.txt": "8f9c6990815df3be39d5c3789e262072a00940820383ab4c3a05f4a0a2685545",
+    "witnesses/check_AwardEligibilityAndEndpointsAtTf_uint8_uint8_/path-00000.original.smt2": "0ad3a826381f35926dcbee806063b75cb6b3caf1fa6dfd328769823891dabc29",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.check.smt2": "d6dfa45cce787410bb485984b8e86dbe4171e8a084e95cf57cfe008a34fc2f4d",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.model.smt2": "6f74b60a73b53f72092a655f9777d4b8f6e558afc8f2e1cb6b2f0430c3d09f59",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.model.stdout.txt": "1e6b9d1ac7699d81b2123e7dc26413f11915d2336fbf02027f62dd0cc5ecb013",
+    "witnesses/check_FailedFeeClaimIndependentOfFinality_bool_address_/path-00000.original.smt2": "a3a37da9bf9cae4c7c9b6bd809658ebb1ac873c6f8d8b888208af95e13acb4c4",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.check.smt2": "868f8f88a515655308eb0f63807c79f8ff329b364cb44bc52dbc39ca148f06bd",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.model.smt2": "64aa4825d6eee377a5788fcbf492c37984df760bd3039db7c86dfa8bc5a2f6d9",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.model.stdout.txt": "dbfbf4ab5a907add728a97361be441d9203b49bb8877e8e5721a9517c3298d61",
+    "witnesses/check_FirstFinalityBSOrAward_bool_/path-00000.original.smt2": "94a85a53ae3db1fdd923ee722920630825e481e02d0d2047a85ca2dab85ed73a",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.check.smt2": "92e8b608a4276e0a8de774b917649f6af6b05acd367dce1b2d2668b841ac6ee0",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.model.smt2": "8c54c1dc5b8a2579b278869db97d2a5f41ff8899842066ca1b7866775a4d67f9",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.model.stdout.txt": "84cb65dfae9184e4bc38be27297be05561c0dc72258d2b085602c3c8acabfe71",
+    "witnesses/check_MixedRoutesCloseExactlyAtTn_bool_uint8_/path-00000.original.smt2": "2b0e311b8d3545eabaa87d62b573d115993d33bc21295991135cc28bf97e8978",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.check.smt2": "2db18bf2ddfc09a7ee07ecb7a918d871098978b2a0544199e46022f3ff42898d",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.model.smt2": "0429463caab36f4e4875166544b5cc3d550e28c43128bf4bb802dfacdc399066",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.model.stdout.txt": "84603e213e62fe43e77cf427301b18b9f979d23d8dd403c35fc81b876b307511",
+    "witnesses/check_SecondPayoutRollbackAndSamePackageRetry_bool_/path-00000.original.smt2": "e33426604653af1bbc1b41a5606f8cf7e940559f393b26e4a5b41d9912fe5a1c",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.check.smt2": "2e3c8a6e5988957ddaeb79eaca2074eade4bea3e9d9fc3488dd3f9c83367ede9",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.check.stdout.txt": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.model.smt2": "8cdb1887728cfeababa804bf0a718e7b384aedd3924c283af2e710a6e13fae73",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.model.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.model.stdout.txt": "24af50564dd9823a281937604e161d43b7d7b1071bb032d79a117f72330a1655",
+    "witnesses/check_StrictExpiryAndFreshPackage_bool_bool_/path-00000.original.smt2": "9777b6c1152c6b321a0600c1d7fb1cb685092720ad97c51e9e6a8ba28820af4d",
+    "witnesses/report.json": "902ed0d7737a4ae7ec671a29c6dc3b7ca468bda64beb0580a337426505d206cd",
+    "work-artifacts.tar.gz": "7522e356550b8460d1aea9cdfe252d364dd153b3939d8a2bd11c5af29b4dc10f",
+    "worker-status.json": "ae894c83c914692d2f3793283a80214bf999bbda878e0d22fb6ef21871696bc2"
+  },
+  "reviewerSha256": "4aa206427fc0da6f07a453eac0e882cab1fbbab8a5d2a956da9d8ee842f51efc",
+  "pinnedRefinementSourceSha256": "bf481deb6a8d82c35cec80354162556c4eb025fa42bf92bfa15d7b7a567f175a",
+  "limitations": [
+    "Read-only evidence review; no independent solver/EVM replay.",
+    "Acceptance applies only to the explicitly selected checks and original harness assumptions.",
+    "Normal SAT is existential under the symbolic model and does not establish every finite scenario.",
+    "Retained tool/cache records are validated; historical imports are not independently traced.",
+    "Prior failed runs remain failed; no whole-protocol, deployed-bytecode or liveness claim."
+  ]
+}
