@@ -46,7 +46,7 @@ original v2.1 rewrite boundary remains documented in
 | ATP-C21 | Consensus and award cannot finalize an `ACTIVE` Atom | Both disputed finalizers require Core state `DISPUTED` before callbacks | state and callback-order tests | Candidate source path identified |
 | ATP-C22 | Disputed finalization requires eligible exact consensus or independent quorum | ACM validates Buyer+Seller, pre-Tn mixed pairs, or the immutable award authority's exact 2-of-3 proof | coalition, quorum and signature tests | Candidate source path identified |
 | ATP-C23 | Mixed Sinera routes separate approval and execution and close at Tn | Core forwards its actual caller after read-only preflight; ACM enforces exact Execution before signature callbacks and `now < negotiationDeadline` despite stale phase | caller, exact-boundary and delayed-advance tests | Candidate source path identified |
-| ATP-C24 | Four authority endpoints and committee commitment are config-bound | Registry checks exact Core backlink, distinct endpoint contracts, award version/quorum/members and profile/committee hashes | config, deployment and wallet-control readback | Interface checks alone cannot prove arbitrary code immutable or truthful |
+| ATP-C24 | Four authority endpoints and committee commitment are config-bound | Registry checks exact Core backlink, distinct non-delegated endpoint contracts (EIP-7702 designators rejected), award version/quorum/members and profile/committee hashes | config, deployment and wallet-control readback | Interface checks alone cannot prove arbitrary code immutable or truthful |
 | ATP-C25 | Roots cannot alias profile endpoints or committee members | Intent validation and ACM opening exclude roots from all four authority endpoints and three committee members | EOA/ERC-1271 and alias tests | Candidate source path identified |
 | ATP-C26 | Case procedure has two live phases with R-A route timing | NEGOTIATION to ARBITRATION; Buyer+Seller remains available, mixed routes close at Tn, independent award opens at Tn + 14 days | transition and interleaving evidence | Candidate source path identified |
 | ATP-C27 | Negotiation expiry advances procedure but never creates economics | Permissionless `advanceCase` commits only `NEGOTIATION -> ARBITRATION` at/after the deadline | exact-boundary and no-economic-write evidence | Candidate source path identified |
@@ -77,6 +77,9 @@ original v2.1 rewrite boundary remains documented in
 | ATP-C52 | Buyer+Seller and award races obey first successful finality | No pending award, priority reservation, stay or post-final override; atomic rollback preserves retry after a failed attempt | both race orders, callback, failed-transfer and double-finalization tests | Candidate source identified |
 | ATP-C53 | Award provenance is reconstructible without expanding ReceiptData | CaseSummary appends authority/committee/proof hash; source 4, final route 9 and AWARD_CONSUMED trace/event | ABI, ordered trace and receipt projection evidence | Candidate source identified |
 | ATP-C54 | Deployment explicitly commits three members and retains no broadcaster seat | Mandatory ATP_AWARD_MEMBER_1/2/3; constructor, config and full deployment readback | local smoke, missing/duplicate/member-collision and independent deployed-bytecode review | Candidate source identified |
+| ATP-C55 | Nonzero quantity binds the signed object label to canonical inventory | `IntentValidator._validateCommon` requires `assetId == AssetRegistry.assetIdFor(rootSeller, objectRef)` under the config's registry when `quantity > 0`; `quantity == 0` requires the zero asset policy | object/asset substitution negative tests, delegated acceptance and lifecycle tests | Admission rule added at commit `ba2491a`; clients must resolve the canonical asset before signing |
+| ATP-C56 | Admission and settlement accept exactly the same fee-snapshot set | `IntentValidator` and `SettlementEngine` both admit only `SIN`/150 and `SUPPORTED_STABLECOIN`/250 with fixed dispute rates and nonzero treasuries | differential admission/settlement matrix over fee class and rate | The rule is duplicated in both contracts; a shared validator remains recommended to prevent drift |
+| ATP-C57 | Authority endpoints cannot be EIP-7702 delegated EOAs | ACM construction, Registry activation and `IntentValidator` reject code beginning `0xef0100`; the four profile slots remain distinct deployed contracts | designator negative tests at construction and activation | Added at commit `ba2491a`; a contract check still cannot prove signer policy |
 
 ## Release interpretation
 
@@ -87,3 +90,7 @@ scoped to deployed runtime contracts at admission. Fresh v2.4 default local resu
 to source, logs and compiler artifacts in [ATP_RELEASE_SECURITY_GATES.md](ATP_RELEASE_SECURITY_GATES.md).
 Frozen-candidate, formal, independent-audit and deployment gates remain outstanding; no earlier
 test total or audit conclusion is inherited.
+
+The 9 November 2026 specification alignment adds the asset-binding, canonical-fee and
+non-delegated-authority admission rules now mapped by ATP-C55 to ATP-C57. The 6 November gate
+verdicts are unchanged.

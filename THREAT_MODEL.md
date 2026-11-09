@@ -40,8 +40,8 @@ The model assumes:
   admission can still be paused or revoked for new obligations;
 
 - each config binds one immutable `ArbitrationCaseManager` and one exact `AuthorityProfile`
-  containing contract-only, nonzero and pairwise-distinct Sinera Approval, Sinera Execution and
-  case-operation addresses plus the award-authority contract and committee commitment;
+  containing deployed, non-EIP-7702, nonzero and pairwise-distinct Sinera Approval, Sinera Execution
+  and case-operation addresses plus the award-authority contract and committee commitment;
 - an `EITHER_ROOT` Atom binds that exact profile hash, and its Buyer and Seller roots are
   nonzero, distinct from each other, all four profile addresses and all three committee members;
 - the built-in `ArbitrationAwardAuthority` fixes three nonzero distinct member addresses and a
@@ -185,6 +185,7 @@ These are v2.4 proof obligations, not proof claims.
 | Wrong caller relays a mixed package | Core forwards actual caller; ACM enforces exact Execution before ERC-1271 signature callbacks, after read-only decision preflight | Censorship or unavailability of Execution can block mixed routes before Tn |
 | Authority profile is substituted per Atom | Config commits manager/profile hash; policy must match it; manager snapshots exact actors | Governance can activate a malicious future config; release admission and prospective-change controls remain critical |
 | Safe policy changes behind a frozen address | Profile stores contract addresses and ERC-1271 validity is checked at execution | Same-address owner/threshold/module/guard/implementation changes may affect live cases; continuous readback and incident policy are mandatory |
+| Authority endpoint is a code-bearing EOA | ACM construction, config activation and creation reject code whose first three bytes are the EIP-7702 delegation designator; authorities are immutable per ACM | A genuine contract endpoint can still be a proxy or mutable policy wallet (existing residual); delegated EOAs cannot occupy any profile slot |
 | Filing attestation is false | Only exact case authority can attest a nonzero hash already posted once by a root | ATP cannot validate document contents, service or external registration; case-authority integrity is trusted |
 | Dispute never resolves | Buyer+Seller remains usable; a valid 2-of-3 award is permissionlessly relayable from Tn + 14 days without root cooperation | No unconditional liveness: unavailable/colluding committee plus absent Buyer+Seller agreement, censorship or token/asset failure can leave escrow locked indefinitely |
 | Timeout is mistaken for payout | Disputed timeout can only call `advanceCase`; return value distinguishes progress from finality | Indexers and keepers must treat `(success=true, finalized=false)` as nonterminal |
@@ -211,8 +212,9 @@ These are v2.4 proof obligations, not proof claims.
 
 `DeployATP.s.sol` first deploys an immutable 2-of-3 award authority, then deploys
 `ArbitrationCaseManager(core, approval, execution, caseAuthority, awardAuthority)`. Config binds
-that manager and its `authorityProfileHash`. Activation checks the Core backlink, four contract
-endpoints, distinct addresses, authority version/quorum/member readback and committee/profile hashes.
+that manager and its `authorityProfileHash`. Activation checks the Core backlink, four non-delegated
+contract endpoints, distinct addresses, authority version/quorum/member readback and
+committee/profile hashes.
 
 The candidate deployment inputs include admin, governance, pauser/token guardian, issuer and
 emergency controllers, the three Sinera AuthorityProfile contracts, mandatory distinct nonzero

@@ -65,11 +65,14 @@ tribunals operate off-chain. They receive no ATP role or vote merely because the
 There is no generic on-chain `ARBITRATOR` role.
 
 An [`AuthorityProfile`](../src/types/ATPTypes.sol) contains the three Sinera authorities,
-`awardAuthority`, and `awardCommitteeHash`. Its four authority
-addresses MUST be nonzero, pairwise distinct contracts and MUST match the immutable readback of the
-config-bound `ArbitrationCaseManager`. For an `EITHER_ROOT` Atom, `rootBuyer`, `rootSeller`, and all
-four profile addresses MUST form a nonzero, pairwise-distinct six-address set. Neither root may
-equal any committed committee member. The built-in committee has exactly three nonzero,
+`awardAuthority`, and `awardCommitteeHash`. Its four authority addresses MUST be nonzero, pairwise
+distinct contracts and MUST match the immutable readback of the config-bound
+`ArbitrationCaseManager`. A contract for this purpose MUST have deployed runtime code whose first
+three bytes are not the EIP-7702 delegation designator `0xef0100`; an EOA carrying that designator
+is not a contract authority even though it has nonzero code. The same exclusion applies when
+activation reads the profile back from the ACM. For an `EITHER_ROOT` Atom, `rootBuyer`, `rootSeller`,
+and all four profile addresses MUST form a nonzero, pairwise-distinct six-address set. Neither root
+may equal any committed committee member. The built-in committee has exactly three nonzero,
 pairwise-distinct members and a fixed threshold of two. The committee cannot contain its own
 authority address. Root consent to the intent and its resolution-policy/config hashes binds the
 authority address and committee commitment before an Atom becomes active; no root re-signature is
@@ -427,6 +430,9 @@ configId = keccak256(abi.encode(
 
 Asset identity is namespaced by `keccak256("ATP_ASSET_ID_V1")`, chain, exact registry, Seller, and
 `objectRef` as implemented by [`AssetRegistry.assetIdFor`](../src/asset/AssetRegistry.sol).
+Creation MUST enforce that derivation: a nonzero `quantity` requires
+`assetPolicy.assetId == assetIdFor(rootSeller, objectRef)` under the config's AssetRegistry
+(Section 6), so a buyer-chosen `objectRef` cannot select inventory registered under another object.
 
 A delegation session ID is:
 
@@ -455,8 +461,9 @@ Creation MUST satisfy all of the following:
    nonzero.
 3. `refundBeneficiary == rootBuyer`.
 4. `block.timestamp < intentDeadline`; equality is expired.
-5. The config fee policy currently admits the settlement token and its snapshot hash equals
-   `expectedFeePolicyHash`.
+5. The config fee policy currently admits the settlement token, its snapshot hash equals
+   `expectedFeePolicyHash`, and its `(feeClass, totalFeeBps)` pair is one of the two admitted
+   ordinary pairs of Section 10 (`SIN`/`150` or `SUPPORTED_STABLECOIN`/`250`).
 6. The same `atomId` has not been consumed.
 7. `payer` is the immediate creation actor. A separate payer never becomes a root or refund
    beneficiary.
@@ -476,7 +483,8 @@ Policy admission is fail-closed:
 - All reachable deadlines, including negotiation and the subsequent fixed 14-day preparation
   interval for `EITHER_ROOT`, MUST fit `uint64`.
 - `quantity == 0` requires zero `assetId` and `AssetDisposition.NONE`.
-- `quantity > 0` requires a nonzero `assetId` and one terminal release disposition.
+- `quantity > 0` requires a nonzero `assetId` equal to `assetIdFor(rootSeller, objectRef)` under the
+  config's AssetRegistry and one terminal release disposition.
 - `DISABLED` requires zero authority-profile hash, zero arbitration-agreement hash, and zero
   negotiation window.
 - `EITHER_ROOT` requires the config's exact nonzero authority-profile hash, a nonzero
@@ -917,7 +925,9 @@ heldDisputeFee = 0
 ```
 
 The only admitted ordinary fee classes are SIN at `150` BPS and enabled supported stablecoins at
-`250` BPS. Referral logic MUST NOT increase the payer-facing fee and is not part of v2.4 settlement.
+`250` BPS. Creation MUST reject any other class or rate before escrow, and settlement MUST revalidate
+the snapshotted pair against the same set. Referral logic MUST NOT increase the payer-facing fee and
+is not part of v2.4 settlement.
 
 For a dispute route, let `r` be its snapshotted rate (`500` or `1500`). The user-approved
 smallest-unit rounding rule is:
@@ -1062,7 +1072,10 @@ A session:
 Seller-side delegated terms require a bounded minimum gross value; asset-scoped terms require a
 nonzero minimum unit price, and every Seller action with nonzero quantity enforces that price
 bound. Buyer-side asset-scoped terms require a maximum unit price, and every Buyer action with
-nonzero quantity enforces it. Terms-forming actions require an exact resolution-policy scope.
+nonzero quantity enforces it. Terms-forming actions require an exact resolution-policy scope. A
+Seller session scoped only by counterparty or object does not require `minUnitPrice` at creation, but
+every Seller action with nonzero quantity still enforces the bound; such a session without a nonzero
+`minUnitPrice` can therefore admit only zero-quantity actions.
 
 Lifetime semantics are:
 
@@ -1106,7 +1119,8 @@ Activation MUST verify:
 - SettlementEngine bindings to the config Vault, AssetRegistry, and FeePolicy;
 - FeePolicy binding to the same Vault and nonzero, non-Vault company, ecosystem, and dispute-fee treasuries;
 - required depositor, reserver, and delegation-consumer admission roles; and
-- ACM's exact immutable Core, four separate authority contracts, and profile hash;
+- ACM's exact immutable Core, four separate non-delegated authority contracts (Section 2), and
+  profile hash;
 - award-authority protocol version, exact threshold two/member count three, nonzero distinct
   members, exclusion of the authority's own address, and independently recomputed committee hash.
 

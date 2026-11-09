@@ -37,19 +37,21 @@ outcomes, completion modes, acceptance modes, and the only two public dispute pr
 - A **relayer/keeper** submits an already-authorized call. Relaying does not grant authority to choose
   a decision.
 
-The four profile authorities must be nonzero, pairwise distinct contracts. For an
+The four profile authorities must be nonzero, pairwise distinct deployed contracts. A delegated EOA
+whose code is the EIP-7702 `0xef0100` designator is not a contract for this purpose. For an
 `EITHER_ROOT` Atom, the roots must be distinct from each other, all four authorities and each of
 the three committee members. The manager enforces this topology when opening a case
 ([constructor](../src/resolution/ArbitrationCaseManager.sol),
-[case actor validation](../src/resolution/ArbitrationCaseManager.sol)); creation independently
-checks the config-bound profile and contract code
-([policy validation](../src/core/IntentValidator.sol)).
+[case actor validation](../src/resolution/ArbitrationCaseManager.sol)); activation and creation
+independently re-check the config-bound profile and non-delegated contract code
+([registry activation](../src/config/ProtocolConfigRegistry.sol),
+[policy validation](../src/core/IntentValidator.sol)).
 
-`code.length > 0` proves only that an address currently has code. It does not prove Sinera
-ownership, legal identity, or a stable internal signer set. The built-in award contract fixes its
-member addresses and threshold, but ERC-1271 member wallet policies can change. Registry interface
-checks cannot prove arbitrary configured modules immutable or truthful. Exact bytecode and wallet
-control are deployment and monitoring obligations.
+`code.length > 0` proves only that an address currently has code; it does not exclude a 7702
+designator or prove Sinera ownership, legal identity, or a stable internal signer set. The built-in
+award contract fixes its member addresses and threshold, but ERC-1271 member wallet policies can
+change. Registry interface checks cannot prove arbitrary configured modules immutable or truthful.
+Exact bytecode and wallet control are deployment and monitoring obligations.
 
 ## 2. Module and trust-boundary map
 
@@ -163,7 +165,10 @@ Both creation paths require:
 - `msg.sender == intent.payer`;
 - `refundBeneficiary == rootBuyer`;
 - a nonexpired intent;
-- exact signed policy and current fee-snapshot hashes;
+- exact signed policy hashes and the current canonical fee snapshot (SIN/150 or enabled supported
+  stablecoin/250);
+- for `quantity > 0`, `assetId == assetIdFor(rootSeller, objectRef)` under the config's
+  AssetRegistry; `quantity == 0` requires the zero asset policy instead;
 - `configId` equal to the registry's current `ACTIVE` config; and
 - an unused Atom ID derived from chain ID, AtomCore, authorizing Buyer root, and salt.
 
@@ -602,9 +607,10 @@ SETTLE_ONLY --all four counters are zero--> RETIRED
 | activation | prior config accepts new creation | governance activates next config; prior becomes `SETTLE_ONLY` | creation accepts only the new active ID |
 | drain | any Atom/escrow/lock/unpaid-fee-claim counter nonzero; retirement reverts | terminal settlement decrements Atom/escrow/lock counters and creates nonzero fee claims; successful claim payments decrement the claim counter | retirement may succeed once all four counters read zero |
 
-There is no activation timelock, retirement delay, or batch migration. Existing Atoms continue to
-use every module and authority profile snapshotted by their old config. Retirement checks the four
-independent counters
+There is no activation timelock, retirement delay, or batch migration. Activation requires every
+profile authority to be a deployed contract whose code is not the EIP-7702 `0xef0100` designator;
+creation repeats the check from the ACM readback. Existing Atoms continue to use every module and
+authority profile snapshotted by their old config. Retirement checks the four independent counters
 ([register/activate](../src/config/ProtocolConfigRegistry.sol),
 [retirement](../src/config/ProtocolConfigRegistry.sol)).
 
@@ -830,3 +836,9 @@ The key binds chainId/Core/atomId. objectRef comes from Core; RWA bindings and p
 publisher assertions. Buyer and Seller namespaces are separate. Receipt tokenURI exposes snapshot
 facts and an optional Buyer publication reference; clients resolve that registry revision for URI,
 digest, schema, RWA mapping and lineage. Neither settlement nor claim calls the metadata registry.
+
+Admission also binds a nonzero `quantity` to `AssetRegistry.assetIdFor(rootSeller, objectRef)` under
+the config's registry, admits only the two canonical ordinary fee snapshot pairs, and rejects
+EIP-7702 delegated authority endpoints at ACM construction, config activation and creation. The
+normative rules are specification Sections 2, 5, 6 and 10; the 6 November 2026 bug hunt findings
+BH-01, BH-02 and BH-03 motivated them.

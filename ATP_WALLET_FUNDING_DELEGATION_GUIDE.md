@@ -129,6 +129,12 @@ all be checked as exact values. Token-admission and residual issuer risks are de
 canonical stage machine and threat model, not by an off-chain asset symbol or funding-provider
 catalog.
 
+For `quantity > 0`, the signed `assetId` must equal
+`assetIdFor(rootSeller, objectRef)` under the active config's AssetRegistry; an `objectRef` label
+cannot point at inventory registered under another object. Resolve and display that canonical asset
+before signing. A `quantity == 0` intent must instead carry the zero asset id and
+`AssetDisposition.NONE`.
+
 Clients must regenerate v2.2 typed data and ABI bindings. The signed fee snapshot now includes
 `disputeFeeBps`, `selfSettlementFeeBps`, and `disputeFeeTreasury` in addition to ordinary fees.
 Present gross awards and net payouts distinctly: Buyer+Seller disputes deduct 5%, either Sinera
@@ -173,9 +179,11 @@ are not restored by a later refund. If a downstream operation reverts in the sam
 session consumption also rolls back.
 
 Seller-side sessions require a positive gross-value floor; an asset-scoped Seller session also
-requires a minimum unit price. An asset-scoped Buyer session requires a maximum unit price. These
-checks complement the exact scope, completion, duration, challenge-window, quantity, and economic
-bounds in the session.
+requires a minimum unit price. An asset-scoped Buyer session requires a maximum unit price.
+Independently of scope, every Seller action with nonzero quantity reverts without a nonzero
+`minUnitPrice`, so a counterparty- or object-only Seller session must set one to admit quantities.
+These checks complement the exact scope, completion, duration, challenge-window, quantity, and
+economic bounds in the session.
 
 ### 5.1 Lifetime and budget behavior
 
@@ -191,6 +199,10 @@ Every `NO_EXPIRY` session requires:
 - positive `periodSeconds`;
 - a nonzero `profileScope`; and
 - at least one non-wildcard counterparty, object, or asset scope.
+
+`objectScope` still resolves to exactly one canonical asset per Seller: creation binds `assetId` to
+`assetIdFor(rootSeller, objectRef)`, so an object-scoped session cannot spend a different inventory
+of the same Seller.
 
 All sessions still bind a nonzero settlement-token address, a valid config, a nonempty subset of the
 five known actions, completion modes, and valid time-policy ranges. `maxPerPeriod` and

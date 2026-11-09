@@ -45,6 +45,22 @@ SHA-256 and the original import digest (`importManifestSha256`, null for new fil
 `IMPORT_MANIFEST.json` is not rewritten, so its digests for the three updated documents and the
 re-executed run directory describe the 5 November snapshot.
 
+## 9 November 2026 update: specification aligned with BH-01/02/03 remediation
+
+The normative specification, stage machine, threat model, conformance matrix and wallet guide were
+revised to match the remediated implementation at commit `ba2491a`:
+
+- creation binds a nonzero `quantity` to `assetIdFor(rootSeller, objectRef)` under the config's
+  AssetRegistry (BH-01);
+- admission and settlement are documented as accepting exactly the `SIN`/150 and
+  `SUPPORTED_STABLECOIN`/250 fee snapshots (BH-02); and
+- authority endpoints are documented as deployed contracts that cannot be EIP-7702 delegated EOAs
+  (BH-03), with conformance rows ATP-C55 to ATP-C57 added.
+
+These edits align documentation with implemented behavior. They do not re-open, close or re-verdict
+the 6 November release gates; [release gates](docs/ATP_RELEASE_SECURITY_GATES.md) remain the sole
+authority for release status.
+
 ## Contents
 
 | Directory | Material |
