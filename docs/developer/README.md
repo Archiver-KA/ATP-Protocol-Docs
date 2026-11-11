@@ -43,4 +43,4 @@ statement about production readiness of the protocol.
 
 [documentation-verification-2026-11-11.json](documentation-verification-2026-11-11.json)
 lists the files added or changed on 11 November with SHA-256 and the relative-link check
-counts, including the Solana placeholder links that deliberately do not resolve yet.
+counts as of the first pass; the Solana links it lists as placeholders now resolve.

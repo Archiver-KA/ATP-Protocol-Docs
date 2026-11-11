@@ -111,5 +111,11 @@ These files are new and non-normative. They do not change the release verdict
 - [Documentation verification](docs/developer/documentation-verification-2026-11-11.json): SHA-256
   of each new or changed file and relative-link check counts.
 
-Solana SDK documentation is intentionally absent; `docs/sdk-solana/README.md` is a declared
-placeholder for a later pass.
+- [Solana SDK documentation](docs/sdk-solana/README.md): the 0.1.0 `@sinera/atp-solana-sdk`
+  candidate for the ATP 2.4 Solana program, with [Solana examples](docs/developer/examples/README.md)
+  that are type-checked but not executed. The Solana program is not deployed, has had no external
+  audit and has no production approval, and the SDK has never executed against the compiled program
+  or a validator. The 11 November audit campaigns ran on the native processor and against the SBF
+  bytecode in CI; see the
+  [verification record](docs/sdk-solana/verification-and-implementation-record.md) for what ran and
+  what is still lacking.

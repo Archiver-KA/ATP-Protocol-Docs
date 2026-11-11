@@ -58,7 +58,7 @@ approval.
 | Same campaigns against the **SBF** artifact | **Pending CI.** Result unknown when this was written |
 | SDK-built transactions executed on any program, validator or cluster | **Never** |
 
-<!-- SBF-RESULT --> SBF execution of the 2026-11-11 campaigns (CI job `sbf`, step "Execute audit campaigns through SBF"): **pending CI**. Result to be filled by the reviewer.
+SBF execution of the 2026-11-11 campaigns: **passed** in CI run `43070212658` (ATP-Protocol-Solana commit `3b6f104`, job `sbf`). The program ran as SBF bytecode; SPL Token and the test controller ran as native processors. `audit_two_proof` 6/6 (201 transactions), `audit_account_rollback` 1/1 (154), `audit_rent_payer` 7/7 (53), both stateful fuzz targets with `oracle_mismatches=0`, and the earlier `audit_lifecycle` 1/1 on the new artifact. Highest measured compute was 136,655 units. `audit_auth_context` was not run (it needs an SPL Token ELF).
 
 ## Reading order
 
