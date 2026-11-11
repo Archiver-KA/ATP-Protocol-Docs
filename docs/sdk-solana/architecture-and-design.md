@@ -117,7 +117,7 @@ default to `confirmed` (an explicit decision recorded in the API reference). Leg
 | Errors | ABI custom errors | IDL codes 6000 to 9008 plus Anchor framework codes; extra `ACCOUNT_MISMATCH`, `NOT_FOUND`, `PACKET_TOO_LARGE`, `RENT_PAYER_EXPOSED` |
 | Metadata digest | Keccak of canonical JSON | Keccak-256 of the exact bytes (`metadataDigest`); no JSON canonicalizer |
 | Hash family | Keccak / EIP-712 | SHA-256 / Borsh. Deliberately **not** byte-compatible with EVM |
-| Verification status | CI green on the SDK branch, not merged or published (see the [EVM pages](../sdk/README.md)) | native-processor and vector evidence only; SBF result pending CI |
+| Verification status | CI green on the SDK branch, not merged or published (see the [EVM pages](../sdk/README.md)) | vector evidence for the SDK; program campaigns run natively and against SBF bytecode in CI; SDK never executed against the program |
 
 ## Design decisions worth knowing
 

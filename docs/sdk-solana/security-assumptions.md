@@ -3,7 +3,7 @@
 > **Candidate status.** The Solana program is not deployed, has had no external audit and has no
 > production approval. This page states what the SDK is built to guarantee, what it cannot, and the
 > exposure analysis behind the rent-payer policy. It is non-normative and does not change the release
-> verdict. All program evidence cited is native-processor evidence; SBF results are pending CI
+> verdict. Program evidence cited comes from native-processor runs and from SBF execution in CI run `43070212658`
 > ([record](verification-and-implementation-record.md)).
 
 ## What the SDK guarantees (by construction, verified by tests)

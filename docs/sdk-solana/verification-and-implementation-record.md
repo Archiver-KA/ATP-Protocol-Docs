@@ -144,7 +144,7 @@ Zero-exposure pattern results, race and stranded-lamports demonstration, and siz
 
 Consolidated from `sdk/typescript/docs/verification-gaps.md` and the "not covered" sections of each
 campaign README. Nothing in this table is verified. "SBF" below means the compiled program artifact,
-which is pending CI for the program campaigns and absent for the SDK.
+which passed in CI run `43070212658` for the program campaigns and is absent for the SDK.
 
 ### SDK against a real program or validator
 
@@ -177,7 +177,7 @@ which is pending CI for the program campaigns and absent for the SDK.
 
 | Campaign | Not covered (as stated in its README) |
 | --- | --- |
-| All five | **SBF execution of these fixtures: pending CI** (`ATP_SBF_PROGRAM`; optionally `ATP_AUDIT_SPL_SBF`, `ATP_AUDIT_CONTROLLER_SBF`). No real validator end-to-end |
+| All five | SPL Token and the controller as SBF bytecode (`ATP_AUDIT_SPL_SBF`, `ATP_AUDIT_CONTROLLER_SBF`); only ATP ran as SBF in CI. No real validator end-to-end |
 | F1/F3 | the audit controller SBF ELF (previous run's artifact path absent; the native controller with identical policy was used); public upgradeable-loader `initialize` (covered elsewhere by `custody` and `audit_lifecycle`); two competing finalizers in one transaction (exceeds the packet); Approval endpoint signing by an Ed25519 proof (endpoints are PDAs by config rule); controller-submitted `attest_filing` (in `audit_lifecycle`); `valid_until` and award-horizon u64-overflow neighbours; delegated actors on resolution (out of scope: no delegated disputes) |
 | A02/A07 | delegation-session settlement paths (the `delegation_session`/`delegation_root` optional accounts were not substituted; no session-funded `executor_tokens` creates mutated); Token-2022 program id as a substitute and Token-2022 or extension mints; `recover_auxiliary_tokens` permutations beyond the custody baseline; donation into a fully claimed vault followed by excess; claims after config rotation for disputed Atoms with partially paid legs; multi-Atom competing reservations in one transaction; substitution against `execute_timeout` and `finalize_award` accounts individually |
 | Rent payer | a read-only `rent_payer` with a fresh Entitlement (a runtime PrivilegeEscalation; the native invoke shim panics, so it is not asserted); an SBF build of the adversarial controller; SBF rebuild and 4 KB stack-frame check (CI) |
