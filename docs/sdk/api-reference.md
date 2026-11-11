@@ -1,5 +1,10 @@
 # SDK API reference
 
+> **Update, 11 November 2026.** New entries are listed under "Admission checks added at ba2491a" below. See [pin sync 2026-11-11](pin-sync-2026-11-11.md) for the
+> move from `bc2891f`/`188cb3e` to `ba2491a`/`96103c0` (SDK branch commit `9a0c40e`, not
+> merged or published). The pins and text below describe the 6 November baseline and are
+> kept as written.
+
 This reference targets the [0.1.0 implementation](https://github.com/Archiver-KA/ATP-Protocol/tree/09e867cf9351c25e77464974905e5da70f2958c2/sdk/typescript/src).
 Exact TypeScript signatures and tuple layouts are exported by the package.
 This document does not introduce protocol states, actors or authority.
@@ -30,6 +35,26 @@ RPC request, signing, approval or submission.
 
 Standalone equivalents accept PublicClient and Deployment explicitly. Helper
 families below are also exported directly.
+
+## Admission checks added at ba2491a
+
+Added by the [11 November pin sync](pin-sync-2026-11-11.md); names checked against the
+source at `9a0c40e`. Contracts remain authoritative.
+
+| Name | Purpose |
+| ---- | ------- |
+| read.authorityEndpoints(options?) | Verified readback of the four ArbitrationCaseManager authority endpoints and award committee hash; checks the profile hash against the config and rejects empty code or an EIP-7702 designator. Returns profile and observation |
+| read.canonicalAssetId(rootSeller, objectRef, options?) | Reads AssetRegistry.assetIdFor from the config-bound registry; returns assetId, assetRegistry and observation |
+| assertAdmittedFeeSnapshot(fee) | Throws unless the snapshot is SIN/150 or SUPPORTED_STABLECOIN/250 with 1500 dispute, 500 self-settlement and nonzero treasuries |
+| verifyAuthorityEndpoints / authorityEndpointsAt | Standalone equivalents of read.authorityEndpoints (the second takes a verified observation) |
+| readCanonicalAssetId / canonicalAssetIdAt | Standalone equivalents of read.canonicalAssetId (the second takes a verified observation) |
+| isDelegationDesignator(code) / isContractAuthorityCode(code) | Mirror the contracts' authority-code rule (nonempty code not starting with 0xef0100). Defined in src/validation.ts but not re-exported by the package root at 9a0c40e, so not importable from the package |
+
+prepare.creation now also: requires assetPolicy.assetId to equal the canonical asset id when
+quantity is nonzero; rejects a fee snapshot outside the two admitted pairs; and, for
+EITHER_ROOT resolution, rejects an authority endpoint that is empty or an EIP-7702 delegated
+EOA. This adds RPC reads (one assetIdFor call; six ACM getters and four eth_getCode requests)
+and may throw where it previously prepared a call.
 
 ## Data and observations
 

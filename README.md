@@ -86,3 +86,30 @@ The import excludes local environment files, Python bytecode caches, active proc
 
 The historical `ATP-pre24` archive referenced by [the local archive index](docs/LOCAL_ARCHIVE_INDEX.md) was unavailable at import time and is not included. Existing links into that archive retain their historical meaning. Relative links into implementation paths such as `src/` and `test/`, and absolute workspace paths in older reports, refer to the implementation workspace; use the linked code repository and the source commit in the manifest for that context.
 
+
+## 11 November 2026 update: developer portal, SDK pin sync and BH closure record
+
+These files are new and non-normative. They do not change the release verdict
+(`LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`), close or re-verdict any gate, or modify
+`IMPORT_MANIFEST.json`, `IMPORT_SUPPLEMENT_2026-11-06.json` or any retained evidence.
+
+- [Developer portal](docs/developer/README.md): the five developer surfaces (documentation,
+  code examples, network explorer, interactive playground, developer dashboard) with status and
+  reading order. Only documentation and EVM examples exist; explorer and playground are specified,
+  and the dashboard is planned.
+- [Unified developer platform plan](docs/developer/ATP_UNIFIED_DEVELOPER_PLATFORM_PLAN_VI.md)
+  (Vietnamese): Solana client parity first, then a unified access layer, with four explicit gates.
+  Gate (a) is met on a branch pending merge; (b) is in progress; (c) and (d) are not met.
+- [SDK pin sync, 11 November](docs/sdk/pin-sync-2026-11-11.md): the move from `bc2891f`/`188cb3e` to
+  `ba2491a`/`96103c0` (SDK branch commit `9a0c40e`, CI run 43061521006 green, not merged or
+  published), with pointer notes added to the SDK README, API reference and getting-started pages.
+- [EVM code examples](docs/developer/examples/README.md): read, prepare/simulate and readback;
+  type-checked against the SDK built at `9a0c40e`, not executed against a chain.
+- [BH-01/02/03 closure record](audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md):
+  implementation-level record of fixes, regression tests and unfixed reviewer observations. Gate G4
+  status remains owned by the release gates document.
+- [Documentation verification](docs/developer/documentation-verification-2026-11-11.json): SHA-256
+  of each new or changed file and relative-link check counts.
+
+Solana SDK documentation is intentionally absent; `docs/sdk-solana/README.md` is a declared
+placeholder for a later pass.
