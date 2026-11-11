@@ -16,8 +16,8 @@ The plan for turning these surfaces into a unified access layer is in
 
 | Surface | Content | Where | Status (11 Nov 2026) |
 | --- | --- | --- | --- |
-| Documentation | API reference, installation, architecture, security assumptions | EVM: [docs/sdk](../sdk/README.md), [pin sync](../sdk/pin-sync-2026-11-11.md), [threat model](../THREAT_MODEL.md). Solana: [docs/sdk-solana](../sdk-solana/README.md) | EVM: available, branch baseline `9a0c40e` not merged or published. Solana: placeholder, written by a later pass |
-| Code Examples | EVM and Solana integration, transaction preparation, readback | [examples/](examples/README.md); older set in [docs/sdk/examples](../sdk/examples/) | EVM: available, type-checked against SDK build at `9a0c40e`, not executed against a chain. Solana: slot reserved, not written |
+| Documentation | API reference, installation, architecture, security assumptions | EVM: [docs/sdk](../sdk/README.md), [pin sync](../sdk/pin-sync-2026-11-11.md), [threat model](../THREAT_MODEL.md). Solana: [docs/sdk-solana](../sdk-solana/README.md) | EVM: available, branch baseline `9a0c40e` not merged or published. Solana: available as a candidate description (SDK 0.1.0); program not deployed, SDK never run against the compiled program or a validator |
+| Code Examples | EVM and Solana integration, transaction preparation, readback | [examples/](examples/README.md); older set in [docs/sdk/examples](../sdk/examples/) | EVM: available, type-checked against SDK build at `9a0c40e`, not executed against a chain. Solana: [solana-read.ts](examples/solana-read.ts), [solana-prepare-simulate.ts](examples/solana-prepare-simulate.ts), [solana-readback.ts](examples/solana-readback.ts), type-checked against the SDK build, not executed against any RPC or validator |
 | Network Explorer | Verify a deployment; read an Atom by locator | Specified in the plan (section 4). Related reads: `read.verify`, `read.atom` in the EVM SDK | Specified only. No application exists |
 | Interactive Playground | Prepare a transaction, inspect calldata or instructions, simulate | Specified in the plan (section 5). Related calls: `prepare.*`, `simulate` | Specified only. No application exists. No signing in v1 |
 | Developer Dashboard | API keys, accounts, analytics, billing | Planned in the plan (section 6) | PLANNED only. Not designed in detail, not built |
@@ -37,7 +37,7 @@ statement about production readiness of the protocol.
 7. [BH-01/02/03 closure record](../../audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md)
    (implementation-level; gate status stays with the release gates).
 8. [Unified developer platform plan](ATP_UNIFIED_DEVELOPER_PLATFORM_PLAN_VI.md).
-9. Solana: [Solana SDK documentation](../sdk-solana/README.md) once the later pass creates it.
+9. Solana: [Solana SDK documentation](../sdk-solana/README.md).
 
 ## Verification of this portal
 

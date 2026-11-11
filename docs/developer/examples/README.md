@@ -27,7 +27,11 @@ package is installed under `@sinera/atp-sdk` as in the other SDK pages.
 
 ## Solana examples
 
-<!-- SOLANA-PLACEHOLDER: examples to be added by the Solana documentation pass. -->
-Placeholder. Solana examples will be added after the Solana TypeScript client reaches
-developer-interface parity; see the [Solana SDK documentation](../../sdk-solana/README.md)
-(not yet created). No Solana example or API is documented here.
+| File | Shows |
+| --- | --- |
+| [solana-read.ts](solana-read.ts) | Verify an explicit deployment and read an Atom at a pinned slot |
+| [solana-prepare-simulate.ts](solana-prepare-simulate.ts) | Prepare unsigned instructions, inspect them and simulate |
+| [solana-readback.ts](solana-readback.ts) | Submit with an explicit signer and read the result back |
+
+Type-checked against the built `@sinera/atp-solana-sdk` 0.1.0; never executed against an RPC or
+validator. See the [Solana SDK documentation](../../sdk-solana/README.md).

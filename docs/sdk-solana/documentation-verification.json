@@ -1,0 +1,50 @@
+{
+  "documentationDate": "2026-11-11",
+  "subject": "ATP Solana TypeScript SDK 0.1.0 documentation (non-normative)",
+  "sdkPackage": "@sinera/atp-solana-sdk",
+  "sdkVersion": "0.1.0",
+  "protocolVersion": "2.4.0",
+  "sourceRepository": "Archiver-KA/ATP-Protocol-Solana",
+  "sourceCommit": "cc49bee479f3861fe61bdac8898e5c30de00c3bb",
+  "programSourceCommit": "91d1711bedaf3ae78a6cf2bd2cca7c3cbd6028e1",
+  "idlSha256": "6bfff93ded5747030ca5d6d17a706274237b55aa7c3bc27c8c0d34bbc7614f72",
+  "authority": "Non-normative SDK integration guidance; protocol and release authority unchanged. Program not deployed, no external audit, no production approval.",
+  "sbfResult": "PENDING_CI (placeholder marker <!-- SBF-RESULT --> in README.md and verification-and-implementation-record.md)",
+  "validation": {
+    "relativeLinksChecked": 35,
+    "externalLinksChecked": 0,
+    "anchorLinksChecked": 5,
+    "brokenRelativeLinks": 0,
+    "linkChecker": "regex scan of inline markdown links outside code blocks; each relative target must exist, each #fragment must match a GitHub-style heading slug of the target .md file",
+    "exampleTypecheck": {
+      "files": [
+        "docs/developer/examples/solana-prepare-simulate.ts",
+        "docs/developer/examples/solana-read.ts",
+        "docs/developer/examples/solana-readback.ts"
+      ],
+      "result": "PASS (exit 0, no diagnostics)",
+      "compiler": "tsc 6.0.3 (from sdk/typescript/node_modules)",
+      "options": "strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, verbatimModuleSyntax, module ESNext, moduleResolution Bundler, skipLibCheck",
+      "resolution": "@sinera/atp-solana-sdk -> sdk/typescript/dist/index.d.ts built by npm run build at cc49bee; @solana/web3.js -> sdk/typescript/node_modules (1.98.4)",
+      "negativeControl": "a deliberately wrong member access (atp.read.nope) was reported as TS2339, then removed",
+      "tsconfigLocation": "session scratchpad, outside both repositories",
+      "notDone": "the functions were not executed against any RPC, validator or cluster; not formatted with the SDK Prettier settings"
+    },
+    "sdkEvidenceCited": {
+      "verifyLog": "211 tests passed, 1 skipped, 5 todo; Node v22.23.4; 2026-11-11T17:24:38Z",
+      "executedBy": "transcribed from sdk/typescript/evidence/verify.log, not re-run by this documentation work"
+    }
+  },
+  "files": {
+    "docs/sdk-solana/README.md": "53c7b10ba5253e100086256d91e8b37e5cee122481ca3f00f508230c2f46e149",
+    "docs/sdk-solana/api-reference.md": "7c3413da69a59da8d2bb14865d14396a184cb682eb2b5401018db9589a19b9b4",
+    "docs/sdk-solana/architecture-and-design.md": "c2c09c890870e314ebffc0947630cbb0cf4a3957024f6558bc3935a4618cfdce",
+    "docs/sdk-solana/getting-started.md": "2bb494cf357f86e305cb68dfd9fb1a9a7851c99c535dd2120766044c51d42f50",
+    "docs/sdk-solana/security-assumptions.md": "0b3ea899bab47a22c44ad5c2320c84ca17fe4358a3ddc6458d8c3c9cbf7afe33",
+    "docs/sdk-solana/verification-and-implementation-record.md": "0719ee3b636201a7554d308be1557a854d671d3d3faf0abdf382530ec658fd2f",
+    "docs/developer/examples/solana-prepare-simulate.ts": "fceaaab5ee1090c1c77459c1959b5713fd1643abcd6d75a3feb8c8e3b16c1963",
+    "docs/developer/examples/solana-read.ts": "6bc4ae0c4af2606a305ef30b6932667c00a902a4505a0c0818bbb4b1b891a6a4",
+    "docs/developer/examples/solana-readback.ts": "2898221ec49f1e287c1d8cded24bc8ffc73edc2b30ffcf8b25bc935b53cb4be9"
+  },
+  "notIncluded": "documentation-verification.json does not hash itself"
+}

@@ -68,8 +68,9 @@ interface AtpAccess<L extends Locator, D extends DeploymentRef, P extends Prepar
 
 Ánh xạ sang EVM SDK hiện có (đã kiểm tra tên trong source `9a0c40e`): `verifyDeployment` ↔
 `read.verify`, `read.atom` ↔ `read.atom`, `prepare` ↔ `prepare.call/creation/...`, `simulate` ↔
-`simulate`, `write` ↔ `write`, `waitAndReadback` ↔ `waitAndReadback`. Phía Solana: **TODO cho lượt
-Solana** (xem mục 7, Gate (b)); không ghi API Solana ở đây.
+`simulate`, `write` ↔ `write`, `waitAndReadback` ↔ `waitAndReadback`. Phía Solana (`@sinera/atp-solana-sdk` 0.1.0): `verifyDeployment` ↔ `read.verify`, `read.atom` ↔
+`read.atom`, `prepare` ↔ `prepare.*` (29 instruction công khai), `simulate`, `write`,
+`waitAndReadback` cùng tên. Chi tiết ở [tài liệu SDK Solana](../sdk-solana/api-reference.md).
 
 Kiểu dùng chung chỉ gồm phần thật sự giống nhau: `ReadPolicy` (mức finality yêu cầu, độ tuổi tối đa),
 `AtomView` (trạng thái công khai của lõi, outcome, provenance), `Simulation`, `Submitted`
@@ -144,7 +145,7 @@ khóa, không ký, không gửi trong v1.**
 | | Nội dung |
 |---|---|
 | Đầu vào | Deployment đã chọn (như mục 4); hành động thuộc allowlist công khai của SDK; tham số; địa chỉ/khóa công khai của bên gọi (không phải bí mật); chữ ký đã có nếu người dùng dán từ nguồn ngoài |
-| Chức năng 1: prepare | EVM: `prepare.*` trả calldata, số tiền approve riêng, typed data, phí và Atom ID dự đoán. Solana: tương đương, **TODO lượt Solana** |
+| Chức năng 1: prepare | EVM: `prepare.*` trả calldata, số tiền approve riêng, typed data, phí và Atom ID dự đoán. Solana: `prepare.*` trả instruction chưa ký, account metas, message cần ký, danh sách signer và ước lượng kích thước (chặn ở 1.232 byte); không có bước approve |
 | Chức năng 2: inspect | Hiển thị calldata đã giải mã (EVM) hoặc danh sách chỉ lệnh/tài khoản (Solana) và payload cần ký ở dạng nguyên bản để người dùng tự mang sang ví |
 | Chức năng 3: simulate | `simulate` chỉ đọc tại khối/slot được ghi; hiển thị kết quả giải mã hoặc lỗi giao thức giải mã được; nêu rõ trạng thái có thể đổi trước khi được đưa vào |
 | Đầu ra | Bản prepared (xuất được dưới dạng JSON để công cụ ký riêng dùng), kết quả mô phỏng, provenance, cảnh báo |
@@ -175,7 +176,7 @@ Các thao tác được nâng cấp (vận hành thật) và dashboard chỉ đ�
 | Gate | Điều kiện | Trạng thái hiện tại | Bằng chứng |
 |---|---|---|---|
 | (a) | EVM SDK có CI xanh tại một baseline nguồn đã công bố | **Đạt trên nhánh, chờ merge** | Run 43061521006 (workflow "ATP SDK verification", job `verify`) conclusion success trên nhánh `claude/jolly-meitner-6o0hao` tại `9a0c40e`, pin `ba2491a`; 82 test SDK + 13 integration + 383 test Foundry. Kiểm tra qua GitHub API ngày 11/11/2026. **Chưa merge vào `main` và chưa publish**, nên chưa tính là baseline đã công bố. (`ba2491a` đã nằm trên `main`; các commit SDK thì chưa.) Run 43060881662 trước đó (`dfc24d1`) thất bại do digest bytecode cũ, đã sửa ở `de8e56b` |
-| (b) | SDK TypeScript Solana có API và xác minh tương đương | **Đang thực hiện** | TODO: ghi trạng thái và bằng chứng sau khi lượt Solana hoàn tất (API, kiểm thử, tài liệu `docs/sdk-solana/README.md`). Không điền ở lượt này vì SDK và chương trình còn đang thay đổi |
+| (b) | SDK TypeScript Solana có API và xác minh tương đương | **Đạt ở mức API và kiểm thử trên nhánh; chưa chạy với chương trình thật** | SDK `@sinera/atp-solana-sdk` 0.1.0 trên nhánh `claude/jolly-meitner-6o0hao` của ATP-Protocol-Solana: 211 test SDK pass, khớp byte với vector sinh từ Rust, job `sdk` trong CI xanh. Chương trình: các chiến dịch audit 11/11 chạy trên cả native processor và bytecode SBF trong CI (xem [hồ sơ xác minh](../sdk-solana/verification-and-implementation-record.md)). **Còn thiếu:** SDK chưa từng thực thi giao dịch với chương trình đã biên dịch hay validator; chương trình chưa deploy, chưa audit ngoài; chưa merge vào `main` |
 | (c) | Tồn tại một deployment được phép cho các thao tác nâng cấp | **Chưa đạt** | Không có deployment được cấp phép. Chương trình Solana chưa deploy (README repo Solana). Hồ sơ testnet BSC chỉ là bằng chứng có ngày tháng; creation đã bị pause theo hồ sơ 20/09; G7/G8/G9 vẫn BLOCKED theo tài liệu gates |
 | (d) | Bước ký và gửi có phê duyệt tường minh | **Chưa đạt / theo thiết kế** | SDK không bao giờ ký ngầm: chỉ `write` gửi, cần ví do người gọi cung cấp và simulation tạo bởi SDK. Playground v1 không có đường ký. Chưa có quy trình phê duyệt thao tác nào được định nghĩa hay cấp |
 
