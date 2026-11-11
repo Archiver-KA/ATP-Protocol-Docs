@@ -1,0 +1,113 @@
+# ATP Solana TypeScript SDK
+
+English documentation for the **0.1.0 Solana SDK candidate targeting ATP Protocol 2.4.0**.
+This documentation describes the implementation and its verified scope. It is
+non-normative integration guidance.
+
+> **Status: implementation candidate. The Solana program is not deployed, has had no external
+> audit and has no production approval.** The SDK has **never executed against the compiled
+> SBF program, a validator or a live cluster**. Every executed Solana test result cited here
+> ran in the native processor (Rust `solana-program-test` with native ATP and SPL Token
+> processors) or in the SDK's mocked-`Connection` tests. See
+> [verification and implementation record](verification-and-implementation-record.md) for what ran
+> and the table of what still lacks a fixture or runtime.
+
+## Version and authority
+
+| Item | Pinned reference |
+| --- | --- |
+| SDK package | `@sinera/atp-solana-sdk` 0.1.0 (not published to npm; built from the repository) |
+| Source repository | `Archiver-KA/ATP-Protocol-Solana`, documented at commit `cc49bee` (`sdk/typescript`) |
+| Program source commit (`provenance.json`) | `91d1711bedaf3ae78a6cf2bd2cca7c3cbd6028e1`: the last commit that touched `idl/`, `programs/atp-solana/src` or `crates/`. Commit `cc49bee` adds CI steps and evidence READMEs on top, with no change to those paths |
+| IDL (`idl/atp_solana.json`) SHA-256 | `6bfff93ded5747030ca5d6d17a706274237b55aa7c3bc27c8c0d34bbc7614f72` (42 instructions, 15 accounts, 11 events, 36 error codes, spec 0.1.0) |
+| Generated codec (`src/generated.ts`) SHA-256 | `bef39a97dac7efba64d6be42d00843fc63581c81390d6fcf7066f1771af838a9` |
+| Rust golden vectors (`test/vectors/rust-vectors.json`) SHA-256 | `1afb820803d1ea5d5c8c920d7ee9a92b84b90c931e2bc3701d91bf8c5b696666` |
+| IDL address | `Fg6PaFpoGXkYsidMpWxTWqkZLh4wU2Z1QDcY9DH17Wv`: the repository development ID. `provenance.json` records `deployment.status = NOT_DEPLOYED`; no cluster, ProgramData hash or upgrade authority is recorded or implied |
+| Protocol version | 2.4.0 |
+| Release verdict recorded in `provenance.json` | `IMPLEMENTATION_CANDIDATE / NO_PRODUCTION_APPROVAL` |
+| Recorded SDK verification | `npm run verify` on Node 22.23.4, 11 November 2026: 211 tests passed, 1 skipped, 5 todo (see the record) |
+
+Dependency pins (exact unless noted):
+
+| Dependency | Version | Role |
+| --- | --- | --- |
+| `@solana/web3.js` | peer `1.98.x`; verified with `1.98.4` | Connection, legacy transactions, keys |
+| `@noble/hashes` | `2.4.0` | SHA-256 and Keccak-256 |
+| `@noble/curves` | `2.4.0` | local Ed25519 signature **verification** only (the SDK never signs) |
+| `buffer` | `6.0.3` | browser-compatible `Buffer` |
+| Node.js | `>=20` (verified with 22) | runtime and tests |
+| TypeScript / Vitest / Prettier / esbuild | `6.0.3` / `4.1.9` / `3.9.10` / `0.28.2` | development |
+
+The Anchor TypeScript runtime is **not** used. The program side was built with Anchor 0.30.1 and
+Solana SDK 1.18.26 (Rust 1.97.0); these are not SDK dependencies.
+
+The [documentation authority index](../ATP_DOCUMENTATION_INDEX.md) determines authority. The
+[protocol specification](../ATP_PROTOCOL_SPECIFICATION.md) owns protocol semantics, and the
+[release/security gates](../ATP_RELEASE_SECURITY_GATES.md) own the release verdict. **This
+documentation does not change that verdict or close any gate.** Passing SDK tests, native-processor
+campaigns and this text do not constitute an audit, a deployment authorization or a production
+approval.
+
+## Execution status
+
+| Layer | Status |
+| --- | --- |
+| SDK vs Rust: byte layouts, PDAs, hashes, instruction encodings, fee arithmetic, packet sizes | Verified against golden vectors produced by the Rust program and crates (no runtime needed) |
+| SDK with a mocked `Connection` | 211 tests pass |
+| Program campaigns of 2026-11-11 (F1/F3, A02/A07, rent-payer, F5, F7) | Executed in the **native processor** against the fixed source. Results in the record |
+| Same campaigns against the **SBF** artifact | **Pending CI.** Result unknown when this was written |
+| SDK-built transactions executed on any program, validator or cluster | **Never** |
+
+<!-- SBF-RESULT --> SBF execution of the 2026-11-11 campaigns (CI job `sbf`, step "Execute audit campaigns through SBF"): **pending CI**. Result to be filled by the reviewer.
+
+## Reading order
+
+1. [Getting started](getting-started.md): install from the repository, deployment identity and
+   `verify`, pinned reads, the explicit prepare → simulate → write → waitAndReadback flow, the
+   signing model, the rent policy and packet-size handling.
+2. [API reference](api-reference.md): every public export, the prepare families and the 13 admin
+   instructions kept off the facade.
+3. [Architecture and design](architecture-and-design.md): program-to-SDK mapping, generated codec,
+   golden vectors, finality pinning, trust boundaries and the EVM-versus-Solana comparison.
+4. [Security assumptions](security-assumptions.md): what the SDK guarantees and does not, signer
+   exposure, the zero-exposure pattern and measured transaction sizes.
+5. [Verification and implementation record](verification-and-implementation-record.md): what was
+   executed with counts, the entitlement rent-payer finding and what is still lacking.
+6. [Documentation verification](documentation-verification.json): file hashes, link-check counts and
+   the example type-check result.
+
+The [examples](../developer/examples/) `solana-read.ts`, `solana-prepare-simulate.ts` and
+`solana-readback.ts` are small, explicitly invoked functions. They do not configure a wallet, choose
+a deployment or send a transaction on import. The EVM SDK documentation is in [../sdk](../sdk/README.md).
+
+## Supported consumer scope
+
+- A generated codec for all 42 instructions, 15 accounts, 11 events and 36 error codes, plus
+  hand-described model payloads pinned by Rust vectors.
+- Explicit deployment verification and finality-pinned reads that fail closed on any mismatch.
+- Explicit prepare, simulate, write and waitAndReadback for the 29 public instruction families:
+  creation, acceptance and revision, completion, timeout, cancel, dispute opening and filing,
+  consensus and independent award (two-proof), fee claims, receipts, publisher metadata (direct and
+  chunked buffer), seller inventory, delegation roots, sessions and session vaults, and
+  `init_entitlement`.
+- SHA-256 package messages, native Ed25519 verify-instruction assembly from **externally produced**
+  signatures, and the settle rent-payer policy (`prefund` / `direct`).
+- Integer fee quotes that reproduce the program's settlement arithmetic.
+
+## Non-goals
+
+- The Anchor TypeScript runtime, Token-2022 (classic SPL Token only), versioned (v0) transactions
+  and Address Lookup Tables (legacy transactions only).
+- Automatic retries or fresh salts: an unknown outcome is surfaced as `OUTCOME_UNKNOWN` with the
+  signature, and the caller reconciles.
+- Admin tooling and role-only instructions (registry, config and token governance, operation roles,
+  issuer inventory, emergency recovery): encodable through `buildInstruction`, but not on the facade.
+- Key custody and signing of ATP packages. The dev signer in `@sinera/atp-solana-sdk/dev` is for
+  tests only.
+- Fetching metadata URIs, reconstructing private deadlines, selecting a deployment, or inferring ATP
+  state from an application Order.
+- Compute-budget (priority-fee) instructions: the prepared-transaction validator admits only ATP,
+  native Ed25519 and a declared controller instruction (see
+  [getting started](getting-started.md#packet-size-and-compute-budget)).
+- Delegated creation by an off-curve Buyer: unsatisfiable by program design.
+- Production deployment, mint admission and upgrade-authority disposition, which remain release work.
