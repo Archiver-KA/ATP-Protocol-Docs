@@ -71,6 +71,17 @@ These are choices made while writing the catalogue, not statements found in the 
 - The portal does not offer the seller's accept action; the seller accepts with their own integration.
 - A contract-wallet (ERC-1271) seller is verified through an RPC call; when the RPC is unreadable the card says the offer could not be verified and shows no pay button.
 
+### Built and verified (commit `6ffb71b` of ATP-Dashboard-Client)
+
+- `/domains` with Templates, Drafts and Active; setup at `/domains/new` and `/domains/[offerId]`; the card at `/embed/offer`; checkout at `/atoms/new?o=`.
+- `scripts/verify-offer.mjs`: codec round trip, a tamper test over every field, expiry, validity over 90 days, windows below the floor, empty source-bound windows, unadmitted token, unknown network, chain mismatch, unreadable RPC reported as "could not be verified", and an offer-built creation request simulating successfully for the recorded funded buyer.
+- Browser runs with mock wallets (a throwaway in-memory key signs; sends are captured and never forwarded): the seller flow end to end, the card valid, tampered, expired and on an undeployed network, the card framed from another origin while other routes refuse framing, and the checkout through a successful simulation and a pretended send.
+- Production build: `/embed/offer` sends `frame-ancestors *`; `/`, `/domains` and `/atoms/new` send `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
+
+Not verified: signing in a Sinera account session (the portal says that session cannot sign), a contract-wallet seller against a real contract, the card's button opening a second tab, storage across tabs, and any real broadcast.
+
+One observation on the offer format: the wire version `v` is not part of the signed data, so it is enforced by the codec only. A second version must use a different EIP-712 domain version.
+
 ### The first design, kept for reference
 
 
