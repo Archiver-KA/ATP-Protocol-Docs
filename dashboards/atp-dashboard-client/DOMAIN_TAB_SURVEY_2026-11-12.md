@@ -39,7 +39,40 @@ Add a "Domain" section to the ATP Developer Portal: a table of CAEM templates; c
 
 - Every template, Plan, offer, listing and run route accepts only the Privy access token. Personal keys, organization keys and storefront keys are refused. The only exception is the public listing reads.
 
-## Design that follows
+## Design (revised 2026-11-12 by the product owner)
+
+The first design mapped the section onto the Sinera plan and listing routes, for account sessions only. The product owner then decided two things: **"Domain" means the 12 CAEM domain profiles**, and **a wallet session must be able to use the section**. Neither is possible on the Sinera routes (no domain field; account token only), so the section is portal-native and identical in both session kinds. It uses no Sinera route.
+
+| Concern | Decision | Why |
+| --- | --- | --- |
+| Catalogue | Held in the portal (`src/lib/caem/catalogue.ts`): 12 domains, 18 offer templates, 11 time-policy profiles | No route exposes the domain profiles |
+| A template | One payment that can complete or fail on its own; standing arrangements (subscription, framework, master agreement, policy) are not templates | The profiles' own finality guidance |
+| Time windows | Prefilled from the profile's recommended value, never below its floor; source-bound windows have no default and are entered by the seller. Execution is always entered | `TIME_POLICY_SAFETY_PROFILE_CATALOG.md`; "source-bound" must not become a plausible number |
+| Draft | Saved in the browser (`localStorage`), per network and seller address | The portal has no database and a wallet session has no server identity |
+| Active | The seller's wallet signs the offer (EIP-712, portal-level message, no transaction) | Proves which address fixed the terms without any server state |
+| Embed code | An `<iframe>` to a public card on the portal, carrying the signed offer in the link; a plain link as the alternative | Stateless; the card verifies the signature on the server before showing a pay button |
+| Paying | The card opens the portal's Create Atom flow with the terms fixed by the verified offer; the buyer is root buyer and payer | Reuses the prepared, simulated, wallet-sent creation path |
+| Seller consent | Acceptance mode is always seller acceptance: the seller accepts each Atom on-chain | The seller cannot pre-sign an intent for an unknown buyer |
+| Withdrawal | Not possible: a signed link works until `validUntil` (at most 90 days). Not accepting is the seller's remedy; unaccepted Atoms expire and refund | Consequence of having no server state |
+
+### Derivations to review
+
+These are choices made while writing the catalogue, not statements found in the skill:
+
+- The mapping of each domain to a CAEM commercial template. The skill routes time profiles by commercial model, but does not assign a commercial template to construction, insurance, RWA, lease or framework; those use `ESCROWED_EXCHANGE` or `B2B_BASIC` by analogy.
+- The set of templates per domain (for example "Deposit" under lease and rental, "Workload execution" under compute).
+- Domain 12 has one template, "Bounded work period", with a mandatory acknowledgement; confidentiality has none because the profile classes it as not atomisable.
+- `ATOMIZE_CONTRACT` is not offered: it needs a source contract and clause classification, which the portal does not do.
+- The profile catalogue targets ATP 2.1.0; the four window names are the same in 2.4.0, which the portal runs on.
+
+### Known limits
+
+- Saved offers do not sync across browsers or devices, and clearing site data loses the list (an active offer's link keeps working). A server store behind the same interface needs a database and wallet-authenticated writes; not built.
+- The portal does not offer the seller's accept action; the seller accepts with their own integration.
+- A contract-wallet (ERC-1271) seller is verified through an RPC call; when the RPC is unreadable the card says the offer could not be verified and shows no pay button.
+
+### The first design, kept for reference
+
 
 | Concern | Decision | Why |
 | --- | --- | --- |
