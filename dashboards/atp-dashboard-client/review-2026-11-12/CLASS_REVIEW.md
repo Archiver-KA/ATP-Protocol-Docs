@@ -55,3 +55,47 @@
 11. Dust Atoms to bloat someone's list: costs the attacker gas and tokens, and the data is public.
 12. Unlimited approval: the approval call is pinned to the vault and the exact amount.
 13. Reaching a send with the switch off: not found.
+
+# Second pass: the Domain section
+
+## Sweep
+
+| Class | What was checked | Result |
+|---|---|---|
+| Signature scheme | Every field of the offer and its items against the signed types; anything displayed that is not signed; chain and network binding; replay after expiry; malleable and oversized signatures; the contract-wallet path | All fields are signed. No verifying contract in the signing domain: observation |
+| Parsing | Letter case, Unicode look-alikes, surrogates, exponent and negative numbers, extra and prototype fields, length and item limits, decode cost | Two observations |
+| Terms from link to request | Card, checkout and the request sent for preparation; item selection with missing, unknown and repeated ids; price display against the signed value | The request equals the offer's terms; item selection never guesses. PD-02 |
+| Injection | Markup, script, style and link payloads in every text field, in the card, the checkout, the seller's lists and the generated snippet | None: all rendered as text; the snippet parses to one frame with fixed attributes |
+| Framing and cross-origin | What an embedding page can do; opener and referrer of the opened tab | Nothing found: the tab opens with no opener and no referrer |
+| Open endpoint | Upstream calls per card request, caching, behaviour when the node stalls | PD-03 |
+| Phishing surface | What the card and checkout show to tell one seller or token from another | Observation |
+| Browser storage | Hostile and corrupt records, key collisions, a record marked active without a valid signature, the list limit | PD-01 and two observations |
+| Send switch | Offer checkout with sending off | No send path |
+
+## Observations
+
+| Observation | Disposition |
+|---|---|
+| The card showed the seller as a shortened address, no token contract and no test-token marking; a green "verified" badge shows for any signer; titles accepted text-reordering and zero-width characters | Fixed at `6761564`: whole address, token with contract, test-token label, wording that says what the signature shows; plain text only |
+| The fallback to the server's clock was said only in a hover text | Fixed at `6761564`: stated in the card |
+| A lone surrogate in a title verified against a signature made over the replacement character | Fixed at `6761564`: refused |
+| The price pattern admitted values above 256 bits (verification failed closed) | Fixed at `6761564`: bounded |
+| Two references equal as 32-byte values but different in letter case passed the duplicate check | Fixed at `6761564` |
+| The list limit silently dropped the oldest record, which could be an active offer | Fixed at `6761564`: a full list refuses a new draft |
+| The stored list marks a record active when a signature is present, without checking it; the public card refuses it | Open: check the signature when listing |
+| The checkout's saved-draft key names the offer by id and item, not by its contents | Open: taken up with the stale-terms fix |
+| The signing domain has no verifying contract, so the signature is bound to the chain, the name, the version and the network id in the message, not to this site. Another site could ask a seller to sign an identical offer; the seller sees every field and the offer authorises nothing on-chain | Accepted |
+| A `?network=` link sets the network cookie on any path including the card; browsers drop it in a cross-site frame, so the card stays cookie-free in practice | Accepted |
+
+## Rejected candidates
+
+14. Injection of markup, script, style or links through offer text: rendered as text everywhere.
+15. Leak through the opened tab: no opener, no referrer.
+16. Framing the checkout or the dashboard: refused; only the exact card path may be framed.
+17. Tampering with the item selection: a chooser, never a guess.
+18. Replay after expiry, on another chain or network, with the earlier format's signing domain, or in another token: all refused.
+19. Signature malleability: variants either verify the same offer, with nothing keyed by signature, or fail closed.
+20. Float, exponent, negative, leading-zero and prototype fields: refused or ignored.
+21. A seller contract that approves everything shows as verified: it approves its own offers for its own address.
+22. A checkout request differing from the offer: blocked by the exact-match guard.
+23. A send with the switch off from an offer checkout: no path.

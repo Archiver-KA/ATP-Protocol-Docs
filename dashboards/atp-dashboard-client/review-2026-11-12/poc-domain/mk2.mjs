@@ -1,0 +1,11 @@
+import * as L from "./lib.mjs";
+import fs from "node:fs";
+const { O, offer, sign } = L;
+const it = (id, extra={}) => ({ id, title: "T"+id, objectRef: "ref-"+id, quantity: "1", unit: "piece", grossValue: "10000000", executionDuration: 10, ...extra });
+const out = {};
+out.two = O.encodeSignedOffer(await sign(offer({ items: [it("a"), it("b",{grossValue:"20000000"})] })));
+out.one = O.encodeSignedOffer(await sign(offer({ items: [it("a")] })));
+out.ws = O.encodeSignedOffer(await sign(offer({ items: [it("a",{ objectRef: " ref with spaces " })] })));
+out.ws2 = O.encodeSignedOffer(await sign(offer({ items: [it("a",{ objectRef: "0x"+"AB".repeat(32) }), it("b",{ objectRef: "0x"+"ab".repeat(32) })] })));
+fs.writeFileSync("/path/to/review-domain/t/links2.json", JSON.stringify(out));
+console.log("ws2 validate", JSON.stringify(O.validateOffer(JSON.parse(Buffer.from(out.ws2,"base64url")).offer, L.NOW)));

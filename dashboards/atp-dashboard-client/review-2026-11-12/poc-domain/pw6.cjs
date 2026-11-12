@@ -1,0 +1,23 @@
+const { chromium, viemAcct, wallet } = require("./pwlib.cjs");
+const E = require("./evil.json");
+(async () => {
+  const { a } = await viemAcct();
+  const me = a.privateKeyToAccount(a.generatePrivateKey());
+  const b = await chromium.launch(); const ctx = await b.newContext();
+  await wallet(ctx, { account: me, captured: [] });
+  const p = await ctx.newPage(); const dialogs = []; p.on("dialog", d => { dialogs.push(d.message()); d.dismiss(); });
+  const key = `atp-domain-offers:v2:bsc-testnet:${me.address.toLowerCase()}`;
+  const offer = { ...E.signed.offer, title: 'x" onload="window.__pwn=9" data-x=\'' + "<\n>&amp; javascript:alert(1)" , seller: me.address.toLowerCase() };
+  await p.goto("http://127.0.0.1:3300/domains?tab=active", { waitUntil: "domcontentloaded" });
+  await p.evaluate(([k, o]) => localStorage.setItem(k, JSON.stringify({ v: 2, records: [{ id: o.id, status: "active", templateId: "blank", offer: o, signature: "0x" + "11".repeat(65), createdAt: 1, updatedAt: 2, activatedAt: 2 }] })), [key, offer]);
+  await p.goto("http://127.0.0.1:3300/domains?tab=active", { waitUntil: "networkidle" }); await p.waitForTimeout(2000);
+  console.log("row title text:", JSON.stringify((await p.locator("table").first().innerText()).slice(0, 120)));
+  await p.getByRole("button", { name: /embed/i }).first().click(); await p.waitForTimeout(1500);
+  const snippet = await p.evaluate(async () => { const el = document.querySelector("[data-testid=embed-kit] pre, [data-testid=embed-kit] code"); return el ? el.innerText : null; });
+  console.log("snippet:\n" + snippet);
+  const r = await ctx.newPage();
+  await r.setContent("<body>" + snippet + "</body>");
+  console.log("parsed: iframes", await r.locator("iframe").count(), "attrs", await r.evaluate(() => [...document.querySelector("iframe").attributes].map(a => a.name)), "pwn", await r.evaluate(() => window.__pwn));
+  console.log("dialogs", dialogs);
+  await b.close();
+})();

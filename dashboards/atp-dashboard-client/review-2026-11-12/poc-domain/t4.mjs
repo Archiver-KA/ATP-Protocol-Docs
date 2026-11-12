@@ -1,0 +1,16 @@
+import * as L from "./lib.mjs";
+const { O, offer } = L;
+const victim = "0x" + "ab".repeat(20);
+await fetch("http://127.0.0.1:9545/__set", { method: "POST", body: JSON.stringify({ delayCall: 60000, codeFor: { [victim]: "0x6001" } }) });
+await fetch("http://127.0.0.1:9545/__reset");
+const link = O.encodeSignedOffer({ offer: offer({ seller: victim, title: "slow2" }), signature: "0x" + "11".repeat(32) + "22".repeat(32) + "1b" });
+const t = Date.now();
+const r = await fetch("http://127.0.0.1:3301/embed/offer?o=" + link); const h = await r.text();
+console.log(Date.now()-t, "ms", /could not be asked/.test(h));
+const calls = await (await fetch("http://127.0.0.1:9545/__calls")).json();
+console.log(calls.map(c=>c.m+"@"+(c.t-t)).join(" "));
+await new Promise(r=>setTimeout(r,60000));
+const calls2 = await (await fetch("http://127.0.0.1:9545/__calls")).json();
+console.log(calls2.map(c=>c.m+"@"+(c.t-t)).join(" "));
+await fetch("http://127.0.0.1:9545/__set", { method: "POST", body: JSON.stringify({ delayCall: 0 }) });
+process.exit(0);

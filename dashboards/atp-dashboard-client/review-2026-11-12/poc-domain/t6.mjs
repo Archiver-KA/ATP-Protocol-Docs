@@ -1,0 +1,10 @@
+import * as L from "./lib.mjs";
+const { O, offer, sign } = L;
+const set = (o) => fetch("http://127.0.0.1:9545/__set", { method: "POST", body: JSON.stringify(o) });
+await set({ delayBlock: 60000 });
+const s = await sign(offer({ title: "blockdelay" }));
+const link = O.encodeSignedOffer(s);
+const t = Date.now();
+const r = await fetch("http://127.0.0.1:3301/embed/offer?o=" + link); const h = await r.text();
+console.log("getBlock stalled: response after", Date.now()-t, "ms; verified:", /Signature verified/.test(h), "; system clock title:", /server&#x27;s clock/.test(h));
+await set({ delayBlock: 0 });

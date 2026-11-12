@@ -1,13 +1,17 @@
 # ATP Developer Portal — internal security review, 12 November 2026
 
-Status: **2 CONFIRMED FINDINGS (2 Low), 13 REJECTED CANDIDATES, NO CRITICAL/HIGH/MEDIUM** in the
-part reviewed so far. Details: [FINDINGS.md](FINDINGS.md) · sweep and rejections:
-[CLASS_REVIEW.md](CLASS_REVIEW.md) · reproduction scripts: [poc/](poc/).
+Status: **5 CONFIRMED FINDINGS (5 Low), 23 REJECTED CANDIDATES, NO CRITICAL/HIGH/MEDIUM.**
+Two passes: the core at `a65fa47` and the Domain section at `92601ca`. Details:
+[FINDINGS.md](FINDINGS.md) · sweep and rejections: [CLASS_REVIEW.md](CLASS_REVIEW.md) ·
+reproduction scripts: [poc/](poc/) (core), [poc-domain/](poc-domain/) (Domain).
 
 | ID | Severity | Summary | Disposition |
 |---|---|---|---|
 | PR-01 | Low | The open API routes each cost dozens of upstream RPC calls and had no limit | Fixed at `50a9a20` |
-| PR-02 | Low | A transaction prepared from earlier terms could be sent after the terms were edited | Open: the fix follows the rebuild of the creation flow in progress |
+| PR-02 | Low | A transaction prepared from earlier terms could be sent after the terms were edited | Fix in progress when this page was last updated; see the note at the end |
+| PD-01 | Low | A stored draft with a malformed form crashed the Drafts tab and the offer page, with no way to delete it | Fixed at `6761564` |
+| PD-02 | Low | A card showed a verified offer with a pay button that the checkout could never prepare, when a reference had spaces around it | Fixed at `6761564` |
+| PD-03 | Low | Each request for a card with a made-up signature cost the server two or three upstream calls, uncached and unlimited; the coded timeouts did not hold | Fixed at `6761564` |
 
 This is an internal engineering review in the manner of the protocol's own
 [bug hunt of 6 November](../../../audit/bughunter-2026-11-06/README.md). It is not an
@@ -27,9 +31,11 @@ public.
 - wallet and account code (`src/lib/wallet`, `src/lib/sinera`, `src/components/{wallet,sinera}`);
 - the development stand-in for the account API, the vendored tarballs, `pnpm audit --prod`.
 
-**Not in this pass:** the Domain section (`src/lib/caem/**`, `src/app/(dashboard)/domains/**`,
-`src/app/embed/**`, the offer part of the Create Atom flow). It was being rebuilt during the
-review and gets its own pass; this page is updated when that is done.
+**Second pass, at `92601ca`:** the Domain section: `src/lib/caem/**` (templates, the offer
+format and its typed data, the link codec, server verification, browser storage),
+`src/app/(dashboard)/domains/**`, the public card `src/app/embed/offer/**`, and the checkout
+from an offer in the Create Atom flow. A second reviewer, working from a build of that commit in
+a separate directory.
 
 ## Method
 
@@ -59,8 +65,27 @@ was broadcast.**
 | 7 | The development stand-in cannot be enabled in production or against a non-loopback address | Held |
 | 8 | No secret reaches the browser bundle or the logs | Held |
 
+## Claims tested, Domain section
+
+| # | Claim | Result |
+|---|---|---|
+| 1 | A pay button shows only for an offer whose signature verifies, on a deployed network, in an admitted stablecoin, not expired, within the template's rules | Held, with PD-02 as a case where the card accepted what the checkout refused |
+| 2 | Nothing in a link changes what is paid, to whom or under which rules without breaking the signature; the checkout's request equals the offer's | Held: the captured request equalled the offer's terms; any drift is blocked |
+| 3 | The card uses no cookie, session or token; offer text cannot inject markup, scripts, styles or links | Held |
+| 4 | Only the card can be framed | Held |
+| 5 | Corrupt, hostile or old stored records cannot crash the pages or count as verified | Not held for a malformed draft form: PD-01 |
+| 6 | An offer signature cannot be used for another chain, network or format version | Held |
+
 ## Not checked
 
 Real wallet behaviour; the live account service and its sign-in provider; the Atom flow past a
-successful simulation with a wallet-signed intent (no funded key); upstream RPC throttling; the
-Domain section.
+successful simulation with a wallet-signed intent (no funded key); upstream RPC throttling; a
+real hostile contract wallet (simulated with a stub RPC); the path with sending switched on.
+
+## Fixes and their verification
+
+The fixes were made by the supervisor and a builder, not by the reviewers. PR-01, PD-01, PD-02
+and PD-03 and the observations marked fixed are in the commits named above; the application's
+own checks pass on them. **The reviewers' reproductions have not yet been re-run against the
+fixed code.** PR-02 and the transaction-integrity observations are being fixed; this page is
+updated when that work is verified and the reproductions have been re-run.

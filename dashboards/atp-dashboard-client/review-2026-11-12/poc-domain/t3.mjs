@@ -1,0 +1,10 @@
+process.env.ATP_BSC_TESTNET_RPC_URL="http://127.0.0.1:9545";
+import * as L from "./lib.mjs";
+const { O, V, offer } = L;
+const victim = "0x" + "ab".repeat(20);
+await fetch("http://127.0.0.1:9545/__set", { method: "POST", body: JSON.stringify({ delayCall: 60000, codeFor: { [victim]: "0x6001" } }) });
+const t = Date.now();
+const r = await V.verifySignedOffer({ offer: offer({ seller: victim }), signature: "0x" + "11".repeat(32) + "22".repeat(32) + "1b" });
+console.log(Date.now()-t, r.ok, r.reason);
+await fetch("http://127.0.0.1:9545/__set", { method: "POST", body: JSON.stringify({ delayCall: 0 }) });
+process.exit(0);

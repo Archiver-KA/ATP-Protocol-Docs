@@ -61,3 +61,59 @@ switched on, hence Low. It breaks the claim that what is sent is what was review
 **Fix.** Pending. Clear the prepared result whenever the terms change, and refuse to simulate
 or send unless the prepared result was built from the terms now on screen. Not reproduced in
 the Atom wizard for lack of a funded payer; the code has the same shape and gets the same fix.
+
+## PD-01 — a malformed stored draft crashes the Drafts tab and cannot be deleted (Low)
+
+**Where.** `src/lib/caem/store.ts` (`cleanRecord` checked only that `form.items` is an array);
+crash in `src/app/(dashboard)/domains/_components/offers-tab.tsx` (`toRow`).
+
+**Reproduction.** [poc-domain/pw5.cjs](poc-domain/pw5.cjs): with the storage key for the
+seller's offers set to a version-2 record whose form is `{"items":[null]}`, the Drafts tab and
+the offer page show "This page failed to load" (`TypeError: Cannot read properties of null
+(reading 'included')`). The same with a numeric token or an item with a numeric price.
+
+**Impact.** A seller loses a page until they clear the site's data. It needs data in the
+seller's own browser storage, which a later release that changes the form's shape could
+produce by itself. No other user is affected.
+
+**Fix (`6761564`).** The stored form is validated field by field and dropped when it is not
+whole.
+
+## PD-02 — a verified card for an offer the checkout cannot prepare (Low)
+
+**Where.** `src/lib/caem/offer.ts`: `validateOffer` trimmed a reference only to test that it is
+not empty and kept the raw value, which `offerToCreationRequest` then used; the checkout trims.
+
+**Reproduction.** [poc-domain/pw3.cjs](poc-domain/pw3.cjs): an offer whose item reference is
+`" ref with spaces "`, correctly signed. The card shows it as verified with a button; at the
+checkout "Prepare" sends nothing and the page says the terms no longer match the signed offer.
+
+**Impact.** No wrong payment is possible: the guard fails closed. The card promised something
+the checkout refuses.
+
+**Fix (`6761564`).** A reference or arbitration agreement with spaces around it is refused when
+the offer is validated, so it cannot be signed and a link carrying one is not shown as valid.
+
+## PD-03 — unauthenticated card requests cost upstream calls with no bound (Low)
+
+**Where.** `src/lib/caem/verify.ts`: the chain's time was read before the signature was
+checked; a failed account signature led to a code read and, for an address with code, a
+contract call; none of it cached. The 6 and 8 second timeouts in the code did not hold inside
+the server, where the main client's 25 seconds and two retries applied.
+
+**Reproduction.** [poc-domain/t2.mjs](poc-domain/t2.mjs), [t4.mjs](poc-domain/t4.mjs),
+[t6.mjs](poc-domain/t6.mjs) with [rpc-stub.mjs](poc-domain/rpc-stub.mjs): a made-up signature
+for an account seller costs a block read and a code read per request; for a seller with code,
+one more call; twenty parallel requests made sixty upstream calls. A seller contract whose
+call stalls held the response for 25 seconds and was called three times.
+
+**Impact.** The node quota and server connections shared by the portal can be spent by anyone
+who can request a card. No data or funds are involved.
+
+**Fix (`6761564`).** The signature is checked first, with no upstream call for an account
+signature. Verification has its own client with one attempt and a 6 second timeout. The chain's
+time is read at most once every 15 seconds. Results are remembered by link for 20 seconds, and
+at most four contract-wallet checks run at once.
+
+**Left open.** The card route has no per-client budget of its own; the limits above bound the
+upstream cost per distinct link.
