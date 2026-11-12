@@ -1,14 +1,15 @@
 # Getting started
 
 > **Candidate status.** The Solana program is not deployed and has had no external audit. The SDK
-> has never run against the compiled program or a validator. Nothing below authorizes a deployment,
-> a signature or a transaction. See the [README](README.md) for status and
+> has run against the compiled SBF program on a local validator in CI (12 November, see
+> [runtime verification](runtime-verification-2026-11-12.md)) but on no public cluster. Nothing below
+> authorizes a deployment, a signature or a transaction. See the [README](README.md) for status and
 > [verification record](verification-and-implementation-record.md) for what is still lacking.
 
 ## Install from the repository
 
 The package is **not published to npm**. Build it from the source checkout (documented at commit
-`cc49bee` of `Archiver-KA/ATP-Protocol-Solana`, directory `sdk/typescript`). Requirements: Node 20 or
+`a81eb6f` of `Archiver-KA/ATP-Protocol-Solana`, directory `sdk/typescript`; recorded at `cc49bee` on 11 November, with the 12 November SDK fixes noted in the [API reference](api-reference.md)). Requirements: Node 20 or
 newer (verified with Node 22) and npm. A Rust toolchain is only needed to regenerate the golden
 vectors, not to use the SDK.
 
@@ -54,8 +55,12 @@ same way for the compiled `.so`:
       sha256(trimTrailingZeros(programData.subarray(PROGRAMDATA_METADATA_SIZE))),
     );
 
-This convention has not been checked against a real ProgramData account, including one deployed with
-extra `--max-len` padding (listed in the gaps table of the record).
+This convention was checked on 12 November against a real ProgramData account on a local validator
+(see [runtime verification](runtime-verification-2026-11-12.md#deployment-identity-the-executable-hash)).
+It is **not** the SHA-256 of the raw `.so`: the SDK value is the hash of the `.so` with trailing zero
+bytes trimmed (`aef4cd89…10d2` for the recorded build, whose raw file hash is `dd2523df…87b7`). A
+deployment record must store the trimmed hash; `read.verify()` rejects the raw one with
+`DEPLOYMENT_MISMATCH`. A redeploy with extra `--max-len` padding was not tried.
 
 `domain` must uniquely identify the cluster and deployment (for example a pinned genesis hash combined
 with a deployment nonce). Solana exposes no chain-ID sysvar, so the program cannot prove domain
@@ -224,8 +229,9 @@ Practical handling:
   `assemble` and `simulate` admits only ATP instructions, native Ed25519 verifiers and the declared
   controller instruction, and rejects any other program (`INVALID_INPUT`, "Instruction targets another
   program"). Measured by calling `assemble` with a `ComputeBudget` instruction against the built
-  package. Whether the default compute limit suffices under SBF is unmeasured (SBF runs are pending
-  CI), so this is an open gap, not a tested limit.
+  package. Under SBF on a local validator, the highest compute measured for an SDK transaction was
+  132,411 units (mixed route via the controller), below the 200,000 default, with no compute-budget
+  instruction; a priority fee remains unsupported.
 - Address Lookup Tables and v0 transactions are not supported.
 
 ## Errors
@@ -233,6 +239,7 @@ Practical handling:
 `AtpError.code` is one of `INVALID_INPUT`, `CHAIN_MISMATCH`, `DEPLOYMENT_MISMATCH`,
 `ACCOUNT_MISMATCH`, `NOT_FOUND`, `REORG`, `STALE_BLOCK`, `RPC_ERROR`, `PROTOCOL_REVERT`,
 `PACKET_TOO_LARGE`, `RENT_PAYER_EXPOSED`, `USER_REJECTED`, `OUTCOME_UNKNOWN`. Program failures are
-`PROTOCOL_REVERT` with a decoded ATP or Anchor error (`details.error`). Real failure responses from a
-validator have not been observed (the codes are decoded from synthetic logs). See the
+`PROTOCOL_REVERT` with a decoded ATP or Anchor error (`details.error`). Real failure responses from a local
+validator were observed on 12 November (`Unauthorized`, `Protocol`, `NoClaim`, a rejected Ed25519
+precompile); behaviour on a public cluster, reorgs and dropped broadcasts were not. See the
 [API reference](api-reference.md#errors).

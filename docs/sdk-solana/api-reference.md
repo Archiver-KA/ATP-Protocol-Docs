@@ -1,9 +1,11 @@
 # SDK API reference
 
 > **Candidate status.** Names and signatures below were read from `sdk/typescript/src` at commit
-> `cc49bee` and the built package. The SDK has never executed against the compiled program or a
-> validator; response shapes from a real RPC are unverified (see the
-> [record](verification-and-implementation-record.md)). `src/index.ts` re-exports every module with
+> `cc49bee` and re-checked against the changes to `src/errors.ts`, `src/lifecycle.ts` and
+> `src/client.ts` up to `a81eb6f`. The SDK has executed against the compiled SBF program on a local
+> `solana-test-validator` through real RPC (CI job `sdk-runtime`, 14 flows; see
+> [runtime verification](runtime-verification-2026-11-12.md)); it has not run on a public cluster,
+> and the gaps listed there remain (see also the [record](verification-and-implementation-record.md)). `src/index.ts` re-exports every module with
 > `export *`, so everything listed under "Lower-level modules" is also importable from
 > `@sinera/atp-solana-sdk`; the client facade is the intended entry point.
 
@@ -96,7 +98,7 @@ The facade covers **29** instructions (`publicInstructions`):
 | `acceptRevision(locator, actor, delegated?)` | `acceptRevision` | |
 | `openDispute(locator, actor)` | `openDispute` | no delegation |
 | `submitFiling(locator, actor, filing)` | `submitFiling` | |
-| `attestFiling(locator, actor, filing, proceeding)` | `attestFiling` | requires a controller (see the gaps table) |
+| `attestFiling(locator, actor, filing, proceeding, payers?)` | `attestFiling` | `payers = { feePayer?: PublicKey; outer?: OuterProgram }` (`TransitionPayers`). The actor is the Case endpoint, which is off-curve and program-owned, so it signs only by CPI: pass `outer` (the controller) and an on-curve `feePayer`. Without `outer` an off-curve actor is refused with `INVALID_INPUT` ("Off-curve actor signs only through its controller: pass outer and feePayer"); an off-curve `feePayer` is refused too. Executed through the SBF controller in the 12 November runtime run (377 bytes, 56,042 CU) |
 | `cancelPending(locator, actor, tokens, payers?)` | `cancelPending` | settle family |
 | `confirmCompletion(locator, actor, tokens, options?)` | `confirmCompletion` | settle family; `options.delegated` for a delegate |
 | `executeTimeout(locator, actor, tokens, payers?)` | `executeTimeout` | settle family; a disputed timeout only advances the case (`caseAdvance`) |
@@ -259,7 +261,10 @@ self-settlement 500 bps (the checks in `validateFeeSnapshot`).
 ## Errors
 
 `AtpError(code, message, options?, details?)`, `asAtpError(error)` (classifies wallet rejection,
-program reverts and provider failures), and the decoders below.
+program reverts and provider failures), and the decoders below. A program revert at preflight
+(web3.js `SendTransactionError`) is now classified from the wrapper's logs and its
+`custom program error: 0x…` message and returned as `PROTOCOL_REVERT` with the decoded error, not
+as `OUTCOME_UNKNOWN` (fixed 12 November; previously the logs were never read).
 
 | Code | Meaning |
 | --- | --- |
@@ -281,8 +286,10 @@ program reverts and provider failures), and the decoders below.
 `DecodedProgramError = { source: 'atp' | 'anchor' | 'runtime', module, name, code?, message?,
 instructionIndex? }`. ATP codes are the 36 IDL codes **6000 to 9008** in four modules (`AtpError`,
 `DelegationError`, `ProjectionError`, `OperationsError`). Anchor framework codes are hand-ported
-from anchor-lang 0.30.1 (they are not in the IDL). Error decoding has only been exercised with
-synthetic logs and Rust enum casts.
+from anchor-lang 0.30.1 (they are not in the IDL). Error decoding was first exercised with synthetic
+logs and Rust enum casts; the 12 November runtime run also decoded real validator responses
+(`Unauthorized` 6001, `Protocol` 6005, `NoClaim` 6008, and the Ed25519 precompile failure
+`InstructionError[0, Custom(2)]`, which is source `runtime`, not an ATP error).
 
 ## Events
 

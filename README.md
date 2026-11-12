@@ -128,5 +128,15 @@ These files are new and non-normative. They do not change the release verdict
   `1c8fc15`; not merged or published.
 - The [BH closure record](audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md) has a
   12 November addendum listing which residual observations were fixed and which were kept.
+- [Solana SDK runtime verification, 12 November](docs/sdk-solana/runtime-verification-2026-11-12.md):
+  the SDK has now executed against the compiled SBF program on a real `solana-test-validator`
+  (Agave 4.4.1) through real RPC, in the gating CI job `sdk-runtime` (green run 43227800679 at
+  `a81eb6f`; evidence transcribed from run 43226432970 at `d48faf7`): 14 flows, 60 transactions.
+  The SDK's `executableSha256` is the SHA-256 of the `.so` with trailing zero bytes trimmed, not the
+  raw file hash. Still not verified: `finalize_award`, exact deadline cut-offs, delegate-performed
+  transitions, off-curve roots, reorgs, wallet adapters and public clusters. The Solana program is
+  still not deployed, has no external audit and no production approval; nothing is merged. The
+  Solana code examples remain type-checked only. This supersedes the statement in the 11 November
+  section above that the SDK had never executed against the compiled program or a validator.
 
 Non-normative; the release verdict and retained evidence are unchanged.

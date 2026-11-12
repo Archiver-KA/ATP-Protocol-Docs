@@ -3,8 +3,9 @@
 > **Candidate status.** The Solana program is not deployed, has had no external audit and has no
 > production approval. This page states what the SDK is built to guarantee, what it cannot, and the
 > exposure analysis behind the rent-payer policy. It is non-normative and does not change the release
-> verdict. Program evidence cited comes from native-processor runs and from SBF execution in CI run `43070212658`
-> ([record](verification-and-implementation-record.md)).
+> verdict. Program evidence cited comes from native-processor runs, from SBF execution in CI run `43070212658`
+> ([record](verification-and-implementation-record.md)) and, since 12 November, from the SDK running
+> against the SBF program on a local validator ([runtime verification](runtime-verification-2026-11-12.md)).
 
 ## What the SDK guarantees (by construction, verified by tests)
 
@@ -28,11 +29,13 @@
 - **That the RPC is honest.** Identity accounts are verified on every read, but a hostile provider can
   still withhold data or serve a stale `confirmed` view. Use `finalized` where it matters.
 - **That the `Deployment` object is right.** It is trusted input and must come from a reviewed
-  deployment record. The ELF hash convention is the SDK's own and is unverified against a real
-  ProgramData.
+  deployment record. The ELF hash convention is the SDK's own (SHA-256 of the executable with trailing zero bytes
+  trimmed, not the raw file hash); it matched a real ProgramData on a local validator on 12 November
+  ([details](runtime-verification-2026-11-12.md#deployment-identity-the-executable-hash)).
 - **Anything about a deployment.** None exists. The IDL address is a development ID.
-- **That behaviour on a validator equals behaviour in the native processor.** The SDK has not been run
-  against either the compiled program or a validator.
+- **That behaviour on a public cluster equals behaviour on a local validator or in the native
+  processor.** The SDK has run against the compiled program only on a single local
+  `solana-test-validator`; devnet, mainnet, forks, dropped broadcasts and congestion were not exercised.
 - **Key custody.** The dev signer is for tests only; production signatures must come from the root's own
   wallet or custody system.
 - **Controller safety.** No controller program ships with the SDK. Wrapping an ATP instruction in a
@@ -114,12 +117,12 @@ the test controller and three signers.
 **Consequence.** The measured mixed-route transaction (1,209 B) leaves 23 bytes. One compute-budget
 instruction costs about 40 bytes (the ComputeBudget program key alone is 32), so **no compute-budget
 instruction fits**. The single-transaction form therefore runs at the default compute limit with no
-priority fee. If more compute is needed (not measured: SBF runs are pending), send `init_entitlement`
+priority fee. If more compute is needed (the highest SDK transaction measured under SBF on a local validator was 132,411 CU, so none was needed there), send `init_entitlement`
 in a prior transaction; it is idempotent and the initialised Entitlement is used by whichever
 settlement of that triple runs. Note that the SDK cannot currently add compute-budget instructions to
 a prepared transaction at all (see [getting started](getting-started.md#packet-size-and-compute-budget)).
 
-Largest transactions seen across the native campaigns: 1,211 (rent-payer), 1,154 (F1/F3), 1,151 (F5),
+Largest transactions seen across the native campaigns (the SDK on a local validator peaked at 1,209 bytes): 1,211 (rent-payer), 1,154 (F1/F3), 1,151 (F5),
 1,134 (A02/A07), 1,080 (F7). None exceeded 1,232.
 
 ## Program and deployment assumptions
@@ -156,8 +159,10 @@ EVM contract wallets and ERC-1271 callbacks have no automatic Ed25519 equivalent
 the procedural authority endpoints authorize only through a controlling program's CPI. ATP checks
 presence and constrains signing paths but does not prove the controller's PDA derivation,
 independence, upgrade policy or future willingness to sign. A real controller needs its own review.
-Mixed routes 2 and 3 and `attest_filing` require such a controller, and **none has been run end to end
-beyond a test controller** (native, plus a retained SBF controller for superseded source).
+Mixed routes 2 and 3 and `attest_filing` require such a controller. They have run end to end through
+the audit test controller built as SBF on a local validator (12 November), but **no production or
+reviewed controller exists**, and off-curve commercial roots remain unverified because the test
+controller signs only its endpoint PDAs.
 
 ### Ed25519 precompile reliance
 
@@ -166,8 +171,10 @@ native Ed25519 instruction in the same transaction (`atp_auth::verify_instructio
 runtime having verified that instruction before ATP runs**. The native campaign makes this explicit:
 with the admission step skipped, ATP accepts a transaction carrying a corrupt Buyer proof and
 finalizes, "by design". On a real cluster the runtime is expected to verify the precompile before the
-program runs, but that path has not been executed here: the campaign harness composes the Solana SDK's real verifier with
-bank execution as a stand-in for a validator. The SDK helps by verifying signatures locally before
+program runs, but in the ProgramTest campaigns that path was not executed: the harness composes the Solana SDK's real verifier with
+bank execution as a stand-in for a validator. On 12 November the validator's own precompile verified
+SDK-assembled instructions on a local validator (a corrupted signature was rejected with
+`InstructionError[0, Custom(2)]`). The SDK helps by verifying signatures locally before
 assembly and by predicting the binding result, but it does not replace the runtime check.
 
 ### Not an audit

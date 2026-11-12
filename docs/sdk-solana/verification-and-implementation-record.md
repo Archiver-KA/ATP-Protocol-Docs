@@ -1,14 +1,21 @@
 # Verification and implementation record
 
 Recorded 11 November 2026 from the files of `Archiver-KA/ATP-Protocol-Solana` at commit `cc49bee`.
+**Updated 12 November 2026 (status and gaps only)** for commit `a81eb6f`: the SDK has since executed
+against the compiled SBF program on a local validator. That evidence is described in
+[runtime verification](runtime-verification-2026-11-12.md); the 11 November counts below are not
+re-derived.
 Counts are copied from the logs, `summary.json` files and READMEs named in each section; where a count
 comes from a README and was checked against its log, the log is named. **No count here was produced by
 this documentation work; it only transcribes and cross-checks retained evidence.**
 
 > **Status.** Implementation candidate. Program not deployed; no external audit; no production
-> approval. Every Solana program result below ran in the **native processor**
-> (`solana-program-test` 1.18.26 with native ATP and SPL Token processors). The SDK has never executed
-> against the compiled SBF program, a validator or a cluster.
+> approval. The Solana program results below ran in the **native processor**
+> (`solana-program-test` 1.18.26 with native ATP and SPL Token processors) and, as noted next, as SBF
+> bytecode in ProgramTest. **Update 12 November:** the SDK has also executed against the compiled SBF
+> program on a local `solana-test-validator` 4.4.1 through real RPC (CI job `sdk-runtime`, 14 flows,
+> 60 transactions, run `43227800679` green at `a81eb6f`); it has not run on any public cluster. See
+> [runtime verification](runtime-verification-2026-11-12.md).
 >
 > SBF execution of the 2026-11-11 campaigns: **passed** in CI run `43070212658` (ATP-Protocol-Solana commit `3b6f104`, job `sbf`). The program ran as SBF bytecode; SPL Token and the test controller ran as native processors. `audit_two_proof` 6/6 (201 transactions), `audit_account_rollback` 1/1 (154), `audit_rent_payer` 7/7 (53), both stateful fuzz targets with `oracle_mismatches=0`, and the earlier `audit_lifecycle` 1/1 on the new artifact. Highest measured compute was 136,655 units. `audit_auth_context` was not run (it needs an SPL Token ELF).
 >
@@ -21,7 +28,7 @@ this documentation work; it only transcribes and cross-checks retained evidence.
 
 | Item | Value |
 | --- | --- |
-| Repository commit documented | `cc49bee` (branch `claude/jolly-meitner-6o0hao`) |
+| Repository commit documented | `cc49bee` (branch `claude/jolly-meitner-6o0hao`); status updated to `a81eb6f` on 12 November |
 | Last commit touching `idl/`, `programs/atp-solana/src`, `crates/` | `91d1711bedaf3ae78a6cf2bd2cca7c3cbd6028e1` |
 | `idl/atp_solana.json` SHA-256 | `6bfff93ded5747030ca5d6d17a706274237b55aa7c3bc27c8c0d34bbc7614f72` (re-hashed from the file; equals `provenance.json`; `generate --check` passes) |
 | `programs/atp-solana/src/lib.rs` SHA-256 | `e799797534d3cddfc0f827db013f42ecdbfd3e811400e65c66d8406ce4c918d1` (re-hashed from the file; equals `provenance.json`, the F1/F3 and A02/A07 READMEs) |
@@ -41,8 +48,11 @@ IDL `6bfff93d...4f72`, `EXIT 0`).
 | `build` | pass |
 | `check:package` (`evidence/package-check.json`) | tarball `sinera-atp-solana-sdk-0.1.0.tgz`, 51 entries, 477,548 bytes unpacked; isolated ESM consumer PASS; browser bundle PASS (310,119 bytes); `productionPublished: false` |
 
-The 1 skipped file and 5 todos are `test/integration/runtime.test.ts`, an **unexecuted skeleton**
-gated on `ATP_SBF_PROGRAM` and `ATP_RPC_URL`.
+The 1 skipped file and 5 todos were `test/integration/runtime.test.ts`, then an unexecuted skeleton
+gated on `ATP_SBF_PROGRAM` and `ATP_RPC_URL`. **12 November:** it is now the runtime suite (14 flows)
+and runs in CI job `sdk-runtime`. This `verify.log` predates the SDK fixes of 12 November; the CI log
+of the `sdk` job at `a81eb6f` printed 214 passed, 14 skipped (not committed; see
+[runtime verification](runtime-verification-2026-11-12.md#sdk-test-count)).
 
 Test groups: C0 generated IDL codec; C1 PDAs, Borsh layouts, hashes, Ed25519 binding, fee arithmetic
 and runtime layouts; C2 verified reads (mocked `Connection`); C3 creation, lifecycle, assembly limits,
@@ -107,7 +117,7 @@ Full write-up retained at `audit/run-2026-11-11/FINDING-ENTITLEMENT-RENT-PAYER.m
 | --- | --- |
 | Severity (as recorded by the campaign) | **Medium, liveness only.** No loss or redirection of escrowed funds, no authority bypass |
 | Found by | the F1/F3 characterising test (`native.pre-fix.log`: 5 passed, including the passing characterisation of the defect) |
-| Status | Fixed at source (`Settle.rent_payer`, plus the new `init_entitlement`). Native tests pass. The SBF rebuild and the 4 KB stack-frame check are **pending in CI** |
+| Status | Fixed at source (`Settle.rent_payer`, plus the new `init_entitlement`). Native tests pass. The SBF rebuild and the stack-frame check passed in CI (run `43070212658`, job `sbf`; see the status note above) |
 
 **Root cause (before).** `Settle.entitlement` was `init_if_needed, payer = actor`. The first settlement
 for a (Seller, object, Buyer) triple creates the Buyer Entitlement PDA, funded by the System program
@@ -143,24 +153,33 @@ Zero-exposure pattern results, race and stranded-lamports demonstration, and siz
 ## Still lacking fixture or runtime
 
 Consolidated from `sdk/typescript/docs/verification-gaps.md` and the "not covered" sections of each
-campaign README. Nothing in this table is verified. "SBF" below means the compiled program artifact,
-which passed in CI run `43070212658` for the program campaigns and is absent for the SDK.
+campaign README. Items marked unverified below are not verified; the 12 November outcomes are marked in the SDK table. "SBF" below means the compiled program artifact,
+which passed in CI run `43070212658` for the program campaigns and ran under the SDK on 12 November.
 
 ### SDK against a real program or validator
 
-| Behaviour | Why unverified | Missing fixture or runtime |
+**Updated 12 November.** The first table below is the 11 November list, kept for history, with the
+12 November outcome added. Evidence: [runtime verification](runtime-verification-2026-11-12.md).
+
+| Behaviour | 11 November state | 12 November outcome |
 | --- | --- | --- |
-| Any SDK-built transaction executing on the program (create, accept, settle, claim; dispute; award; delegated create; buffered metadata) | no SBF artifact or validator at SDK build time | `atp_solana.so`, `solana-test-validator --upgradeable-program` (or bankrun) and a bootstrap script (initialize, create_config with endpoint PDAs, register_token, activate, unpause). `test/integration/runtime.test.ts` is an unexecuted skeleton |
-| `verifyDeployment` ELF hash convention (trailing-zero trim), including `--max-len` padding | no deployed ProgramData | a deployed program and the hash of its `.so` |
-| Real RPC response shapes (`getMultipleAccountsInfoAndContext`, `getBlock` with `transactionDetails: 'none'`, `simulateTransaction`, `confirmTransaction`, `getTransaction`) | mocked | local validator |
-| Native Ed25519 program acceptance of SDK-assembled verifiers | layout is vector-verified; the native verifier did not run on SDK output | validator or bankrun |
-| Anchor `init_if_needed` charging an empty `rent_payer` 0 lamports after the prefund | executed only in the native processor (rent-payer campaign); also read from anchor-syn source | validator or SBF run of the prefund path |
-| Event decoding from real logs, log truncation, CPI attribution | synthetic logs only | validator logs |
-| Decoding of real Anchor and Custom failures | synthetic `{Custom}` and log lines | failing validator transactions |
-| Mixed consensus routes (Sinera + root) and `attest_filing` from the SDK | need off-curve endpoint PDAs signing through a controller CPI; no controller program ships with the SDK | a reviewed controller program and its instruction format for `outer.wrap` |
-| Off-curve (PDA) commercial roots | same CPI requirement | controller program |
-| Wallet adapters' `signTransaction` behaviour | tested with an in-memory signer | wallet integration test |
-| Compute-unit sufficiency of the single-transaction mixed route, and any priority fee | SBF unmeasured; the SDK cannot add compute-budget instructions to a prepared transaction | SBF measurement; SDK support for a validated compute-budget instruction |
+| Any SDK-built transaction executing on the program (create, accept, settle, claim; dispute; delegated create; buffered metadata) | unverified; skeleton only | **Executed** on a local validator against the SBF program (14 flows, 60 transactions). **`finalize_award` was not executed** (14-day horizon) |
+| `verifyDeployment` ELF hash convention (trailing-zero trim) | unverified | **Settled**: the SDK hash is the SHA-256 of the `.so` with trailing zeros trimmed (`aef4cd89…`), not the raw file hash (`dd2523df…`); five negative cases rejected. Redeploy with extra `--max-len` padding was not tried |
+| Real RPC response shapes | mocked | **Exercised** on every flow (local validator) |
+| Native Ed25519 program acceptance of SDK-assembled verifiers | vector-verified only | **Executed**: valid proofs accepted, corrupted signature rejected by the validator |
+| Anchor `init_if_needed` charging an empty `rent_payer` 0 lamports after prefund | read from source and native processor | **Measured**: funder paid exactly rent + fee; ephemeral payer held 0 before and after |
+| Event decoding from real logs, CPI attribution | synthetic logs | **Executed**, including under the controller CPI. Log truncation not reached |
+| Decoding of real Anchor and Custom failures | synthetic | **Observed** (6001, 6005, 6008, Ed25519 `Custom(2)`) |
+| Mixed consensus routes and `attest_filing` through a controller | no controller | **Executed** through the audit controller built as SBF (1,209 bytes, 132,411 CU for routes 2/3; `attest_filing` 377 bytes). Required two SDK fixes. No production controller exists |
+| Off-curve (PDA) commercial roots | controller | **Still unverified**: the test controller signs only its endpoint PDAs |
+| Wallet adapters' `signTransaction` | in-memory signer | **Still unverified** |
+| Compute-unit sufficiency of the mixed route | unmeasured | **Measured**: 132,411 CU at most, within the default; priority fees and SDK compute-budget support remain unaddressed |
+
+Still unverified after 12 November, in addition to the rows above: `finalize_award`; exact deadline
+cut-offs and long timeouts through the SDK; delegate-performed `accept_original`, `propose_revision`,
+`accept_revision` and `confirm_completion` through a session; reorgs, dropped broadcasts and log
+truncation; devnet, mainnet and congestion; SPL Token and the controller as SBF bytecode inside the
+ProgramTest audit harnesses (they ran as bytecode only in the `sdk-runtime` job).
 
 ### Recorded ambiguities and residual SDK risks
 
@@ -177,7 +196,7 @@ which passed in CI run `43070212658` for the program campaigns and is absent for
 
 | Campaign | Not covered (as stated in its README) |
 | --- | --- |
-| All five | SPL Token and the controller as SBF bytecode (`ATP_AUDIT_SPL_SBF`, `ATP_AUDIT_CONTROLLER_SBF`); only ATP ran as SBF in CI. No real validator end-to-end |
+| All five | SPL Token and the controller as SBF bytecode (`ATP_AUDIT_SPL_SBF`, `ATP_AUDIT_CONTROLLER_SBF`); only ATP ran as SBF in the ProgramTest harnesses in CI (both ran as SBF bytecode on a local validator in the 12 November `sdk-runtime` job). No public cluster |
 | F1/F3 | the audit controller SBF ELF (previous run's artifact path absent; the native controller with identical policy was used); public upgradeable-loader `initialize` (covered elsewhere by `custody` and `audit_lifecycle`); two competing finalizers in one transaction (exceeds the packet); Approval endpoint signing by an Ed25519 proof (endpoints are PDAs by config rule); controller-submitted `attest_filing` (in `audit_lifecycle`); `valid_until` and award-horizon u64-overflow neighbours; delegated actors on resolution (out of scope: no delegated disputes) |
 | A02/A07 | delegation-session settlement paths (the `delegation_session`/`delegation_root` optional accounts were not substituted; no session-funded `executor_tokens` creates mutated); Token-2022 program id as a substitute and Token-2022 or extension mints; `recover_auxiliary_tokens` permutations beyond the custody baseline; donation into a fully claimed vault followed by excess; claims after config rotation for disputed Atoms with partially paid legs; multi-Atom competing reservations in one transaction; substitution against `execute_timeout` and `finalize_award` accounts individually |
 | Rent payer | a read-only `rent_payer` with a fresh Entitlement (a runtime PrivilegeEscalation; the native invoke shim panics, so it is not asserted); an SBF build of the adversarial controller; SBF rebuild and 4 KB stack-frame check (CI) |

@@ -8,8 +8,9 @@ vendors, and it does not use the Anchor TypeScript runtime. The
 [protocol specification](../ATP_PROTOCOL_SPECIFICATION.md) remains normative. A mismatch between
 program, IDL and SDK blocks acceptance; the SDK is never allowed to become a new specification.
 
-Status: implementation candidate, program not deployed, no external audit, SDK never executed against
-the compiled program or a validator ([README](README.md)).
+Status: implementation candidate, program not deployed, no external audit; the SDK has executed
+against the compiled SBF program on a local validator in CI but on no public cluster
+([README](README.md), [runtime verification](runtime-verification-2026-11-12.md)).
 
 ## Layers
 
@@ -117,7 +118,7 @@ default to `confirmed` (an explicit decision recorded in the API reference). Leg
 | Errors | ABI custom errors | IDL codes 6000 to 9008 plus Anchor framework codes; extra `ACCOUNT_MISMATCH`, `NOT_FOUND`, `PACKET_TOO_LARGE`, `RENT_PAYER_EXPOSED` |
 | Metadata digest | Keccak of canonical JSON | Keccak-256 of the exact bytes (`metadataDigest`); no JSON canonicalizer |
 | Hash family | Keccak / EIP-712 | SHA-256 / Borsh. Deliberately **not** byte-compatible with EVM |
-| Verification status | CI green on the SDK branch, not merged or published (see the [EVM pages](../sdk/README.md)) | vector evidence for the SDK; program campaigns run natively and against SBF bytecode in CI; SDK never executed against the program |
+| Verification status | CI green on the SDK branch, not merged or published (see the [EVM pages](../sdk/README.md)) | vector evidence for the SDK; program campaigns run natively and against SBF bytecode in CI; SDK executed against the SBF program on a local validator in CI (14 flows), not on any public cluster |
 
 ## Design decisions worth knowing
 

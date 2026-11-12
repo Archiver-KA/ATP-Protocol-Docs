@@ -33,5 +33,7 @@ package is installed under `@sinera/atp-sdk` as in the other SDK pages.
 | [solana-prepare-simulate.ts](solana-prepare-simulate.ts) | Prepare unsigned instructions, inspect them and simulate |
 | [solana-readback.ts](solana-readback.ts) | Submit with an explicit signer and read the result back |
 
-Type-checked against the built `@sinera/atp-solana-sdk` 0.1.0; never executed against an RPC or
-validator. See the [Solana SDK documentation](../../sdk-solana/README.md).
+Type-checked against the built `@sinera/atp-solana-sdk` 0.1.0; these example files themselves were
+not executed against any RPC or validator. (The SDK's own integration suite has run against the
+compiled program on a local validator in CI, see the
+[runtime verification](../../sdk-solana/runtime-verification-2026-11-12.md).) See the [Solana SDK documentation](../../sdk-solana/README.md).
