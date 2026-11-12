@@ -70,6 +70,7 @@ authority for release status.
 | `formal/` | Formal models, proof/replay reports, harnesses and retained evidence |
 | `reports/` | CAEM readiness, domain modeling and related review records |
 | `deployments/` | Dated testnet manifests, verification reports and transaction evidence |
+| `dashboards/` | Internal working documents for the ATP dashboards (plans, builder rules, protocol digests, the sinera-app survey). Non-normative |
 | `tests/` | Supporting formal harnesses referenced by the evidence |
 | `scripts/offchain/README.md` | Original offchain metadata tooling documentation |
 | `SOURCE_README.md` | Unmodified README from the implementation repository |

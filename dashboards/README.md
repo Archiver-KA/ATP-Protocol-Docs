@@ -1,0 +1,30 @@
+# Dashboard working documents
+
+Internal working documents for the two ATP dashboards. They are kept here, not in the dashboard repositories, which carry only user guides and run instructions.
+
+These documents are **non-normative**. They do not define protocol semantics and do not change any release verdict. Protocol requirements belong to [`docs/ATP_PROTOCOL_SPECIFICATION.md`](../docs/ATP_PROTOCOL_SPECIFICATION.md); release status belongs to [`docs/ATP_RELEASE_SECURITY_GATES.md`](../docs/ATP_RELEASE_SECURITY_GATES.md). Where a digest here disagrees with those, the digest is wrong.
+
+| Folder | Repository | Audience of the product |
+| --- | --- | --- |
+| [`atp-dashboard/`](atp-dashboard/) | `Archiver-KA/ATP-Dashboard` | Protocol team: read-only operations view |
+| [`atp-dashboard-client/`](atp-dashboard-client/) | `Archiver-KA/ATP-Dashboard-Client` | Developers building on ATP: their own records, plus creating Atoms and delegation sessions |
+
+## atp-dashboard
+
+| Document | Content |
+| --- | --- |
+| [`PROTOCOL_BRIEF.md`](atp-dashboard/PROTOCOL_BRIEF.md) | Digest of the protocol documents for people building dashboard pages, including the release status as recorded on 2026-11-06 and the UI invariants the fixtures are checked against |
+| [`PAGE_BUILDER_GUIDE.md`](atp-dashboard/PAGE_BUILDER_GUIDE.md) | Rules every page follows: design system, data, states, ownership, verification |
+| [`DEVELOPMENT_NOTES.md`](atp-dashboard/DEVELOPMENT_NOTES.md) | Stack, folder map, design-system provenance, screenshot tooling |
+
+## atp-dashboard-client
+
+| Document | Content |
+| --- | --- |
+| [`CLIENT_PORTAL_PLAN.md`](atp-dashboard-client/CLIENT_PORTAL_PLAN.md) | Product decisions, architecture, page list, scope of the first version, what is needed from the Sinera side |
+| [`SINERA_APP_SURVEY_2026-11-12.md`](atp-dashboard-client/SINERA_APP_SURVEY_2026-11-12.md) | What `sinera-app` provides for a developer portal, read from its code: identity, wallets, API keys, HTTP surface, CAEM and the commit modules, ATP integration |
+| [`PORTAL_BUILDER_NOTES.md`](atp-dashboard-client/PORTAL_BUILDER_NOTES.md) | Rules for building portal pages: sessions, scoped data, write safety, testing without real sends |
+| [`PROTOCOL_BRIEF.md`](atp-dashboard-client/PROTOCOL_BRIEF.md) | The protocol digest without the release and audit sections |
+| [`DEVELOPMENT_NOTES.md`](atp-dashboard-client/DEVELOPMENT_NOTES.md) | Identity code map, what has and has not run against the real services, the local API stand-in and the code it mirrors |
+
+The page builder guide in `atp-dashboard/` applies to both repositories.
