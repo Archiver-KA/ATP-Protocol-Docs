@@ -130,3 +130,22 @@ item 6 is unverified because `.github/workflows/atp-sdk.yml` contains no `forge 
 No change to any frozen manifest, retained run, formal artifact or deployment record; no gate
 re-verdict; no re-hunt of the 10 bug classes; no deployment or transaction. Gate G4 and every
 downstream gate remain as stated in the release gates document.
+
+## Addendum — 12 November 2026
+
+ATP-Protocol commit `8782011` (branch `claude/jolly-meitner-6o0hao`, CI run 43142188454 green at
+`1c8fc15`, not merged) addresses part of the residual observations listed above. See the
+[12 November pin sync](../../docs/sdk/pin-sync-2026-11-12.md).
+
+| Observation | Disposition |
+| --- | --- |
+| `_isValidAuthority` duplicated in three contracts; fee rule duplicated | Fixed: shared `ATPAuthority` and `ATPFeeRules` libraries, no behaviour change |
+| Registry activation did not validate fee snapshot values | Fixed for the SIN token: activation requires the fee module's SIN snapshot to be SIN/150 |
+| Two BH-01 tests with identical bodies | Fixed: each now builds the session it names |
+| Over-long lines from `ba2491a` | Re-wrapped by hand; `forge fmt --check` added to CI as non-gating, output not applied |
+| Seller sessions with `objectScope` and no `minUnitPrice` | Kept: fail closed for non-zero quantity and legitimate for zero-quantity Atoms |
+| Contract roots detected by `code.length` | Kept: an EIP-7702 delegated EOA root takes the stricter contract-root path |
+| `ContractRequired` reused for the designator case | Kept to avoid ABI churn |
+
+This addendum is an implementation-level record. Gate G4 status remains owned by the release
+gates document.

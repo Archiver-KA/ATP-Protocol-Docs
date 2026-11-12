@@ -119,3 +119,14 @@ These files are new and non-normative. They do not change the release verdict
   bytecode in CI; see the
   [verification record](docs/sdk-solana/verification-and-implementation-record.md) for what ran and
   what is still lacking.
+
+## 12 November 2026 update
+
+- [SDK pin sync and contract follow-up, 12 November](docs/sdk/pin-sync-2026-11-12.md): source pin
+  moved to ATP-Protocol@`8782011` (shared authority and fee-rule libraries, SIN fee-snapshot
+  validation at config activation; bytecode changed, ABIs unchanged). CI run 43142188454 green at
+  `1c8fc15`; not merged or published.
+- The [BH closure record](audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md) has a
+  12 November addendum listing which residual observations were fixed and which were kept.
+
+Non-normative; the release verdict and retained evidence are unchanged.
