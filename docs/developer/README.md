@@ -22,6 +22,10 @@ The plan for turning these surfaces into a unified access layer is in
 | Interactive Playground | Prepare a transaction, inspect calldata or instructions, simulate | Specified in the plan (section 5). Related calls: `prepare.*`, `simulate` | Specified only. No application exists. No signing in v1 |
 | Developer Dashboard | API keys, accounts, analytics, billing | Planned in the plan (section 6) | PLANNED only. Not designed in detail, not built |
 
+Two applications that cover parts of the Network Explorer, Interactive Playground and Developer
+Dashboard rows were built on 12 November; see the
+[dashboard status](dashboard-status-2026-11-12.md). The status cells above predate it.
+
 "Available" means the documents and examples exist in this repository. It is not a
 statement about production readiness of the protocol.
 
@@ -36,7 +40,8 @@ statement about production readiness of the protocol.
 6. [Code examples](examples/README.md).
 7. [BH-01/02/03 closure record](../../audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md)
    (implementation-level; gate status stays with the release gates).
-8. [Unified developer platform plan](ATP_UNIFIED_DEVELOPER_PLATFORM_PLAN_VI.md).
+8. [Unified developer platform plan](ATP_UNIFIED_DEVELOPER_PLATFORM_PLAN_VI.md), then the
+   [dashboard status of 12 November](dashboard-status-2026-11-12.md).
 9. Solana: [Solana SDK documentation](../sdk-solana/README.md).
 
 ## Verification of this portal
