@@ -43,6 +43,14 @@ Every call sends the bearer token and `X-Sinera-Request-Id`, times out at 25 s a
 | Signing in an account session (Privy embedded wallet) | Written from Privy's documentation; unverified |
 | Orders and delegate-policy shapes | Taken from route and migration code, not from a live response |
 | Creation while paused; a reverted transaction | Not reachable on the current chain; tested only with fabricated responses |
+| Create Atom and Create session wizards | Verified in a browser with a mock injected wallet that never broadcasts. A send was imitated by returning the hash of a recorded transaction, which also exercises the id-mismatch error |
+| A mined token approval; a wallet-signed creation reaching a successful simulation | Not run: no funded key was available. The simulation-success path was run only with the recorded buyer as sender, which needs no signature |
+| Live disputes, the attention list, "From the Sinera app" records | Seen only with example or stand-in data; the developer addresses used had none on the chain |
+| Final state (2026-11-12) | `tsc`, `eslint`, `next build` in both ledger modes, `verify-chain.mjs` and `verify-write.mjs` (133 checks) pass on the branch tip |
+
+## Branch history
+
+The branch `claude/lucid-davinci-9dwc6p` of `ATP-Dashboard-Client` was rebuilt on 2026-11-12 as nine commits from the final tree, so that no commit carries the working documents now kept in this folder. The tree at the tip is unchanged by the rebuild; intermediate commits were not built individually.
 
 ## The local stand-in API
 
