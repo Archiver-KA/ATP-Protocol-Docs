@@ -160,6 +160,10 @@ regenerated at `a81eb6f`. The CI log of the `sdk` job of run `43227800679` print
 `ATP_SBF_PROGRAM` and `ATP_RPC_URL` are set (job `sdk-runtime`). That count comes from the CI log
 and is not committed to the repository; see the repository's `verify.log` for the committed record.
 
+Update: commit `6dbf6f2` regenerated `verify.log` on the fixed source; it records 214 passed and
+14 skipped (228), matching the CI log. Statements elsewhere in these pages that describe the
+committed log as dating from 11 November refer to the state before that commit.
+
 ## Sources
 
 All under `Archiver-KA/ATP-Protocol-Solana` at `a81eb6f`:
