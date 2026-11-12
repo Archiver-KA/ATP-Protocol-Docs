@@ -30,6 +30,7 @@ These documents are **non-normative**. They do not define protocol semantics and
 | [`CLIENT_PORTAL_PLAN.md`](atp-dashboard-client/CLIENT_PORTAL_PLAN.md) | Product decisions, architecture, page list, scope of the first version, what is needed from the Sinera side |
 | [`SINERA_APP_SURVEY_2026-11-12.md`](atp-dashboard-client/SINERA_APP_SURVEY_2026-11-12.md) | What `sinera-app` provides for a developer portal, read from its code: identity, wallets, API keys, HTTP surface, CAEM and the commit modules, ATP integration |
 | [`DOMAIN_TAB_SURVEY_2026-11-12.md`](atp-dashboard-client/DOMAIN_TAB_SURVEY_2026-11-12.md) | What `sinera-app` provides for the Domain section (templates, Plan lifecycle, listings, embedding, authentication) and the design that follows |
+| [`review-2026-11-12/`](atp-dashboard-client/review-2026-11-12/README.md) | Internal security review of the portal: findings, class sweep, rejected candidates and reproduction scripts |
 | [`PORTAL_BUILDER_NOTES.md`](atp-dashboard-client/PORTAL_BUILDER_NOTES.md) | Rules for building portal pages: sessions, scoped data, write safety, testing without real sends |
 | [`PROTOCOL_BRIEF.md`](atp-dashboard-client/PROTOCOL_BRIEF.md) | The protocol digest without the release and audit sections |
 | [`DEVELOPMENT_NOTES.md`](atp-dashboard-client/DEVELOPMENT_NOTES.md) | Identity code map, what has and has not run against the real services, the local API stand-in and the code it mirrors |
