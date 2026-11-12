@@ -8,7 +8,7 @@ reproduction scripts: [poc/](poc/) (core), [poc-domain/](poc-domain/) (Domain).
 | ID | Severity | Summary | Disposition |
 |---|---|---|---|
 | PR-01 | Low | The open API routes each cost dozens of upstream RPC calls and had no limit | Fixed at `50a9a20` |
-| PR-02 | Low | A transaction prepared from earlier terms could be sent after the terms were edited | Fix in progress when this page was last updated; see the note at the end |
+| PR-02 | Low | A transaction prepared from earlier terms could be sent after the terms were edited | Fixed at `79f61ba` |
 | PD-01 | Low | A stored draft with a malformed form crashed the Drafts tab and the offer page, with no way to delete it | Fixed at `6761564` |
 | PD-02 | Low | A card showed a verified offer with a pay button that the checkout could never prepare, when a reference had spaces around it | Fixed at `6761564` |
 | PD-03 | Low | Each request for a card with a made-up signature cost the server two or three upstream calls, uncached and unlimited; the coded timeouts did not hold | Fixed at `6761564` |
@@ -84,8 +84,32 @@ real hostile contract wallet (simulated with a stub RPC); the path with sending 
 
 ## Fixes and their verification
 
-The fixes were made by the supervisor and a builder, not by the reviewers. PR-01, PD-01, PD-02
-and PD-03 and the observations marked fixed are in the commits named above; the application's
-own checks pass on them. **The reviewers' reproductions have not yet been re-run against the
-fixed code.** PR-02 and the transaction-integrity observations are being fixed; this page is
-updated when that work is verified and the reproductions have been re-run.
+The fixes were made by the supervisor and a builder, not by the reviewers. After the last fix
+(`79f61ba`, then `44a767e`) the application's own checks pass (type-check, lint, both builds,
+`verify-chain`, `verify-write`, `verify-offer`, `verify-send-switch`, `verify-send-integrity`,
+`verify-sdk-enums`), and the reviewers' reproductions were re-run against a production build of
+the fixed code:
+
+| Finding | Before | After the fix |
+|---|---|---|
+| PR-01 | 20 parallel preparations all answered 200, 556 upstream calls | 8 answered 200 and 12 answered 429; the next single request was answered |
+| PR-02 | Forward after an edit reached Send; the wallet was asked to send the earlier transaction | Forward stays on Terms, no Send step, no send request ([poc/pw-stale.cjs](poc/pw-stale.cjs) cannot find the button and times out) |
+| PD-01 | Drafts tab and offer page failed to load | Both render; the malformed record is ignored ([poc-domain/pw5.cjs](poc-domain/pw5.cjs)) |
+| PD-02 | Verified card with a pay button for an offer the checkout refused | The card is "not available" with the reason, no button; a clean control offer still shows its button ([poc-domain/recheck-pd02.mjs](poc-domain/recheck-pd02.mjs)). The same for a title with a text-reordering character and an item title with a zero-width character |
+| PD-03 | Made-up signature, account seller: a block read and a code read. Stalled seller contract: 25 s, called three times | One code read. Stalled contract: answered after 6.0 s, called once ([poc-domain/t2.mjs](poc-domain/t2.mjs)) |
+
+Also re-checked: a body that is not UTF-8 answers 400; `/embed/offers` and `/embed/offer/x`
+carry the refuse-framing headers and `/embed/offer` alone may be framed; pages carry `nosniff`,
+a referrer policy and a permissions policy.
+
+Open after this review:
+
+- A contract-wallet check that times out is reported as "did not approve" and remembered for 20
+  seconds; it should be "could not be asked" and not remembered.
+- The stored list marks a record active on the presence of a signature without checking it.
+- No script content-security policy; no HSTS (hosting layer).
+- 11 transitive dependency advisories remain (6 high, 5 moderate) in `ws`, `zod`,
+  `decode-uri-component` and `uuid`, reached through the sign-in SDK and its wallet connectors.
+- Deployment verification is repeated on every API request; the card route has no per-client
+  budget of its own.
+- The re-runs were done by the supervisor with the reviewers' scripts, not by the reviewers.

@@ -28,17 +28,17 @@
 | The framing exemption matched by prefix, so unused paths such as `/embed/offers` carried neither framing header | Fixed at `50a9a20`: exact path |
 | No `nosniff`, referrer policy or permissions policy on pages; the framework named itself in a header | Fixed at `50a9a20` |
 | No cookie had `Secure` | Fixed at `50a9a20`: set when the site is served over HTTPS |
-| Before sending, the browser checks value, chain id, target, selector and sender, but not the call arguments; only the approval is decoded and checked | Open |
-| The expected target falls back to the server's own answer when the network record lacks the module; typed-data domain, signer and token are not pinned to the network record; the outcome check compares the id only | Open |
-| The wallet is asked to send without a chain id in the request; a successful simulation has no maximum age | Open |
+| Before sending, the browser checks value, chain id, target, selector and sender, but not the call arguments; only the approval is decoded and checked | Fixed at `79f61ba`: the browser re-derives the calldata from the reviewed terms and requires byte equality |
+| The expected target falls back to the server's own answer when the network record lacks the module; typed-data domain, signer and token are not pinned to the network record; the outcome check compares the id only | Fixed at `79f61ba`: no fallback; typed data pinned to the network record and the terms on screen; the outcome check also compares sender, seller and value |
+| The wallet is asked to send without a chain id in the request; a successful simulation has no maximum age | Fixed at `79f61ba`: the request carries the chain id; a simulation older than 120 seconds must be run again |
 | A GET with `?network=` sets the network cookie, so a link can switch a visitor's network | Accepted: the value is one of a fixed list, the cookie is HttpOnly and the page shows the network |
 | The scope and session cookies are readable by script | Accepted by design: they filter public data and the page reads them |
 | No script content-security policy | Open: needs nonces with this framework |
 | No HSTS | For the hosting layer; the application is not deployed |
 | The development stand-in answers any origin with a fixed token | Accepted: fake data, loopback only, never in a production build |
 | The RPC host is shown in the interface; a provider that puts a key in the host name would leak it | Open: document that the endpoint must not carry a key in its host |
-| 13 transitive advisories (6 high) through the sign-in SDK and a build-time CLI listed as a runtime dependency | Open: move the CLI to development dependencies; track the SDK's updates |
-| The vendor record names commit `ac22f16` while the tarball's own provenance names `8782011` | Explained: `ac22f16` is the repository commit the package was built from; `8782011` is the contract source the SDK pins. The record should say both |
+| 13 transitive advisories (6 high) through the sign-in SDK and a build-time CLI listed as a runtime dependency | Partly fixed at `44a767e`: the CLI is a development dependency; 11 advisories remain through the sign-in SDK |
+| The vendor record names commit `ac22f16` while the tarball's own provenance names `8782011` | Explained, and recorded at `44a767e`: `ac22f16` is the repository commit the package was built from; `8782011` is the contract source the SDK pins |
 
 ## Rejected candidates
 
@@ -83,7 +83,7 @@
 | Two references equal as 32-byte values but different in letter case passed the duplicate check | Fixed at `6761564` |
 | The list limit silently dropped the oldest record, which could be an active offer | Fixed at `6761564`: a full list refuses a new draft |
 | The stored list marks a record active when a signature is present, without checking it; the public card refuses it | Open: check the signature when listing |
-| The checkout's saved-draft key names the offer by id and item, not by its contents | Open: taken up with the stale-terms fix |
+| The checkout's saved-draft key names the offer by id and item, not by its contents | Covered at `79f61ba`: a restored result is used only when its fingerprint equals the terms on screen |
 | The signing domain has no verifying contract, so the signature is bound to the chain, the name, the version and the network id in the message, not to this site. Another site could ask a seller to sign an identical offer; the seller sees every field and the offer authorises nothing on-chain | Accepted |
 | A `?network=` link sets the network cookie on any path including the card; browsers drop it in a cross-site frame, so the card stays cookie-free in practice | Accepted |
 

@@ -58,9 +58,12 @@ eth_sendTransaction captured: 1 ; sent.data == data prepared with maxPerAtom=2 :
 own navigation and a confirmation in the wallet, and it is reachable only where sending is
 switched on, hence Low. It breaks the claim that what is sent is what was reviewed.
 
-**Fix.** Pending. Clear the prepared result whenever the terms change, and refuse to simulate
-or send unless the prepared result was built from the terms now on screen. Not reproduced in
-the Atom wizard for lack of a funded payer; the code has the same shape and gets the same fix.
+**Fix (`79f61ba`).** Every prepared, signed, approved or simulated result carries a
+fingerprint of the terms it was built from and is used only while that equals the fingerprint
+of the terms on screen; otherwise the step says the terms changed and offers to prepare again.
+The send helper and the export step take both fingerprints and refuse on a mismatch. The same
+scenario was run for the Atom wizard with the recorded buyer, for the export step with sending
+off, and for a draft restored after a reload.
 
 ## PD-01 — a malformed stored draft crashes the Drafts tab and cannot be deleted (Low)
 
