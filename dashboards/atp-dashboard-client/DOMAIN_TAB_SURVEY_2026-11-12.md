@@ -55,6 +55,23 @@ The first design mapped the section onto the Sinera plan and listing routes, for
 | Seller consent | Acceptance mode is always seller acceptance: the seller accepts each Atom on-chain | The seller cannot pre-sign an intent for an unknown buyer |
 | Withdrawal | Not possible: a signed link works until `validUntil` (at most 90 days). Not accepting is the seller's remedy; unaccepted Atoms expire and refund | Consequence of having no server state |
 
+### Second revision, 12 November: templates from the Sinera app
+
+The product owner reviewed the derived catalogue and decided that the templates must be **the Sinera app's own commit templates**, not a catalogue derived from the domain profiles. The twelve domains stay as the grouping and filter. Built at ATP-Dashboard-Client `92601ca`:
+
+- The ten templates of `sinera-commit-templates` 1.2.0 are mirrored as data (`src/lib/caem/catalogue.ts`). A script compared every template with `supabase/functions/server/sinera-commit-templates.ts` at `50fa6e6`: ids, versions, titles, summaries, categories, CAEM routes, commits, and for each item its commit, title, object, unit, quantity rule, default quantity, meter, planned days, period and predecessor. All ten match. They are not fetched, because the route that lists them takes only the account token and a wallet session has none.
+- An offer is version 2: one or more items, each one payment and one Atom, with shared windows, completion and dispute rules. Prices are in a token of fee class `SUPPORTED_STABLECOIN`, as the Sinera app prices in USDT or USDC.
+- Item quantity and unit are descriptive and signed; the Atom's on-chain quantity stays zero, because an inventory Atom needs a registered asset.
+- The order of items is not enforced on-chain; the seller declines an out-of-order Atom by not accepting it.
+
+What is still derived, and so still for review:
+
+- Which domain each template is filed under: `ecommerce`, `b2b-lots`, `escrowed-exchange` under product and procurement; `service`, `freelance`, `sample-test` under general services; `subscription` under subscription and SaaS; `api-metered` under API; `compute` under compute. Seven domains have no template.
+- Which time-policy profile each template starts from. The Sinera templates carry planned days only; acceptance, reacceptance and challenge windows come from the CAEM profiles (`PHYSICAL_GOODS_STANDARD_V1` for `ecommerce` and `escrowed-exchange`, `COMPLEX_GOODS_SOURCE_BOUND_V1` for `b2b-lots`, `FIXED_PRICE_SERVICE_STANDARD_V1` for `service`, `freelance` and `sample-test`, `SAAS_SERVICE_PERIOD_V1`, `API_METERED_USAGE_PERIOD_V1`, `COMPUTE_CLOUD_SERVICE_PERIOD_V1`; none for `blank`).
+- The mirror has to be refreshed by hand when the package releases a new version.
+
+The "Derivations to review" below describe the first, withdrawn catalogue and are kept for the record.
+
 ### Derivations to review
 
 These are choices made while writing the catalogue, not statements found in the skill:
