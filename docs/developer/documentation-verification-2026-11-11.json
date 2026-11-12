@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-11",
+  "authority": "Non-normative documentation verification; release verdict and gate status unchanged",
+  "baseline": {
+    "contract": "ba2491a246ebcd70ff83d2f8a580d13d3fe5fc07",
+    "sdkBranchCommit": "9a0c40e9096c6789ed1fb81c56e3ff11a3285939",
+    "ci": "GitHub Actions run 43061521006 (success, checked via API)"
+  },
+  "files": {
+    "README.md": {
+      "change": "modified",
+      "sha256": "e59efd7d80ff352be9f9d7c2249319bd7766eee172d5aa4cab946fc97a5b827e"
+    },
+    "audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md": {
+      "change": "added",
+      "sha256": "1ce2a8d4017726fff7fe2a0de97f17b142fddb0c487fbcd6358f54011a893617"
+    },
+    "docs/developer/ATP_UNIFIED_DEVELOPER_PLATFORM_PLAN_VI.md": {
+      "change": "added",
+      "sha256": "aec39e9d2aa5402d47b845a3277add95cda0e47e224772e416964893d9d617c6"
+    },
+    "docs/developer/README.md": {
+      "change": "added",
+      "sha256": "224e76071a82475a702c9f353e1a80ee295b8f8f1ba4e91ff8d63e18a55e1264"
+    },
+    "docs/developer/examples/README.md": {
+      "change": "added",
+      "sha256": "6ee486b8d07abe415ecc72eb30141cd35942a88fbe3bcdd4c0d060fc17d6cf7b"
+    },
+    "docs/developer/examples/evm-prepare-simulate.ts": {
+      "change": "added",
+      "sha256": "a735ea5a0e5d56a5f643ffd73385a356814125dfcb888b7e4a5e91c400f0d4dd"
+    },
+    "docs/developer/examples/evm-read.ts": {
+      "change": "added",
+      "sha256": "a8b20b6806e0c38e425994ab0f85a28342543cf27b77645a9c885f0ed20a2756"
+    },
+    "docs/developer/examples/evm-readback.ts": {
+      "change": "added",
+      "sha256": "23aba5d60aa5168d229ea08de2519aebf455b3d84f3bc3594ccd73e94047e10a"
+    },
+    "docs/sdk/README.md": {
+      "change": "modified",
+      "sha256": "74fe2b05ff53c4fa3c3ceb398ff1a1a1390636cc9ea752bb71c3deb23d0f86dc"
+    },
+    "docs/sdk/api-reference.md": {
+      "change": "modified",
+      "sha256": "f974fb72dc2bfaac5cdb0696cb398b58a6bb9c403adf92eda4237b6800c2f7a0"
+    },
+    "docs/sdk/getting-started.md": {
+      "change": "modified",
+      "sha256": "02709da3ced1fe349ba0511fec84d2983096915ecc4a0a9299663ee1f8b34a5c"
+    },
+    "docs/sdk/pin-sync-2026-11-11.md": {
+      "change": "added",
+      "sha256": "896c85fe6429d257f57fe3c378a4c9c3ca2cc8e476f2131760cd618e398795df"
+    }
+  },
+  "links": {
+    "relativeLinksChecked": 81,
+    "externalLinksNotChecked": 5,
+    "unresolved": [],
+    "declaredSolanaPlaceholders": [
+      "docs/sdk-solana/README.md"
+    ],
+    "placeholderReferenceCount": 5,
+    "placeholderReferences": [
+      {
+        "from": "docs/developer/ATP_UNIFIED_DEVELOPER_PLATFORM_PLAN_VI.md",
+        "target": "docs/sdk-solana/README.md"
+      },
+      {
+        "from": "docs/developer/README.md",
+        "target": "docs/sdk-solana/README.md"
+      },
+      {
+        "from": "docs/developer/README.md",
+        "target": "docs/sdk-solana/README.md"
+      },
+      {
+        "from": "docs/developer/examples/README.md",
+        "target": "docs/sdk-solana/README.md"
+      },
+      {
+        "from": "docs/sdk/pin-sync-2026-11-11.md",
+        "target": "docs/sdk-solana/README.md"
+      }
+    ]
+  },
+  "typecheck": {
+    "examples": [
+      "docs/developer/examples/evm-read.ts",
+      "docs/developer/examples/evm-prepare-simulate.ts",
+      "docs/developer/examples/evm-readback.ts"
+    ],
+    "result": "tsc --noEmit exit 0",
+    "against": "SDK built (npm ci, npm run build) from ATP-Protocol 9a0c40e in a scratch copy; strict, NodeNext",
+    "executedAgainstChain": false
+  },
+  "notExecuted": [
+    "forge test locally",
+    "examples run against RPC/Anvil/testnet",
+    "Prettier on new files",
+    "original BH PoCs against fixed source"
+  ],
+  "comparisonBase": "96103c0 (repository HEAD before this work; an automatic wip checkpoint commit 36cce8e also exists and contains the three example .ts files)",
+  "frozenFilesModified": false
+}

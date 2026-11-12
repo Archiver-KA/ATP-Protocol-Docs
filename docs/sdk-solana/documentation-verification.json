@@ -1,0 +1,55 @@
+{
+  "documentationDate": "2026-11-11 (updated 2026-11-12)",
+  "subject": "ATP Solana TypeScript SDK 0.1.0 documentation (non-normative)",
+  "sdkPackage": "@sinera/atp-solana-sdk",
+  "sdkVersion": "0.1.0",
+  "protocolVersion": "2.4.0",
+  "sourceRepository": "Archiver-KA/ATP-Protocol-Solana",
+  "sourceCommit": "a81eb6f7f8d3c65231a2116dd273ba5896bb8407",
+  "programSourceCommit": "91d1711bedaf3ae78a6cf2bd2cca7c3cbd6028e1",
+  "idlSha256": "6bfff93ded5747030ca5d6d17a706274237b55aa7c3bc27c8c0d34bbc7614f72",
+  "authority": "Non-normative SDK integration guidance; protocol and release authority unchanged. Program not deployed, no external audit, no production approval.",
+  "sbfResult": "PASSED in CI run 43070212658 (3b6f104, job sbf); evidence committed in the Solana repo at audit/run-2026-11-11/sbf/. SDK runtime: CI job sdk-runtime, 14/14 flows, 60 transactions, run 43227800679 green at a81eb6f, evidence transcribed from run 43226432970 at d48faf7 (see docs/sdk-solana/runtime-verification-2026-11-12.md)",
+  "validation": {
+    "relativeLinksChecked": 53,
+    "externalLinksChecked": 0,
+    "anchorLinksChecked": 9,
+    "brokenRelativeLinks": 0,
+    "linkChecker": "regex scan of inline markdown links outside code blocks; each relative target must exist, each #fragment must match a GitHub-style heading slug of the target .md file",
+    "exampleTypecheck": {
+      "files": [
+        "docs/developer/examples/solana-prepare-simulate.ts",
+        "docs/developer/examples/solana-read.ts",
+        "docs/developer/examples/solana-readback.ts"
+      ],
+      "result": "PASS (exit 0, no diagnostics)",
+      "compiler": "tsc 6.0.3 (from sdk/typescript/node_modules)",
+      "options": "strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, verbatimModuleSyntax, module ESNext, moduleResolution Bundler, skipLibCheck",
+      "resolution": "@sinera/atp-solana-sdk -> sdk/typescript/dist/index.d.ts built by npm run build at cc49bee; @solana/web3.js -> sdk/typescript/node_modules (1.98.4)",
+      "negativeControl": "a deliberately wrong member access (atp.read.nope) was reported as TS2339, then removed",
+      "tsconfigLocation": "session scratchpad, outside both repositories",
+      "notDone": "the functions were not executed against any RPC, validator or cluster; not formatted with the SDK Prettier settings"
+    },
+    "sdkEvidenceCited": {
+      "verifyLog": "committed sdk/typescript/evidence/verify.log: 211 tests passed, 1 skipped, 5 todo; Node v22.23.4; 2026-11-11T17:24:38Z (predates the SDK fixes of 2026-11-12)",
+      "ciSdkJobAtA81eb6f": "run 43227800679, job sdk: 214 passed, 14 skipped (228), read from the CI log, not committed to the repository",
+      "runtimeEvidence": "sdk/typescript/evidence/runtime/sdk-runtime-evidence.txt: SUMMARY flows=14 pass=14 fail=0 sdk_txs=60 max_bytes=1209 max_cu=132411 (run 43226432970, d48faf7)",
+      "executedBy": "transcribed from the Solana repository and the GitHub run metadata, not re-run by this documentation work"
+    },
+    "linkCheckNote": "2026-11-12 recount over the seven docs/sdk-solana/*.md files (relative links including those with fragments); the same check over README.md, docs/developer/README.md, docs/developer/examples/README.md and the Vietnamese plan found 0 broken (129 relative links in total across all touched files)"
+  },
+  "files": {
+    "docs/sdk-solana/README.md": "5dca13151bf55dd8e5dc4e66c0b44f2cf7cd024a27f2b4f3e6817ba85de8dcc4",
+    "docs/sdk-solana/api-reference.md": "e236a7ab4cf89a24d8067e32665754c753c22262c26ead787ccc7d4ffd5a3401",
+    "docs/sdk-solana/architecture-and-design.md": "0aa0762f563548538b10e8a733ccf78cdf163d2de03b351644638abfe629ab3b",
+    "docs/sdk-solana/getting-started.md": "b1871e5c5dfad02d48661d4ee44f02c53a80aba78935e12a8c254e6068971e79",
+    "docs/sdk-solana/runtime-verification-2026-11-12.md": "581dfff27b4b9c78730dfa3247a7fc0321e7b4245e2b54932c37fb3e571e4607",
+    "docs/sdk-solana/security-assumptions.md": "4727eb1c3174f83757482f0770bcb66c1ddc7efa40a4fa2f666f1716c03dcee2",
+    "docs/sdk-solana/verification-and-implementation-record.md": "8bf3a4030032f5d0e200458b9cf242785b03efe60bd4d9af11c4452a00998b4e",
+    "docs/developer/examples/solana-prepare-simulate.ts": "fceaaab5ee1090c1c77459c1959b5713fd1643abcd6d75a3feb8c8e3b16c1963",
+    "docs/developer/examples/solana-read.ts": "6bc4ae0c4af2606a305ef30b6932667c00a902a4505a0c0818bbb4b1b891a6a4",
+    "docs/developer/examples/solana-readback.ts": "2898221ec49f1e287c1d8cded24bc8ffc73edc2b30ffcf8b25bc935b53cb4be9"
+  },
+  "notIncluded": "documentation-verification.json does not hash itself",
+  "sourceCommitNote": "2026-11-12 update: documented SDK state is a81eb6f. The 11 November text and the example type-check were recorded at cc49bee (479f3861fe61bdac8898e5c30de00c3bb); the examples were not re-type-checked at a81eb6f"
+}

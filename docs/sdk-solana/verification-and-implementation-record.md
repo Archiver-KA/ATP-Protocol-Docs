@@ -1,0 +1,215 @@
+# Verification and implementation record
+
+Recorded 11 November 2026 from the files of `Archiver-KA/ATP-Protocol-Solana` at commit `cc49bee`.
+**Updated 12 November 2026 (status and gaps only)** for commit `a81eb6f`: the SDK has since executed
+against the compiled SBF program on a local validator. That evidence is described in
+[runtime verification](runtime-verification-2026-11-12.md); the 11 November counts below are not
+re-derived.
+Counts are copied from the logs, `summary.json` files and READMEs named in each section; where a count
+comes from a README and was checked against its log, the log is named. **No count here was produced by
+this documentation work; it only transcribes and cross-checks retained evidence.**
+
+> **Status.** Implementation candidate. Program not deployed; no external audit; no production
+> approval. The Solana program results below ran in the **native processor**
+> (`solana-program-test` 1.18.26 with native ATP and SPL Token processors) and, as noted next, as SBF
+> bytecode in ProgramTest. **Update 12 November:** the SDK has also executed against the compiled SBF
+> program on a local `solana-test-validator` 4.4.1 through real RPC (CI job `sdk-runtime`, 14 flows,
+> 60 transactions, run `43227800679` green at `a81eb6f`); it has not run on any public cluster. See
+> [runtime verification](runtime-verification-2026-11-12.md).
+>
+> SBF execution of the 2026-11-11 campaigns: **passed** in CI run `43070212658` (ATP-Protocol-Solana commit `3b6f104`, job `sbf`). The program ran as SBF bytecode; SPL Token and the test controller ran as native processors. `audit_two_proof` 6/6 (201 transactions), `audit_account_rollback` 1/1 (154), `audit_rent_payer` 7/7 (53), both stateful fuzz targets with `oracle_mismatches=0`, and the earlier `audit_lifecycle` 1/1 on the new artifact. Highest measured compute was 136,655 units. `audit_auth_context` was not run (it needs an SPL Token ELF).
+>
+> Earlier SBF runs exist (run 2026-11-10: a public-lifecycle SBF test, 58 transactions, and 5 SBF bank
+> tests in `docs/VERIFICATION.md`), but they executed a **superseded source**: the tested ELF
+> `07101ac6...7148` no longer matches this source, as the finding below states. They are not evidence
+> about the current program.
+
+## Source identity
+
+| Item | Value |
+| --- | --- |
+| Repository commit documented | `cc49bee` (branch `claude/jolly-meitner-6o0hao`); status updated to `a81eb6f` on 12 November |
+| Last commit touching `idl/`, `programs/atp-solana/src`, `crates/` | `91d1711bedaf3ae78a6cf2bd2cca7c3cbd6028e1` |
+| `idl/atp_solana.json` SHA-256 | `6bfff93ded5747030ca5d6d17a706274237b55aa7c3bc27c8c0d34bbc7614f72` (re-hashed from the file; equals `provenance.json`; `generate --check` passes) |
+| `programs/atp-solana/src/lib.rs` SHA-256 | `e799797534d3cddfc0f827db013f42ecdbfd3e811400e65c66d8406ce4c918d1` (re-hashed from the file; equals `provenance.json`, the F1/F3 and A02/A07 READMEs) |
+| Toolchain of the campaigns | rustc/cargo 1.97.0, anchor-lang 0.30.1, solana-program-test and solana-sdk 1.18.26, spl-token 4.0.0 (native processor). No `cargo-build-sbf` or Solana CLI on the machine |
+
+## SDK verification
+
+Source: `sdk/typescript/evidence/verify.log` (`npm run verify`, 2026-11-11T17:24:38Z, Node v22.23.4,
+IDL `6bfff93d...4f72`, `EXIT 0`).
+
+| Step | Result |
+| --- | --- |
+| `format:check` (Prettier) | pass |
+| `check:generated` | "Generated codec and provenance are current" |
+| `typecheck`, `typecheck:api` | pass (the API contract file asserts that admin instructions are not on the facade) |
+| `test` (Vitest 4.1.9) | **11 test files passed, 1 skipped (12); 211 tests passed, 1 skipped, 5 todo (217)** |
+| `build` | pass |
+| `check:package` (`evidence/package-check.json`) | tarball `sinera-atp-solana-sdk-0.1.0.tgz`, 51 entries, 477,548 bytes unpacked; isolated ESM consumer PASS; browser bundle PASS (310,119 bytes); `productionPublished: false` |
+
+The 1 skipped file and 5 todos were `test/integration/runtime.test.ts`, then an unexecuted skeleton
+gated on `ATP_SBF_PROGRAM` and `ATP_RPC_URL`. **12 November:** it is now the runtime suite (14 flows)
+and runs in CI job `sdk-runtime`. This `verify.log` predates the SDK fixes of 12 November; the CI log
+of the `sdk` job at `a81eb6f` printed 214 passed, 14 skipped (not committed; see
+[runtime verification](runtime-verification-2026-11-12.md#sdk-test-count)).
+
+Test groups: C0 generated IDL codec; C1 PDAs, Borsh layouts, hashes, Ed25519 binding, fee arithmetic
+and runtime layouts; C2 verified reads (mocked `Connection`); C3 creation, lifecycle, assembly limits,
+simulate/write/waitAndReadback, settle rent payer and rent policy; C4 delegation rules and
+preparation; C5 case capabilities, consensus and award; C6 metadata, receipt, fee claim and events;
+C7 client facade; errors; F03 provenance; F04 build reproducibility.
+
+### Rust golden vectors (`test/vectors/rust-vectors.json`, SHA-256 `1afb8208...6666`)
+
+Generated by `programs/atp-solana/tests/sdk_vectors.rs`; the Rust test fails when the JSON is stale.
+
+| Section | Count | What it pins |
+| --- | ---: | --- |
+| `pdas` | 20 | `find_program_address` incl. ProgramData |
+| `borsh` | 22 | layouts of model payloads and accounts |
+| `accounts` | 16 | the 15 account types incl. Atom in 7 states |
+| `events` | 11 | all event layouts |
+| `hashes` | 27 | create/resolution packages, bodies, decision/typed/trace/case-genesis hashes, atom key, fee/authority/session/receipt/buffer hashes, award proof hashes (signer, Ed25519, mixed), delegation action tags |
+| `ed25519` | 10 cases | instruction data and tamper cases (`valid`, `wrongKey`, `wrongMessage`, cross-instruction variants, `twoSignatures`, `overlap`, `truncated`, `padding`) |
+| `instructions` | 47 | data and metas for all 42 instructions, with optional-account variants and a distinct `rent_payer` |
+| `transactionSizes` | 5 | 1,055, 875, 1,083, 1,194 and 542 bytes |
+| `fees` | 1,287 cases | settlement arithmetic incl. `u64::MAX`, rounding and error names |
+| `delegation` | 10 validations, 12 consumption steps, 1,082 session creations | `Terms::validate`, `Session::consume` |
+| `runtime` | 8 | SPL token account, program/ProgramData, Clock layouts |
+| `errors` | 15 | error codes/modules |
+
+## Audit campaigns of 2026-11-11 (native processor)
+
+All five campaigns exited 0 with `fmt` clean. Commands, logs and statuses are beside each README under
+`audit/run-2026-11-11/`. A tracked-state snapshot is byte-compared after every denied transaction in
+the bank campaigns.
+
+| Campaign | Result | Counts (from `summary.json`, logs and READMEs) |
+| --- | --- | --- |
+| **F1/F3** two native Ed25519 proofs (consensus and award) | **6 passed**, 0 failed | 201 transactions (54 setup, 147 audited: 23 accepted, 124 denied). By test: 73 + 72 + 20 + 13 + 14 + 9. Sizes 266 to 1,154 bytes, 0 over 1,232. Mutation matrices (21 consensus and 20 award package-field mutations all 6001), proof-binding, cutoffs at Tn and E, terminal races, exact fee deltas |
+| **A02/A07** (with A09/A10) nested account substitution, CPI rollback, shared-inventory conservation | **1 passed**, 0 failed | 154 transactions (26 setup, 128 audited: 26 accepted, 102 denied). Sizes 289 to 1,134. 16 `create_atom`, 10 `init_entitlement`, 30 `confirm_completion` (+5 `rent_payer` cases and an outsider actor) and 14 `finalize_consensus` substitutions; SPL-freeze rollback; claim, excess and retirement barriers. "Defects: none found in this matrix" |
+| **Rent payer** zero exposure, `init_entitlement`, adversarial controller | **7 passed**, 0 failed | 53 transactions (42 setup, 11 audited: 10 accepted, 1 denied as intended with 6001). Sizes 266 to 1,211. Mixed routes 2 and 3 succeed with an empty ephemeral payer; 1,209 B (1,261 with compute-budget pair) |
+| **F5** stateful fuzz, delegation sessions and budgets | model **pass**, bank **pass** (4 runs, all status 0) | Model: 20,000 sequences x 200 steps = 4,000,000 steps; 994,125 accepted, 2,609,573 expected denials; **oracle_mismatches=0**. Bank: 8 sequences x 300 steps = 2,400 steps, 2,114 transactions; 881 accepted steps (284 clock warps) and 1,517 expected denials; **oracle_mismatches=0**; largest transaction 1,151 bytes. Replay of seed `0x227c1b8e0ac10a11`: 271 transactions, 115 accepted, 185 denied |
+| **F7** stateful fuzz, metadata, receipts and metadata buffer | model **pass**, bank **pass** (4 runs, all status 0) | Model: 20,000 x 150 = 3,000,000 steps; 436,187 accepted, 2,563,813 expected denials; **oracle_mismatches=0**. Bank: 8 x 250 = 2,000 steps, 1,783 transactions; 814 accepted steps (217 clock warps) and 1,186 expected denials; **oracle_mismatches=0**; largest transaction 1,080 bytes. Replay of seed `0x4b2c2e5f4f9f356b`: 225 transactions, 78 accepted, 172 denied |
+
+Notes on interpretation:
+
+- The F1/F3 admission rows are cryptographic rejections by the SDK's real Ed25519 verifier
+  (`verify_precompiles`) composed with bank execution. This is not an end-to-end validator test. A
+  control test shows why: with admission skipped, ATP accepts a corrupt Buyer proof, by design.
+- Transaction, step, sequence and parser counts measure different things and are not added into a
+  "coverage" figure.
+- The F5 and F7 oracles restate the rules independently of the production functions. Two unrecorded
+  sanity checks (loosening an oracle predicate) made the fuzz fail and were reverted; they are not part
+  of the logs.
+- **Source-hash inconsistency in the evidence.** The F5 and F7 READMEs state `lib.rs` SHA-256
+  `e1358be8...544e`; the F1/F3 and A02/A07 READMEs, `provenance.json` and the file itself give
+  `e7997975...18d1`. The F5/F7 logs contain no hash line, so the stamp cannot be checked from the
+  evidence. Until the F5/F7 campaigns are re-run against `e7997975...`, treat them as evidence for a
+  source revision that is not proven to equal the documented one.
+
+## Finding: settlement could not fund a first-time Entitlement (fixed at source)
+
+Full write-up retained at `audit/run-2026-11-11/FINDING-ENTITLEMENT-RENT-PAYER.md`.
+
+| Field | Value |
+| --- | --- |
+| Severity (as recorded by the campaign) | **Medium, liveness only.** No loss or redirection of escrowed funds, no authority bypass |
+| Found by | the F1/F3 characterising test (`native.pre-fix.log`: 5 passed, including the passing characterisation of the defect) |
+| Status | Fixed at source (`Settle.rent_payer`, plus the new `init_entitlement`). Native tests pass. The SBF rebuild and the stack-frame check passed in CI (run `43070212658`, job `sbf`; see the status note above) |
+
+**Root cause (before).** `Settle.entitlement` was `init_if_needed, payer = actor`. The first settlement
+for a (Seller, object, Buyer) triple creates the Buyer Entitlement PDA, funded by the System program
+from the payer. The System program refuses a payer that is not System-owned or carries data. In mixed
+consensus routes 2 and 3 the actor must be the execution endpoint, which `create_config` requires to be
+program-owned and data-carrying, so a first-time triple could never settle. Program-owned PDA-wallet
+roots calling `cancel_pending` or `confirm_completion` through CPI failed the same way. State rolled
+back fully, but the negotiation deadline Tn, which closes mixed routes, could pass while the triple
+stayed blocked. `audit_lifecycle` had masked it because an earlier route-1 settlement created the
+Entitlement.
+
+**Fix (after).** `Settle` has a separate `rent_payer` (writable signer) immediately after `actor`, which
+is no longer writable; `entitlement` is `payer = rent_payer`. `rent_payer` carries no protocol authority.
+A new permissionless, idempotent `init_entitlement` creates and binds the Entitlement (or verifies an
+existing one without debiting the payer), changes no Atom state, moves no tokens and works in any Atom
+state. The IDL was regenerated (42 instructions). Option B (create in `create_atom`) was rejected for
+packet and stack headroom; option C (a mandatory separate step) was rejected as the only fix because a
+required extra step before Tn is itself a liveness hazard.
+
+| Case | Before | After (native processor) |
+| --- | --- | --- |
+| Route 2 or 3, first-time triple | `InstructionError(3, InvalidArgument)`, rolled back | succeeds; `rent_payer` debited exactly 1,733,040 lamports (rent for 121 bytes) |
+| Existing Entitlement | succeeds | succeeds; `rent_payer` debited 0 |
+| Underfunded `rent_payer` | n/a | System `Custom(1)` inside the CPI; full rollback |
+| `rent_payer` not signing | n/a | 3010 `AccountNotSigner` |
+| `rent_payer` alone as actor and payer, no endpoint or proof | n/a | 6001 |
+| `rent_payer` as actor in place of execution; or in the Buyer vote slot | n/a | 6005 |
+| Outsider actor with the Buyer root as signing `rent_payer` | n/a | 7005 (no authority conferred) |
+
+Zero-exposure pattern results, race and stranded-lamports demonstration, and sizes: see
+[security assumptions](security-assumptions.md).
+
+## Still lacking fixture or runtime
+
+Consolidated from `sdk/typescript/docs/verification-gaps.md` and the "not covered" sections of each
+campaign README. Items marked unverified below are not verified; the 12 November outcomes are marked in the SDK table. "SBF" below means the compiled program artifact,
+which passed in CI run `43070212658` for the program campaigns and ran under the SDK on 12 November.
+
+### SDK against a real program or validator
+
+**Updated 12 November.** The first table below is the 11 November list, kept for history, with the
+12 November outcome added. Evidence: [runtime verification](runtime-verification-2026-11-12.md).
+
+| Behaviour | 11 November state | 12 November outcome |
+| --- | --- | --- |
+| Any SDK-built transaction executing on the program (create, accept, settle, claim; dispute; delegated create; buffered metadata) | unverified; skeleton only | **Executed** on a local validator against the SBF program (14 flows, 60 transactions). **`finalize_award` was not executed** (14-day horizon) |
+| `verifyDeployment` ELF hash convention (trailing-zero trim) | unverified | **Settled**: the SDK hash is the SHA-256 of the `.so` with trailing zeros trimmed (`aef4cd89…`), not the raw file hash (`dd2523df…`); five negative cases rejected. Redeploy with extra `--max-len` padding was not tried |
+| Real RPC response shapes | mocked | **Exercised** on every flow (local validator) |
+| Native Ed25519 program acceptance of SDK-assembled verifiers | vector-verified only | **Executed**: valid proofs accepted, corrupted signature rejected by the validator |
+| Anchor `init_if_needed` charging an empty `rent_payer` 0 lamports after prefund | read from source and native processor | **Measured**: funder paid exactly rent + fee; ephemeral payer held 0 before and after |
+| Event decoding from real logs, CPI attribution | synthetic logs | **Executed**, including under the controller CPI. Log truncation not reached |
+| Decoding of real Anchor and Custom failures | synthetic | **Observed** (6001, 6005, 6008, Ed25519 `Custom(2)`) |
+| Mixed consensus routes and `attest_filing` through a controller | no controller | **Executed** through the audit controller built as SBF (1,209 bytes, 132,411 CU for routes 2/3; `attest_filing` 377 bytes). Required two SDK fixes. No production controller exists |
+| Off-curve (PDA) commercial roots | controller | **Still unverified**: the test controller signs only its endpoint PDAs |
+| Wallet adapters' `signTransaction` | in-memory signer | **Still unverified** |
+| Compute-unit sufficiency of the mixed route | unmeasured | **Measured**: 132,411 CU at most, within the default; priority fees and SDK compute-budget support remain unaddressed |
+
+Still unverified after 12 November, in addition to the rows above: `finalize_award`; exact deadline
+cut-offs and long timeouts through the SDK; delegate-performed `accept_original`, `propose_revision`,
+`accept_revision` and `confirm_completion` through a session; reorgs, dropped broadcasts and log
+truncation; devnet, mainnet and congestion; SPL Token and the controller as SBF bytecode inside the
+ProgramTest audit harnesses (they ran as bytecode only in the `sdk-runtime` job).
+
+### Recorded ambiguities and residual SDK risks
+
+| Item | State |
+| --- | --- |
+| Packet budget | Wrapping route 1 in a controller with a distinct funder is 1,322 B and rejected; mixed routes measure 1,110 B (SDK) and 1,209 B (Rust harness with test controller) |
+| Model payload types are not in the IDL | hand-described and pinned only by Rust vectors; a model change is caught by the vector test, not by `generate --check` |
+| Anchor framework error names | hand-ported from anchor-lang 0.30.1 |
+| Delegated creation by an off-curve Buyer | unsatisfiable by design (the handler requires the off-curve Buyer to sign even when a session pays) |
+| Clock-dependent preflight | uses the observed Clock; execution time is later |
+| Transaction versions | legacy only; no Address Lookup Tables |
+
+### Program campaigns
+
+| Campaign | Not covered (as stated in its README) |
+| --- | --- |
+| All five | SPL Token and the controller as SBF bytecode (`ATP_AUDIT_SPL_SBF`, `ATP_AUDIT_CONTROLLER_SBF`); only ATP ran as SBF in the ProgramTest harnesses in CI (both ran as SBF bytecode on a local validator in the 12 November `sdk-runtime` job). No public cluster |
+| F1/F3 | the audit controller SBF ELF (previous run's artifact path absent; the native controller with identical policy was used); public upgradeable-loader `initialize` (covered elsewhere by `custody` and `audit_lifecycle`); two competing finalizers in one transaction (exceeds the packet); Approval endpoint signing by an Ed25519 proof (endpoints are PDAs by config rule); controller-submitted `attest_filing` (in `audit_lifecycle`); `valid_until` and award-horizon u64-overflow neighbours; delegated actors on resolution (out of scope: no delegated disputes) |
+| A02/A07 | delegation-session settlement paths (the `delegation_session`/`delegation_root` optional accounts were not substituted; no session-funded `executor_tokens` creates mutated); Token-2022 program id as a substitute and Token-2022 or extension mints; `recover_auxiliary_tokens` permutations beyond the custody baseline; donation into a fully claimed vault followed by excess; claims after config rotation for disputed Atoms with partially paid legs; multi-Atom competing reservations in one transaction; substitution against `execute_timeout` and `finalize_award` accounts individually |
+| Rent payer | a read-only `rent_payer` with a fresh Entitlement (a runtime PrivilegeEscalation; the native invoke shim panics, so it is not asserted); an SBF build of the adversarial controller; SBF rebuild and 4 KB stack-frame check (CI) |
+| F5 | thin coverage (delegated `accept_revision` succeeded once, root `open_dispute` twice, only 4 bank period rollovers); disputed Atoms are a terminal sink (no case advancement, consensus or award); delegated actions with inventory-reserving quantity only partly exercised; Ed25519 Buyer authorization unused; clock regression only at the model layer; lamport and rent accounting outside the oracle; account substitution limited to a short list |
+| F7 | receipts and publications for disputed Atoms only at the model layer; quantity 0 and zero `asset_id` throughout (RWA bindings for assets with inventory unexercised); fixture Atoms injected rather than created through `create_atom`; lamports and rent refunds on `close_buffer` not modeled; direct publication shrunk to fit the packet; same-slot concurrency not modeled |
+| Source stamp | F5 and F7 are stamped with a different `lib.rs` hash than the documented source (see above) |
+
+## Evidence interpretation
+
+- SDK-versus-Rust agreement is strong where vectors exist and says nothing about runtime behaviour.
+- The native campaigns establish the program's behaviour in the native processor for the exercised
+  fixtures and budgets. They are not an audit and not a statement about the SBF artifact.
+- Neither establishes anything about a deployment, domain uniqueness, mint admission or the upgrade
+  authority.
+- Documentation, tests and campaigns do not change the release verdict and do not close any release
+  gate.
