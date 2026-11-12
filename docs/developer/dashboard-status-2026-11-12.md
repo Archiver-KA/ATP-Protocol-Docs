@@ -27,7 +27,7 @@ Working records are under [`dashboards/`](../../dashboards/README.md).
 | Surface in the plan | What was built | Differences from the plan |
 | --- | --- | --- |
 | Network Explorer (section 4) | Both applications verify the recorded deployment and read Atoms. The portal's Lookup takes an Atom id, a session id, a transaction hash or an address | The deployment is the recorded one, not one the user supplies. Lookup takes bare ids, not the locator strings of section 3.3. The dashboards also scan events to list records, which section 4 puts out of scope for v1 |
-| Interactive Playground (section 5) | The portal prepares and simulates `createAndEscrow` and `createSession`, shows the decoded call and the typed data; exporting the prepared transaction as JSON comes with the switch below | The portal also asks the connected wallet to sign typed data (Atom intent signatures, and a portal-level signature over an offer). Section 5 has no signing path in v1. See the decision below |
+| Interactive Playground (section 5) | The portal prepares and simulates `createAndEscrow` and `createSession`, shows the decoded call and the typed data, and exports the prepared transaction as JSON | The portal also asks the connected wallet to sign typed data (Atom intent signatures, and a portal-level signature over an offer). Section 5 has no signing path in v1. See the decision below |
 | Developer Dashboard (section 6) | The portal has accounts in two forms (a connected wallet, or a Sinera account whose API keys it lists and creates), and the commercial-template section | Built before the four gates passed and without the separate product requirements document section 6 asks for. No analytics and no billing |
 | Unified access layer (section 3) | Not built. Each application has a per-family ledger adapter; only the EVM one reads | — |
 
@@ -44,9 +44,13 @@ Recorded here because the plan requires an explicit approval for signing and sen
   set per network by the operator of the portal.
 - Asking the wallet to **sign typed data** was not put behind the switch. A signature sends
   nothing to a network.
-- **Implementation of the switch: in progress when this page was written.** Until a later dated
-  note here says it is verified, read the description of the switch as the decision, not as the
-  behaviour of the code.
+- **Implemented and checked on 12 November** (ATP-Dashboard-Client `a65fa47`). The variable
+  `ATP_SEND_NETWORKS` lists the networks that may send; unset means none, and a network with
+  no recorded deployment never sends. One production build was started three times: with the
+  variable unset the portal exported, with `bsc-testnet` listed it offered sending, and with
+  only an undeployed and an unknown id listed it exported. In browser runs with sending off, a
+  mock wallet recorded no send request across the Atom, session, approval and offer-checkout
+  flows, and the exported transaction equalled the one the server prepared.
 
 This is a product decision about one application. It does not satisfy gate (c) or gate (d):
 no deployment is authorised for real operations, and no approval process for individual
