@@ -140,3 +140,7 @@ These files are new and non-normative. They do not change the release verdict
   section above that the SDK had never executed against the compiled program or a validator.
 
 Non-normative; the release verdict and retained evidence are unchanged.
+- [Merge status, 12 November](docs/developer/merge-status-2026-11-12.md): the EVM, Solana and
+  documentation pull requests are merged to `main`, with CI green on `main` for the two code
+  repositories. Statements in earlier sections that the work is "not merged" describe the state at
+  their date. Nothing is published to npm and nothing is deployed.
