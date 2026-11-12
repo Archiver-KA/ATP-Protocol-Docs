@@ -17,6 +17,12 @@ These documents are **non-normative**. They do not define protocol semantics and
 | [`PAGE_BUILDER_GUIDE.md`](atp-dashboard/PAGE_BUILDER_GUIDE.md) | Rules every page follows: design system, data, states, ownership, verification |
 | [`DEVELOPMENT_NOTES.md`](atp-dashboard/DEVELOPMENT_NOTES.md) | Stack, folder map, design-system provenance, screenshot tooling |
 
+## Both dashboards
+
+| Document | Contents |
+| --- | --- |
+| [`SDK_SYNC_2026-11-12.md`](SDK_SYNC_2026-11-12.md) | The EVM and Solana SDKs at their latest commits checked against both dashboards, and the conflict between the developer platform plan and the portal's send path |
+
 ## atp-dashboard-client
 
 | Document | Content |
