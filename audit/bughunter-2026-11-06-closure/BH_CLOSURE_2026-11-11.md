@@ -149,3 +149,7 @@ ATP-Protocol commit `8782011` (branch `claude/jolly-meitner-6o0hao`, CI run 4314
 
 This addendum is an implementation-level record. Gate G4 status remains owned by the release
 gates document.
+
+Update: the branch carrying these changes was merged to `main` on 12 November (ATP-Protocol merge
+commit `ac22f16`, CI run 43231707370 green). See the
+[merge status](../../docs/developer/merge-status-2026-11-12.md).

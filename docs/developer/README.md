@@ -44,3 +44,6 @@ statement about production readiness of the protocol.
 [documentation-verification-2026-11-11.json](documentation-verification-2026-11-11.json)
 lists the files added or changed on 11 November with SHA-256 and the relative-link check
 counts as of the first pass; the Solana links it lists as placeholders now resolve.
+
+Both SDK branches were merged to `main` on 12 November; see the
+[merge status](merge-status-2026-11-12.md). Status cells above that say "not merged" predate it.
