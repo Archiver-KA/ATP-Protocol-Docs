@@ -1,5 +1,10 @@
 # Getting started
 
+> **Update, 11 November 2026.** Build instructions below name the 6 November commit; `prepare.creation` is stricter at the new pin. See [pin sync 2026-11-11](pin-sync-2026-11-11.md) for the
+> move from `bc2891f`/`188cb3e` to `ba2491a`/`96103c0` (SDK branch commit `9a0c40e`, not
+> merged or published). The pins and text below describe the 6 November baseline and are
+> kept as written.
+
 ## Build the candidate
 
 The package has not been published to npm by this work. Build from the pinned

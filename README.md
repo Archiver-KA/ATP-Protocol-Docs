@@ -86,3 +86,57 @@ The import excludes local environment files, Python bytecode caches, active proc
 
 The historical `ATP-pre24` archive referenced by [the local archive index](docs/LOCAL_ARCHIVE_INDEX.md) was unavailable at import time and is not included. Existing links into that archive retain their historical meaning. Relative links into implementation paths such as `src/` and `test/`, and absolute workspace paths in older reports, refer to the implementation workspace; use the linked code repository and the source commit in the manifest for that context.
 
+
+## 11 November 2026 update: developer portal, SDK pin sync and BH closure record
+
+These files are new and non-normative. They do not change the release verdict
+(`LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`), close or re-verdict any gate, or modify
+`IMPORT_MANIFEST.json`, `IMPORT_SUPPLEMENT_2026-11-06.json` or any retained evidence.
+
+- [Developer portal](docs/developer/README.md): the five developer surfaces (documentation,
+  code examples, network explorer, interactive playground, developer dashboard) with status and
+  reading order. Only documentation and EVM examples exist; explorer and playground are specified,
+  and the dashboard is planned.
+- [Unified developer platform plan](docs/developer/ATP_UNIFIED_DEVELOPER_PLATFORM_PLAN_VI.md)
+  (Vietnamese): Solana client parity first, then a unified access layer, with four explicit gates.
+  Gate (a) is met on a branch pending merge; (b) is in progress; (c) and (d) are not met.
+- [SDK pin sync, 11 November](docs/sdk/pin-sync-2026-11-11.md): the move from `bc2891f`/`188cb3e` to
+  `ba2491a`/`96103c0` (SDK branch commit `9a0c40e`, CI run 43061521006 green, not merged or
+  published), with pointer notes added to the SDK README, API reference and getting-started pages.
+- [EVM code examples](docs/developer/examples/README.md): read, prepare/simulate and readback;
+  type-checked against the SDK built at `9a0c40e`, not executed against a chain.
+- [BH-01/02/03 closure record](audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md):
+  implementation-level record of fixes, regression tests and unfixed reviewer observations. Gate G4
+  status remains owned by the release gates document.
+- [Documentation verification](docs/developer/documentation-verification-2026-11-11.json): SHA-256
+  of each new or changed file and relative-link check counts.
+
+- [Solana SDK documentation](docs/sdk-solana/README.md): the 0.1.0 `@sinera/atp-solana-sdk`
+  candidate for the ATP 2.4 Solana program, with [Solana examples](docs/developer/examples/README.md)
+  that are type-checked but not executed. The Solana program is not deployed, has had no external
+  audit and has no production approval, and the SDK has never executed against the compiled program
+  or a validator. The 11 November audit campaigns ran on the native processor and against the SBF
+  bytecode in CI; see the
+  [verification record](docs/sdk-solana/verification-and-implementation-record.md) for what ran and
+  what is still lacking.
+
+## 12 November 2026 update
+
+- [SDK pin sync and contract follow-up, 12 November](docs/sdk/pin-sync-2026-11-12.md): source pin
+  moved to ATP-Protocol@`8782011` (shared authority and fee-rule libraries, SIN fee-snapshot
+  validation at config activation; bytecode changed, ABIs unchanged). CI run 43142188454 green at
+  `1c8fc15`; not merged or published.
+- The [BH closure record](audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md) has a
+  12 November addendum listing which residual observations were fixed and which were kept.
+- [Solana SDK runtime verification, 12 November](docs/sdk-solana/runtime-verification-2026-11-12.md):
+  the SDK has now executed against the compiled SBF program on a real `solana-test-validator`
+  (Agave 4.4.1) through real RPC, in the gating CI job `sdk-runtime` (green run 43227800679 at
+  `a81eb6f`; evidence transcribed from run 43226432970 at `d48faf7`): 14 flows, 60 transactions.
+  The SDK's `executableSha256` is the SHA-256 of the `.so` with trailing zero bytes trimmed, not the
+  raw file hash. Still not verified: `finalize_award`, exact deadline cut-offs, delegate-performed
+  transitions, off-curve roots, reorgs, wallet adapters and public clusters. The Solana program is
+  still not deployed, has no external audit and no production approval; nothing is merged. The
+  Solana code examples remain type-checked only. This supersedes the statement in the 11 November
+  section above that the SDK had never executed against the compiled program or a validator.
+
+Non-normative; the release verdict and retained evidence are unchanged.
