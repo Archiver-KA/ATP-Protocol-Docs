@@ -157,7 +157,8 @@ khóa, không ký, không gửi trong v1.**
 
 > **Cập nhật 12/11/2026.** Mục 4, 5 và 6 mô tả trạng thái ngày 11/11. Từ đó đã có hai ứng dụng
 > được dựng (dashboard nội bộ và cổng nhà phát triển); xem
-> [trạng thái dashboard 12/11](dashboard-status-2026-11-12.md). Ghi chú này không đổi trạng thái
+> [trạng thái dashboard 12/11](dashboard-status-2026-11-12.md) và
+> [cập nhật 13/11](dashboard-status-2026-11-13.md). Ghi chú này không đổi trạng thái
 > gate nào trong mục 7.
 
 Phạm vi dự kiến: khóa API, tài khoản, phân tích sử dụng, thanh toán. Hiện **không có** thiết kế,

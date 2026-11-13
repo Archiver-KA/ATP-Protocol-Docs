@@ -6,7 +6,7 @@ These documents are **non-normative**. They do not define protocol semantics and
 
 | Folder | Repository | Audience of the product |
 | --- | --- | --- |
-| [`atp-dashboard/`](atp-dashboard/) | `Archiver-KA/ATP-Explorer` (named `ATP-Dashboard` until 13 November 2026) | A read-only view of the protocol on a network. It is being turned into a public explorer; the release record and audit material move behind a switch that is off by default |
+| [`atp-dashboard/`](atp-dashboard/) | Working repository `Archiver-KA/ATP-Dashboard`; published from `Archiver-KA/ATP-Explorer`, a new repository with a new history | ATP Explorer: a public read-only view of the protocol on a network. The release record and audit material were removed from its source on 13 November 2026 and are kept in `release-record-export/` |
 | [`atp-dashboard-client/`](atp-dashboard-client/) | `Archiver-KA/ATP-Dashboard-Client` | Developers building on ATP: their own records, plus creating Atoms and delegation sessions |
 
 ## atp-dashboard
