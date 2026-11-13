@@ -1,0 +1,515 @@
+[
+  {
+    "id": "ATP-C01",
+    "requirement": "Clean deployment; no V3 proxy or storage migration",
+    "implementation": "`SIN.sol`; `DeployATP.s.sol`; constructor wiring",
+    "evidenceScope": "fresh deployment and readback evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C02",
+    "requirement": "ORI is replaced by fixed-supply SIN",
+    "implementation": "`SIN` constructor mints once and exposes no mint entry point",
+    "evidenceScope": "constructor, supply and deployment readback",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C03",
+    "requirement": "Atom identity is independent of a global sequence",
+    "implementation": "`IntentValidator._atomId` binds chain, Core, authorizing Buyer root and salt",
+    "evidenceScope": "replay and property evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C04",
+    "requirement": "Intent signatures bind chain, deployment, policy and the `2.4.0` domain",
+    "implementation": "`IntentValidator`, `ATPHashing` and `ATPConstants`",
+    "evidenceScope": "EOA/ERC-1271 and golden-vector matrix",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C05",
+    "requirement": "Dispute approvals bind the actual opened case",
+    "implementation": "The ACM digest binds Atom, config, case nonce/genesis, route, complete decision, authority set, resolution policy, evidence, context and strict expiry",
+    "evidenceScope": "replay and golden-vector matrix",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C06",
+    "requirement": "Payer cannot replace a commercial root or refund beneficiary",
+    "implementation": "Validator root-refund rule; escrow snapshots immutable root/payer/beneficiary",
+    "evidenceScope": "negative authorization tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C07",
+    "requirement": "Creation, exact escrow and activation-time asset reservation are atomic",
+    "implementation": "`AtomCore._commitCreation`; activation paths reserve before committing state",
+    "evidenceScope": "lifecycle and integration evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C08",
+    "requirement": "Settlement-token accounting rejects balance drift",
+    "implementation": "Escrow checks exact payer/vault/recipient deltas and post-transfer solvency",
+    "evidenceScope": "adversarial token-behavior evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C09",
+    "requirement": "AtomCore is the sole coarse lifecycle writer and has no outcome-selection admin role",
+    "implementation": "Lifecycle writes remain in immutable-wired `AtomCore`; config authority is external and prospective",
+    "evidenceScope": "authority and entrypoint review",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C10",
+    "requirement": "Pending, active, disputed and final transitions have exact half-open deadline ownership",
+    "implementation": "Core uses strict-before actions and at/after timeout guards; case phase is separate from Core state",
+    "evidenceScope": "`T-1/T/T+1` boundary matrix",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C11",
+    "requirement": "Material Seller revision requires Buyer reacceptance",
+    "implementation": "Explicit `PENDING_REACCEPTANCE` paths",
+    "evidenceScope": "direct and delegated lifecycle tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C12",
+    "requirement": "`executionDuration` may be zero while `challengeWindow` is positive",
+    "implementation": "Validator, Core revision path and `DelegationManager` accept zero execution and reject zero challenge",
+    "evidenceScope": "zero-time and boundary evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C13",
+    "requirement": "Pause blocks only new creation; governance alone unpauses",
+    "implementation": "Core pause check is limited to creation; registry owns pause authority",
+    "evidenceScope": "pause and exit-liveness tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C14",
+    "requirement": "Fee policy is immutable per Atom",
+    "implementation": "Signed fee hash and Atom snapshot include ordinary rates/treasuries plus `disputeFeeBps`, `selfSettlementFeeBps`, and `disputeFeeTreasury`",
+    "evidenceScope": "snapshot, typed-data golden vectors, consent and rotation tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C15",
+    "requirement": "SIN and reviewed chain-specific stablecoins use explicit admission status and fee rates",
+    "implementation": "`SettlementFeePolicy` uses `UNLISTED`/`ENABLED`/`DISABLED`; deployment requires chain inputs",
+    "evidenceScope": "token review and fresh deployment readback",
+    "sourceMappingNote": "Candidate source path identified; operational token approval is external evidence",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C16",
+    "requirement": "Ordinary non-dispute completion charges Seller gross; non-dispute cancellation/expiry charges no fee",
+    "implementation": "`SettlementEngine` ordinary-route distribution calculation preserves SIN 150 / stablecoin 250 BPS and company/ecosystem split",
+    "evidenceScope": "arithmetic, non-dispute regression and formal evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C17",
+    "requirement": "Escrow value conserves and settles once, including held dispute fees",
+    "implementation": "Exact five-component distribution, per-Atom settled flag and atomic rollback",
+    "evidenceScope": "conservation and rollback evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C18",
+    "requirement": "Asset quantity conserves independently of money split",
+    "implementation": "Four-dimensional terminal disposition in `AssetRegistry`",
+    "evidenceScope": "stateful invariant and formal evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C19",
+    "requirement": "Public dispute presets are exactly `DISABLED` and `EITHER_ROOT`; `UNSET` fails closed",
+    "implementation": "`IntentValidator._validateResolutionPolicy` canonicalizes the two public presets",
+    "evidenceScope": "preset and malformed-policy tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C20",
+    "requirement": "A dispute opener starts procedure but cannot choose economics or move custody",
+    "implementation": "`AtomCore.openDispute` accepts only an exact root in `[executionDeadline, challengeDeadline)`; ACM has no custody interface",
+    "evidenceScope": "actor and custody-isolation tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C21",
+    "requirement": "Consensus and award cannot finalize an `ACTIVE` Atom",
+    "implementation": "Both disputed finalizers require Core state `DISPUTED` before callbacks",
+    "evidenceScope": "state and callback-order tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C22",
+    "requirement": "Disputed finalization requires eligible exact consensus or independent quorum",
+    "implementation": "ACM validates Buyer+Seller, pre-Tn mixed pairs, or the immutable award authority's exact 2-of-3 proof",
+    "evidenceScope": "coalition, quorum and signature tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C23",
+    "requirement": "Mixed Sinera routes separate approval and execution and close at Tn",
+    "implementation": "Core forwards its actual caller after read-only preflight; ACM enforces exact Execution before signature callbacks and `now < negotiationDeadline` despite stale phase",
+    "evidenceScope": "caller, exact-boundary and delayed-advance tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C24",
+    "requirement": "Four authority endpoints and committee commitment are config-bound",
+    "implementation": "Registry checks exact Core backlink, distinct non-delegated endpoint contracts (EIP-7702 designators rejected), award version/quorum/members and profile/committee hashes",
+    "evidenceScope": "config, deployment and wallet-control readback",
+    "sourceMappingNote": "Interface checks alone cannot prove arbitrary code immutable or truthful",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C25",
+    "requirement": "Roots cannot alias profile endpoints or committee members",
+    "implementation": "Intent validation and ACM opening exclude roots from all four authority endpoints and three committee members",
+    "evidenceScope": "EOA/ERC-1271 and alias tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C26",
+    "requirement": "Case procedure has two live phases with R-A route timing",
+    "implementation": "NEGOTIATION to ARBITRATION; Buyer+Seller remains available, mixed routes close at Tn, independent award opens at Tn + 14 days",
+    "evidenceScope": "transition and interleaving evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C27",
+    "requirement": "Negotiation expiry advances procedure but never creates economics",
+    "implementation": "Permissionless `advanceCase` commits only `NEGOTIATION -> ARBITRATION` at/after the deadline",
+    "evidenceScope": "exact-boundary and no-economic-write evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C28",
+    "requirement": "Filing is optional immutable metadata and cannot veto an award",
+    "implementation": "One filing hash per root; exact case attestation; eligible award needs neither and auto-advances stale phase",
+    "evidenceScope": "liveness, policy and formal evidence",
+    "sourceMappingNote": "Candidate source path identified; quorum/token availability remains conditional",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C29",
+    "requirement": "ACM cannot directly access custody and only exact Core consumes decisions",
+    "implementation": "Consensus/award consumption is immutable-Core only; no custody imports",
+    "evidenceScope": "isolation and rollback evidence",
+    "sourceMappingNote": "Candidate source path identified; trusted module bytecode remains required",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C30",
+    "requirement": "Permissionless timeout distinguishes case progress from Atom finality",
+    "implementation": "`AtomCore.executeTimeout` returns `false` for the sole case-phase advance; `TimeExecutor` reports success/finality separately",
+    "evidenceScope": "batch and boundary tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C31",
+    "requirement": "Core/case finality is atomic",
+    "implementation": "ACM `CONSUMED`, Core terminal fields and downstream settlement occur in one reverting transaction",
+    "evidenceScope": "cross-module rollback and formal evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C32",
+    "requirement": "Canonical order resolves competing valid transactions",
+    "implementation": "No package reserves priority; the first successful transaction reaches absorbing Core/case finality",
+    "evidenceScope": "ordering, MEV and censorship review",
+    "sourceMappingNote": "Candidate source path identified; operational assumptions require external review",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C33",
+    "requirement": "Receipt cannot block settlement, invoke receiver callbacks or become transferable",
+    "implementation": "Permissionless post-finality non-safe mint and ownership-update lock",
+    "evidenceScope": "Receipt regression tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C34",
+    "requirement": "Receipt projects all terminal routes and case trace without ABI growth",
+    "implementation": "`ReceiptData` remains 22 static words; route 9 is appended; immutable stateless Validator checks Core/ACM consistency",
+    "evidenceScope": "consensus/award route, trace, caller and projection tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C35",
+    "requirement": "Delegation cannot acquire dispute or case authority and binds exact policy scope",
+    "implementation": "Delegated action mask omits dispute/case operations; terms-forming actions bind policy scope",
+    "evidenceScope": "delegation negative tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C36",
+    "requirement": "Session payer exposes only bounded create-and-escrow, transient allowance and root sweep",
+    "implementation": "`SessionExecutor` selector and identity checks",
+    "evidenceScope": "executor tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C37",
+    "requirement": "Config is append-only, Atom-snapshotted and backlink checked",
+    "implementation": "Registry config contains `arbitrationCaseManager` and `authorityProfileHash`; activation validates module version/backlinks/profile",
+    "evidenceScope": "rotation and miswire tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C38",
+    "requirement": "Old config retires only when Atom, escrow, lock and unpaid-fee-claim counts are zero",
+    "implementation": "`ProtocolConfigRegistry.retireConfig` four-way readback",
+    "evidenceScope": "mixed-stage drain evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C39",
+    "requirement": "Candidate modules expose one version and use a fresh stack",
+    "implementation": "Active modules report `2.4.0`; config and decision domain identifiers are v2.4-specific; deprecated modules cannot pass the candidate registry gate",
+    "evidenceScope": "source, bytecode and deployment binding",
+    "sourceMappingNote": "Candidate source path identified; artifact binding is separate evidence",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C40",
+    "requirement": "Formal and deployment evidence corresponds to the exact v2.4 source/bytecode",
+    "implementation": "No source path alone can establish this correspondence; it requires a frozen manifest linked through compiler artifacts and deployment readback",
+    "evidenceScope": "source-link, formal, compiler, audit, deployment, canary and soak evidence",
+    "sourceMappingNote": "Evidence-only mapping; current disposition belongs exclusively to `ATP_RELEASE_SECURITY_GATES.md`",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C41",
+    "requirement": "Core terminal route selects 5% Buyer+Seller or 15% mixed Sinera/independent award, with zero ordinary dispute fee legs",
+    "implementation": "Core forwards its committed route; Engine validates route/outcome consistency and signed fee snapshot",
+    "evidenceScope": "all routes/outcomes/times, full refund, invalid route and caller tests",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C42",
+    "requirement": "Dispute fee rounding preserves the total and exact payouts",
+    "implementation": "`SettlementEngine` floors total fee from escrow and Seller fee from Seller gross; Buyer fee is the difference",
+    "evidenceScope": "smallest-unit/extreme-value fuzz, split and conservation evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C43",
+    "requirement": "Both disputed fee rates create separate claims for the snapshotted holding wallet",
+    "implementation": "`EscrowVault` creates per-Atom/kind claims; `FeeClaimPaid` and `DisputeFeeHeld` identify later successful transfers",
+    "evidenceScope": "claim deltas, attribution, treasury alias, isolated fee-recipient failure and retry evidence",
+    "sourceMappingNote": "Candidate source path identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C44",
+    "requirement": "Holding treasury is consent-bound and deployment-explicit; disbursement is external",
+    "implementation": "Extended `FeeSnapshot`/hash, FeePolicy constructor and Registry reject zero/Vault holding treasury; `DeployATP` requires `ATP_DISPUTE_FEE_TREASURY`",
+    "evidenceScope": "hash tampering, rotation, deployment inputs/readback, custody-controller and disbursement-policy review",
+    "sourceMappingNote": "Candidate source path identified; wallet retention and distribution require operational evidence",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C45",
+    "requirement": "Admission rejects deployed execution-only contract roots for EITHER_ROOT",
+    "implementation": "ACM-bound RootEligibility ERC-1271 checks before escrow/budget mutation",
+    "evidenceScope": "direct, delegated, context/replay/expiry tests",
+    "sourceMappingNote": "Implemented; construction/counterfactual and future-wallet-policy limits remain",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C46",
+    "requirement": "Settlement-role revocation cannot freeze an existing obligation",
+    "implementation": "Exact immutable Core / snapshotted Engine, no settlement role modifier or activation requirement",
+    "evidenceScope": "full-Core revoke-role and unauthorized-caller tests",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C47",
+    "requirement": "Blocked fee wallets cannot undo party settlement",
+    "implementation": "Separate accounted claims, fixed recipients, replay guards, exact deltas, per-config drain",
+    "evidenceScope": "FeeClaims, FundExitAudit and Core lifecycle suites",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C48",
+    "requirement": "Metadata cannot block funds or overwrite another publisher",
+    "implementation": "Separate immutable-Core registry, append-only namespaces, optional Receipt reference",
+    "evidenceScope": "Registry and Receipt tests plus offline RPC-builder tests",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C49",
+    "requirement": "Independent award requires exact 2-of-3 committed signatures without implicit caller approval",
+    "implementation": "Built-in authority accepts canonical two-member proof, EOA/ERC-1271 checks and no admin/rotation API",
+    "evidenceScope": "all pairs/orders, duplicate/outsider/malformed proof and mutable-wallet tests",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C50",
+    "requirement": "Award is accepted only at/after Tn + 14 days and before signature expiry",
+    "implementation": "ACM enforces both timestamp boundaries; missing advance/filing/attestation is not an authorization gate",
+    "evidenceScope": "exact-boundary, stale-phase and missing-procedure tests",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C51",
+    "requirement": "Award signs exact chain/Core/ACM/case/committee/economics",
+    "implementation": "Distinct DisputeAward typed data binds Core, genesis, config/profile/authority set, policy, complete decision, evidence/context and expiry",
+    "evidenceScope": "independent golden vectors, field tampering and replay tests",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C52",
+    "requirement": "Buyer+Seller and award races obey first successful finality",
+    "implementation": "No pending award, priority reservation, stay or post-final override; atomic rollback preserves retry after a failed attempt",
+    "evidenceScope": "both race orders, callback, failed-transfer and double-finalization tests",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C53",
+    "requirement": "Award provenance is reconstructible without expanding ReceiptData",
+    "implementation": "CaseSummary appends authority/committee/proof hash; source 4, final route 9 and AWARD_CONSUMED trace/event",
+    "evidenceScope": "ABI, ordered trace and receipt projection evidence",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C54",
+    "requirement": "Deployment explicitly commits three members and retains no broadcaster seat",
+    "implementation": "Mandatory ATP_AWARD_MEMBER_1/2/3; constructor, config and full deployment readback",
+    "evidenceScope": "local smoke, missing/duplicate/member-collision and independent deployed-bytecode review",
+    "sourceMappingNote": "Candidate source identified",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C55",
+    "requirement": "Nonzero quantity binds the signed object label to canonical inventory",
+    "implementation": "`IntentValidator._validateCommon` requires `assetId == AssetRegistry.assetIdFor(rootSeller, objectRef)` under the config's registry when `quantity > 0`; `quantity == 0` requires the zero asset policy",
+    "evidenceScope": "object/asset substitution negative tests, delegated acceptance and lifecycle tests",
+    "sourceMappingNote": "Admission rule added at commit `ba2491a`; clients must resolve the canonical asset before signing",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C56",
+    "requirement": "Admission and settlement accept exactly the same fee-snapshot set",
+    "implementation": "`IntentValidator` and `SettlementEngine` both admit only `SIN`/150 and `SUPPORTED_STABLECOIN`/250 with fixed dispute rates and nonzero treasuries",
+    "evidenceScope": "differential admission/settlement matrix over fee class and rate",
+    "sourceMappingNote": "The rule is duplicated in both contracts; a shared validator remains recommended to prevent drift",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  },
+  {
+    "id": "ATP-C57",
+    "requirement": "Authority endpoints cannot be EIP-7702 delegated EOAs",
+    "implementation": "ACM construction, Registry activation and `IntentValidator` reject code beginning `0xef0100`; the four profile slots remain distinct deployed contracts",
+    "evidenceScope": "designator negative tests at construction and activation",
+    "sourceMappingNote": "Added at commit `ba2491a`; a contract check still cannot prove signer policy",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/CONFORMANCE_MATRIX.md"
+  }
+]

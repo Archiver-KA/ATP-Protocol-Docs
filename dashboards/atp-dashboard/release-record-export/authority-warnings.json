@@ -1,0 +1,52 @@
+[
+  {
+    "configId": "0x5d1738cc79859b6c854d9b3d2a6edd368393b4b3c323cf879bd55689ad802e07",
+    "deploymentId": "bsc-testnet-v24-20260920",
+    "sineraApprovalAuthority": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+    "sineraExecutionAuthority": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+    "caseAuthority": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+    "awardAuthority": "0x4ad1087ea48a47ef5e9e0a552c31070d900714a1",
+    "awardCommitteeHash": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+    "authorityProfileHash": "0x3497096da942e89a5a83cfcbb05865b116af60625d8ff77ec6ac33f8f8c39220",
+    "committee": {
+      "members": [
+        "0xc468f5143458327bb905f316d9c5c739653c41f2",
+        "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+        "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6"
+      ],
+      "threshold": 2
+    },
+    "warnings": [
+      "The three authority wallets share one effective owner/controller (deployment record); wallet count is not independent control.",
+      "The three award committee members are the same three wallets as the Sinera approval, execution and case authorities (public-inputs.json).",
+      "Interface/readback checks cannot prove the authority contracts' internal signature policy (specification section 2)."
+    ],
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/deployments/bsc-testnet-v24/protocol-state-check-20260920-batch1.json"
+  },
+  {
+    "configId": "0x7abc539244cf4517dc09c0ea4bb3458eddecf79a2c37249e740da03f3d5b36bd",
+    "deploymentId": "bsc-testnet-20261008",
+    "sineraApprovalAuthority": "0xc468f5143458327bb905f316d9c5c739653c41f2",
+    "sineraExecutionAuthority": "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+    "caseAuthority": "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6",
+    "awardAuthority": "0x60a5c7cfcf5a09a36e8311fbd36246d2cfe7c959",
+    "awardCommitteeHash": "0x5662b2bf4e6e20573fae584f49101afc56f514fdcc33e16822c2753091711f9e",
+    "authorityProfileHash": "0xb9b2f72cb2f935e41f11647188908aa8e27437b17272e500ca1b8811b1b22058",
+    "committee": {
+      "members": [
+        "0xc468f5143458327bb905f316d9c5c739653c41f2",
+        "0x9a3ad0067dae41be6cab518af5aaee39cddafe3a",
+        "0xfe48a0d450f1acc9c857dbb52d833277f86cbee6"
+      ],
+      "threshold": 2
+    },
+    "warnings": [
+      "The three authority wallets share one effective owner/controller (deployment record); wallet count is not independent control.",
+      "The three award committee members are the same three wallets as the Sinera approval, execution and case authorities (public-inputs.json).",
+      "Interface/readback checks cannot prove the authority contracts' internal signature policy (specification section 2)."
+    ],
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/deployments/bsc-testnet-20261008/active-deployment-verification-v3.json"
+  }
+]

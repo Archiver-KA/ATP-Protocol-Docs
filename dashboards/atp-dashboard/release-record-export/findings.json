@@ -1,0 +1,63 @@
+{
+  "context": {
+    "pocRun": "20261106T154851Z",
+    "pocTestsPassed": 5,
+    "pocTestsTotal": 5,
+    "rejectedCandidates": 12,
+    "classesSwept": 10,
+    "note": "Internal engineering review; not independent assurance and closes no release gate.",
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/audit/bughunter-2026-11-06/README.md"
+  },
+  "findings": [
+    {
+      "id": "BH-01",
+      "title": "Seller session objectScope does not bind the inventory sold",
+      "severity": "Medium",
+      "summary": "objectRef is a buyer-chosen label; a Seller session scoped only by objectScope can accept an Atom that reserves different (premium) inventory of the same Seller. NO_EXPIRY also accepts profile+object scope as its only bounded scope.",
+      "recommendation": "Enforce assetId == assetIdFor(rootSeller, objectRef) whenever quantity > 0, or require assetScope for Seller sessions. Agents should compare assetId to the intended inventory before accepting.",
+      "remediationStatus": "FIX_TESTED_GATE_OPEN",
+      "remediationNote": "Closure record of 2026-11-11 (audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md): admission now requires assetId == assetIdFor(rootSeller, objectRef) whenever quantity > 0 (fix at commit ba2491a, 4 regression tests, passing in CI since 11 November; the SDK applies the same rule before signing). Only that recommendation was taken; requiring assetScope for Seller sessions was not. The record is implementation-level: it is not an independent audit, the original proofs of concept were not re-run against the fixed source, and gate G4 stays as the release-gates document states.",
+      "relatedConformanceIds": [
+        "ATP-C55"
+      ],
+      "pocFile": "ATP-Protocol-Docs/audit/bughunter-2026-11-06/poc/BH01ObjectScopeInventory.t.sol",
+      "foundOn": "2026-11-06",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/audit/bughunter-2026-11-06/FINDINGS.md"
+    },
+    {
+      "id": "BH-02",
+      "title": "Admission/settlement fee-snapshot mismatch locks escrow",
+      "severity": "Low",
+      "summary": "Admission accepted fee snapshots that SettlementEngine rejects (only SIN/150 and SUPPORTED_STABLECOIN/250 settle). An Atom with such a snapshot can never reach a terminal state and its escrow stays locked; config retirement stays blocked.",
+      "recommendation": "Use one shared validator so admission rejects every snapshot the Engine would reject, and add a regression test.",
+      "remediationStatus": "FIX_TESTED_GATE_OPEN",
+      "remediationNote": "Closure record of 2026-11-11 (audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md): admission now admits only SIN/150 and SUPPORTED_STABLECOIN/250, the pairs settlement accepts (fix at commit ba2491a, 1 regression test). Since commit 8782011 one shared library holds the rule and config activation requires the SIN snapshot to be SIN/150. The record is implementation-level: it is not an independent audit, the original proofs of concept were not re-run against the fixed source, and gate G4 stays as the release-gates document states.",
+      "relatedConformanceIds": [
+        "ATP-C56"
+      ],
+      "pocFile": "ATP-Protocol-Docs/audit/bughunter-2026-11-06/poc/BH02FeeSnapshotLock.t.sol",
+      "foundOn": "2026-11-06",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/audit/bughunter-2026-11-06/FINDINGS.md"
+    },
+    {
+      "id": "BH-03",
+      "title": "code.length is the only contract check for Sinera authorities",
+      "severity": "Low",
+      "summary": "An EOA carrying an EIP-7702 delegation designator has nonzero code, passes the 'contract authority' checks, and its raw key alone can produce a valid SINERA_* approval.",
+      "recommendation": "Reject code beginning 0xef0100 at ACM construction, config activation and creation; consider ERC-1271-only verification for authority endpoints.",
+      "remediationStatus": "FIX_TESTED_GATE_OPEN",
+      "remediationNote": "Closure record of 2026-11-11 (audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md): an authority endpoint with empty code or a 0xef0100 designator is rejected at case-manager construction, config activation and creation (fix at commit ba2491a, 11 regression tests, 9 of them added on 11 November). Verifying authority signatures through ERC-1271 only was not implemented. The record is implementation-level: it is not an independent audit, the original proofs of concept were not re-run against the fixed source, and gate G4 stays as the release-gates document states.",
+      "relatedConformanceIds": [
+        "ATP-C57",
+        "ATP-C24"
+      ],
+      "pocFile": "ATP-Protocol-Docs/audit/bughunter-2026-11-06/poc/BH03CodeLengthAuthority.t.sol",
+      "foundOn": "2026-11-06",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/audit/bughunter-2026-11-06/FINDINGS.md"
+    }
+  ]
+}

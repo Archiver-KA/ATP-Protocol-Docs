@@ -1,0 +1,107 @@
+{
+  "verdict": {
+    "verdict": "LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED",
+    "reconciledOn": "2026-11-06",
+    "summary": "Local checks pass only for G2 and G3. Promotion requires G0-G9 to read PASS for one exact manifest; none does.",
+    "counts": {
+      "OPEN": 4,
+      "LOCAL_PASS": 2,
+      "BLOCKED": 4,
+      "PASS": 0
+    },
+    "source": "docs",
+    "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+  },
+  "gates": [
+    {
+      "id": "G0",
+      "title": "Normative specification freeze",
+      "status": "OPEN",
+      "reason": "Specification, fee-wallet controller, arbitration disbursement conditions and committee member set are not yet approved and hashed.",
+      "section": "4 / G0",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G1",
+      "title": "Source, ABI and traceability freeze",
+      "status": "OPEN",
+      "reason": "Source mapping is local; there is no frozen release manifest.",
+      "section": "4 / G1",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G2",
+      "title": "Build, compiler configuration and runtime size",
+      "status": "LOCAL_PASS",
+      "reason": "Format, lint and production-size checks pass locally; Core has limited size headroom; strict compiler-output differences are unresolved.",
+      "section": "4 / G2",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G3",
+      "title": "Executable verification",
+      "status": "LOCAL_PASS",
+      "reason": "All 15 default local executable lanes and metadata-builder tests pass; frozen-candidate binding still needs review.",
+      "section": "4 / G3",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G4",
+      "title": "Security analysis and finding closure",
+      "status": "OPEN",
+      "reason": "Reopened 2026-11-06: internal bug hunt confirmed Medium BH-01 (unresolved); independent frozen-scope campaign outstanding.",
+      "section": "4 / G4, 5.7",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G5",
+      "title": "Formal verification and implementation linkage",
+      "status": "BLOCKED",
+      "reason": "An award counterexample, three open Vault assertion queries and incomplete proof scope prevent closure.",
+      "section": "4 / G5",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G6",
+      "title": "Compiler and bytecode provenance",
+      "status": "OPEN",
+      "reason": "Creation/runtime bytes reproduce for 16 modules, but strict JSON differences still need disposition.",
+      "section": "4 / G6",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G7",
+      "title": "Fresh deployment and independent readback",
+      "status": "BLOCKED",
+      "reason": "Chain-97 deployment and readback exist (2026-09-20) but are not approved; three authority wallets share one effective owner.",
+      "section": "4 / G7",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G8",
+      "title": "Canary, soak and operational readiness",
+      "status": "BLOCKED",
+      "reason": "G7 is not closed; no completed canary or soak is accepted; stablecoins are test mocks.",
+      "section": "4 / G8",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    },
+    {
+      "id": "G9",
+      "title": "Independent review and production promotion",
+      "status": "BLOCKED",
+      "reason": "Blocked by G0-G8; no independent whole-protocol audit; production is not approved.",
+      "section": "4 / G9",
+      "source": "docs",
+      "sourceFile": "ATP-Protocol-Docs/docs/ATP_RELEASE_SECURITY_GATES.md"
+    }
+  ]
+}

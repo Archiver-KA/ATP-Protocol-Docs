@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bsc-testnet",
+    "name": "BNB Smart Chain Testnet",
+    "sourceFile": "ATP-Protocol-Docs/deployments/bsc-testnet-20261008/RESULTS_VI.md",
+    "notes": [
+      "Reference EVM implementation (Solidity, EIP-712 domain ATP / 2.4.0, ERC-1271 wallets).",
+      "Two independent fresh v2.4 stacks exist; they must never be combined (release gates, section 6).",
+      "Stablecoins are test mocks. Not a production deployment."
+    ]
+  },
+  {
+    "id": "solana",
+    "name": "Solana (ATP port)",
+    "sourceFile": "ATP-Protocol-Solana/docs/CONFORMANCE.md",
+    "notes": [
+      "Source repository exists (ATP-Protocol-Solana); no deployment is recorded in the docs.",
+      "Amounts are u64 base units; EVM uint256 values outside u64 are not admitted.",
+      "Addresses are Solana public keys/PDAs; hashing is SHA-256/Borsh, not ABI/Keccak. Atom keys and signatures are not byte-compatible with EVM.",
+      "Root and committee signatures use Ed25519 or PDA signer capability instead of EIP-712/ERC-1271.",
+      "Receipt is a permanent non-transferable program account, not an ERC-721/SPL NFT.",
+      "Token amounts of SIN require a provisioned classic SPL mint; no automatic Ethereum balance migration.",
+      "The development program address and deployment domain must be replaced before any release."
+    ]
+  }
+]

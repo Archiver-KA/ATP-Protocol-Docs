@@ -1,0 +1,24 @@
+[
+  {
+    "id": "bsc-testnet-v24-20260920",
+    "label": "ATP v2.4 fresh stack (2026-09-20)",
+    "sourceFile": "ATP-Protocol-Docs/deployments/bsc-testnet-v24/DEPLOYMENT_RESULT_2026-09-20.md",
+    "limitations": [
+      "Core creation is paused; no live settlement canary, delayed award canary or monitored soak completed.",
+      "The three authority wallets share one owner (one effective controller).",
+      "USDT and USDC are test mocks.",
+      "Local and separate-agent reviews only; not certification by an external audit firm."
+    ]
+  },
+  {
+    "id": "bsc-testnet-20261008",
+    "label": "ATP v2.4 fresh stack (2026-10-08)",
+    "sourceFile": "ATP-Protocol-Docs/deployments/bsc-testnet-20261008/RESULTS_VI.md",
+    "limitations": [
+      "A successful on-chain award was not run live (14-day wait); award paths are covered by local time-warp tests.",
+      "The three authority wallets share one owner; a test configuration, not three independent parties.",
+      "USDT and USDC are test mocks.",
+      "Live run: 142 transactions, 28 Atoms, 600 checks, 43 eth_call rejection cases; not a security audit or mainnet-readiness claim."
+    ]
+  }
+]

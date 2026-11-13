@@ -23,6 +23,13 @@ These documents are **non-normative**. They do not define protocol semantics and
 | --- | --- |
 | [`SDK_SYNC_2026-11-12.md`](SDK_SYNC_2026-11-12.md) | The EVM and Solana SDKs at their latest commits checked against both dashboards, and the conflict between the developer platform plan and the portal's send path |
 
+## atp-dashboard (ATP Explorer)
+
+| Document | Contents |
+| --- | --- |
+| [`review-2026-11-13/`](atp-dashboard/review-2026-11-13/README.md) | Internal security review of the explorer before it is made public: six findings, the leak of the release record through a static file, and their dispositions |
+| [`release-record-export/`](atp-dashboard/release-record-export/README.md) | The release gates, findings, conformance rows and notes as the explorer held them, exported before they were removed from its source |
+
 ## atp-dashboard-client
 
 | Document | Content |
