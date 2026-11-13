@@ -11,10 +11,10 @@ or the status of gates (a) to (d) of the
 | Subject | State on 13 November |
 | --- | --- |
 | ATP Dashboard | Converted into **ATP Explorer**, a public read-only explorer. The release record, findings, conformance rows and every reference to internal documents were removed from its source, by decision of the product owner |
-| Publication repository | `Archiver-KA/ATP-Explorer`, a new repository with a new history: one commit on the branch `claude/lucid-davinci-9dwc6p` on top of the repository's initial commit. **Private**, and not merged into its main branch. The working repository `Archiver-KA/ATP-Dashboard` keeps the earlier history, which still contains the removed material, and must stay private |
-| Licence of the explorer | Apache-2.0 for its own source. The vendored SDK tarball states no licence of its own, and the interface shell derives from ReUI components under ReUI's terms; the product owner checks those terms before the repository is made public |
+| Publication repository | `Archiver-KA/ATP-Explorer`, a new repository with a new history: two commits on top of the repository's initial commit, on `main` at `c0e9928`. **Private.** The working repository `Archiver-KA/ATP-Dashboard` (`main` at `9729ef9`, the same files) keeps the earlier history, which still contains the removed material, and must stay private |
+| Licence of the explorer | Apache-2.0 for its own source, copyright Sinera. The vendored SDK tarball states no licence of its own, and the interface shell derives from ReUI components under ReUI's terms. The product owner set the check of those terms aside for now; it is open, and it comes before the repository is made public |
 | EVM SDK | `inspectDeployment` (`read.inspect()`) reports every binding comparison of the deployment check; `verifyDeployment` runs on the same code. Pull request #3 of ATP-Protocol, open against `main`, CI passed, not merged. The explorer's Verification page shows the SDK's result and makes no comparison of its own. The tarball it vendors is built from the pull request's head and is to be rebuilt from `main` after the merge |
-| Developer portal | Lookups can be handed to the explorer when its address is configured. A database table for keeping offers on a server is prepared and not in use |
+| Developer portal | Lookups can be handed to the explorer when its address is configured. A database table for keeping offers on a server is prepared and not in use. `main` at `c1608a7` |
 | Deployment | Neither application is deployed anywhere |
 
 ## Reviews
