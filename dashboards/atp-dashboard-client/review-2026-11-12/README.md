@@ -113,3 +113,16 @@ Open after this review:
 - Deployment verification is repeated on every API request; the card route has no per-client
   budget of its own.
 - The re-runs were done by the supervisor with the reviewers' scripts, not by the reviewers.
+
+## Follow-up of 13 November
+
+The review of the explorer ([../../atp-dashboard/review-2026-11-13/](../../atp-dashboard/review-2026-11-13/README.md))
+found two faults that this portal had in the same form: the API limiter took the client address
+from the first `X-Forwarded-For` entry, which a caller controls (its EX-04), and the portal's
+errors kept the RPC client's error, which carries the endpoint URL, as their cause (its EX-06).
+Both were fixed at `c1608a7`; the re-test is recorded there.
+
+What changes for PR-01: the per-client budget now exists only for a request whose address is
+known, which needs `ATP_TRUSTED_PROXY_HOPS` to be set by an operator behind a reverse proxy.
+With the default (no trusted proxy) the bounds are the shared budget and the cap on requests at
+once; the cap is what produced the 8 answers and 12 refusals above and is unchanged.
