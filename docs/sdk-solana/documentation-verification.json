@@ -1,5 +1,5 @@
 {
-  "documentationDate": "2026-11-11 (updated 2026-11-12)",
+  "documentationDate": "2026-11-11 (updated 2026-11-12; extended and re-verified 2026-11-14)",
   "subject": "ATP Solana TypeScript SDK 0.1.0 documentation (non-normative)",
   "sdkPackage": "@sinera/atp-solana-sdk",
   "sdkVersion": "0.1.0",
@@ -11,7 +11,7 @@
   "authority": "Non-normative SDK integration guidance; protocol and release authority unchanged. Program not deployed, no external audit, no production approval.",
   "sbfResult": "PASSED in CI run 43070212658 (3b6f104, job sbf); evidence committed in the Solana repo at audit/run-2026-11-11/sbf/. SDK runtime: CI job sdk-runtime, 14/14 flows, 60 transactions, run 43227800679 green at a81eb6f, evidence transcribed from run 43226432970 at d48faf7 (see docs/sdk-solana/runtime-verification-2026-11-12.md)",
   "validation": {
-    "relativeLinksChecked": 53,
+    "relativeLinksChecked": 58,
     "externalLinksChecked": 0,
     "anchorLinksChecked": 9,
     "brokenRelativeLinks": 0,
@@ -34,16 +34,18 @@
       "verifyLog": "committed sdk/typescript/evidence/verify.log: 211 tests passed, 1 skipped, 5 todo; Node v22.23.4; 2026-11-11T17:24:38Z (predates the SDK fixes of 2026-11-12)",
       "ciSdkJobAtA81eb6f": "run 43227800679, job sdk: 214 passed, 14 skipped (228), read from the CI log, not committed to the repository",
       "runtimeEvidence": "sdk/typescript/evidence/runtime/sdk-runtime-evidence.txt: SUMMARY flows=14 pass=14 fail=0 sdk_txs=60 max_bytes=1209 max_cu=132411 (run 43226432970, d48faf7)",
-      "executedBy": "transcribed from the Solana repository and the GitHub run metadata, not re-run by this documentation work"
+      "reproduction2026-11-14": "full pipeline re-executed outside CI at commit 3d778b4 (evidence commit c0774b2 in the Solana repository): all four gating jobs pass; both SBF ELFs byte-identical to the recorded CI runs; sdk-runtime summary identical (14/14 flows, 60 transactions); sdk job 214 passed, 14 skipped. See docs/sdk-solana/reproduction-2026-11-14.md",
+      "executedBy": "transcribed from the Solana repository and the GitHub run metadata, not re-run by this documentation work; the 2026-11-14 reproduction entry was executed locally and its evidence is committed in the Solana repository at audit/run-2026-11-14/"
     },
-    "linkCheckNote": "2026-11-12 recount over the seven docs/sdk-solana/*.md files (relative links including those with fragments); the same check over README.md, docs/developer/README.md, docs/developer/examples/README.md and the Vietnamese plan found 0 broken (129 relative links in total across all touched files)"
+    "linkCheckNote": "2026-11-14 recount over the eight docs/sdk-solana/*.md files (the reproduction page added): 58 relative links, 9 anchor links, 0 broken. The 2026-11-12 recount over the previous seven files counted 53 relative and 9 anchor links with 0 broken; the same check over README.md, docs/developer/README.md, docs/developer/examples/README.md and the Vietnamese plan found 0 broken (129 relative links in total across all touched files at that time)"
   },
   "files": {
-    "docs/sdk-solana/README.md": "5dca13151bf55dd8e5dc4e66c0b44f2cf7cd024a27f2b4f3e6817ba85de8dcc4",
+    "docs/sdk-solana/README.md": "e2e984195aaf283776cc87ef80fe8fcd37a40e3308340202b9f9ca7096d7573a",
     "docs/sdk-solana/api-reference.md": "e236a7ab4cf89a24d8067e32665754c753c22262c26ead787ccc7d4ffd5a3401",
-    "docs/sdk-solana/architecture-and-design.md": "0aa0762f563548538b10e8a733ccf78cdf163d2de03b351644638abfe629ab3b",
+    "docs/sdk-solana/architecture-and-design.md": "734b23b1a05b595927de816172ad5c9de14d21e48b0755d9c17ef2891545d459",
     "docs/sdk-solana/getting-started.md": "b1871e5c5dfad02d48661d4ee44f02c53a80aba78935e12a8c254e6068971e79",
-    "docs/sdk-solana/runtime-verification-2026-11-12.md": "581dfff27b4b9c78730dfa3247a7fc0321e7b4245e2b54932c37fb3e571e4607",
+    "docs/sdk-solana/reproduction-2026-11-14.md": "9ef30331178a09dc1ecf7ae5413228aaba2f6d3753abed1ac95e8d4a7f05c2c5",
+    "docs/sdk-solana/runtime-verification-2026-11-12.md": "9f86c12af48b25edabed67c9f5ca9314d275b6478597c83f73cab4582ddda355",
     "docs/sdk-solana/security-assumptions.md": "4727eb1c3174f83757482f0770bcb66c1ddc7efa40a4fa2f666f1716c03dcee2",
     "docs/sdk-solana/verification-and-implementation-record.md": "8bf3a4030032f5d0e200458b9cf242785b03efe60bd4d9af11c4452a00998b4e",
     "docs/developer/examples/solana-prepare-simulate.ts": "fceaaab5ee1090c1c77459c1959b5713fd1643abcd6d75a3feb8c8e3b16c1963",
@@ -51,5 +53,5 @@
     "docs/developer/examples/solana-readback.ts": "2898221ec49f1e287c1d8cded24bc8ffc73edc2b30ffcf8b25bc935b53cb4be9"
   },
   "notIncluded": "documentation-verification.json does not hash itself",
-  "sourceCommitNote": "2026-11-12 update: documented SDK state is a81eb6f. The 11 November text and the example type-check were recorded at cc49bee (479f3861fe61bdac8898e5c30de00c3bb); the examples were not re-type-checked at a81eb6f"
+  "sourceCommitNote": "2026-11-12 update: documented SDK state is a81eb6f. The 11 November text and the example type-check were recorded at cc49bee (479f3861fe61bdac8898e5c30de00c3bb); the examples were not re-type-checked at a81eb6f. 2026-11-14 update: the reproduction page was recorded at 3d778b4 with its evidence committed in the Solana repository at c0774b2. Two hashes had drifted from the 12 November record because commit fd46a3b edited architecture-and-design.md and runtime-verification-2026-11-12.md without re-hashing; both were re-hashed in this update"
 }

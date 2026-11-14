@@ -59,6 +59,7 @@ approval.
 | SDK with a mocked `Connection` | Passes in CI (214 passed, 14 skipped at `a81eb6f`; the committed `verify.log` of 11 November shows 211 passed, 1 skipped, 5 todo) |
 | Program campaigns of 2026-11-11 (F1/F3, A02/A07, rent-payer, F5, F7) | Executed in the **native processor** against the fixed source, and as **SBF bytecode** in CI (below). Results in the record |
 | SDK-built transactions executed on the compiled SBF program, real RPC, local `solana-test-validator` 4.4.1 | **Yes, since 12 November**: CI job `sdk-runtime` (gating), run `43227800679` green at `a81eb6f`, evidence from run `43226432970` at `d48faf7`; 14 flows, 60 transactions. See [runtime verification](runtime-verification-2026-11-12.md) |
+| Entire pipeline re-executed outside CI (14 November, commit `3d778b4`) | **All four gating jobs reproduced with identical artifacts and counters** (both SBF ELFs byte-identical, F5/F7 and runtime summaries identical). See [reproduction, 14 November 2026](reproduction-2026-11-14.md) |
 | SDK on devnet, mainnet or any public cluster; `finalize_award`; delegate-performed transitions; off-curve roots; reorgs and dropped broadcasts; wallet adapters | **Not verified** |
 
 SBF execution of the 2026-11-11 campaigns: **passed** in CI run `43070212658` (ATP-Protocol-Solana commit `3b6f104`, job `sbf`). The program ran as SBF bytecode; SPL Token and the test controller ran as native processors. `audit_two_proof` 6/6 (201 transactions), `audit_account_rollback` 1/1 (154), `audit_rent_payer` 7/7 (53), both stateful fuzz targets with `oracle_mismatches=0`, and the earlier `audit_lifecycle` 1/1 on the new artifact. Highest measured compute was 136,655 units. `audit_auth_context` was not run (it needs an SPL Token ELF).
@@ -79,7 +80,9 @@ SBF execution of the 2026-11-11 campaigns: **passed** in CI run `43070212658` (A
 6. [Runtime verification, 12 November 2026](runtime-verification-2026-11-12.md): the SDK against the
    compiled SBF program on a local validator, the 14 flows, measured sizes and compute, the trimmed
    executable hash, the two SDK fixes and the gaps that remain.
-7. [Documentation verification](documentation-verification.json): file hashes, link-check counts and
+7. [Reproduction, 14 November 2026](reproduction-2026-11-14.md): the full pipeline re-executed
+   outside CI with byte-identical artifacts and counters.
+8. [Documentation verification](documentation-verification.json): file hashes, link-check counts and
    the example type-check result.
 
 The [examples](../developer/examples/) `solana-read.ts`, `solana-prepare-simulate.ts` and
