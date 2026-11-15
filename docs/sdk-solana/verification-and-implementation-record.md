@@ -181,10 +181,13 @@ cut-offs and long timeouts through the SDK; delegate-performed `accept_original`
 truncation; devnet, mainnet and congestion; SPL Token and the controller as SBF bytecode inside the
 ProgramTest audit harnesses (they ran as bytecode only in the `sdk-runtime` job).
 
-**Update 15 November.** `finalize_award` is no longer in that list: at commit `41ea164` it ran
+**Update 15 November.** `finalize_award` is no longer in that list: at commit `fdba698` it ran
 through the SDK on a local validator after a Clock warp of 14.93 days (refused before the delay,
 two awards settled after it; 5 flows, 13 SDK transactions). Exact cut-offs at the boundary are
-still unverified through the SDK. Method, results and limits:
+still unverified through the SDK. Reorgs and dropped broadcasts are no longer mocked only: a
+rollback of the validator's ledger below a confirmed, not yet finalized transaction made the SDK
+report `REORG`, `STALE_BLOCK` and `OUTCOME_UNKNOWN`; competing forks of a multi-validator cluster
+and a broadcast dropped in transit remain unverified. Method, results and limits:
 [15 November record](award-runtime-2026-11-15.md).
 
 ### Recorded ambiguities and residual SDK risks

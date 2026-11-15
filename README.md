@@ -150,14 +150,18 @@ Non-normative; the release verdict and retained evidence are unchanged.
 
 Non-normative; the release verdict and retained evidence are unchanged.
 
-- [Solana CI toolchain pin and `finalize_award` on a validator, 15 November](docs/sdk-solana/award-runtime-2026-11-15.md):
+- [Solana CI toolchain pin, `finalize_award` and an abandoned fork, 15 November](docs/sdk-solana/award-runtime-2026-11-15.md):
   CI on `main` of the Solana repository was red at `c0774b2` because the workflow followed Rust
   `stable`, and 1.100.0 does not compile `solana-client 1.18.26`; the host toolchain is now pinned
-  to 1.99.1 (pull request #2 at commit `41ea164`). `finalize_award`, listed as unverified since
+  to 1.99.1 (pull request #2, merged as `fdba698`). `finalize_award`, listed as unverified since
   12 November, has run through the SDK on a local `solana-test-validator` after its Clock was
   advanced 14.93 days by a slot-warped snapshot: refused before the delay, two awards settled after
-  it. The page also corrects three earlier statements (the Rust version of the recorded CI runs,
+  it. A rollback of the validator's ledger below a confirmed transaction made the SDK report
+  `REORG`, `STALE_BLOCK` and `OUTCOME_UNKNOWN`, which earlier pages list as mocked only. The first
+  CI runs of the warp failed on the hosted runner's open-file and locked-memory limits; both were
+  reproduced and the scripts now raise them. The page also corrects three earlier statements (the Rust version of the recorded CI runs,
   "nothing is merged" on the Solana pages, and "the validator's Clock cannot be advanced") and
-  updates `sourceCommit` in the Solana documentation verification from `a81eb6f` to `41ea164`.
+  updates `sourceCommit` in the Solana documentation verification from `a81eb6f` to `fdba698`.
   Still open and not closed by this work: external audit, production approval, devnet or mainnet
-  execution, real forks and dropped broadcasts, and a formal proof of the Solana port.
+  execution, forks between validators and a broadcast dropped in transit, and a formal proof of the
+  Solana port.

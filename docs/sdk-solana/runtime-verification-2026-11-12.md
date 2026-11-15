@@ -127,7 +127,9 @@ differs slightly from the 136,655 recorded earlier for an identical ELF; the cau
 
 **Update 15 November.** `finalize_award` has since run on a validator: the Clock can be moved by
 restarting the validator from a slot-warped snapshot, which the first row below says is not
-possible. The table is kept as written on 12 November; see the
+possible. `REORG`, `STALE_BLOCK` and `OUTCOME_UNKNOWN` have also run, on a validator whose ledger is
+rolled back below a confirmed transaction; competing forks and a broadcast dropped in transit have
+not. The table is kept as written on 12 November; see the
 [15 November record](award-runtime-2026-11-15.md). The other rows still stand.
 
 These remain explicit gaps:
