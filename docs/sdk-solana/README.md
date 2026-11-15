@@ -5,12 +5,16 @@ This documentation describes the implementation and its verified scope. It is
 non-normative integration guidance.
 
 > **Status: implementation candidate. The Solana program is not deployed, has had no external
-> audit and has no production approval.** Nothing is merged. Since 12 November the SDK **has
-> executed against the compiled SBF program** on a local `solana-test-validator` (Agave 4.4.1)
-> through real RPC, in the gating CI job `sdk-runtime` (14 flows, 60 transactions; see
-> [runtime verification](runtime-verification-2026-11-12.md)). It has **not** run on devnet,
-> mainnet or any public cluster, and `finalize_award`, exact deadline cut-offs, delegate-performed
-> transitions, off-curve roots, reorgs and wallet adapters are still unverified. The Rust program
+> audit and has no production approval.** The program and SDK are on `main` of
+> `Archiver-KA/ATP-Protocol-Solana` since 12 November
+> ([merge status](../developer/merge-status-2026-11-12.md)); nothing is published. Since 12 November
+> the SDK **has executed against the compiled SBF program** on a local `solana-test-validator`
+> (Agave 4.4.1) through real RPC, in the gating CI job `sdk-runtime` (14 flows, 60 transactions; see
+> [runtime verification](runtime-verification-2026-11-12.md)). Since 15 November `finalize_award`
+> has also run there, after a Clock warp
+> ([15 November record](award-runtime-2026-11-15.md)). The SDK has **not** run on devnet, mainnet
+> or any public cluster, and exact deadline cut-offs, delegate-performed transitions, off-curve
+> roots, reorgs, dropped broadcasts and wallet adapters are still unverified. The Rust program
 > campaigns of 11 November ran in the native processor and as SBF bytecode in ProgramTest. See the
 > [verification and implementation record](verification-and-implementation-record.md) for the
 > campaigns and the table of what still lacks a fixture or runtime.
@@ -20,15 +24,15 @@ non-normative integration guidance.
 | Item | Pinned reference |
 | --- | --- |
 | SDK package | `@sinera/atp-solana-sdk` 0.1.0 (not published to npm; built from the repository) |
-| Source repository | `Archiver-KA/ATP-Protocol-Solana`, documented at commit `a81eb6f` (`sdk/typescript`); the 11 November pages were recorded at `cc49bee` and are updated where noted |
-| Program source commit (`provenance.json`) | `91d1711bedaf3ae78a6cf2bd2cca7c3cbd6028e1`: the last commit that touched `idl/`, `programs/atp-solana/src` or `crates/`. `git log cc49bee..a81eb6f -- idl programs crates` is empty (checked in the repository), so commits `cc49bee` to `a81eb6f` add only CI, tests, SDK changes and evidence on top |
+| Source repository | `Archiver-KA/ATP-Protocol-Solana`, documented at commit `41ea164` (`sdk/typescript`). The SDK source is the one documented at `a81eb6f` on 12 November: `git diff a81eb6f 41ea164 -- sdk/typescript/src` is empty (checked in the repository). The 11 November pages were recorded at `cc49bee` and are updated where noted |
+| Program source commit (`provenance.json`) | `91d1711bedaf3ae78a6cf2bd2cca7c3cbd6028e1`: the last commit that touched `idl/`, `programs/atp-solana/src` or `crates/`. `git log cc49bee..41ea164 -- idl programs crates` is empty (checked in the repository), so commits `cc49bee` to `41ea164` add only CI, tests, SDK changes and evidence on top |
 | IDL (`idl/atp_solana.json`) SHA-256 | `6bfff93ded5747030ca5d6d17a706274237b55aa7c3bc27c8c0d34bbc7614f72` (42 instructions, 15 accounts, 11 events, 36 error codes, spec 0.1.0) |
 | Generated codec (`src/generated.ts`) SHA-256 | `bef39a97dac7efba64d6be42d00843fc63581c81390d6fcf7066f1771af838a9` |
 | Rust golden vectors (`test/vectors/rust-vectors.json`) SHA-256 | `1afb820803d1ea5d5c8c920d7ee9a92b84b90c931e2bc3701d91bf8c5b696666` |
 | IDL address | `Fg6PaFpoGXkYsidMpWxTWqkZLh4wU2Z1QDcY9DH17Wv`: the repository development ID. `provenance.json` records `deployment.status = NOT_DEPLOYED`; no cluster, ProgramData hash or upgrade authority is recorded or implied |
 | Protocol version | 2.4.0 |
 | Release verdict recorded in `provenance.json` | `IMPLEMENTATION_CANDIDATE / NO_PRODUCTION_APPROVAL` |
-| Recorded SDK verification | Committed `verify.log` (11 November 2026, Node 22.23.4): 211 tests passed, 1 skipped, 5 todo; it predates the two SDK fixes of 12 November. CI at `a81eb6f` (run `43227800679`, job `sdk`) printed 214 passed, 14 skipped (the runtime flows run only in `sdk-runtime`); see `verify.log` and the [runtime verification](runtime-verification-2026-11-12.md#sdk-test-count) |
+| Recorded SDK verification | Committed `verify.log` (11 November 2026, Node 22.23.4): 211 tests passed, 1 skipped, 5 todo; it predates the two SDK fixes of 12 November. CI at `a81eb6f` (run `43227800679`, job `sdk`) printed 214 passed, 14 skipped (the runtime flows run only in `sdk-runtime`); see `verify.log` and the [runtime verification](runtime-verification-2026-11-12.md#sdk-test-count). At `41ea164` the count is 214 passed, 19 skipped: the five award flows are skipped outside the award stages |
 
 Dependency pins (exact unless noted):
 
@@ -60,7 +64,8 @@ approval.
 | Program campaigns of 2026-11-11 (F1/F3, A02/A07, rent-payer, F5, F7) | Executed in the **native processor** against the fixed source, and as **SBF bytecode** in CI (below). Results in the record |
 | SDK-built transactions executed on the compiled SBF program, real RPC, local `solana-test-validator` 4.4.1 | **Yes, since 12 November**: CI job `sdk-runtime` (gating), run `43227800679` green at `a81eb6f`, evidence from run `43226432970` at `d48faf7`; 14 flows, 60 transactions. See [runtime verification](runtime-verification-2026-11-12.md) |
 | Entire pipeline re-executed outside CI (14 November, commit `3d778b4`) | **All four gating jobs reproduced with identical artifacts and counters** (both SBF ELFs byte-identical, F5/F7 and runtime summaries identical). See [reproduction, 14 November 2026](reproduction-2026-11-14.md) |
-| SDK on devnet, mainnet or any public cluster; `finalize_award`; delegate-performed transitions; off-curve roots; reorgs and dropped broadcasts; wallet adapters | **Not verified** |
+| `finalize_award` through the SDK on a local `solana-test-validator` 4.4.1, after a Clock warp of 14.93 days (15 November, commit `41ea164`) | **Yes**: refused before the delay; two awards settled after it (two Ed25519 proofs; transaction signer plus Ed25519), 5 flows, 13 SDK transactions. See the [15 November record](award-runtime-2026-11-15.md) for the method and its limits |
+| SDK on devnet, mainnet or any public cluster; exact deadline cut-offs; delegate-performed transitions; off-curve roots; reorgs and dropped broadcasts; wallet adapters | **Not verified** |
 
 SBF execution of the 2026-11-11 campaigns: **passed** in CI run `43070212658` (ATP-Protocol-Solana commit `3b6f104`, job `sbf`). The program ran as SBF bytecode; SPL Token and the test controller ran as native processors. `audit_two_proof` 6/6 (201 transactions), `audit_account_rollback` 1/1 (154), `audit_rent_payer` 7/7 (53), both stateful fuzz targets with `oracle_mismatches=0`, and the earlier `audit_lifecycle` 1/1 on the new artifact. Highest measured compute was 136,655 units. `audit_auth_context` was not run (it needs an SPL Token ELF).
 
@@ -82,7 +87,10 @@ SBF execution of the 2026-11-11 campaigns: **passed** in CI run `43070212658` (A
    executable hash, the two SDK fixes and the gaps that remain.
 7. [Reproduction, 14 November 2026](reproduction-2026-11-14.md): the full pipeline re-executed
    outside CI with byte-identical artifacts and counters.
-8. [Documentation verification](documentation-verification.json): file hashes, link-check counts and
+8. [CI toolchain pin and `finalize_award` on a validator, 15 November 2026](award-runtime-2026-11-15.md):
+   why CI was red, the Rust pin, how the validator's Clock is moved, the award results, the
+   corrections to earlier pages and what is still open.
+9. [Documentation verification](documentation-verification.json): file hashes, link-check counts and
    the example type-check result.
 
 The [examples](../developer/examples/) `solana-read.ts`, `solana-prepare-simulate.ts` and

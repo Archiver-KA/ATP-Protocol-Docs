@@ -73,3 +73,19 @@ This reproduction is not new testing and does not change the release posture: th
 deployed, has had no external audit and has no production approval. See
 [verification and implementation record](verification-and-implementation-record.md) for the
 remaining gaps.
+
+## Corrections, 15 November 2026
+
+The text above is kept as written on 14 November. Two statements in it were not accurate:
+
+- **Rust version of the recorded CI runs.** The environment table says 1.99.0 was the stable
+  release when the recorded CI runs executed. The CI logs print
+  `rustc 1.99.1 (58cf8f9c3 2026-10-13)`: CI ran 1.99.1. This reproduction did run 1.99.0, as
+  stated. Both compile the workspace.
+- **"Nothing here is merged."** Pull request #1 of the Solana repository was merged on 12 November
+  ([merge status](../developer/merge-status-2026-11-12.md)); commit `3d778b4`, at which this run was
+  made, is that merge commit on `main`.
+
+At the time of this run CI on `main` was red at the evidence commit `c0774b2` (run `43609499890`),
+because `stable` had moved to Rust 1.100.0. The pin that fixes it is described in the
+[15 November record](award-runtime-2026-11-15.md).
