@@ -13,6 +13,21 @@
 
 Pause chặn tạo mới. Theo bytecode đã ghim, Atom hiện hữu tiếp tục settlement với cấu hình đã ràng buộc. Vai trò emergency chỉ cho xử lý phần dư theo ràng buộc của vault. Quản trị cấu hình hoặc đổi người ký quỹ không sửa người nhận phí của Atom cũ. Trên Solana, các bảo đảm của program phụ thuộc vào binary mà upgrade authority kiểm soát.
 
+## Chọn route khi Atom đang DISPUTED
+
+Tn là thời điểm mở dispute cộng negotiation window của Atom. Kiểm tra đúng hai danh tính trên cùng gói quyết định còn hạn và đúng route, sau đó kiểm tra caller EVM hoặc actor Solana.
+
+| Route | Hai bên xác thực | Người gửi/actor | Khoảng thời gian |
+|---|---|---|---|
+| Buyer–Seller | root Buyer + root Seller | Relayer bất kỳ | Cả hai pha khi dispute còn mở |
+| Sinera–Buyer | Sinera Approval + root Buyer | Đúng Sinera Execution | Trước Tn |
+| Sinera–Seller | Sinera Approval + root Seller | Đúng Sinera Execution | Trước Tn |
+| Independent award | Hai member khác nhau thuộc committee đã snapshot | Relayer bất kỳ | Từ Tn + 14 ngày, khi dispute còn mở |
+
+Tại đúng Tn, hai route có Sinera đóng ngay cả khi phase lưu trữ chưa được advance. Case Authority chỉ attest filing. Hết thời gian chờ mở đường nộp award; settlement vẫn cần giao dịch hợp lệ. Khi mất quyền ký Sinera Approval, kiểm tra riêng khả năng Buyer–Seller và award theo thời điểm. Thay địa chỉ award member qua config mới chỉ áp dụng cho Atom mới. Đọc config đã snapshot cho mọi vụ đang mở.
+
+[Đặc tả ATP, mục 8–9](../ATP_PROTOCOL_SPECIFICATION.md) · [EVM CaseManager](https://github.com/Archiver-KA/ATP-Protocol/blob/ac22f1664a728c589fa926980dcaaf6003db1af3/src/resolution/ArbitrationCaseManager.sol) · [Solana lifecycle](https://github.com/Archiver-KA/ATP-Protocol-Solana/blob/fdba698b4fff320155896662cd0a453bd1b5d9e9/crates/atp-protocol/src/lifecycle.rs)
+
 ## Thu phí và đối soát
 
 1. Từ Atom đã settlement, đọc config, token/mint, số phải trả, recipient snapshot và khoản còn claim. Đối chiếu từng quỹ. Theo dõi riêng số đang nằm trong escrow, số đã thành claim và số đã về quỹ.
