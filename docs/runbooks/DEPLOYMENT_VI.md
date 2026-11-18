@@ -60,6 +60,12 @@ Nguồn bí mật dùng để ký chỉ được cung cấp qua môi trường k
 
 [Program và constraint](https://github.com/Archiver-KA/ATP-Protocol-Solana/blob/fdba698b4fff320155896662cd0a453bd1b5d9e9/programs/atp-solana/src/lib.rs) · [Bootstrap, PDA, claim](https://github.com/Archiver-KA/ATP-Protocol-Solana/blob/fdba698b4fff320155896662cd0a453bd1b5d9e9/docs/INTEGRATION.md) · [Định danh deployment trong SDK](../sdk-solana/getting-started.md)
 
+## Quyền ký khi Atom có tranh chấp
+
+Root Buyer và root Seller lấy từ từng Atom. Sinera Approval là bên ký thứ ba trong cơ chế đồng thuận. Khi cấu hình deployment, ghi riêng Sinera Approval (ký cùng một root), Sinera Execution (gửi giao dịch cho hai route có Sinera) và Case Authority (xác nhận filing). Trên EVM đây là ba contract khác nhau; trên Solana là ba endpoint PDA khác nhau theo authority profile. Hai root thuộc về các bên giao dịch.
+
+ATP 2.4 còn có đường phán quyết độc lập sau thời gian chờ. Trên EVM, ghi ba award member vào ArbitrationAwardAuthority; trên Solana, ghi committee vào config và đối chiếu Award PDA. Ngưỡng hai thành viên này chỉ dùng cho independent award. Thiết kế custody nội bộ của ví Sinera Approval, ví quỹ và ví admin là các quyết định riêng. Khi diễn tập, kiểm tra cả ba cặp đồng thuận và đường award theo [bảng vận hành](OPERATIONS_VI.md#chọn-route-khi-atom-đang-disputed).
+
 ## Bàn giao cho vận hành
 
 Lưu một bản ghi riêng cho từng chain gồm đầu vào đã duyệt, artifact hash, địa chỉ thực tế, block/slot finalized, receipt/signature từng bước, kết quả đọc lại role/config/custody và trạng thái pause. Ghi người phụ trách từng ví, bộ ký đang có hiệu lực, giai đoạn chuyển giao và nơi tra cứu các claim chưa trả. Khi thay đổi commit, deployment hoặc nền tảng ví, xác minh lại các ràng buộc liên quan trước khi dùng hồ sơ này.
