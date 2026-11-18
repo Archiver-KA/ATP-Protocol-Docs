@@ -63,3 +63,16 @@ Nguồn bí mật dùng để ký chỉ được cung cấp qua môi trường k
 ## Bàn giao cho vận hành
 
 Lưu một bản ghi riêng cho từng chain gồm đầu vào đã duyệt, artifact hash, địa chỉ thực tế, block/slot finalized, receipt/signature từng bước, kết quả đọc lại role/config/custody và trạng thái pause. Ghi người phụ trách từng ví, bộ ký đang có hiệu lực, giai đoạn chuyển giao và nơi tra cứu các claim chưa trả. Khi thay đổi commit, deployment hoặc nền tảng ví, xác minh lại các ràng buộc liên quan trước khi dùng hồ sơ này.
+
+## Ví trọng tài và nguồn quyền phán quyết
+
+Đề xuất ba danh tính trọng tài độc lập J1/J2/J3 cho mỗi chain ngay từ đầu. Ghi người kiểm soát thực tế và public key theo chain. Giữ bộ ký này độc lập với quorum admin và ba quỹ. Ba trường Approval, Execution, Case thuộc đường xử lý tranh chấp riêng. Ba treasury chỉ nhận phí. Việc đổi owner của quỹ không đổi danh sách trọng tài.
+
+| Chain | Dữ liệu triển khai | Kiểm chứng trước bàn giao |
+|---|---|---|
+| EVM | Điền J1/J2/J3 vào ATP_AWARD_MEMBER_1/2/3. Script tạo ArbitrationAwardAuthority với danh sách bất biến và ngưỡng hai. Mỗi ghế có thể dùng EOA hoặc một ví contract hỗ trợ ERC-1271. | Đọc members(), threshold(), committeeHash() và đối chiếu với authority của ArbitrationCaseManager trong config. Nếu dùng Safe cho một ghế, kiểm tra ERC-1271 trên digest thực tế qua đúng contract gọi. Một Safe chỉ đại diện một ghế. |
+| Solana | Truyền J1/J2/J3 vào committee của AuthorityProfile khi create_config. Program tạo Award PDA theo config. Mỗi ghế có thể dùng pubkey Ed25519 hoặc signer PDA do chương trình ví cấp qua CPI. | Đọc Award PDA, config và ba member. Diễn tập hai chứng thực trong cùng đường finalize_award với đúng loại ví dự kiến dùng. Hai proposal Squads đã duyệt riêng chưa chứng minh hai PDA có thể cùng ký trong một lần thực thi. |
+
+Phương án đơn giản để diễn tập là ba EOA trên EVM và ba khóa Ed25519 trên Solana, mỗi ghế do một bên giữ. Nếu cần đổi người giữ khóa mà bảo toàn địa chỉ ghế cho hồ sơ cũ, có thể chọn ví contract/PDA ổn định sau khi xác minh đầy đủ đường ký. Ghi rõ lựa chọn cho từng ghế trong manifest.
+
+[Committee EVM](https://github.com/Archiver-KA/ATP-Protocol/blob/ac22f1664a728c589fa926980dcaaf6003db1af3/src/resolution/ArbitrationAwardAuthority.sol) · [Authority Solana](https://github.com/Archiver-KA/ATP-Protocol-Solana/blob/fdba698b4fff320155896662cd0a453bd1b5d9e9/docs/INTEGRATION.md)
