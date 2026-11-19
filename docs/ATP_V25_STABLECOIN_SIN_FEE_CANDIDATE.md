@@ -68,6 +68,16 @@ or mint before displaying an allowance, cap, quote or payment.
   token and amount using the fee claims and SIN settlement evidence. The quote
   and the committed settlement serve different purposes.
 
+The EVM metadata builder records the escrow amounts and the separate seller
+debit in distinct fields. For a successful SIN election, schema 3 adds
+`coreVerified.settlement.sellerPaidSin` and reconciles the engine event with
+the vault's token-denominated claims. Existing single-token settlements keep
+their schema 2 encoding.
+
+The implementation and executable tests can be reviewed in
+[ATP-Protocol #4](https://github.com/Archiver-KA/ATP-Protocol/pull/4) and
+[ATP-Protocol-Solana #3](https://github.com/Archiver-KA/ATP-Protocol-Solana/pull/3).
+
 ## Evidence to renew
 
 Verify default stablecoin settlement, successful SIN settlement with full

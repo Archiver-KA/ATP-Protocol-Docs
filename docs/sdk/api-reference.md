@@ -9,7 +9,7 @@ Pin the verifying contracts and config for the exact deployment.
 | --- | --- |
 | `read.sinFee(locator, options?)` | Read the Seller election, stablecoin rate and expiry, fee quote and ordinary fee claims at one verified observation. Older deployments report the feature as unsupported. |
 | `prepare.sinFeeElection(locator, seller, maxSinFee, validUntil)` | Prepare the Seller root's capped Atom-specific election. Pass zero for both cap and deadline to clear it. |
-| `prepare.approval(sinToken, settlementEngine, amount, seller)` | Prepare the Seller's separate SIN allowance for the pinned SettlementEngine. |
+| `prepare.sinFeeApproval(locator, seller, amount)` | Prepare the Seller's separate SIN allowance after checking the Atom, policy token and snapshotted SettlementEngine. An amount of zero revokes that engine's allowance. |
 | `prepare.feeClaim(locator, kind, payer)` | Prepare a permissionless claim. The claim identifies the actual token, including SIN after a successful separate collection. |
 
 Settlement uses the ordinary confirmation or timeout method. A preparation

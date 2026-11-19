@@ -14,8 +14,8 @@ can serve multiple elections, each with its own enforceable cap and expiry.
 | `read.sinFee(locator, options?)` | Read the election, pair price and associated fee state. |
 | `prepare.sinFeeApproval(seller, source, aggregateAllowance, options?)` | Prepare an SPL approval instruction for the canonical Seller debit delegate. |
 | `prepare.sinFeeElection(locator, seller, source, maxSin, expiresAt, feePayer?, options?)` | Prepare a per-Atom election. Set `options.aggregateAllowance` only if the same transaction should also change the SPL allowance. |
-| `prepare.disableSinFee(locator, seller, feePayer?)` | Disable the Atom election. |
-| `prepare.sinFeeClaim(locator, leg, recipient, feePayer)` | Prepare a permissionless SIN claim for the company or ecosystem. |
+| `prepare.disableSinFee(locator, seller, feePayer?, options?)` | Disable the Atom election. |
+| `prepare.sinFeeClaim(locator, leg, recipient, feePayer, options?)` | Prepare a permissionless SIN claim for the company or ecosystem. |
 
 The existing `prepare.confirmCompletion` and `prepare.executeTimeout` methods
 select the elected settlement instruction and its bound accounts when necessary.
