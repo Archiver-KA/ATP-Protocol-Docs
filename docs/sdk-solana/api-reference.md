@@ -94,7 +94,7 @@ All reads use one pinned multi-account fetch plus a block-hash re-check. Default
 | `metadata(atom, publisher, objectRef, o?)` | namespace and RWA binding read |
 | `publication(atom, publisher, previousRevision, o?)` | one publication; the seed is the expected **previous** revision |
 | `metadataBuffer(root, salt, o?)` | the chunked-metadata buffer |
-| `feeClaims(locator, o?)` | `{ atom, legs: { leg, amount, recipientOwner }[], observation }` |
+| `feeClaims(locator, o?)` | `{ atom, legs: { leg, amount, recipientOwner }[], observation }` for the escrow mint. Successful SIN settlement leaves these legs at zero. Use `read.sinFee` for the separate SIN claims. |
 | `tokenAccount(address, o?)` | `{ address, token, observation }` (classic SPL layout) |
 | `consensusPackage(locator, route, pkg, o?)` | `ConsensusPackage`: the exact message both signers sign. **Reads at `confirmed` by default** |
 | `awardPackage(locator, pkg, o?)` | `AwardPackage`. **Reads at `confirmed` by default** |
