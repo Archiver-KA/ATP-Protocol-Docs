@@ -17,6 +17,9 @@ This repository contains a snapshot of the documentation available in the ATP wo
 
 The authority index determines which document owns protocol requirements and release status. Its hierarchy and all existing blockers remain in force.
 
+The [ATP 2.5.0 seller-paid SIN fee candidate](docs/ATP_V25_STABLECOIN_SIN_FEE_CANDIDATE.md)
+summarizes the USDT/USDC ordinary release option across EVM and Solana.
+
 ## SDK documentation — 6 November 2026
 
 The [English SDK documentation](docs/sdk/README.md) covers the 0.1.0 TypeScript

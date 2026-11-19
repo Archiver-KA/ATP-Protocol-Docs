@@ -1,5 +1,23 @@
 # SDK API reference
 
+## ATP 2.5.0 candidate Seller-paid SIN
+
+The candidate uses protocol version 2.5.0 and EIP-712 wire version 2.4.0.
+Pin the verifying contracts and config for the exact deployment.
+
+| Bound method | Purpose |
+| --- | --- |
+| `read.sinFee(locator, options?)` | Read the Seller election, stablecoin rate and expiry, fee quote and ordinary fee claims at one verified observation. Older deployments report the feature as unsupported. |
+| `prepare.sinFeeElection(locator, seller, maxSinFee, validUntil)` | Prepare the Seller root's capped Atom-specific election. Pass zero for both cap and deadline to clear it. |
+| `prepare.approval(sinToken, settlementEngine, amount, seller)` | Prepare the Seller's separate SIN allowance for the pinned SettlementEngine. |
+| `prepare.feeClaim(locator, kind, payer)` | Prepare a permissionless claim. The claim identifies the actual token, including SIN after a successful separate collection. |
+
+Settlement uses the ordinary confirmation or timeout method. A preparation
+quote uses the rate at the observed block. Read the committed company's and
+ecosystem's claims to reconcile the actual token and amount, and reconcile
+treasury receipt from the later claim payment. The API details and verification
+records below refer to the ATP 2.4.0 SDK.
+
 > **Update, 11 November 2026.** New entries are listed under "Admission checks added at ba2491a" below. See [pin sync 2026-11-11](pin-sync-2026-11-11.md) for the
 > move from `bc2891f`/`188cb3e` to `ba2491a`/`96103c0` (SDK branch commit `9a0c40e`, not
 > merged or published). The pins and text below describe the 6 November baseline and are

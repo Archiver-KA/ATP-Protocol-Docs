@@ -1,5 +1,32 @@
 # SDK API reference
 
+## ATP 2.5.0 candidate Seller-paid SIN
+
+Pin `deployment.protocolVersion` to `'2.5.0'` and use the IDL and SDK
+generated for the new program deployment. For eligible
+USDT/USDC sales, the Seller root prepares an Atom-specific election with a SIN
+cap, expiry and Seller-owned source account. Separately approve SIN to the
+canonical Seller debit delegate PDA. A source account and its SPL allowance
+can serve multiple elections, each with its own enforceable cap and expiry.
+
+| Bound method | Purpose |
+| --- | --- |
+| `read.sinFee(locator, options?)` | Read the election, pair price and associated fee state. |
+| `prepare.sinFeeApproval(seller, source, aggregateAllowance, options?)` | Prepare an SPL approval instruction for the canonical Seller debit delegate. |
+| `prepare.sinFeeElection(locator, seller, source, maxSin, expiresAt, feePayer?, options?)` | Prepare a per-Atom election. Set `options.aggregateAllowance` only if the same transaction should also change the SPL allowance. |
+| `prepare.disableSinFee(locator, seller, feePayer?)` | Disable the Atom election. |
+| `prepare.sinFeeClaim(locator, leg, recipient, feePayer)` | Prepare a permissionless SIN claim for the company or ecosystem. |
+
+The existing `prepare.confirmCompletion` and `prepare.executeTimeout` methods
+select the elected settlement instruction and its bound accounts when necessary.
+An Active Atom's election becomes fixed when its challenge deadline is reached.
+The Seller can still change or revoke the SPL allowance.
+The separate `claim_sin_fee` instruction can pay either of
+the two fixed-recipient SIN fee legs. Read the `SinFeeSettled` event for the
+actual fee branch and separate SIN amounts. The escrow amounts in `AtomSettled`
+remain denominated in the escrow token. The API details and verification
+below refer to the ATP 2.4.0 SDK.
+
 > **Candidate status.** Names and signatures below were read from `sdk/typescript/src` at commit
 > `cc49bee` and re-checked against the changes to `src/errors.ts`, `src/lifecycle.ts` and
 > `src/client.ts` up to `a81eb6f`. The SDK has executed against the compiled SBF program on a local

@@ -1,5 +1,8 @@
 # ATP Solana TypeScript SDK
 
+For the ATP 2.5.0 candidate, see [seller-paid SIN in the API reference](api-reference.md#atp-250-candidate-seller-paid-sin).
+The dated pins and verification below describe the ATP 2.4.0 SDK.
+
 English documentation for the **0.1.0 Solana SDK candidate targeting ATP Protocol 2.4.0**.
 This documentation describes the implementation and its verified scope. It is
 non-normative integration guidance.

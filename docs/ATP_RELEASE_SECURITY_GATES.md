@@ -1,11 +1,30 @@
-# ATP v2.4 Release, Security and Migration Gates
+# ATP Release, Security and Migration Gates
+
+## ATP 2.5.0 candidate disposition
+
+**Current candidate verdict:** `PRODUCTION_PROMOTION_BLOCKED`.
+
+Seller-funded SIN in ordinary USDT/USDC release changes settlement, custody and fee claims.
+Prior ATP 2.4.0 results below remain bound to their original source and deployment. They cannot
+close a gate for ATP 2.5.0, including when a platform preserves its signed payload format.
+G0–G4 and G6 are open for the 2.5.0 candidate. G5 and G7–G9 remain blocked pending the
+candidate's formal linkage, deployment and operational evidence, and independent review.
+
+Freeze the exact normative rules, publisher permissions, token addresses or mints, seller
+authorization, arithmetic and fallback. Reproduce candidate ABI or IDL, hash vectors, build and
+compiler artifacts. Verify per-token accounting and atomic rollback with live and expired rates,
+revoked or inadequate funding, saturated arithmetic, concurrent release and claim attempts, and
+every dispute route on both implementations. Verify exact candidate deployment and roles before
+recording token or publisher readiness.
+
+## Retained ATP v2.4 baseline
 
 **Protocol:** `2.4.0`  
 **EIP-712 domain version:** `2.4.0`  
 **Document role:** sole live authority for migration disposition, evidence labels, gate status and
 production promotion  
-**Current verdict:** `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`  
-**Documentation reconciliation:** 2026-11-06; evidence through the 2026-11-06 formal continuation and internal bug hunt. Sections 5.6 and 5.7 control the current evidence disposition; this edit is not a promotion approval.
+**Recorded ATP 2.4.0 verdict:** `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`\
+**Documentation reconciliation:** 2026-11-06; evidence through the 2026-11-06 formal continuation and internal bug hunt. Sections 5.6 and 5.7 describe the evidence disposition at that cutoff; this edit is not a promotion approval.
 
 **Fund-exit baseline:** the 2026-09-13 review records historical contract-root admission and
 operational freeze risks. v2.4 adds independent committee awards; passing executable checks does

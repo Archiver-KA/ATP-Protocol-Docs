@@ -1,12 +1,14 @@
 # ATP Protocol Specification
 
-**Document ID:** `ATP-PROTOCOL-2.4`  
-**Protocol version:** `2.4.0`  
-**EIP-712 version:** `2.4.0`  
-**Normative role:** sole protocol-semantics specification for ATP v2.4
+**Document ID:** `ATP-PROTOCOL-2.5`\
+**Protocol version:** `2.5.0` implementation candidate\
+**EIP-712 wire version:** `2.4.0`\
+**Normative role:** sole protocol-semantics specification for the ATP 2.5.0 candidate
 
-This document defines the only normative ATP v2.4 protocol semantics. Requirements stated with
-**MUST**, **MUST NOT**, **SHALL**, or **SHALL NOT** are mandatory.
+This document defines the ATP 2.5.0 candidate. The
+[ATP 2.4.0 specification](https://github.com/Archiver-KA/ATP-Protocol-Docs/blob/b2615f07c1fc4f0eae416b05316baf07b91b0430/docs/ATP_PROTOCOL_SPECIFICATION.md)
+remains authoritative for existing 2.4.0 deployments. Requirements stated with **MUST**,
+**MUST NOT**, **SHALL**, or **SHALL NOT** are mandatory.
 
 [`ATP_PROTOCOL_STAGE_MACHINE.md`](ATP_PROTOCOL_STAGE_MACHINE.md) is a source-linked, derived review
 map. It is useful for diagrams and implementation navigation, but it is not a second normative
@@ -88,8 +90,8 @@ wallet-control assurance belong to the release gates.
 
 ## 3. Canonical enums and ABI ordinals
 
-The order below is normative and defines the v2.4 ABI ordinals. Removed values MUST NOT be silently
-reused under the v2.4 ABI.
+The order below preserves the normative 2.4.0 ABI ordinals. Removed values MUST NOT be silently
+reused.
 
 ```solidity
 enum AtomState {
@@ -348,12 +350,18 @@ EIP-712 envelope packing. `abi.encodePacked` MUST NOT replace a canonical `abi.e
 [`ATPConstants`](../src/libraries/ATPConstants.sol) fixes:
 
 ```text
-PROTOCOL_VERSION = "2.4.0"
+PROTOCOL_VERSION = "2.5.0"
 EIP712_NAME       = "ATP"
 EIP712_VERSION    = "2.4.0"
-CONFIG_ID_DOMAIN  = keccak256("ATP_CONFIG_ID_V2_4")
+CONFIG_ID_DOMAIN  = keccak256("ATP_CONFIG_ID_V2_5")
 ATOM_ID_V1        = keccak256("ATP_ATOM_ID_V1")
 ```
+
+Existing signed objects keep their field order, type strings and EIP-712 wire version. The new
+EVM deployment uses fresh verifying contract addresses and V2_5 config IDs. A signature for an
+old deployment MUST NOT authorize an action on the new deployment. Seller SIN elections are
+on-chain root actions and do not change the signed AtomIntent or FeeSnapshot. Section 10.2.1 owns
+the separate SIN authorization.
 
 [`ATPHashing`](../src/libraries/ATPHashing.sol) uses the exact type strings:
 
@@ -907,13 +915,14 @@ require `RELEASE`, pending cancellation requires `CANCELLED`, and pending expiry
 
 | Core finalization route | Fee basis | Rate | Claim destination |
 |---|---|---|---|
-| Ordinary non-dispute completion | Seller gross | SIN `150` BPS; supported stablecoin `250` BPS | separate company/ecosystem treasury claims |
+| Ordinary non-dispute completion using the escrow token | Seller gross | SIN `150` BPS; supported stablecoin `250` BPS | separate company/ecosystem claims in the escrow token |
+| Ordinary non-dispute USDT or USDC completion with successful Seller SIN collection | Seller gross, converted to SIN | `150` BPS, then conversion as specified in Section 10.2.1 | separate company/ecosystem claims in SIN |
 | Non-dispute pending cancellation or expiry | Zero Seller gross | no fee | no fee claim |
 | `DISPUTE_BUYER_SELLER` | Entire escrow, allocated between parties below | `selfSettlementFeeBps = 500` | Vault claim payable to `disputeFeeTreasury` |
 | `DISPUTE_SINERA_BUYER` or `DISPUTE_SINERA_SELLER` | Entire escrow, allocated between parties below | `disputeFeeBps = 1500` | Vault claim payable to `disputeFeeTreasury` |
 | `DISPUTE_ARBITRATION_AWARD` | Entire escrow, allocated between parties below | `disputeFeeBps = 1500` | Vault claim payable to `disputeFeeTreasury` |
 
-For every non-dispute route, the existing ordinary calculation is unchanged:
+For ordinary settlement using the escrow token and for non-dispute cancellation or expiry:
 
 ```text
 totalFee       = floor(sellerGross * totalFeeBps / 10_000)
@@ -927,7 +936,7 @@ heldDisputeFee = 0
 The only admitted ordinary fee classes are SIN at `150` BPS and enabled supported stablecoins at
 `250` BPS. Creation MUST reject any other class or rate before escrow, and settlement MUST revalidate
 the snapshotted pair against the same set. Referral logic MUST NOT increase the payer-facing fee and
-is not part of v2.4 settlement.
+is outside protocol settlement.
 
 For a dispute route, let `r` be its snapshotted rate (`500` or `1500`). The user-approved
 smallest-unit rounding rule is:
@@ -951,7 +960,7 @@ The 5% Buyer+Seller rate applies in `NEGOTIATION` and `ARBITRATION`. "Initial ph
 means the initial released fee policy, not the case's negotiation phase. No timestamp-based rate
 change exists. A successor rate requires an explicit versioned change under Section 18.
 
-All fee terms, including both dispute rates and `disputeFeeTreasury`, MUST be in the immutable
+Escrow fee terms, including both dispute rates and `disputeFeeTreasury`, MUST be in the immutable
 per-Atom `FeeSnapshot` and its exact Section 5 typehash. `AtomIntent.expectedFeePolicyHash` binds
 consent to these terms. Config rotation or token disabling MUST NOT change an existing snapshot.
 The holding treasury MUST be nonzero and differ from the escrow Vault; its address is a required
@@ -959,16 +968,16 @@ deployment input, not an address assigned by this specification. The holding add
 a company/ecosystem treasury address; the claim kind and payment-event attribution MUST still
 remain separate, and such an alias does not enforce operational segregation of the wallet balance.
 
-Settlement MUST conserve:
+The escrow token MUST conserve, including when ordinary fees are collected separately in SIN:
 
 ```text
 buyerOut + sellerOut + companyFee + ecosystemFee + heldDisputeFee = escrowAmount
 ```
 
-Settlement MUST transfer only Buyer/Seller outputs and create a separate claim for each nonzero
-COMPANY, ECOSYSTEM or DISPUTE fee leg. Each claim is keyed by Atom and fee kind, stores the
-snapshotted config/token/recipient/amount, and may be paid exactly once by permissionless
-`claimFee(atomId, kind)` to that fixed recipient. The caller MUST NOT redirect the payment.
+Settlement MUST transfer party outputs and create an independent claim for each nonzero escrow
+fee leg (COMPANY, ECOSYSTEM or DISPUTE) and for each SIN fee leg when Section 10.2.1 applies. Each
+claim MUST bind the Atom, config, fee kind, token, recipient, and amount. Any caller may pay a
+claim exactly once to its fixed recipient. The caller MUST NOT redirect the payment.
 Failure of a subsequent fee claim MUST NOT reverse committed Atom finality, party payouts or
 other fee claims.
 A failed claim MUST roll back that claim's paid flag, counters and balances so it can be retried.
@@ -993,6 +1002,63 @@ blacklist, seizure, rebase or upgraded token behavior can prevent actual transfe
 Emergency withdrawal MUST use only balance in excess of all accounted escrow and fee liabilities.
 No claim may be swept as excess. Successfully paid external fee-wallet balances are outside Vault
 accounting and depend on the wallet's separately approved retention policy.
+
+### 10.2.1 Seller-paid SIN for ordinary USDT or USDC release
+
+The Buyer MUST fund the full gross amount in the escrow token. Governance MUST identify eligible
+USDT and USDC by exact reviewed address or mint and appoint a rate publisher for each eligible
+stablecoin and SIN pair. The configured SIN asset MUST be the deployment's canonical SIN token
+or mint. The publisher may publish only a positive ratio for its pair and a validity deadline.
+The ratio is SIN base units per stablecoin base unit. A quote is usable through its expiry time.
+Replacing or removing a publisher MUST invalidate that pair's outstanding rate.
+
+Only the Atom's Seller root may elect, replace, or revoke SIN fee payment. A standing election
+MUST bind the Atom, the maximum SIN base units that can be collected, and a validity deadline.
+An election is usable through its expiry time. The Seller authorizes a separate debit from its SIN
+funds, and the custody adapter MUST have valid spending authority at execution. The protocol MUST
+NOT require a SIN deposit or lock SIN for the election, creation, or acceptance. Commercial
+delegation and release callers MUST NOT grant or modify the Seller's SIN payment authorization.
+Any token allowance is a separate limit from the per-Atom cap. Authorizing a second Atom MUST
+leave the first Atom's election and existing token allowance unchanged. A shared allowance can
+fund multiple elected Atoms until it is exhausted.
+
+Core's ordinary release route MUST use the following calculation when the election and rate
+are usable:
+
+```text
+discountedStableFee = floor(sellerGross * 150 / 10_000)
+sinFee              = ceil(discountedStableFee * numerator / denominator)
+sinCompanyFee       = floor(sinFee / 2)
+sinEcosystemFee     = sinFee - sinCompanyFee
+```
+
+The calculation uses base units and MUST preserve the specified rounding order. The computed SIN
+fee MUST fit the supported amount type and MUST NOT exceed the elected cap. A zero SIN fee creates
+no claims. If SIN collection succeeds, the Seller receives the entire stablecoin escrow, the
+escrow fee legs are zero, and the exact SIN debit equals the two funded SIN claim legs. Claim
+recipients are the company and ecosystem treasuries from the Atom's fee snapshot. The claims are
+permissionlessly payable and subject to the same accounting, fixed-recipient and retirement rules
+as escrow fee claims. A funded claim is an obligation until the treasury successfully receives
+payment.
+
+With no election, use the ordinary 250 BPS stablecoin fee. An expired election or quote, unusable
+rate, arithmetic overflow, exceeded cap, or insufficient SIN balance or spending authority
+MUST fall back to the ordinary 250 BPS stablecoin fee. This applies to ordinary timeout release
+as well as confirmation. An implementation may require the caller to supply the elected account
+bindings to evaluate either branch, but MUST allow an ordinary release with stale or unavailable
+Seller SIN funds and without renewed Seller participation. On Solana, once an Active Atom reaches
+its challenge deadline, its SIN election and source account MUST stay fixed so any keeper can
+supply the required accounts. The Seller may still revoke SPL spending authority, which triggers
+the stablecoin fallback for a positive fee. EVM settlement obtains the election and token from
+storage and needs no extra caller-supplied accounts. The fallback MUST leave zero SIN
+debit and zero SIN fee claims. A custody transfer or exact-delta check that fails after a branch
+is selected MUST roll back that settlement. Successful settlement commits party payouts, fee
+accounting, asset disposition and terminal effects atomically.
+
+Cancellation and expiry MUST create no fee claims. Disputed routes MUST calculate the existing
+500/1,500 BPS dispute fee in the escrow token, including a disputed decision with a RELEASE outcome.
+They MUST NOT consume the Seller's election, consult a SIN quote, or collect SIN for the ordinary
+fee. A dispute whose escrow token is SIN still uses SIN as its escrow token.
 
 ### 10.3 Asset settlement
 
@@ -1114,7 +1180,7 @@ SETTLE_ONLY -- all usage counters zero --> RETIRED
 
 Activation MUST verify:
 
-- protocol version `2.4.0` for every module;
+- protocol version `2.5.0` for every module in the EVM candidate;
 - exact Core/module backlinks;
 - SettlementEngine bindings to the config Vault, AssetRegistry, and FeePolicy;
 - FeePolicy binding to the same Vault and nonzero, non-Vault company, ecosystem, and dispute-fee treasuries;
@@ -1132,9 +1198,12 @@ immutability or signature policy; frozen bytecode provenance remains a release r
 A `SETTLE_ONLY` config may retire only when its active Atom, escrow, asset-lock, and unpaid-fee-claim counters are all
 zero.
 
-ATP v2.4 is a fresh non-upgradeable stack. Earlier storage, signatures, Atoms, escrow, assets,
-receipts, delegations, cases, roles, and EIP-712 domains MUST NOT be imported as v2.4 protocol
-state.
+The ATP 2.5.0 EVM candidate is a fresh non-upgradeable stack. The Solana release MUST use a
+fresh program ID and deployment domain. Solana retains the deployment- and program-specific
+message layout and adds instructions and accounts for the Seller SIN option. Do not upgrade
+an existing Solana program in place on the assumption that live 2.4.0 Atoms retain their
+original fee eligibility. Earlier Atoms, escrows, assets, receipts, delegations, cases, roles
+and deployment-bound signed messages remain with their original deployments.
 
 ### 12.2 Pause and token admission
 
@@ -1276,7 +1345,7 @@ closed:
 | `INV-13` | ACM consumption, Core terminal effects, party payouts, fee-claim creation, asset disposition, counters, trace, and events commit or revert together. |
 | `INV-14` | No callback observes `CONSUMED + DISPUTED`; terminal callbacks observe `CONSUMED + FINALIZED` or the pre-transaction state. |
 | `INV-15` | A failed transaction is stutter over ATP storage, token balances/allowances, and asset observations; gas and transaction nonce are outside this relation. |
-| `INV-16` | Party payouts and all fee obligations created at finalization sum exactly to the snapshotted escrow; settlement occurs once. |
+| `INV-16` | Party payouts and escrow-token fee obligations sum exactly to the snapshotted escrow. The optional seller-funded SIN debit equals its separate funded SIN claims. Each settlement occurs once. |
 | `INV-17` | Asset terminal buckets sum exactly to the lock and global asset inventory conserves. |
 | `INV-18` | Each committed case event adds one canonical trace step; auto-advanced award appends transition then award consumption; failure adds none. |
 | `INV-19` | No case implies the complete canonical zero case/Receipt projection. |
@@ -1298,6 +1367,7 @@ closed:
 | `INV-35` | The signed immutable fee snapshot binds both dispute rates and holding treasury; total dispute fee is floored from escrow, Seller fee from Seller gross, and Buyer bears the fee remainder. |
 | `INV-36` | An independent award requires `now >= Tn + 14 days`, strict signature expiry and exactly two distinct committed members over the same typed digest; no root re-signature or implicit caller vote substitutes for quorum. |
 | `INV-37` | Filing, attestation or a missing advance transaction cannot block an otherwise valid eligible award; R-A mixed routes close at Tn even with stale stored phase. |
+| `INV-38` | Only a live, capped Seller-root election and live authorized rate can enable ordinary SIN fee collection. Unusable SIN terms or insufficient funding select the escrow-token fee and create no SIN debits or claims. Custody failure rolls back settlement. Disputes, cancellations, and expiries cannot draw on the election. |
 
 All hash-equality properties assume canonical encoding and the collision/preimage resistance of
 Keccak-256. A hash proves equality to a committed byte string under that assumption; it does not
@@ -1305,7 +1375,7 @@ prove the truth, legality, authorship, or meaning of an off-chain document.
 
 ## 16. Explicitly removed or forbidden paths
 
-ATP v2.4 MUST NOT expose or emulate:
+ATP MUST NOT expose or emulate:
 
 - consensual settlement from `ACTIVE`, including `settleMutually`;
 - public unsigned dispute resolution or public manager decision submission;
@@ -1342,7 +1412,7 @@ protocol semantics, with release closure tracked only in
 
 ## 18. Normative source map and change control
 
-The v2.4 implementation surfaces corresponding to this specification are:
+The EVM implementation surfaces corresponding to this specification are:
 
 - enums and structs: [`ATPTypes.sol`](../src/types/ATPTypes.sol);
 - constants and canonical hashes: [`ATPConstants.sol`](../src/libraries/ATPConstants.sol) and
@@ -1379,7 +1449,7 @@ formal model, deployment, or derived diagram may override this specification.
 
 ## 19. Separately held dispute fee: implementation and operational boundary
 
-**Status:** implemented in the local ATP `2.4.0` candidate. Section 10.2 is the normative
+**Baseline:** carried forward from ATP `2.4.0`. Section 10.2 is the normative
 executable arithmetic, including the confirmed 5% custody destination and smallest-unit rounding.
 This statement is not a verification or deployment approval; current evidence and remaining
 release gates belong only to [`ATP_RELEASE_SECURITY_GATES.md`](ATP_RELEASE_SECURITY_GATES.md).
@@ -1446,9 +1516,9 @@ role or final fee allocation is granted by this section.
 The v2.4 `FeeSnapshot` retains `disputeFeeBps`, `selfSettlementFeeBps`, and `disputeFeeTreasury`
 in that exact trailing ABI and typehash order. `SettlementResult` retains `heldDisputeFee`. Core forwards
 its committed finalization route through the Engine settlement interface; the Vault settlement
-interface receives the holding treasury and held amount. Protocol and EIP-712 versions are
-`2.4.0`, and the config domain is `ATP_CONFIG_ID_V2_4`. Old signatures, snapshots, clients, and
-ABI artifacts MUST NOT be silently reused as v2.4 artifacts.
+interface receives the holding treasury and held amount. The 2.5.0 protocol revision retains the EIP-712 wire version `2.4.0`, uses config domain
+`ATP_CONFIG_ID_V2_5`, and requires the exact new deployment domain. Clients MUST check the
+deployment, config, and interface capabilities before preparing transactions.
 
 Buyer+Seller settlement still requires `DISPUTED`, exact root signatures and all Core/ACM checks.
 It remains available in every live case phase at 5% until an explicit successor version. The fee

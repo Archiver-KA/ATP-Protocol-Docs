@@ -1,6 +1,6 @@
 # ATP threat model
 
-Status: implementation-stage threat model for protocol `2.4.0` / EIP-712 version `2.4.0`.
+Status: implementation-stage threat model for protocol `2.5.0` / EIP-712 wire version `2.4.0`.
 This document does not assert production readiness, formal correctness or independent audit
 approval. Normative semantics are defined only by
 [`ATP_PROTOCOL_SPECIFICATION.md`](ATP_PROTOCOL_SPECIFICATION.md); the source-linked implementation
@@ -14,6 +14,16 @@ Security, formal, deployment, fork and soak evidence predating the v2.4 changes 
 historical and does not validate this model. The original v2.1 rewrite boundary remains in
 [`formal/atp-candidate/STAGE_MACHINE_V2_SUPERSESSION.md`](../formal/atp-candidate/STAGE_MACHINE_V2_SUPERSESSION.md).
 
+## ATP 2.5.0 Seller-funded SIN
+
+| Threat | Control | Residual risk |
+| --- | --- | --- |
+| Compromised publisher or manipulated quote overcharges a Seller | Governance assigns the publisher to an exact reviewed pair. A positive, expiring ratio and the Seller's per-Atom SIN cap bound the debit. The Seller root can revoke or replace the election. | A publisher can choose a price within the cap or decline to publish. The cap is the Seller's maximum debit through the inclusive deadline. |
+| Relay, delegate or replay spends SIN from another Atom | Only the snapshotted Seller root may write a standing election. The protocol binds it to the Atom and enforces single finality. Solana additionally binds the source token account and the Seller's canonical debit delegate. | A shared allowance can serve multiple elected Atoms. Earlier settlements can exhaust it and make later releases fall back to stablecoin. |
+| SIN unavailability blocks ordinary release | The program checks the election, price, cap and spending power before debiting SIN. An unavailable or over-cap payment takes the 250 BPS stablecoin path. Solana fixes the election and source once the Active challenge deadline is reached. Keepers can pass that source even after its token account closes. | After a payment branch is selected, a failed custody transfer or an inexact balance change rolls back the entire release. |
+| SIN or stablecoin liabilities are mixed | Stablecoin payout and fee deductions conserve the escrow. Any additional SIN is funded by an exact debit and accounted against independent fixed-recipient claims. | SIN collection evidence proves funding of the claim. Treasury receipt requires a subsequent successful claim payment. |
+| A disputed RELEASE charges an ordinary SIN fee | Settlement gates the optional SIN branch on Core's ordinary completion route rather than the outcome name. | Clients must read the committed route and actual fee token for reconciliation. |
+
 ## Scope and assumptions
 
 In scope are `AtomCore`, intent/policy validation and receipt projection, `ArbitrationCaseManager`,
@@ -25,7 +35,7 @@ commercial-arbitration institutions, price discovery and fiat custody are extern
 The model assumes:
 
 - deployed bytecode, constructor arguments and role history will be independently matched to a
-  frozen, reviewed v2.4 manifest;
+  frozen, reviewed manifest for the exact candidate;
 - SIN and every admitted settlement token are reviewed before use; issuer pause, blacklist,
   seizure and upgrade powers remain external liveness/custody risks;
 - Buyer and Seller roots protect their EOA/ERC-1271 authority according to their own security

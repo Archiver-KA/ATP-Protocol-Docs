@@ -1,6 +1,22 @@
+## ATP 2.5.0 candidate integration
+
+For eligible USDT/USDC sales, use the normal Buyer-funded escrow for the full gross amount.
+The Seller root may separately choose SIN for the ordinary fee by setting an Atom-specific cap
+and expiry. On EVM, the Seller also authorizes the snapshotted SettlementEngine to pull SIN. On
+Solana, the Seller chooses a SIN source account and approves the canonical per-Seller debit delegate
+as a separate SPL action. The source and cap are enforced separately for each Atom.
+Neither step prefunds SIN. Commercial delegation does not grant the right to opt in.
+
+Show the maximum SIN debit, quote expiry and the stablecoin fallback before election. Successful
+SIN collection leaves the Seller's entire stablecoin escrow intact and funds the company and
+ecosystem SIN claims. Otherwise eligible ordinary release, including timeout, proceeds with the
+250 BPS stablecoin fee. A disputed release charges its dispute fee in the escrow token.
+Reconcile the actual fee token and amounts from the committed settlement and subsequent claim
+payments. See the [candidate integration summary](ATP_V25_STABLECOIN_SIN_FEE_CANDIDATE.md).
+
 ## ATP 2.4 integration reconciliation
 
-This non-normative addendum controls current integration interpretation. The retained v2.2 guide below is a historical integration baseline. Its v2.2 typed-data instructions and description of disputed settlement are not sufficient for an ATP 2.4 client. The original guide remains intact for traceability.
+This non-normative addendum describes ATP 2.4 integration. The retained v2.2 guide below is a historical integration baseline. Its v2.2 typed-data instructions and description of disputed settlement are not sufficient for an ATP 2.4 client. The original guide remains intact for traceability.
 
 Current protocol and EIP-712 domain version is **2.4.0**. Regenerate exact ABI, intent/policy structures, authority and case commitments, typehashes and signing payloads from the normative specification and bind them to the exact accepted deployment. Changing a version string or substituting an address in the older payload does not establish compatibility.
 
