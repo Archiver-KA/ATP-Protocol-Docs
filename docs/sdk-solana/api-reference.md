@@ -19,8 +19,8 @@ can serve multiple elections, each with its own enforceable cap and expiry.
 
 The existing `prepare.confirmCompletion` and `prepare.executeTimeout` methods
 select the elected settlement instruction and its bound accounts when necessary.
-An Active Atom's election becomes fixed when its challenge deadline is reached.
-The Seller can still change or revoke the SPL allowance.
+Once the Active challenge deadline is reached, the Seller may disable the election
+or change the SPL allowance. The client must reject attempts to create or replace an election.
 The separate `claim_sin_fee` instruction can pay either of
 the two fixed-recipient SIN fee legs. Read the `SinFeeSettled` event for the
 actual fee branch and separate SIN amounts. The escrow amounts in `AtomSettled`

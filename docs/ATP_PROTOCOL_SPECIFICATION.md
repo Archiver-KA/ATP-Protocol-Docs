@@ -1047,9 +1047,9 @@ MUST fall back to the ordinary 250 BPS stablecoin fee. This applies to ordinary 
 as well as confirmation. An implementation may require the caller to supply the elected account
 bindings to evaluate either branch, but MUST allow an ordinary release with stale or unavailable
 Seller SIN funds and without renewed Seller participation. On Solana, once an Active Atom reaches
-its challenge deadline, its SIN election and source account MUST stay fixed so any keeper can
-supply the required accounts. The Seller may still revoke SPL spending authority, which triggers
-the stablecoin fallback for a positive fee. EVM settlement obtains the election and token from
+its challenge deadline, the Seller MUST NOT create or replace the SIN election. Disabling it or
+revoking the SPL allowance remains possible. A keeper who already supplied the bound accounts
+MUST be able to complete the timeout with the stablecoin fee after either revocation. EVM settlement obtains the election and token from
 storage and needs no extra caller-supplied accounts. The fallback MUST leave zero SIN
 debit and zero SIN fee claims. A custody transfer or exact-delta check that fails after a branch
 is selected MUST roll back that settlement. Successful settlement commits party payouts, fee

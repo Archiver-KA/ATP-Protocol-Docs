@@ -60,8 +60,9 @@ or mint before displaying an allowance, cap, quote or payment.
   must use the deployed program's matching IDL. An elected
   Atom uses the dedicated completion or timeout instruction with its bound
   accounts so the program can determine collection or fallback. Once an Active
-  Atom reaches its challenge deadline, its election and source are fixed. A
-  keeper can still settle with the Seller offline or the source allowance revoked.
+  Atom reaches its challenge deadline, the Seller can disable the election but
+  cannot create or replace it. A keeper can still settle with the Seller
+  offline, the election disabled, or the source allowance revoked.
 - **Both platforms.** Keep existing deployments and outstanding Atoms on their
   own settlement and signature rules. At release, identify the actual fee
   token and amount using the fee claims and SIN settlement evidence. The quote
