@@ -17,6 +17,21 @@ revoked or inadequate funding, saturated arithmetic, concurrent release and clai
 every dispute route on both implementations. Verify exact candidate deployment and roles before
 recording token or publisher readiness.
 
+### Local verification, 19 November 2026
+
+| Candidate | Executed checks |
+| --- | --- |
+| [EVM source and SDK](https://github.com/Archiver-KA/ATP-Protocol/tree/3e2a4345e5d62457365dc356649f4d9360606c21) | Solidity 0.8.24 production build and size check. The 42 focused settlement tests passed with default and CI settings. All 84 SDK unit tests, 16 Anvil integration tests and 24 Python metadata tests passed. |
+| [Solana source and SDK](https://github.com/Archiver-KA/ATP-Protocol-Solana/tree/a9a4c3011d53c20e2276af9f39cf768f8a7b4ead) | Rust workspace recorded 72 passes and 3 ignored tests. The compiled SBF bank runs recorded 23 passes, including all three SIN settlement tests. SDK verification recorded 222 passes. The main SDK suite executed 15 flows and 71 transactions against a fresh local Agave 3.0.14 validator. Six separate award and ledger-reorg stage tests were skipped in this run. |
+
+The local Solana program built with the pinned toolchain has SHA-256
+`523dc5659646086ea2c6f78bf2fc0256462c9a2048929d5b669b2cde4c7185bf`.
+The pinned Agave 4.4.1 validator requires a host permitting `io_uring_setup`.
+Both named GitHub Actions runs ended with `startup_failure` before any job was created.
+The GitHub runner and pinned-validator RPC checks remain open.
+See the [EVM workflow run](https://github.com/Archiver-KA/ATP-Protocol/actions/runs/44589763946)
+and [Solana workflow run](https://github.com/Archiver-KA/ATP-Protocol-Solana/actions/runs/44589807463).
+
 ## Retained ATP v2.4 baseline
 
 **Protocol:** `2.4.0`  
