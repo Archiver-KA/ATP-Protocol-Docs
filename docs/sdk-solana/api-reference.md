@@ -12,10 +12,48 @@ can serve multiple elections, each with its own enforceable cap and expiry.
 | Bound method | Purpose |
 | --- | --- |
 | `read.sinFee(locator, options?)` | Read the election, pair price and associated fee state. |
-| `prepare.sinFeeApproval(seller, source, aggregateAllowance, options?)` | Prepare an SPL approval instruction for the canonical Seller debit delegate. |
-| `prepare.sinFeeElection(locator, seller, source, maxSin, expiresAt, feePayer?, options?)` | Prepare a per-Atom election. Set `options.aggregateAllowance` only if the same transaction should also change the SPL allowance. |
-| `prepare.disableSinFee(locator, seller, feePayer?, options?)` | Disable the Atom election. |
+| `prepare.sinFeeApproval(seller, source, allowance, options?)` | Prepare an SPL approval instruction for the canonical Seller debit delegate. `allowance` is a `bigint` aggregate or a `SinFeeAllowance`. |
+| `prepare.sinFeeElection(locator, seller, source, maxSin, expiresAt, feePayer?, options?)` | Prepare a per-Atom election. Pass a `SinFeeAllowance` in `options` only if the same transaction should also change the SPL allowance. |
+| `prepare.disableSinFee(locator, seller, feePayer?, options?)` | Disable the Atom election before finality. Disabling does not change the SPL allowance. |
 | `prepare.sinFeeClaim(locator, leg, recipient, feePayer, options?)` | Prepare a permissionless SIN claim for the company or ecosystem. |
+| `prepare.closeSinFee(locator, seller, residualTo, feePayer?, options?)` | Prepare the root Seller's `close_sin_fee`. It requires a Finalized Atom with both SIN legs paid. `residualTo` must be a Seller-owned SIN account. |
+
+The SPL delegated amount on a SIN source is one amount shared by all of the
+Seller's elected Atoms that use the source. It is separate from each Atom's
+`maxSin` cap. SPL `Approve` replaces the delegated amount, so a caller that
+elects a further Atom must raise the amount additively. `SinFeeAllowance`
+selects how the SDK sets it:
+
+| Field | Meaning |
+| --- | --- |
+| `aggregateAllowance` | Absolute delegated amount. The SDK refuses a value below the source's current allowance for the canonical delegate unless `replace` is `true`. |
+| `additionalAllowance` | Amount added to the current allowance for the canonical delegate, saturating at `u64`. Use it for every Atom after the first. |
+| `replace` | Permits `aggregateAllowance` to lower the allowance or to replace a different delegate on the source. `additionalAllowance` cannot replace a different delegate. |
+
+Pass either `aggregateAllowance` or `additionalAllowance`, not both. The SDK
+computes the sum from its verified snapshot of the source. A settlement that
+debits the source after that snapshot can only leave the new amount larger than
+intended, and each collection remains bounded by its own Atom's `maxSin`.
+
+`SinFeeSettled.result` records why an elected release did or did not collect
+SIN. The SDK exports the codes as `SinFeeResult`.
+
+| Code | Name | Fee taken |
+| --- | --- | --- |
+| 0 | `Paid` | SIN |
+| 1 | `ElectionExpired` | stablecoin |
+| 2 | `PriceUnavailable` | stablecoin |
+| 3 | `CapExceeded` | stablecoin |
+| 4 | `FundingUnavailable` | stablecoin |
+| 5 | `Overflow` | stablecoin |
+
+`Overflow` means the converted SIN fee does not fit `u64`. It is distinct from
+`CapExceeded`. `close_sin_fee` rejects an Atom that is not Finalized, even after
+`disable_sin_fee`, with program error 6010 `NotFinalized`. It rejects an Atom
+with an unpaid SIN leg with 6011 `SinFeeUnpaid`. On success it sends any residual
+vault balance, which can only come from direct transfers, to `residualTo`,
+returns the election and vault rent to the Seller and clears the Atom's election
+marker. The election cannot be recreated for a Finalized Atom.
 
 The existing `prepare.confirmCompletion` and `prepare.executeTimeout` methods
 select the elected settlement instruction and its bound accounts when necessary.

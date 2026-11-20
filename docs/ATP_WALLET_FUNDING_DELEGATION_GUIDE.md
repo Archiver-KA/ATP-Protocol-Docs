@@ -7,6 +7,16 @@ Solana, the Seller chooses a SIN source account and approves the canonical per-S
 as a separate SPL action. The source and cap are enforced separately for each Atom.
 Neither step prefunds SIN. Commercial delegation does not grant the right to opt in.
 
+The EVM token allowance or Solana SPL delegated amount is one amount shared by all of the Seller's
+elected Atoms, and it is separate from each Atom's cap. ERC-20 `approve` and SPL `Approve` replace
+the amount instead of adding to it. When electing for a further Atom, a wallet should raise the
+amount to the current amount plus the new Atom's need, not set the new need alone. Two Atoms that
+each need 113 SIN require an amount of 226, and an absolute 113 leaves the second release on the
+stablecoin fee after the first collects. Revoking the amount stops SIN debits for every elected
+Atom that shares it. On Solana, the SDK `SinFeeAllowance` option builds the sum with
+`additionalAllowance`; see the
+[Solana SDK reference](sdk-solana/api-reference.md#atp-250-candidate-seller-paid-sin).
+
 Show the maximum SIN debit, quote expiry and the stablecoin fallback before election. Successful
 SIN collection leaves the Seller's entire stablecoin escrow intact and funds the company and
 ecosystem SIN claims. Otherwise eligible ordinary release, including timeout, proceeds with the

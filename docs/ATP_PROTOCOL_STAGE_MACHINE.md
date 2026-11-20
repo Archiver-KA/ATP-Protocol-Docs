@@ -728,14 +728,20 @@ authorized pair rate and expiry, and available SIN and spending authority. Succe
 full stablecoin escrow to the Seller, funds two SIN fee legs, and leaves the escrow fee legs zero.
 The separate SIN debit equals the two SIN claims; each amount is in SIN base units. An unusable
 election, quote or funding routes to the default stablecoin deduction. A custody or conservation
-failure rolls back settlement. The protocol specification gives the exact calculation and rounding.
+failure rolls back settlement. Once the SIN branch is selected, such a failure is not converted to the
+stablecoin deduction in the same settlement. The protocol specification gives the exact calculation,
+rounding and the fallback and rollback classes.
 
 On EVM, the Seller elects on the snapshotted SettlementEngine, approves that Engine for SIN, and
 uses the same release entry points as other Atoms. The FeePolicy identifies the publisher and
 rate per stablecoin. On Solana, SPL approval goes to the Seller's canonical debit delegate PDA.
 Each election binds its own source, cap and expiry. An elected ordinary release supplies its canonical bound accounts
 to the dedicated completion or timeout instruction so the program can attempt or skip SIN
-collection. Its fallback can settle without a fresh Seller signature.
+collection. Its fallback can settle without a fresh Seller signature. On Solana, after the Atom is
+Finalized and both SIN claim legs are paid, the Seller root may call `close_sin_fee` to close the
+election and SIN vault and sweep any residual vault balance to its own SIN account. It is not a
+stage transition: it changes no Atom stage, escrow or claim counter, and a closed election cannot be
+recreated.
 
 Non-dispute cancellation and expiry charge no fee. A disputed release is still a dispute route.
 Every dispute route creates only an escrow-token dispute claim and uses the formula in Section 7.3.
