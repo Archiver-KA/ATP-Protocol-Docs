@@ -43,7 +43,7 @@ GitHub Actions did not start in the canonical repositories. The candidate branch
 unchanged to private mirror repositories under the `alphamatrix011-eng` account and the committed
 workflows were run there. The run links resolve only for accounts with access to the mirrors.
 This record changes no gate status and not the `PRODUCTION_PROMOTION_BLOCKED` verdict: it is
-evidence from a mirror, the pull requests in the canonical repositories are unchanged, and
+evidence from a mirror, GitHub Actions has not run these commits in the canonical repositories, and
 Gates G7 and G9 are untouched.
 
 | Candidate | Commit | Workflow run | Result |
