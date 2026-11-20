@@ -21,44 +21,7 @@ blacklisting, fee-on-transfer, rebasing or hooked, as Section 10.2.1 of the
 [specification](ATP_PROTOCOL_SPECIFICATION.md) requires. The EVM registry does not verify the token
 implementation on chain.
 
-### Local verification, 19 November 2026
-
-| Candidate | Executed checks |
-| --- | --- |
-| [EVM source and SDK](https://github.com/Archiver-KA/ATP-Protocol/tree/3e2a4345e5d62457365dc356649f4d9360606c21) | Solidity 0.8.24 production build and size check. The 42 focused settlement tests passed with default and CI settings. All 84 SDK unit tests, 16 Anvil integration tests and 24 Python metadata tests passed. |
-| [Solana source and SDK](https://github.com/Archiver-KA/ATP-Protocol-Solana/tree/a9a4c3011d53c20e2276af9f39cf768f8a7b4ead) | Rust workspace recorded 72 passes and 3 ignored tests. The compiled SBF bank runs recorded 23 passes, including all three SIN settlement tests. SDK verification recorded 222 passes. The main SDK suite executed 15 flows and 71 transactions against a fresh local Agave 3.0.14 validator. Six separate award and ledger-reorg stage tests were skipped in this run. |
-
-The local Solana program built with the pinned toolchain has SHA-256
-`523dc5659646086ea2c6f78bf2fc0256462c9a2048929d5b669b2cde4c7185bf`.
-*Superseded for the review-round source by `be29bb455648d411a76be373c8c01f1aa8ec982cfabe505bd0f237ba9b133d50`: see the mirror CI verification below.*
-The pinned Agave 4.4.1 validator requires a host permitting `io_uring_setup`.
-Both named GitHub Actions runs ended with `startup_failure` before any job was created.
-The GitHub runner and pinned-validator RPC checks remain open.
-See the [EVM workflow run](https://github.com/Archiver-KA/ATP-Protocol/actions/runs/44589763946)
-and [Solana workflow run](https://github.com/Archiver-KA/ATP-Protocol-Solana/actions/runs/44589807463).
-
-### Review-round local verification, 20 November 2026
-
-This subsection records local runs on a Windows workstation after the 20 November review.
-They are not CI runs. It is dated and bounded so that it can be amended without rewriting the
-19 November record above. It changes no gate status and not the `PRODUCTION_PROMOTION_BLOCKED`
-verdict.
-
-| Candidate | Local run, not CI |
-| --- | --- |
-| EVM ATP-Protocol, local `9afda3a` | The 13 review-round commits after the PR head `3e2a434` are local and not published at the time of writing. `forge test` passed 418 tests in each of the default and `ci` profiles. SDK unit tests passed 106, Anvil integration tests 18, replay 8 of 8 and Python metadata tests 24 of 24. Runtime sizes are unchanged: AtomCore 24,480 B, EscrowVault 9,348 B, SettlementEngine 9,149 B and SettlementFeePolicy 4,238 B. Local Foundry is 1.5.1 while CI pins 1.7.1. The review coordinator, an automated agent and not a release approver, repeated every step of the SDK workflow on an LF checkout of `9afda3a` with the same results, including `forge build --sizes`, `forge fmt --check` and the provenance check that `424a97e` reproduces all 293 pinned sources. On Windows the replay, integration, package and Python comparison steps ran through a local preload that only redirects the `npm`, `python3`, `vitest` and directory-link calls; no test source was changed. The committed `.prettierrc.json` fails `prettier --check` when the shell passes dotfiles to the `*.json` pattern, which the Linux CI shell does not. |
-| Solana ATP-Protocol-Solana, local `2b8605a` | The PR head is `a9a4c30`. `cargo test --workspace --locked` in native mode passed 77 tests with 0 failed and 3 ignored. SDK tests passed 227 with 21 skipped. The format check and IDL check passed. The review coordinator repeated these four checks on `2b8605a` with the same results. **Not run:** every SBF suite and the validator runtime suite, because this workstation has no SBF toolchain or validator. |
-| MCP server, branch `chore/atp-2.5-fail-closed` at `4fce09e` | 1,076 tests passed, type check and schema check clean, repeated by the review coordinator. The server stays pinned to ATP 2.4.0 and fails closed on a 2.5.0 AtomCore. |
-
-The program SHA-256 quoted above (`523dc565...c7185bf`) predates the review-round program
-changes: the new `close_sin_fee` instruction, new error codes and `FeeResult::Overflow`. It is
-not evidence for `2b8605a`. The mirror CI verification below records the program built from `2b8605a`.
-
-Every workflow run on the 2.5 branches since 19 November ended in `startup_failure` with no
-jobs. The canonical repositories therefore hold no CI evidence for any review-round commit; the mirror runs below are the only CI evidence. `evidence/package-check.json`
-and the EVM replay manifest and logs committed in the implementation repositories are still the earlier files, because CI does not write back to a repository.
-
-Review-round findings and dispositions:
+### Review-round findings, 20 November 2026
 
 | Platform | Finding | Disposition |
 | --- | --- | --- |
@@ -74,32 +37,35 @@ Review-round findings and dispositions:
 | Solana | Close rejections shared a generic error. | Added distinct error codes `NotFinalized` and `SinFeeUnpaid`. |
 | Solana | The SDK approval replaced the shared SPL delegated amount. | Fixed in the SDK with `SinFeeAllowance`. |
 
-### Mirror CI verification, 20 November 2026
+### CI verification on mirror repositories, 20 November 2026
 
-GitHub Actions did not start in the canonical repositories, so the same commits were pushed to
-private mirror repositories under the `alphamatrix011-eng` account and the unchanged workflows
-were run there. The commit identifiers are the ones recorded above. The run links resolve only
-for accounts with access to the mirrors. This record changes no gate status and not the
-`PRODUCTION_PROMOTION_BLOCKED` verdict: it is evidence from a mirror, the pull requests in the
-canonical repositories are unchanged, and Gates G7 and G9 are untouched.
+GitHub Actions did not start in the canonical repositories. The candidate branches were pushed
+unchanged to private mirror repositories under the `alphamatrix011-eng` account and the committed
+workflows were run there. The run links resolve only for accounts with access to the mirrors.
+This record changes no gate status and not the `PRODUCTION_PROMOTION_BLOCKED` verdict: it is
+evidence from a mirror, the pull requests in the canonical repositories are unchanged, and
+Gates G7 and G9 are untouched.
 
 | Candidate | Commit | Workflow run | Result |
 | --- | --- | --- | --- |
-| EVM, `feat/optional-sin-sale-fee` | `9afda3a` | [44754973779](https://github.com/alphamatrix011-eng/ATP-Protocol/actions/runs/44754973779) | Success |
+| EVM, `feat/optional-sin-sale-fee` | `e070ea7` | [44759074245](https://github.com/alphamatrix011-eng/ATP-Protocol/actions/runs/44759074245) | Success |
 | EVM, `main` baseline | `ac22f16` | [44754979835](https://github.com/alphamatrix011-eng/ATP-Protocol/actions/runs/44754979835) | Success |
-| Solana, `feat/optional-sin-sale-fee` | `2b8605a` | [44754615564](https://github.com/alphamatrix011-eng/ATP-Protocol-Solana/actions/runs/44754615564) | Success |
+| Solana, `feat/optional-sin-sale-fee` | `e71ae69` | [44759068370](https://github.com/alphamatrix011-eng/ATP-Protocol-Solana/actions/runs/44759068370) | Success |
 | Solana, `main` baseline | `fdba698` | [44754616795](https://github.com/alphamatrix011-eng/ATP-Protocol-Solana/actions/runs/44754616795) | Success |
 | MCP server, `chore/atp-2.5-fail-closed` | `4fce09e` | [44754896646](https://github.com/alphamatrix011-eng/ATP-MCP-Server/actions/runs/44754896646) | Success |
 | MCP server, `main` baseline | `0942d85` | [44754630917](https://github.com/alphamatrix011-eng/ATP-MCP-Server/actions/runs/44754630917) | Success |
 
-EVM run for `9afda3a`, Foundry 1.7.1: the pinned build, `forge fmt --check`, `npm run verify`
-with 106 unit tests, replay C0 to C7, 18 Anvil integration tests, the package check, the `ci`
-profile `forge test` with 418 passed and 0 failed, and the Python metadata regression all passed.
-Runtime sizes equal the local build: AtomCore 24,480 B, EscrowVault 9,348 B, SettlementEngine
-9,149 B, SettlementFeePolicy 4,238 B and SIN 3,621 B. The provenance source-commit check was
-skipped in this run because the workflow checkout is shallow; it has run only locally.
+Each candidate head is the reviewed source (`9afda3a` for EVM, `2b8605a` for Solana) plus one
+commit that stops tracking generated check outputs and changes no source file. The MCP server
+stays pinned to ATP 2.4.0 and fails closed on a 2.5.0 AtomCore.
 
-Solana run for `2b8605a`, Rust 1.99.1 and platform-tools v1.57:
+EVM run for `e070ea7`, Foundry 1.7.1: the pinned build, `forge fmt --check`,
+`npm run verify` with 106 unit tests, replay C0 to C7, 18 Anvil integration tests,
+the package check, the `ci` profile `forge test` with 418 passed and 0 failed, and the Python
+metadata regression all passed. Runtime sizes: AtomCore 24,480 B, EscrowVault
+9,348 B, SettlementEngine 9,149 B, SettlementFeePolicy 4,238 B and SIN 3,621 B.
+
+Solana run for `e71ae69`, Rust 1.99.1, `solana-test-validator` 4.4.1:
 
 - **Program artifact.** `atp_solana.so` has SHA-256
   `be29bb455648d411a76be373c8c01f1aa8ec982cfabe505bd0f237ba9b133d50`. The audit test controller
@@ -107,16 +73,20 @@ Solana run for `2b8605a`, Rust 1.99.1 and platform-tools v1.57:
   `49480ad32469f5e0fa1a10c5e3040d0fd9a0910622d53bea22b8973d77da9a9d`.
 - **SBF job.** Custody and delegation, the seller-paid SIN fee suite with 8 of 8 tests, the
   upgradeable-loader bootstrap and the six audit campaigns passed against the SBF program.
-- **Host job.** `cargo fmt --check`, `cargo test --workspace --locked` with 77 passed and 3
-  ignored, `cargo clippy` and the IDL export check passed.
-- **SDK job.** `npm run verify` passed with 227 tests and 21 skipped, and the package check passed.
-- **SDK runtime job.** Against a `solana-test-validator` loading the built program, the SDK suite
-  passed 15 tests over RPC, the `finalize_award` stage after a clock warp passed, and the reorg
-  stage passed.
+- **Host job.** `cargo fmt --check`, `cargo test --workspace --locked` with 77 passed and
+  3 ignored, `cargo clippy` and the IDL export check passed.
+- **SDK job.** `npm run verify` passed with 227 tests and 21 skipped, and the package check
+  passed.
+- **SDK runtime job.** Against the validator loading the built program, the SDK suite passed
+  15 flows in 71 transactions over RPC, including two Atoms sharing one SIN allowance.
+  The `finalize_award` stage after a clock warp and the reorg stage passed.
 
-Open after this run: the validator suite has no case for `closeSinFee` or for an
-`additionalAllowance` approval, which are covered only by the program tests and the SDK tests that
-need no validator.
+Open after these runs:
+
+- The validator suite has no case for `closeSinFee` or for an `additionalAllowance` approval.
+  They are covered by the program tests and by the SDK tests that need no validator.
+- The EVM provenance check that the named source commit reproduces every pinned source is skipped
+  in CI because the workflow checkout is shallow. It passes on a full clone.
 
 ## Retained ATP v2.4 baseline
 
