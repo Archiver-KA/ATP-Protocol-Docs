@@ -30,11 +30,49 @@ implementation on chain.
 
 The local Solana program built with the pinned toolchain has SHA-256
 `523dc5659646086ea2c6f78bf2fc0256462c9a2048929d5b669b2cde4c7185bf`.
+*Superseded pending CI for the review-round source: see the review-round local verification below.*
 The pinned Agave 4.4.1 validator requires a host permitting `io_uring_setup`.
 Both named GitHub Actions runs ended with `startup_failure` before any job was created.
 The GitHub runner and pinned-validator RPC checks remain open.
 See the [EVM workflow run](https://github.com/Archiver-KA/ATP-Protocol/actions/runs/44589763946)
 and [Solana workflow run](https://github.com/Archiver-KA/ATP-Protocol-Solana/actions/runs/44589807463).
+
+### Review-round local verification, 20 November 2026
+
+This subsection records local runs on a Windows workstation after the 20 November review.
+They are not CI runs. It is dated and bounded so that it can be amended without rewriting the
+19 November record above. It changes no gate status and not the `PRODUCTION_PROMOTION_BLOCKED`
+verdict.
+
+| Candidate | Local run, not CI |
+| --- | --- |
+| EVM ATP-Protocol, local `9afda3a` | The 13 review-round commits after the PR head `3e2a434` are local and not published at the time of writing. `forge test` passed 418 tests in each of the default and `ci` profiles. SDK unit tests passed 106, Anvil integration tests 18, replay 8 of 8 and Python metadata tests 24 of 24. Runtime sizes are unchanged: AtomCore 24,480 B, EscrowVault 9,348 B, SettlementEngine 9,149 B and SettlementFeePolicy 4,238 B. Local Foundry is 1.5.1 while CI pins 1.7.1. |
+| Solana ATP-Protocol-Solana, local `2b8605a` | The PR head is `a9a4c30`. `cargo test --workspace --locked` in native mode passed 77 tests with 0 failed and 3 ignored. SDK tests passed 227 with 21 skipped. The format check and IDL check passed. **Not run:** every SBF suite and the validator runtime suite, because this workstation has no SBF toolchain or validator. |
+| MCP server, branch `chore/atp-2.5-fail-closed` at `4fce09e` | 1,076 tests passed. The server stays pinned to ATP 2.4.0 and fails closed on a 2.5.0 AtomCore. |
+
+The program SHA-256 quoted above (`523dc565...c7185bf`) predates the review-round program
+changes: the new `close_sin_fee` instruction, new error codes and `FeeResult::Overflow`. It is
+superseded pending CI and is not evidence for `2b8605a`.
+
+Every workflow run on the 2.5 branches since 19 November ended in `startup_failure` with no
+jobs. There is therefore no CI evidence for any review-round commit. `evidence/package-check.json`
+and the EVM replay manifest and logs in the implementation repositories are stale until CI runs.
+
+Review-round findings and dispositions:
+
+| Platform | Finding | Disposition |
+| --- | --- | --- |
+| EVM | SIN collection ran as a side effect of a branch condition. | Made an explicit settlement step; runtime behaviour unchanged. |
+| EVM | A failing SIN transfer could contradict the requirement to release without Seller participation. | Kept as a rollback, with a canonical-SIN constraint and deployment verification (specification Section 10.2.1). |
+| EVM | Reported off-by-ceiling error in the overflow guard. | Exact bound proven by a boundary test; the claim was refuted and the guard is unchanged. |
+| EVM | A further SIN approval could overwrite the shared allowance. | Fixed in the SDK: increase-or-revoke only, with a recorded basis. The SDK cannot stop a direct token call. |
+| EVM | Deployment records did not bind the engine, fee policy and SIN token. | Added `engineFeePolicy` and `sinBinding` checks to deployment verification. |
+| Solana | The Atom serialization bound below the election flag was unasserted. | Added an `InitSpace` assertion. |
+| Solana | Conversion overflow was reported as an exceeded cap. | Added settlement result code 5, `Overflow`. |
+| Solana | SIN settlement instructions were selected implicitly. | Replaced with an explicit settlement name map. |
+| Solana | Election and vault rent could not be recovered. | Added the `close_sin_fee` lifecycle. |
+| Solana | Close rejections shared a generic error. | Added distinct error codes `NotFinalized` and `SinFeeUnpaid`. |
+| Solana | The SDK approval replaced the shared SPL delegated amount. | Fixed in the SDK with `SinFeeAllowance`. |
 
 ## Retained ATP v2.4 baseline
 
