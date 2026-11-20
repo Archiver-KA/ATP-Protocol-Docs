@@ -1,7 +1,10 @@
 # ATP Solana TypeScript SDK
 
 For the ATP 2.5.0 candidate, see [seller-paid SIN in the API reference](api-reference.md#atp-250-candidate-seller-paid-sin).
-The dated pins and verification below describe the ATP 2.4.0 SDK.
+The candidate SDK source reviewed on 20 November 2026 is `2b8605a` of the Solana repository,
+which is local and not published. The version table, pins and verification record below describe
+the ATP 2.4.0 SDK at its recorded commits. They have not been re-run for the 2.5.0 candidate;
+see the [release gates](../ATP_RELEASE_SECURITY_GATES.md) for what was run locally for 2.5.0.
 
 English documentation for the **0.1.0 Solana SDK candidate targeting ATP Protocol 2.4.0**.
 This documentation describes the implementation and its verified scope. It is
@@ -34,7 +37,7 @@ non-normative integration guidance.
 | Generated codec (`src/generated.ts`) SHA-256 | `bef39a97dac7efba64d6be42d00843fc63581c81390d6fcf7066f1771af838a9` |
 | Rust golden vectors (`test/vectors/rust-vectors.json`) SHA-256 | `1afb820803d1ea5d5c8c920d7ee9a92b84b90c931e2bc3701d91bf8c5b696666` |
 | IDL address | `Fg6PaFpoGXkYsidMpWxTWqkZLh4wU2Z1QDcY9DH17Wv`: the repository development ID. `provenance.json` records `deployment.status = NOT_DEPLOYED`; no cluster, ProgramData hash or upgrade authority is recorded or implied |
-| Protocol version | 2.4.0 |
+| Protocol version | 2.4.0 as recorded here; the 2.5.0 candidate is in the [API reference](api-reference.md#atp-250-candidate-seller-paid-sin) |
 | Release verdict recorded in `provenance.json` | `IMPLEMENTATION_CANDIDATE / NO_PRODUCTION_APPROVAL` |
 | Recorded SDK verification | Committed `verify.log` (11 November 2026, Node 22.23.4): 211 tests passed, 1 skipped, 5 todo; it predates the two SDK fixes of 12 November. CI at `a81eb6f` (run `43227800679`, job `sdk`) printed 214 passed, 14 skipped (the runtime flows run only in `sdk-runtime`); see `verify.log` and the [runtime verification](runtime-verification-2026-11-12.md#sdk-test-count). At `fdba698` the count is 214 passed, 20 skipped: the five award flows and the reorg flow are skipped outside their stages |
 
