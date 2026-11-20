@@ -292,7 +292,7 @@ There is no delegation action bit for dispute opening, filing, attestation, or c
 revision, or completion session cannot acquire any of those powers. Consensus settlement is also
 unavailable while the Atom is still `ACTIVE`; the exact disputed procedure and 2-of-3 routes are
 defined only in the
-[`canonical stage machine`](ATP_PROTOCOL_STAGE_MACHINE.md#6-dispute-procedure-procedural-escalation-not-custody-transfer).
+[`canonical stage machine`](ATP_PROTOCOL_STAGE_MACHINE.md#6-two-live-dispute-phases).
 
 Adding delegated dispute authority would change the protocol authority model and requires a new
 reviewed protocol version. It must not be simulated as an application “preset.”
