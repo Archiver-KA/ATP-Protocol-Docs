@@ -13,8 +13,10 @@ the amount instead of adding to it. When electing for a further Atom, a wallet s
 amount to the current amount plus the new Atom's need, not set the new need alone. Two Atoms that
 each need 113 SIN require an amount of 226, and an absolute 113 leaves the second release on the
 stablecoin fee after the first collects. Revoking the amount stops SIN debits for every elected
-Atom that shares it. On Solana, the SDK `SinFeeAllowance` option builds the sum with
-`additionalAllowance`; see the
+Atom that shares it. On EVM, the SDK's `prepare.sinFeeApproval` accepts only `{ increaseBy }` or
+`{ revoke: true }` and refuses a generic approval of the SettlementEngine; see the
+[EVM SDK reference](sdk/api-reference.md#atp-250-candidate-seller-paid-sin). On Solana, the SDK
+`SinFeeAllowance` option builds the sum with `additionalAllowance`; see the
 [Solana SDK reference](sdk-solana/api-reference.md#atp-250-candidate-seller-paid-sin).
 
 Show the maximum SIN debit, quote expiry and the stablecoin fallback before election. Successful
