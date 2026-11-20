@@ -15,7 +15,11 @@ authorization, arithmetic and fallback. Reproduce candidate ABI or IDL, hash vec
 compiler artifacts. Verify per-token accounting and atomic rollback with live and expired rates,
 revoked or inadequate funding, saturated arithmetic, concurrent release and claim attempts, and
 every dispute route on both implementations. Verify exact candidate deployment and roles before
-recording token or publisher readiness.
+recording token or publisher readiness. That readback includes verifying that the exact deployed SIN
+token or mint transfers exactly the requested amount and is not pausable, freezable, subject to
+blacklisting, fee-on-transfer, rebasing or hooked, as Section 10.2.1 of the
+[specification](ATP_PROTOCOL_SPECIFICATION.md) requires. The EVM registry does not verify the token
+implementation on chain.
 
 ### Local verification, 19 November 2026
 
@@ -192,6 +196,17 @@ finding dispositions and no confirmed exploitable finding (Section 5.5). The 6 N
 bug hunt (Section 5.7) confirmed one Medium and two Low findings with passing PoCs; the Medium
 finding BH-01 is unresolved, so this gate's own rule is not met. An independent frozen-scope
 security campaign also remains outstanding.
+
+*Note, 20 November 2026.* The
+[BH-01/02/03 closure record](../audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md) of
+11 November (see also the [SDK pin sync](sdk/pin-sync-2026-11-11.md)) records BH-01 as remediated
+in implementation source at `ba2491a`, where admission binds `assetId` to
+`assetIdFor(rootSeller, objectRef)`, with four regression tests that passed in CI run 43061521006.
+Its 12 November addendum records the branch carrying those tests as merged to `main`. This is
+internal remediation, not independent assurance. The record did not re-run the original proofs of
+concept against the fixed source, is bound to the source it names rather than the 2.5.0 candidate,
+and is not a gate decision. G4 stays `OPEN` pending the independent frozen-scope campaign and the
+2.5.0 re-review.
 
 The [v2.2 fund-exit review](../../ATP-pre24/audit/ATP_V22_FUND_LOCK_AUDIT_2026-09-13.md) is the historical
 baseline. v2.4 implements FL-02 exact settlement callers, FL-03 fee claims, and FL-04 two-stage
@@ -534,6 +549,10 @@ Gate labels after this section: G0 OPEN; G1 OPEN; G2/G3 LOCAL_PASS; **G4 OPEN** 
 G5 BLOCKED; G6 OPEN; G7/G8/G9 BLOCKED. The verdict remains
 `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`; local checks now pass only for G2/G3.
 Fixing BH-01..03 is a semantic source change and will reopen every affected downstream gate.
+
+*Note, 20 November 2026.* BH-01 is no longer unresolved in source: see the dated note under G4 and
+the [closure record](../audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md). That record
+is internal remediation only, so the G4 label above is unchanged.
 
 ## 6. Promotion rule
 
