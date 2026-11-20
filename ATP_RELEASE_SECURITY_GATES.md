@@ -1,11 +1,87 @@
-# ATP v2.4 Release, Security and Migration Gates
+# ATP Release, Security and Migration Gates
+
+## ATP 2.5.0 candidate disposition
+
+**Current candidate verdict:** `PRODUCTION_PROMOTION_BLOCKED`.
+
+Seller-funded SIN in ordinary USDT/USDC release changes settlement, custody and fee claims.
+Prior ATP 2.4.0 results below remain bound to their original source and deployment. They cannot
+close a gate for ATP 2.5.0, including when a platform preserves its signed payload format.
+G0–G4 and G6 are open for the 2.5.0 candidate. G5 and G7–G9 remain blocked pending the
+candidate's formal linkage, deployment and operational evidence, and independent review.
+
+Freeze the exact normative rules, publisher permissions, token addresses or mints, seller
+authorization, arithmetic and fallback. Reproduce candidate ABI or IDL, hash vectors, build and
+compiler artifacts. Verify per-token accounting and atomic rollback with live and expired rates,
+revoked or inadequate funding, saturated arithmetic, concurrent release and claim attempts, and
+every dispute route on both implementations. Verify exact candidate deployment and roles before
+recording token or publisher readiness. That readback includes verifying that the exact deployed SIN
+token or mint transfers exactly the requested amount and is not pausable, freezable, subject to
+blacklisting, fee-on-transfer, rebasing or hooked, as Section 10.2.1 of the
+[specification](ATP_PROTOCOL_SPECIFICATION.md) requires. The EVM registry does not verify the token
+implementation on chain.
+
+### Local verification, 19 November 2026
+
+| Candidate | Executed checks |
+| --- | --- |
+| [EVM source and SDK](https://github.com/Archiver-KA/ATP-Protocol/tree/3e2a4345e5d62457365dc356649f4d9360606c21) | Solidity 0.8.24 production build and size check. The 42 focused settlement tests passed with default and CI settings. All 84 SDK unit tests, 16 Anvil integration tests and 24 Python metadata tests passed. |
+| [Solana source and SDK](https://github.com/Archiver-KA/ATP-Protocol-Solana/tree/a9a4c3011d53c20e2276af9f39cf768f8a7b4ead) | Rust workspace recorded 72 passes and 3 ignored tests. The compiled SBF bank runs recorded 23 passes, including all three SIN settlement tests. SDK verification recorded 222 passes. The main SDK suite executed 15 flows and 71 transactions against a fresh local Agave 3.0.14 validator. Six separate award and ledger-reorg stage tests were skipped in this run. |
+
+The local Solana program built with the pinned toolchain has SHA-256
+`523dc5659646086ea2c6f78bf2fc0256462c9a2048929d5b669b2cde4c7185bf`.
+*Superseded pending CI for the review-round source: see the review-round local verification below.*
+The pinned Agave 4.4.1 validator requires a host permitting `io_uring_setup`.
+Both named GitHub Actions runs ended with `startup_failure` before any job was created.
+The GitHub runner and pinned-validator RPC checks remain open.
+See the [EVM workflow run](https://github.com/Archiver-KA/ATP-Protocol/actions/runs/44589763946)
+and [Solana workflow run](https://github.com/Archiver-KA/ATP-Protocol-Solana/actions/runs/44589807463).
+
+### Review-round local verification, 20 November 2026
+
+This subsection records local runs on a Windows workstation after the 20 November review.
+They are not CI runs. It is dated and bounded so that it can be amended without rewriting the
+19 November record above. It changes no gate status and not the `PRODUCTION_PROMOTION_BLOCKED`
+verdict.
+
+| Candidate | Local run, not CI |
+| --- | --- |
+| EVM ATP-Protocol, local `9afda3a` | The 13 review-round commits after the PR head `3e2a434` are local and not published at the time of writing. `forge test` passed 418 tests in each of the default and `ci` profiles. SDK unit tests passed 106, Anvil integration tests 18, replay 8 of 8 and Python metadata tests 24 of 24. Runtime sizes are unchanged: AtomCore 24,480 B, EscrowVault 9,348 B, SettlementEngine 9,149 B and SettlementFeePolicy 4,238 B. Local Foundry is 1.5.1 while CI pins 1.7.1. The review coordinator, an automated agent and not a release approver, repeated every step of the SDK workflow on an LF checkout of `9afda3a` with the same results, including `forge build --sizes`, `forge fmt --check` and the provenance check that `424a97e` reproduces all 293 pinned sources. On Windows the replay, integration, package and Python comparison steps ran through a local preload that only redirects the `npm`, `python3`, `vitest` and directory-link calls; no test source was changed. The committed `.prettierrc.json` fails `prettier --check` when the shell passes dotfiles to the `*.json` pattern, which the Linux CI shell does not. |
+| Solana ATP-Protocol-Solana, local `2b8605a` | The PR head is `a9a4c30`. `cargo test --workspace --locked` in native mode passed 77 tests with 0 failed and 3 ignored. SDK tests passed 227 with 21 skipped. The format check and IDL check passed. The review coordinator repeated these four checks on `2b8605a` with the same results. **Not run:** every SBF suite and the validator runtime suite, because this workstation has no SBF toolchain or validator. |
+| MCP server, branch `chore/atp-2.5-fail-closed` at `4fce09e` | 1,076 tests passed, type check and schema check clean, repeated by the review coordinator. The server stays pinned to ATP 2.4.0 and fails closed on a 2.5.0 AtomCore. |
+
+The program SHA-256 quoted above (`523dc565...c7185bf`) predates the review-round program
+changes: the new `close_sin_fee` instruction, new error codes and `FeeResult::Overflow`. It is
+superseded pending CI and is not evidence for `2b8605a`.
+
+Every workflow run on the 2.5 branches since 19 November ended in `startup_failure` with no
+jobs. There is therefore no CI evidence for any review-round commit. `evidence/package-check.json`
+and the EVM replay manifest and logs in the implementation repositories are stale until CI runs.
+
+Review-round findings and dispositions:
+
+| Platform | Finding | Disposition |
+| --- | --- | --- |
+| EVM | SIN collection ran as a side effect of a branch condition. | Made an explicit settlement step; runtime behaviour unchanged. |
+| EVM | A failing SIN transfer could contradict the requirement to release without Seller participation. | Kept as a rollback, with a canonical-SIN constraint and deployment verification (specification Section 10.2.1). |
+| EVM | Reported off-by-ceiling error in the overflow guard. | Exact bound proven by a boundary test; the claim was refuted and the guard is unchanged. |
+| EVM | A further SIN approval could overwrite the shared allowance. | Fixed in the SDK: increase-or-revoke only, with a recorded basis. The SDK cannot stop a direct token call. |
+| EVM | Deployment records did not bind the engine, fee policy and SIN token. | Added `engineFeePolicy` and `sinBinding` checks to deployment verification. |
+| Solana | The Atom serialization bound below the election flag was unasserted. | Added an `InitSpace` assertion. |
+| Solana | Conversion overflow was reported as an exceeded cap. | Added settlement result code 5, `Overflow`. |
+| Solana | SIN settlement instructions were selected implicitly. | Replaced with an explicit settlement name map. |
+| Solana | Election and vault rent could not be recovered. | Added the `close_sin_fee` lifecycle. |
+| Solana | Close rejections shared a generic error. | Added distinct error codes `NotFinalized` and `SinFeeUnpaid`. |
+| Solana | The SDK approval replaced the shared SPL delegated amount. | Fixed in the SDK with `SinFeeAllowance`. |
+
+## Retained ATP v2.4 baseline
 
 **Protocol:** `2.4.0`  
 **EIP-712 domain version:** `2.4.0`  
 **Document role:** sole live authority for migration disposition, evidence labels, gate status and
 production promotion  
-**Current verdict:** `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`  
-**Documentation reconciliation:** 2026-11-06; evidence through the 2026-11-06 formal continuation and internal bug hunt. Sections 5.6 and 5.7 control the current evidence disposition; this edit is not a promotion approval.
+**Recorded ATP 2.4.0 verdict:** `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`\
+**Documentation reconciliation:** 2026-11-06; evidence through the 2026-11-06 formal continuation and internal bug hunt. Sections 5.6 and 5.7 describe the evidence disposition at that cutoff; this edit is not a promotion approval.
 
 **Fund-exit baseline:** the 2026-09-13 review records historical contract-root admission and
 operational freeze risks. v2.4 adds independent committee awards; passing executable checks does
@@ -158,6 +234,17 @@ finding dispositions and no confirmed exploitable finding (Section 5.5). The 6 N
 bug hunt (Section 5.7) confirmed one Medium and two Low findings with passing PoCs; the Medium
 finding BH-01 is unresolved, so this gate's own rule is not met. An independent frozen-scope
 security campaign also remains outstanding.
+
+*Note, 20 November 2026.* The
+[BH-01/02/03 closure record](../audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md) of
+11 November (see also the [SDK pin sync](sdk/pin-sync-2026-11-11.md)) records BH-01 as remediated
+in implementation source at `ba2491a`, where admission binds `assetId` to
+`assetIdFor(rootSeller, objectRef)`, with four regression tests that passed in CI run 43061521006.
+Its 12 November addendum records the branch carrying those tests as merged to `main`. This is
+internal remediation, not independent assurance. The record did not re-run the original proofs of
+concept against the fixed source, is bound to the source it names rather than the 2.5.0 candidate,
+and is not a gate decision. G4 stays `OPEN` pending the independent frozen-scope campaign and the
+2.5.0 re-review.
 
 The [v2.2 fund-exit review](../../ATP-pre24/audit/ATP_V22_FUND_LOCK_AUDIT_2026-09-13.md) is the historical
 baseline. v2.4 implements FL-02 exact settlement callers, FL-03 fee claims, and FL-04 two-stage
@@ -500,6 +587,10 @@ Gate labels after this section: G0 OPEN; G1 OPEN; G2/G3 LOCAL_PASS; **G4 OPEN** 
 G5 BLOCKED; G6 OPEN; G7/G8/G9 BLOCKED. The verdict remains
 `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`; local checks now pass only for G2/G3.
 Fixing BH-01..03 is a semantic source change and will reopen every affected downstream gate.
+
+*Note, 20 November 2026.* BH-01 is no longer unresolved in source: see the dated note under G4 and
+the [closure record](../audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md). That record
+is internal remediation only, so the G4 label above is unchanged.
 
 ## 6. Promotion rule
 

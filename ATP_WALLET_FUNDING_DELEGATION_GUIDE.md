@@ -1,6 +1,34 @@
+## ATP 2.5.0 candidate integration
+
+For eligible USDT/USDC sales, use the normal Buyer-funded escrow for the full gross amount.
+The Seller root may separately choose SIN for the ordinary fee by setting an Atom-specific cap
+and expiry. On EVM, the Seller also authorizes the snapshotted SettlementEngine to pull SIN. On
+Solana, the Seller chooses a SIN source account and approves the canonical per-Seller debit delegate
+as a separate SPL action. The source and cap are enforced separately for each Atom.
+Neither step prefunds SIN. Commercial delegation does not grant the right to opt in.
+
+The EVM token allowance or Solana SPL delegated amount is one amount shared by all of the Seller's
+elected Atoms, and it is separate from each Atom's cap. ERC-20 `approve` and SPL `Approve` replace
+the amount instead of adding to it. When electing for a further Atom, a wallet should raise the
+amount to the current amount plus the new Atom's need, not set the new need alone. Two Atoms that
+each need 113 SIN require an amount of 226, and an absolute 113 leaves the second release on the
+stablecoin fee after the first collects. Revoking the amount stops SIN debits for every elected
+Atom that shares it. On EVM, the SDK's `prepare.sinFeeApproval` accepts only `{ increaseBy }` or
+`{ revoke: true }` and refuses a generic approval of the SettlementEngine; see the
+[EVM SDK reference](sdk/api-reference.md#atp-250-candidate-seller-paid-sin). On Solana, the SDK
+`SinFeeAllowance` option builds the sum with `additionalAllowance`; see the
+[Solana SDK reference](sdk-solana/api-reference.md#atp-250-candidate-seller-paid-sin).
+
+Show the maximum SIN debit, quote expiry and the stablecoin fallback before election. Successful
+SIN collection leaves the Seller's entire stablecoin escrow intact and funds the company and
+ecosystem SIN claims. Otherwise eligible ordinary release, including timeout, proceeds with the
+250 BPS stablecoin fee. A disputed release charges its dispute fee in the escrow token.
+Reconcile the actual fee token and amounts from the committed settlement and subsequent claim
+payments. See the [candidate integration summary](ATP_V25_STABLECOIN_SIN_FEE_CANDIDATE.md).
+
 ## ATP 2.4 integration reconciliation
 
-This non-normative addendum controls current integration interpretation. The retained v2.2 guide below is a historical integration baseline. Its v2.2 typed-data instructions and description of disputed settlement are not sufficient for an ATP 2.4 client. The original guide remains intact for traceability.
+This non-normative addendum describes ATP 2.4 integration. The retained v2.2 guide below is a historical integration baseline. Its v2.2 typed-data instructions and description of disputed settlement are not sufficient for an ATP 2.4 client. The original guide remains intact for traceability.
 
 Current protocol and EIP-712 domain version is **2.4.0**. Regenerate exact ABI, intent/policy structures, authority and case commitments, typehashes and signing payloads from the normative specification and bind them to the exact accepted deployment. Changing a version string or substituting an address in the older payload does not establish compatibility.
 
@@ -264,7 +292,7 @@ There is no delegation action bit for dispute opening, filing, attestation, or c
 revision, or completion session cannot acquire any of those powers. Consensus settlement is also
 unavailable while the Atom is still `ACTIVE`; the exact disputed procedure and 2-of-3 routes are
 defined only in the
-[`canonical stage machine`](ATP_PROTOCOL_STAGE_MACHINE.md#6-dispute-procedure-procedural-escalation-not-custody-transfer).
+[`canonical stage machine`](ATP_PROTOCOL_STAGE_MACHINE.md#6-two-live-dispute-phases).
 
 Adding delegated dispute authority would change the protocol authority model and requires a new
 reviewed protocol version. It must not be simulated as an application “preset.”
