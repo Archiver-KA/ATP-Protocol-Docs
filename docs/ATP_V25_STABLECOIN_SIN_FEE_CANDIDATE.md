@@ -28,7 +28,11 @@ fee into equal integer halves, giving any remainder to the ecosystem. The
 claims may be paid by anyone to the treasuries fixed by the Atom's fee snapshot.
 An unusable quote or election, a cap breach, or insufficient SIN balance
 or spending authority triggers the stablecoin fee with zero SIN debit.
-A custody transfer or exact-delta failure rolls back the settlement.
+A custody transfer or exact-delta failure rolls back the settlement. With a
+usable election and rate, a `sellerGross` of 66 base units or less yields a
+zero discounted fee and settles with no fee in either token, whereas the
+stablecoin path would charge 1 base unit from 40 through 66. A zero cap is
+sufficient for that case.
 
 For example, a Buyer escrows 100 USDC. At a published price of 2 SIN per
 USDC, the 1.50 USDC fee converts to 3 SIN. A successful ordinary release

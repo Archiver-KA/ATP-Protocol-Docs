@@ -1032,28 +1032,75 @@ sinCompanyFee       = floor(sinFee / 2)
 sinEcosystemFee     = sinFee - sinCompanyFee
 ```
 
-The calculation uses base units and MUST preserve the specified rounding order. The computed SIN
-fee MUST fit the supported amount type and MUST NOT exceed the elected cap. A zero SIN fee creates
-no claims. If SIN collection succeeds, the Seller receives the entire stablecoin escrow, the
-escrow fee legs are zero, and the exact SIN debit equals the two funded SIN claim legs. Claim
-recipients are the company and ecosystem treasuries from the Atom's fee snapshot. The claims are
-permissionlessly payable and subject to the same accounting, fixed-recipient and retirement rules
-as escrow fee claims. A funded claim is an obligation until the treasury successfully receives
+The calculation uses base units and MUST preserve the specified rounding order. The computed SIN fee
+MUST fit the supported amount type and MUST NOT exceed the elected cap. A zero SIN fee creates no
+claims. With a usable election and rate, a `sellerGross` of 66 base units or less yields a zero
+discounted fee, so the release settles with no fee in either token. The stablecoin path would have
+charged 1 base unit for a `sellerGross` from 40 through 66. This is accepted behavior, and a zero
+cap is sufficient to reach it. If SIN collection succeeds, the Seller receives the entire stablecoin
+escrow, the escrow fee legs are zero, and the exact SIN debit equals the two funded SIN claim legs.
+Claim recipients are the company and ecosystem treasuries from the Atom's fee snapshot. The claims
+are permissionlessly payable and subject to the same accounting, fixed-recipient and retirement
+rules as escrow fee claims. A funded claim is an obligation until the treasury successfully receives
 payment.
 
-With no election, use the ordinary 250 BPS stablecoin fee. An expired election or quote, unusable
-rate, arithmetic overflow, exceeded cap, or insufficient SIN balance or spending authority
-MUST fall back to the ordinary 250 BPS stablecoin fee. This applies to ordinary timeout release
+With no election, use the ordinary 250 BPS stablecoin fee. This applies to ordinary timeout release
 as well as confirmation. An implementation may require the caller to supply the elected account
 bindings to evaluate either branch, but MUST allow an ordinary release with stale or unavailable
 Seller SIN funds and without renewed Seller participation. On Solana, once an Active Atom reaches
 its challenge deadline, the Seller MUST NOT create or replace the SIN election. Disabling it or
-revoking the SPL allowance remains possible. A keeper who already supplied the bound accounts
-MUST be able to complete the timeout with the stablecoin fee after either revocation. EVM settlement obtains the election and token from
-storage and needs no extra caller-supplied accounts. The fallback MUST leave zero SIN
-debit and zero SIN fee claims. A custody transfer or exact-delta check that fails after a branch
-is selected MUST roll back that settlement. Successful settlement commits party payouts, fee
-accounting, asset disposition and terminal effects atomically.
+revoking the SPL allowance remains possible. A keeper who already supplied the bound accounts MUST
+be able to complete the timeout with the stablecoin fee after either revocation. EVM settlement
+obtains the election and token from storage and needs no extra caller-supplied accounts.
+
+Settlement classifies a SIN failure as fallback or rollback.
+
+- **Fallback class.** A condition that settlement evaluates before any SIN debit MUST select the
+  ordinary 250 BPS stablecoin fee with zero SIN debit and zero SIN fee claims. The conditions are:
+  no election; an expired election; an expired, absent or unusable rate; arithmetic overflow or a
+  conversion that the supported amount type cannot represent; an exceeded cap; insufficient Seller
+  SIN balance or spending authority; and, where the platform can observe it before the debit, a
+  Seller source account that is not in a spendable state. On Solana, before the debit the program
+  treats a source account that is absent, not an SPL Token account, uninitialized or frozen, a
+  native account, owned by another party, of another mint, not delegated to the canonical fee
+  delegate, or funded or delegated below the fee as unavailable funding. It does the same for a
+  SIN fee vault that is not initialized or cannot hold the added amount.
+- **Rollback class.** Once the SIN branch is selected, a failing custody transfer or exact-delta
+  check MUST roll back the whole settlement. An implementation MUST NOT convert such a failure
+  into the stablecoin branch within the same settlement. Successful settlement commits party
+  payouts, fee accounting, asset disposition and terminal effects atomically.
+
+The configured SIN asset MUST transfer exactly the requested amount. It MUST NOT be pausable,
+freezable, subject to blacklisting, fee-on-transfer or rebasing, or carry transfer hooks. An
+operator MUST verify this for the exact deployed token or mint before recording token or publisher
+readiness for the deployment, as part of the readback in gate G7 of the
+[release gates](ATP_RELEASE_SECURITY_GATES.md). Under this constraint no condition outside the
+fallback class can make the SIN transfer fail or deliver a different amount, so the requirement
+that an ordinary release MUST proceed without renewed Seller participation is met by the
+fallback class.
+
+Informative. Solana `initialize` accepts only a legacy SPL Token mint with positive supply and
+with neither mint authority nor freeze authority, which excludes freezing, further minting and
+Token-2022 transfer hooks. On EVM the canonical SIN is the fixed-supply ERC-20 in
+`src/token/SIN.sol`, and the fee policy holds its address as an immutable. The on-chain
+registry does not itself verify the token implementation, so EVM conformance with the preceding
+paragraph is a deployment-verification obligation. For an EVM deployment whose SIN asset violates
+it, an affected Atom remains releasable without the Seller once its election expires, once the
+pair's published rate expires, or once governance removes the pair's rate publisher, because each
+causes the fallback class before any SIN transfer. The Seller can also revoke the election with
+`setSinFeeElection(atomId, 0, 0)` until the Atom is settled, disputed or finalized.
+
+On Solana, the Seller pays the rent for each Atom's election and SIN fee vault. Once the Atom is
+Finalized by any route and both SIN claim legs are paid, the Seller root MAY close them with
+`close_sin_fee`. The instruction MUST fail with `NotFinalized` unless the Atom is Finalized, even
+after the election was disabled, and with `SinFeeUnpaid` while a SIN claim leg is unpaid. It
+transfers any residual vault balance to a SIN account owned by the Seller, closes the vault and the
+election to the Seller, and clears the Atom's election marker. A closed election cannot be
+recreated, because `elect_sin_fee` rejects a Finalized Atom. Closing holds no escrow and creates or
+releases no claim, and it changes no fee claim counter, because each paid leg was already counted
+down by `claim_sin_fee`. The settlement `SinFeeSettled` result code `5`, `Overflow`, records a
+converted SIN fee that does not fit `u64`. It is distinct from code `3`, `CapExceeded`, and both
+select the stablecoin fee.
 
 Cancellation and expiry MUST create no fee claims. Disputed routes MUST calculate the existing
 500/1,500 BPS dispute fee in the escrow token, including a disputed decision with a RELEASE outcome.
