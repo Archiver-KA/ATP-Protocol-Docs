@@ -30,7 +30,7 @@ implementation on chain.
 
 The local Solana program built with the pinned toolchain has SHA-256
 `523dc5659646086ea2c6f78bf2fc0256462c9a2048929d5b669b2cde4c7185bf`.
-*Superseded pending CI for the review-round source: see the review-round local verification below.*
+*Superseded for the review-round source by `be29bb455648d411a76be373c8c01f1aa8ec982cfabe505bd0f237ba9b133d50`: see the mirror CI verification below.*
 The pinned Agave 4.4.1 validator requires a host permitting `io_uring_setup`.
 Both named GitHub Actions runs ended with `startup_failure` before any job was created.
 The GitHub runner and pinned-validator RPC checks remain open.
@@ -52,11 +52,11 @@ verdict.
 
 The program SHA-256 quoted above (`523dc565...c7185bf`) predates the review-round program
 changes: the new `close_sin_fee` instruction, new error codes and `FeeResult::Overflow`. It is
-superseded pending CI and is not evidence for `2b8605a`.
+not evidence for `2b8605a`. The mirror CI verification below records the program built from `2b8605a`.
 
 Every workflow run on the 2.5 branches since 19 November ended in `startup_failure` with no
-jobs. There is therefore no CI evidence for any review-round commit. `evidence/package-check.json`
-and the EVM replay manifest and logs in the implementation repositories are stale until CI runs.
+jobs. The canonical repositories therefore hold no CI evidence for any review-round commit; the mirror runs below are the only CI evidence. `evidence/package-check.json`
+and the EVM replay manifest and logs committed in the implementation repositories are still the earlier files, because CI does not write back to a repository.
 
 Review-round findings and dispositions:
 
@@ -73,6 +73,50 @@ Review-round findings and dispositions:
 | Solana | Election and vault rent could not be recovered. | Added the `close_sin_fee` lifecycle. |
 | Solana | Close rejections shared a generic error. | Added distinct error codes `NotFinalized` and `SinFeeUnpaid`. |
 | Solana | The SDK approval replaced the shared SPL delegated amount. | Fixed in the SDK with `SinFeeAllowance`. |
+
+### Mirror CI verification, 20 November 2026
+
+GitHub Actions did not start in the canonical repositories, so the same commits were pushed to
+private mirror repositories under the `alphamatrix011-eng` account and the unchanged workflows
+were run there. The commit identifiers are the ones recorded above. The run links resolve only
+for accounts with access to the mirrors. This record changes no gate status and not the
+`PRODUCTION_PROMOTION_BLOCKED` verdict: it is evidence from a mirror, the pull requests in the
+canonical repositories are unchanged, and Gates G7 and G9 are untouched.
+
+| Candidate | Commit | Workflow run | Result |
+| --- | --- | --- | --- |
+| EVM, `feat/optional-sin-sale-fee` | `9afda3a` | [44754973779](https://github.com/alphamatrix011-eng/ATP-Protocol/actions/runs/44754973779) | Success |
+| EVM, `main` baseline | `ac22f16` | [44754979835](https://github.com/alphamatrix011-eng/ATP-Protocol/actions/runs/44754979835) | Success |
+| Solana, `feat/optional-sin-sale-fee` | `2b8605a` | [44754615564](https://github.com/alphamatrix011-eng/ATP-Protocol-Solana/actions/runs/44754615564) | Success |
+| Solana, `main` baseline | `fdba698` | [44754616795](https://github.com/alphamatrix011-eng/ATP-Protocol-Solana/actions/runs/44754616795) | Success |
+| MCP server, `chore/atp-2.5-fail-closed` | `4fce09e` | [44754896646](https://github.com/alphamatrix011-eng/ATP-MCP-Server/actions/runs/44754896646) | Success |
+| MCP server, `main` baseline | `0942d85` | [44754630917](https://github.com/alphamatrix011-eng/ATP-MCP-Server/actions/runs/44754630917) | Success |
+
+EVM run for `9afda3a`, Foundry 1.7.1: the pinned build, `forge fmt --check`, `npm run verify`
+with 106 unit tests, replay C0 to C7, 18 Anvil integration tests, the package check, the `ci`
+profile `forge test` with 418 passed and 0 failed, and the Python metadata regression all passed.
+Runtime sizes equal the local build: AtomCore 24,480 B, EscrowVault 9,348 B, SettlementEngine
+9,149 B, SettlementFeePolicy 4,238 B and SIN 3,621 B. The provenance source-commit check was
+skipped in this run because the workflow checkout is shallow; it has run only locally.
+
+Solana run for `2b8605a`, Rust 1.99.1 and platform-tools v1.57:
+
+- **Program artifact.** `atp_solana.so` has SHA-256
+  `be29bb455648d411a76be373c8c01f1aa8ec982cfabe505bd0f237ba9b133d50`. The audit test controller
+  `atp_audit_controller.so` has SHA-256
+  `49480ad32469f5e0fa1a10c5e3040d0fd9a0910622d53bea22b8973d77da9a9d`.
+- **SBF job.** Custody and delegation, the seller-paid SIN fee suite with 8 of 8 tests, the
+  upgradeable-loader bootstrap and the six audit campaigns passed against the SBF program.
+- **Host job.** `cargo fmt --check`, `cargo test --workspace --locked` with 77 passed and 3
+  ignored, `cargo clippy` and the IDL export check passed.
+- **SDK job.** `npm run verify` passed with 227 tests and 21 skipped, and the package check passed.
+- **SDK runtime job.** Against a `solana-test-validator` loading the built program, the SDK suite
+  passed 15 tests over RPC, the `finalize_award` stage after a clock warp passed, and the reorg
+  stage passed.
+
+Open after this run: the validator suite has no case for `closeSinFee` or for an
+`additionalAllowance` approval, which are covered only by the program tests and the SDK tests that
+need no validator.
 
 ## Retained ATP v2.4 baseline
 
