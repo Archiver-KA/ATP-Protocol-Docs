@@ -2,6 +2,11 @@
 
 ## Current document scope and authority
 
+The [ATP 2.5.0 seller-paid SIN fee candidate](ATP_V25_STABLECOIN_SIN_FEE_CANDIDATE.md)
+provides the integration summary. The normative specification below defines the
+2.5.0 implementation candidate. Existing 2.4.0 deployments retain their original
+settlement rules and evidence cutoffs.
+
 Complete document-family routing: the numbered v1.0.0 architecture/security documents, their native/DOCX copies, and all dated formal, audit and deployment reports retain their original versions and evidence cutoffs. They are historical references, not competing ATP 2.4 specifications. The synchronization register identifies every reviewed document by Drive ID.
 
 All versioned website content-spec, page-copy, legal-copy, QA and replacement-manifest artifacts in SINERA and SINERA-DOC are retained design/publication candidates. The seven implemented public routes remain /, /protocol, /tokenomics, /roadmap, /blog, /about and /whitepaper. Existing baseline and legal publication decisions remain OPEN; no historical candidate gains acceptance through this index.
@@ -31,10 +36,10 @@ See the [cross-corpus synchronization register](https://drive.google.com/file/d/
 
 
 
-**Protocol line:** ATP `2.4.0`  
+**Protocol line:** ATP `2.5.0` candidate\
 **Status:** canonical documentation index  
 **Last normalized:** 20 August 2026  
-**Current revision:** 18 September 2026 (ATP `2.4.0`, approved R-A independent-award candidate; fresh default local checks recorded in the release gates)
+**Retained baseline revision:** 18 September 2026 (ATP `2.4.0`, approved R-A independent-award candidate; dated checks recorded in the release gates)
 
 This file defines which document owns each kind of statement. It exists to prevent two documents
 from acting as competing sources of truth.

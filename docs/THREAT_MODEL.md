@@ -1,6 +1,6 @@
 # ATP threat model
 
-Status: implementation-stage threat model for protocol `2.4.0` / EIP-712 version `2.4.0`.
+Status: implementation-stage threat model for protocol `2.5.0` / EIP-712 wire version `2.4.0`.
 This document does not assert production readiness, formal correctness or independent audit
 approval. Normative semantics are defined only by
 [`ATP_PROTOCOL_SPECIFICATION.md`](ATP_PROTOCOL_SPECIFICATION.md); the source-linked implementation
@@ -14,6 +14,19 @@ Security, formal, deployment, fork and soak evidence predating the v2.4 changes 
 historical and does not validate this model. The original v2.1 rewrite boundary remains in
 [`formal/atp-candidate/STAGE_MACHINE_V2_SUPERSESSION.md`](../formal/atp-candidate/STAGE_MACHINE_V2_SUPERSESSION.md).
 
+## ATP 2.5.0 Seller-funded SIN
+
+| Threat | Control | Residual risk |
+| --- | --- | --- |
+| Compromised publisher or manipulated quote overcharges a Seller | Governance assigns the publisher to an exact reviewed pair. A positive, expiring ratio and the Seller's per-Atom SIN cap bound the debit. The Seller root can revoke or replace the election. | A publisher can choose a price within the cap or decline to publish. The cap is the Seller's maximum debit through the inclusive deadline. |
+| Relay, delegate or replay spends SIN from another Atom | Only the snapshotted Seller root may write a standing election. The protocol binds it to the Atom and enforces single finality. Solana additionally binds the source token account and the Seller's canonical debit delegate. | A shared allowance can serve multiple elected Atoms. Earlier settlements can exhaust it and make later releases fall back to stablecoin. |
+| SIN unavailability blocks ordinary release | The program checks the election, price, cap and spending power before debiting SIN. An unavailable or over-cap payment takes the 250 BPS stablecoin path. Solana prevents new or replacement elections once the Active challenge deadline is reached. Keepers can pass that source even after its token account closes. | After a payment branch is selected, a failed custody transfer or an inexact balance change rolls back the entire release. |
+| SIN or stablecoin liabilities are mixed | Stablecoin payout and fee deductions conserve the escrow. Any additional SIN is funded by an exact debit and accounted against independent fixed-recipient claims. | SIN collection evidence proves funding of the claim. Treasury receipt requires a subsequent successful claim payment. |
+| A disputed RELEASE charges an ordinary SIN fee | Settlement gates the optional SIN branch on Core's ordinary completion route rather than the outcome name. | Clients must read the committed route and actual fee token for reconciliation. |
+| A non-canonical SIN asset stalls an elected Atom | The configured SIN asset MUST transfer exactly the requested amount and MUST NOT be pausable, freezable, blacklisting, fee-on-transfer, rebasing or hooked (Section 10.2.1). Solana `initialize` accepts only a legacy SPL Token mint with positive supply and no mint or freeze authority. The deployment's SIN token or mint is verified before token or publisher readiness is recorded. | A SIN asset that violates the constraint can fail the custody transfer after the SIN branch is selected and roll back the release. EVM does not verify the token implementation on chain. An affected EVM Atom becomes releasable without the Seller when its election or the pair's rate expires or governance removes the pair's rate publisher, and the Seller can revoke until settlement, dispute or finality. |
+| Replacing a shared allowance causes an unintended stablecoin fallback | The ERC-20 allowance or SPL delegated amount is shared by all of a Seller's elected Atoms and is separate from each Atom's cap. Wallets and SDK callers raise it additively. The Solana SDK refuses an absolute amount below the current allowance or a different delegate unless `replace` is set. Insufficient allowance selects the fallback class, not a rollback. | `approve` and `Approve` replace the amount, so a caller that sets only the new Atom's need can leave another Atom without authority. That release pays the 250 BPS stablecoin fee instead of the discounted SIN fee, and the Seller loses the discount but no escrow. |
+| Closing a Solana SIN election strands escrow or claims | `close_sin_fee` is Seller-root only. It requires a Finalized Atom, so escrow is already settled, and both SIN claim legs paid, so no SIN liability or claim counter remains. It sweeps residual vault balance to a Seller-owned SIN account, and `elect_sin_fee` rejects a Finalized Atom, so the election cannot be recreated. | The close returns the election and vault rent to the Seller. Direct SIN transfers to the vault create no claim and are returned to the Seller at close. |
+
 ## Scope and assumptions
 
 In scope are `AtomCore`, intent/policy validation and receipt projection, `ArbitrationCaseManager`,
@@ -25,7 +38,7 @@ commercial-arbitration institutions, price discovery and fiat custody are extern
 The model assumes:
 
 - deployed bytecode, constructor arguments and role history will be independently matched to a
-  frozen, reviewed v2.4 manifest;
+  frozen, reviewed manifest for the exact candidate;
 - SIN and every admitted settlement token are reviewed before use; issuer pause, blacklist,
   seizure and upgrade powers remain external liveness/custody risks;
 - Buyer and Seller roots protect their EOA/ERC-1271 authority according to their own security

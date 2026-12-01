@@ -1,5 +1,8 @@
 # ATP TypeScript SDK
 
+For the ATP 2.5.0 candidate, see [seller-paid SIN in the API reference](api-reference.md#atp-250-candidate-seller-paid-sin).
+The dated pins and verification below describe the ATP 2.4.0 SDK.
+
 > **Update, 11 November 2026.** The SDK now mirrors the BH-01/02/03 admission rules. See [pin sync 2026-11-11](pin-sync-2026-11-11.md) for the
 > move from `bc2891f`/`188cb3e` to `ba2491a`/`96103c0` (SDK branch commit `9a0c40e`, not
 > merged or published). The pins and text below describe the 6 November baseline and are
@@ -24,7 +27,7 @@ non-normative integration guidance.
 The [documentation authority index](../ATP_DOCUMENTATION_INDEX.md) determines
 authority. The [protocol specification](../ATP_PROTOCOL_SPECIFICATION.md) owns
 protocol semantics, and [release/security gates](../ATP_RELEASE_SECURITY_GATES.md)
-own the release verdict. That verdict remains
+own the release verdict. The ATP 2.4.0 record below was classified
 **LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED**. SDK commits, translated
 guides and passing SDK tests do not close protocol gates.
 

@@ -1,6 +1,6 @@
-# ATP v2.4 Protocol Stage Machine and Timing
+# ATP 2.5.0 Protocol Stage Machine and Timing
 
-**Implementation baseline:** ATP `2.4.0`
+**Implementation candidate:** ATP `2.5.0`
 
 **Document role:** derived, source-linked implementation map for review. Normative semantics live
 only in [`ATP_PROTOCOL_SPECIFICATION.md`](ATP_PROTOCOL_SPECIFICATION.md); a conflict is a release
@@ -11,11 +11,11 @@ award from the committee accepted in the config/policy. If this derived map, the
 specification, source or deployed bytecode diverge,
 release is blocked until they are reconciled; none silently overrides another.
 
-Its scope is the Registry-admissible v2.4 deployment graph. The retained
+Its scope is the Registry-admissible 2.5.0 deployment graph. The retained
 `1.0.0-DEPRECATED` `ResolutionManager` and `IResolutionManager` artifacts are historical only: the
-Registry version gate rejects them and the v2.4 deployment script does not use them.
+Registry version gate rejects them and the deployment script does not use them.
 
-The canonical version and EIP-712 version are both `2.4.0`
+The protocol version is `2.5.0` and the EIP-712 wire version is `2.4.0`
 ([`ATPConstants`](../src/libraries/ATPConstants.sol)). The five coarse Atom states, terminal
 outcomes, completion modes, acceptance modes, and the only two public dispute presets are defined in
 [`ATPTypes`](../src/types/ATPTypes.sol).
@@ -715,16 +715,36 @@ On finality, SettlementEngine:
 5. directs exact Buyer/Seller transfers and creates independent fee claims in the Vault; and
 6. settles the asset lock when one exists.
 
-Money conservation is:
+Escrow-token conservation is:
 
 ```text
 buyerOut + sellerOut + companyFee + ecosystemFee + heldDisputeFee = escrowAmount
 ```
 
-For ordinary non-dispute completion, Seller gross pays the existing SIN 150 BPS or stablecoin
-250 BPS fee, split as `companyFee = floor(totalFee / 2)` and the ecosystem remainder;
-`heldDisputeFee = 0`. Non-dispute cancellation/expiry charges no fee. Every dispute route has
-zero company/ecosystem fee and uses the formula in Section 7.3.
+An ordinary non-dispute completion uses the default 150 BPS for SIN escrow or 250 BPS for
+stablecoin escrow. A Seller-root election on an eligible USDT/USDC Atom can authorize a separate
+SIN debit. At confirmation or ordinary timeout, settlement evaluates the election cap and expiry,
+authorized pair rate and expiry, and available SIN and spending authority. Success transfers the
+full stablecoin escrow to the Seller, funds two SIN fee legs, and leaves the escrow fee legs zero.
+The separate SIN debit equals the two SIN claims; each amount is in SIN base units. An unusable
+election, quote or funding routes to the default stablecoin deduction. A custody or conservation
+failure rolls back settlement. Once the SIN branch is selected, such a failure is not converted to the
+stablecoin deduction in the same settlement. The protocol specification gives the exact calculation,
+rounding and the fallback and rollback classes.
+
+On EVM, the Seller elects on the snapshotted SettlementEngine, approves that Engine for SIN, and
+uses the same release entry points as other Atoms. The FeePolicy identifies the publisher and
+rate per stablecoin. On Solana, SPL approval goes to the Seller's canonical debit delegate PDA.
+Each election binds its own source, cap and expiry. An elected ordinary release supplies its canonical bound accounts
+to the dedicated completion or timeout instruction so the program can attempt or skip SIN
+collection. Its fallback can settle without a fresh Seller signature. On Solana, after the Atom is
+Finalized and both SIN claim legs are paid, the Seller root may call `close_sin_fee` to close the
+election and SIN vault and sweep any residual vault balance to its own SIN account. It is not a
+stage transition: it changes no Atom stage, escrow or claim counter, and a closed election cannot be
+recreated.
+
+Non-dispute cancellation and expiry charge no fee. A disputed release is still a dispute route.
+Every dispute route creates only an escrow-token dispute claim and uses the formula in Section 7.3.
 
 The Vault creates a fee liability and emits `FeeClaimCreated` for each nonzero fee kind. Anyone
 may later `claimFee(atomId, kind)` to its fixed recipient. Successful payment emits `FeeClaimPaid`

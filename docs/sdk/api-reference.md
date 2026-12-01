@@ -1,5 +1,59 @@
 # SDK API reference
 
+## ATP 2.5.0 candidate Seller-paid SIN
+
+The candidate uses protocol version 2.5.0 and EIP-712 wire version 2.4.0.
+Pin the verifying contracts and config for the exact deployment.
+
+| Bound method | Purpose |
+| --- | --- |
+| `read.sinFee(locator, options?)` | Read the Seller election, stablecoin rate and expiry, fee quote and ordinary fee claims at one verified observation. The rate's `publisher` is `undefined` when no publisher is appointed. Older deployments report the feature as unsupported. |
+| `prepare.sinFeeElection(locator, seller, maxSinFee, validUntil)` | Prepare the Seller root's capped Atom-specific election. Pass zero for both cap and deadline to clear it. |
+| `prepare.sinFeeApproval(locator, seller, change)` | Prepare the Seller's SIN approval of the snapshotted SettlementEngine after checking the Atom, policy token and engine. `change` is a `SinAllowanceChange`: `{ increaseBy: bigint }` or `{ revoke: true }`. |
+| `prepare.feeClaim(locator, kind, payer)` | Prepare a permissionless claim. The claim identifies the actual token, including SIN after a successful separate collection. |
+
+The Seller's SIN allowance for the SettlementEngine is one ERC-20 allowance shared by
+all of the Seller's Atoms on that engine. It is separate from each Atom's elected cap.
+`{ increaseBy }` adds to the allowance observed when the call is prepared and saturates
+at the maximum `uint256`. Only `{ revoke: true }` lowers it, to zero. Pass no absolute
+amount for a SIN approval: `prepare.approval` accepts only the pinned EscrowVault as
+spender and refuses the SettlementEngine with `UNSAFE_APPROVAL`.
+
+A prepared SIN approval records its basis in `PreparedCall.sinAllowance` (type
+`SinAllowanceBasis`: the observed allowance as `from`, and either `increaseBy` or
+`revoke`). `simulate` and `write` refuse an engine approval that does not follow from
+its basis, or that would lower the current allowance without `revoke`, with
+`UNSAFE_APPROVAL`. They refuse an increase whose starting allowance has changed since it
+was prepared with `ALLOWANCE_CHANGED`; prepare the approval again. The settlement of
+another elected Atom consumes the shared allowance, so `ALLOWANCE_CHANGED` is an
+expected, retryable outcome. Confirm each increase before preparing the next.
+
+The SDK cannot stop a Seller from calling the SIN token directly. The checks run at
+simulation, so the ordinary ERC-20 `approve` race between simulation and inclusion
+remains. The package also exports `SinAllowanceBasis`, `sinAllowanceTotal` (the total a
+basis sets) and `sinFeeApprovalCall` (builds the call from a basis).
+
+For a 2.5.0 deployment, `read.verify()` and `read.inspect()` accept protocol version
+2.4.0 or 2.5.0, and `read.verify()` returns the verified `protocolVersion`. The
+configuration id is hashed under the label of the reported version. A 2.5.0 record must
+pin `SettlementEngine`, `SettlementFeePolicy` and `SIN`, and two further checks apply.
+`engineFeePolicy` requires the pinned engine's immutable `feePolicy()` to equal the
+configured fee policy. `sinBinding` requires the configured policy's `sinToken()` to equal
+the pinned SIN; a read that reverts is a mismatch with nothing observed. `read.verify()`
+throws `DEPLOYMENT_MISMATCH` with `Engine fee policy mismatch` or `SIN binding mismatch`.
+It throws the first runtime mismatch, in record order, before reading any contract state.
+The deployment record is the root of trust: the SDK compares the SIN code with the pinned
+runtime hash, not with a canonical SIN template. Confirming that the pinned token is the
+canonical SIN asset is a deployment readback obligation, recorded in the
+[release gates](../ATP_RELEASE_SECURITY_GATES.md) and required by Section 10.2.1 of the
+[specification](../ATP_PROTOCOL_SPECIFICATION.md).
+
+Settlement uses the ordinary confirmation or timeout method. A preparation
+quote uses the rate at the observed block. Read the committed company's and
+ecosystem's claims to reconcile the actual token and amount, and reconcile
+treasury receipt from the later claim payment. The API details and verification
+records below refer to the ATP 2.4.0 SDK.
+
 > **Update, 11 November 2026.** New entries are listed under "Admission checks added at ba2491a" below. See [pin sync 2026-11-11](pin-sync-2026-11-11.md) for the
 > move from `bc2891f`/`188cb3e` to `ba2491a`/`96103c0` (SDK branch commit `9a0c40e`, not
 > merged or published). The pins and text below describe the 6 November baseline and are

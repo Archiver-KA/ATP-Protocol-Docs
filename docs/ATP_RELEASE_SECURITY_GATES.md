@@ -1,11 +1,101 @@
-# ATP v2.4 Release, Security and Migration Gates
+# ATP Release, Security and Migration Gates
+
+## ATP 2.5.0 candidate disposition
+
+**Current candidate verdict:** `PRODUCTION_PROMOTION_BLOCKED`.
+
+Seller-funded SIN in ordinary USDT/USDC release changes settlement, custody and fee claims.
+Prior ATP 2.4.0 results below remain bound to their original source and deployment. They cannot
+close a gate for ATP 2.5.0, including when a platform preserves its signed payload format.
+G0–G4 and G6 are open for the 2.5.0 candidate. G5 and G7–G9 remain blocked pending the
+candidate's formal linkage, deployment and operational evidence, and independent review.
+
+Freeze the exact normative rules, publisher permissions, token addresses or mints, seller
+authorization, arithmetic and fallback. Reproduce candidate ABI or IDL, hash vectors, build and
+compiler artifacts. Verify per-token accounting and atomic rollback with live and expired rates,
+revoked or inadequate funding, saturated arithmetic, concurrent release and claim attempts, and
+every dispute route on both implementations. Verify exact candidate deployment and roles before
+recording token or publisher readiness. That readback includes verifying that the exact deployed SIN
+token or mint transfers exactly the requested amount and is not pausable, freezable, subject to
+blacklisting, fee-on-transfer, rebasing or hooked, as Section 10.2.1 of the
+[specification](ATP_PROTOCOL_SPECIFICATION.md) requires. The EVM registry does not verify the token
+implementation on chain.
+
+### Review-round findings, 20 November 2026
+
+| Platform | Finding | Disposition |
+| --- | --- | --- |
+| EVM | SIN collection ran as a side effect of a branch condition. | Made an explicit settlement step; runtime behaviour unchanged. |
+| EVM | A failing SIN transfer could contradict the requirement to release without Seller participation. | Kept as a rollback, with a canonical-SIN constraint and deployment verification (specification Section 10.2.1). |
+| EVM | Reported off-by-ceiling error in the overflow guard. | Exact bound proven by a boundary test; the claim was refuted and the guard is unchanged. |
+| EVM | A further SIN approval could overwrite the shared allowance. | Fixed in the SDK: increase-or-revoke only, with a recorded basis. The SDK cannot stop a direct token call. |
+| EVM | Deployment records did not bind the engine, fee policy and SIN token. | Added `engineFeePolicy` and `sinBinding` checks to deployment verification. |
+| Solana | The Atom serialization bound below the election flag was unasserted. | Added an `InitSpace` assertion. |
+| Solana | Conversion overflow was reported as an exceeded cap. | Added settlement result code 5, `Overflow`. |
+| Solana | SIN settlement instructions were selected implicitly. | Replaced with an explicit settlement name map. |
+| Solana | Election and vault rent could not be recovered. | Added the `close_sin_fee` lifecycle. |
+| Solana | Close rejections shared a generic error. | Added distinct error codes `NotFinalized` and `SinFeeUnpaid`. |
+| Solana | The SDK approval replaced the shared SPL delegated amount. | Fixed in the SDK with `SinFeeAllowance`. |
+
+### CI verification on mirror repositories, 20 November 2026
+
+GitHub Actions did not start in the canonical repositories. The candidate branches were pushed
+unchanged to private mirror repositories under the `alphamatrix011-eng` account and the committed
+workflows were run there. The run links resolve only for accounts with access to the mirrors.
+This record changes no gate status and not the `PRODUCTION_PROMOTION_BLOCKED` verdict: it is
+evidence from a mirror, GitHub Actions has not run these commits in the canonical repositories, and
+Gates G7 and G9 are untouched.
+
+| Candidate | Commit | Workflow run | Result |
+| --- | --- | --- | --- |
+| EVM, `feat/optional-sin-sale-fee` | `e070ea7` | [44759074245](https://github.com/alphamatrix011-eng/ATP-Protocol/actions/runs/44759074245) | Success |
+| EVM, `main` baseline | `ac22f16` | [44754979835](https://github.com/alphamatrix011-eng/ATP-Protocol/actions/runs/44754979835) | Success |
+| Solana, `feat/optional-sin-sale-fee` | `e71ae69` | [44759068370](https://github.com/alphamatrix011-eng/ATP-Protocol-Solana/actions/runs/44759068370) | Success |
+| Solana, `main` baseline | `fdba698` | [44754616795](https://github.com/alphamatrix011-eng/ATP-Protocol-Solana/actions/runs/44754616795) | Success |
+| MCP server, `chore/atp-2.5-fail-closed` | `4fce09e` | [44754896646](https://github.com/alphamatrix011-eng/ATP-MCP-Server/actions/runs/44754896646) | Success |
+| MCP server, `main` baseline | `0942d85` | [44754630917](https://github.com/alphamatrix011-eng/ATP-MCP-Server/actions/runs/44754630917) | Success |
+
+Each candidate head is the reviewed source (`9afda3a` for EVM, `2b8605a` for Solana) plus one
+commit that stops tracking generated check outputs and changes no source file. The MCP server
+stays pinned to ATP 2.4.0 and fails closed on a 2.5.0 AtomCore.
+
+EVM run for `e070ea7`, Foundry 1.7.1: the pinned build, `forge fmt --check`,
+`npm run verify` with 106 unit tests, replay C0 to C7, 18 Anvil integration tests,
+the package check, the `ci` profile `forge test` with 418 passed and 0 failed, and the Python
+metadata regression all passed. Runtime sizes: AtomCore 24,480 B, EscrowVault
+9,348 B, SettlementEngine 9,149 B, SettlementFeePolicy 4,238 B and SIN 3,621 B.
+
+Solana run for `e71ae69`, Rust 1.99.1, `solana-test-validator` 4.4.1:
+
+- **Program artifact.** `atp_solana.so` has SHA-256
+  `be29bb455648d411a76be373c8c01f1aa8ec982cfabe505bd0f237ba9b133d50`. The audit test controller
+  `atp_audit_controller.so` has SHA-256
+  `49480ad32469f5e0fa1a10c5e3040d0fd9a0910622d53bea22b8973d77da9a9d`.
+- **SBF job.** Custody and delegation, the seller-paid SIN fee suite with 8 of 8 tests, the
+  upgradeable-loader bootstrap and the six audit campaigns passed against the SBF program.
+- **Host job.** `cargo fmt --check`, `cargo test --workspace --locked` with 77 passed and
+  3 ignored, `cargo clippy` and the IDL export check passed.
+- **SDK job.** `npm run verify` passed with 227 tests and 21 skipped, and the package check
+  passed.
+- **SDK runtime job.** Against the validator loading the built program, the SDK suite passed
+  15 flows in 71 transactions over RPC, including two Atoms sharing one SIN allowance.
+  The `finalize_award` stage after a clock warp and the reorg stage passed.
+
+Open after these runs:
+
+- The validator suite has no case for `closeSinFee` or for an `additionalAllowance` approval.
+  They are covered by the program tests and by the SDK tests that need no validator.
+- The EVM provenance check that the named source commit reproduces every pinned source is skipped
+  in CI because the workflow checkout is shallow. It passes on a full clone.
+
+## Retained ATP v2.4 baseline
 
 **Protocol:** `2.4.0`  
 **EIP-712 domain version:** `2.4.0`  
 **Document role:** sole live authority for migration disposition, evidence labels, gate status and
 production promotion  
-**Current verdict:** `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`  
-**Documentation reconciliation:** 2026-11-06; evidence through the 2026-11-06 formal continuation and internal bug hunt. Sections 5.6 and 5.7 control the current evidence disposition; this edit is not a promotion approval.
+**Recorded ATP 2.4.0 verdict:** `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`\
+**Documentation reconciliation:** 2026-11-06; evidence through the 2026-11-06 formal continuation and internal bug hunt. Sections 5.6 and 5.7 describe the evidence disposition at that cutoff; this edit is not a promotion approval.
 
 **Fund-exit baseline:** the 2026-09-13 review records historical contract-root admission and
 operational freeze risks. v2.4 adds independent committee awards; passing executable checks does
@@ -158,6 +248,17 @@ finding dispositions and no confirmed exploitable finding (Section 5.5). The 6 N
 bug hunt (Section 5.7) confirmed one Medium and two Low findings with passing PoCs; the Medium
 finding BH-01 is unresolved, so this gate's own rule is not met. An independent frozen-scope
 security campaign also remains outstanding.
+
+*Note, 20 November 2026.* The
+[BH-01/02/03 closure record](../audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md) of
+11 November (see also the [SDK pin sync](sdk/pin-sync-2026-11-11.md)) records BH-01 as remediated
+in implementation source at `ba2491a`, where admission binds `assetId` to
+`assetIdFor(rootSeller, objectRef)`, with four regression tests that passed in CI run 43061521006.
+Its 12 November addendum records the branch carrying those tests as merged to `main`. This is
+internal remediation, not independent assurance. The record did not re-run the original proofs of
+concept against the fixed source, is bound to the source it names rather than the 2.5.0 candidate,
+and is not a gate decision. G4 stays `OPEN` pending the independent frozen-scope campaign and the
+2.5.0 re-review.
 
 The [v2.2 fund-exit review](../../ATP-pre24/audit/ATP_V22_FUND_LOCK_AUDIT_2026-09-13.md) is the historical
 baseline. v2.4 implements FL-02 exact settlement callers, FL-03 fee claims, and FL-04 two-stage
@@ -500,6 +601,10 @@ Gate labels after this section: G0 OPEN; G1 OPEN; G2/G3 LOCAL_PASS; **G4 OPEN** 
 G5 BLOCKED; G6 OPEN; G7/G8/G9 BLOCKED. The verdict remains
 `LOCAL_CHECKS_PASS / PRODUCTION_PROMOTION_BLOCKED`; local checks now pass only for G2/G3.
 Fixing BH-01..03 is a semantic source change and will reopen every affected downstream gate.
+
+*Note, 20 November 2026.* BH-01 is no longer unresolved in source: see the dated note under G4 and
+the [closure record](../audit/bughunter-2026-11-06-closure/BH_CLOSURE_2026-11-11.md). That record
+is internal remediation only, so the G4 label above is unchanged.
 
 ## 6. Promotion rule
 
